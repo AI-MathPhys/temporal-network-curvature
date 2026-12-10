@@ -1,0 +1,78 @@
+{
+  "experiment_title": "Prospective Closed-Loop Perturbation of a Live 64-Node Real-Socket P2P Gossip & Quorum Testnet",
+  "preregistered_utc": "2026-11-24T18:18:00Z",
+  "network_config": {
+    "n_nodes": 64,
+    "transport": "Linux kernel UDP4 sockets (127.0.0.1), 64 independent OS processes per run",
+    "clock_source": "Go time.Since (Linux CLOCK_MONOTONIC, nanosecond resolution)",
+    "run_duration_sec": 10.0,
+    "warmup_sec": 1.2,
+    "cooldown_sec": 1.0,
+    "wave_interval_ms": 120.0,
+    "baseline_mean_ms": 15.0,
+    "eval_deadline_mult": 10.0,
+    "p1_gossip": 0.20,
+    "p2_quorum": 0.12,
+    "p2_inflection_c_star": 7.33,
+    "queue_cap_K": 2,
+    "queue_window_ms": 30.0
+  },
+  "phase_diagram_grid": {
+    "kappa_values": [0.45, 0.60, 0.80, 1.00, 1.80],
+    "q_churn_values": [0.02, 0.08, 0.25, 0.55, 0.95],
+    "replicates": 3
+  },
+  "causal_perturbation_arms": [
+    {
+      "arm_id": "P0_baseline",
+      "description": "Sticky bursty P2P baseline (kappa=0.55, q_churn=0.08, mean_ms=15.0)",
+      "kappa": 0.55, "q_churn": 0.08, "mean_ms": 15.0, "replicates": 3
+    },
+    {
+      "arm_id": "P0_sham",
+      "description": "Within-baseline sham control (identical config, fresh OS processes & seeds)",
+      "kappa": 0.55, "q_churn": 0.08, "mean_ms": 15.0, "replicates": 3
+    },
+    {
+      "arm_id": "P1_clock_burst_shock",
+      "description": "Clock-only perturbation: sharpen burstiness (kappa 0.55 -> 0.45) at fixed rate & churn",
+      "kappa": 0.45, "q_churn": 0.08, "mean_ms": 15.0, "replicates": 3
+    },
+    {
+      "arm_id": "P2_clock_periodic_shock",
+      "description": "Clock-only perturbation: switch to periodic heartbeats (kappa 0.55 -> 1.80) at fixed rate & churn",
+      "kappa": 1.80, "q_churn": 0.08, "mean_ms": 15.0, "replicates": 3
+    },
+    {
+      "arm_id": "P3_routing_churn_shock",
+      "description": "Routing-only perturbation: unlock rapid peer churn (q_churn 0.08 -> 0.95) at fixed rate & clock",
+      "kappa": 0.55, "q_churn": 0.95, "mean_ms": 15.0, "replicates": 3
+    },
+    {
+      "arm_id": "P4_reversal_rate_up_reach_down",
+      "description": "Counter-intuitive sign reversal I: RAISE packet rate 1.43x (mean_ms 15 -> 10.5, naive +0.36) while locking peers (q_churn 0.08 -> 0.005); Theorem 1 predicts net gossip reach CONTRACTS",
+      "kappa": 0.45, "q_churn": 0.005, "mean_ms": 10.5, "replicates": 3
+    },
+    {
+      "arm_id": "P5_reversal_rate_down_reach_up",
+      "description": "Counter-intuitive sign reversal II: CUT packet rate to 0.75x (mean_ms 15 -> 20.0, naive -0.29) while raising peer churn (q_churn 0.08 -> 0.95); Theorem 1 predicts net gossip reach EXPANDS",
+      "kappa": 0.55, "q_churn": 0.95, "mean_ms": 20.0, "replicates": 3
+    },
+    {
+      "arm_id": "P6_diagonal_cancellation",
+      "description": "Balanced co-perturbation: raise rate 1.30x (mean_ms 15 -> 11.5) while tightening peer stickiness (q_churn 0.08 -> 0.025) along neutral diagonal; net reach stays near baseline",
+      "kappa": 0.50, "q_churn": 0.025, "mean_ms": 11.5, "replicates": 3
+    },
+    {
+      "arm_id": "P7_flood_above_c_star",
+      "description": "Extreme flood arm above c* = 7.33 (and peak c_peak ~ 15): 7.5x packet flood on sticky peers (mean_ms=2.0, q_churn=0.01); Theorem 1(2) predicts Psi_1/Psi_2 mirror BREAKS so both efficiencies contract together",
+      "kappa": 0.45, "q_churn": 0.01, "mean_ms": 2.0, "replicates": 3
+    }
+  ],
+  "preregistered_hypotheses": [
+    "H1 (Zero-parameter master collapse on live OS packet streams): Across all 25 orthogonal (kappa, q_churn) grid cells, Theorem 1's parameter-free balance S_cone(D) - B_tree(D) collapses both live on-the-wire gossip propagation and exact cascade replays onto the 1:1 line (r > 0.90), crossing cleanly from concave arrest (low q_churn) to bursty speedup (high q_churn) across S_cone = B_tree.",
+    "H2 (Prospective causal sign-reversal steering): At frozen baseline horizon D0 = 150 ms, P4 (1.6x rate + sticky routing) contracts live gossip reach despite higher traffic, while P5 (0.65x rate + high churn) expands live gossip reach despite lower traffic; Theorem 1 predicts all perturbation arms (P0_sham through P7) without fitted parameters where naive rate fails.",
+    "H3 (Live Psi_1 vs Psi_2 mirror and c* inflection crossover): Tightening peer stickiness suppresses live single-hit gossip efficiency (Psi_1) while amplifying live two-confirmation quorum finality (Psi_2) below the c* = 7.33 (peak ~ 15) saturation turnover; in flood arm P7 (c >> c*), both efficiencies contract simultaneously.",
+    "H4 (Live queue cap and telemetry RG renormalization): Under bounded service capacity K = 2 per 30 ms window, bursty clocks (kappa=0.45) suffer strictly higher live socket queue drops than periodic clocks (kappa=1.80) at matched mean rate; coarsening nanosecond logs into bins Delta = 1 ms..1 s contracts coupling S(Delta) on non-Poissonian sticky clocks while leaving kappa = 1.00 fixed near zero, and preserves I1-I6 while breaking F1-F3."
+  ]
+}

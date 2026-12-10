@@ -1,0 +1,29 @@
+{
+  "title": "temporal-network-curvature: Reproducibility Suite for 'A curvature principle governs spreading in temporal networks'",
+  "upload_type": "software",
+  "description": "Code, Numba-accelerated mathematical kernels, Lean 4.30.0 / Mathlib formalization, standalone Go UDP and unmodified go-libp2p GossipSub v1.1 testbeds, protocol-anchored public stream capture pipelines, and derived benchmark tables accompanying 'A curvature principle governs spreading in temporal networks' (A. Pelissier, 2026).",
+  "creators": [
+    {
+      "name": "Pélissier, Aurélien"
+    }
+  ],
+  "keywords": [
+    "temporal networks",
+    "spreading dynamics",
+    "response curvature",
+    "stochastic dominance",
+    "dynamic message passing",
+    "epidemiology",
+    "neural co-firing",
+    "reproducibility"
+  ],
+  "license": "mit",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AI-MathPhys/temporal-network-curvature",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

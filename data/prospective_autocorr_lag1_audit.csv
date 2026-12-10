@@ -1,0 +1,6 @@
+stream,n_obs,n_independent_clusters,estimate_r,cluster_ci_lo,cluster_ci_hi,within_cluster_median_r,note
+ERC-20_contemporaneous_preregistered,455,20,0.9853372952659145,0.9755473463371073,0.9926395971814368,0.9755504887444841,Evaluates frozen zero-parameter functional on post-anchor streams; token-clustered bootstrap CI
+ERC-20_hourly_shifts_preregistered,433,19,0.9576548840544297,0.9280343859856539,0.9743525023565375,0.9562392323938913,"4-h circular block bootstrap CI [0.9328, 0.9701]"
+ERC-20_strict_causal_lag1_forecast,433,19,0.9295474957587905,0.8444800916193026,0.9635784661897037,0.40126111024970085,"True future forecast using only prior-hour multiplicity; MAE=0.3495, cross-token r=0.9395"
+ETH_mempool_gas_overflow_HAC,6991,24,0.29924686173284415,0.03708628329529741,0.40599320035877434,0.30476415000438517,"Newey-West HAC (lag=25) t=16.14, P=1.26e-58; hour-level (n=24) P=1.39e-12"
+ETH_mempool_burstiness_gas_HAC,6976,24,0.08770467393280271,0.001700507681297466,0.21145101731304744,0.09276650510137563,"Newey-West HAC t=7.04, P=1.87e-12; hour-level P=2.25e-07"

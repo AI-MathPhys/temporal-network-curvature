@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, reproducibility suite, or the Temporal Network Atlas, please cite the accompanying article."
+type: software
+title: "temporal-network-curvature: Reproducibility Suite for 'A curvature principle governs spreading in temporal networks'"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/AI-MathPhys/temporal-network-curvature"
+authors:
+  - family-names: "Pélissier"
+    given-names: "Aurélien"
+    email: "aurelien.pelissier.38@gmail.com"
+keywords:
+  - temporal networks
+  - spreading dynamics
+  - response curvature
+  - stochastic dominance
+  - epidemiology
+  - neural co-firing
+  - dynamic message passing
+preferred-citation:
+  type: article
+  title: "A curvature principle governs spreading in temporal networks"
+  authors:
+    - family-names: "Pélissier"
+      given-names: "Aurélien"
+  year: 2026
+  url: "https://github.com/AI-MathPhys/temporal-network-curvature"

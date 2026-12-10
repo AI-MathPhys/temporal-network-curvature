@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-11-24T20:19:46Z",
+  "initial_anchors": {
+    "ethereum": {
+      "block_number": 26494912,
+      "block_hash": "0x8dc7425edf8916c846d9f15c28226025c215a93745c103dee3fae01c3116f2f7",
+      "block_timestamp_utc": 1795642439
+    },
+    "polygon": {
+      "block_number": 97958027,
+      "block_hash": "0x96bd9a0a7ae1116725b335da9a3f8b4ed296c87258f604253032efaecf815146",
+      "block_timestamp_utc": 1795642510
+    },
+    "base": {
+      "block_number": 62261001,
+      "block_hash": "0xa0d71300756b470ca8e9bfd5cf034818b0347a6f614036910868597a777176af",
+      "block_timestamp_utc": 1795642575
+    },
+    "bitcoin": {
+      "block_number": 977411,
+      "block_hash": "000000000000000000000b77be53dd878a61a1d1addc578f0eedf02ac3d8d31a"
+    }
+  },
+  "target_epochs": 24,
+  "epoch_duration_sec": 3600,
+  "completed_epochs": 24,
+  "last_updated_utc": "2026-11-25T21:37:11Z"
+}

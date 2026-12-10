@@ -1,0 +1,79 @@
+# Reproducibility Guide &amp; Artifact-to-Paper Map
+
+This document maps every main claim, theorem, publication figure (**5 main + 9 supplementary vector PDFs**), supplementary table, live experiment, and Lean 4 module in *"A curvature principle governs spreading in temporal networks"* to its executable script under `experiments/` and its versioned source data under `data/`.
+
+---
+
+## 1. Fast Verification Without External Downloads (`<10 s`)
+
+```bash
+# 1. Core library analytical self-check (6-contact schematic, Abel identity, 0.375 two-hop counterexample)
+tnc-info --check
+
+# 2. Independent raw-to-result reproduction of the 3 central findings + 40-check SHA-256 audit
+python -m experiments.run_suite --group verify
+
+# 3. Complete automated pytest suite
+pytest -q
+```
+
+`experiments/theory_benchmarks/reproduce_core_from_raw.py` independently recomputes from primitive inputs (without reading summary tables):
+1. The 6-contact single-hit (`3.00 → 1.75`) vs. two-hit (`0.00 → 1.00`) reversal, rank-tail identity $L_X(m) = \mathbb{P}(R_X > m)$ to `< 1e-15`, and capacity-clipping $\Psi_K$ sign flip on crossing spectra.
+2. The exact two-hop 3-node counterexample ($T_{12} = 0.375$ vs. flawed marginal sweep $0.4375$) and the Boole-monotone certified sandwich $N_2 \le \mathbb{E}[N_{\mathrm{SI}}] \le N_{\mathrm{UB}}$ against `50,000` Monte Carlo paths on a cyclic 6-node temporal graph.
+3. The Stroeymeyt *et al.* (2018) biological pathogen-transfer correlations (`r = 0.801` vs. distinct seeds `0.493` vs. linear `0.267`) and bidirectional cohort holdouts (`main → age`: `r = 0.918, R²_OOS = +0.443`; `age → main`: `r = 0.782, R²_OOS = +0.100`) directly from `data/stroeymeyt2018_ant_level_qpcr.csv` (`2,061` untreated workers across `22` colonies).
+
+---
+
+## 2. Main &amp; Supplementary Figures (`figures/`)
+
+| Manuscript Figure | File (`figures/...`) | Source Data (`data/...`) | Generating / Benchmark Scripts |
+| :--- | :--- | :--- | :--- |
+| **Fig. 1** (Atlas diversity &amp; organization) | `fig1_temporal_atlas.pdf` | `universality_iet_fits.csv`, `node_level_tests.json`, `node_clock_subsample.csv`, `feature_invariance_benchmark.csv`, `group_product_additive_classified.csv`, `fundamental_invariant_umap_481.csv` | `scripts/generate_supp_legacy_figures.py`, `experiments/theory_benchmarks/exp_epi_cluster_prospective_audit.py` |
+| **Fig. 2** (Curvature principle &amp; ordering) | `fig2_curvature_principle.pdf` | `multiplicity_ordering_dominance.csv`, `multiplicity_ordering_bootstrap_stability.csv`, `same_vs_distinct_partner_contagion.csv`, `multiplicity_spectrum_phase_diagram.csv` | `exp_multiplicity_spectrum_and_phase.py`, `exp_ordering_certified_and_crossovers.py`, `exp_final_precision_audits.py` |
+| **Fig. 3** (Branching–saturation &amp; crossovers) | `fig3_spreading_crossovers.pdf` | `two_step_exact_dmp_collapse.csv`, `certified_bounds_atlas.csv`, `horizon_ladder_fixed8_cohort.csv`, `horizon_ladder_curves.csv`, `horizon_crossover_failure_audit.csv` | `exp_exact_twohop_and_dmp.py`, `exp_ordering_certified_and_crossovers.py`, `exp_horizon_ladder_dstar.py` |
+| **Fig. 4** (Biological transfer &amp; observation) | `fig4_biology_observation.pdf` | `stroeymeyt2018_baselines_comparison.csv`, `stroeymeyt2018_cross_cohort_holdout.csv`, `contact_matrix_ground_truth.csv`, `epi_realistic_beta_and_duration.csv`, `neural_coarsening_curves.csv`, `neural_shift_sessions.csv` | `exp_stroeymeyt_bio_pathogen.py`, `exp_stroeymeyt_baselines_holdout.py`, `exp_epi_cluster_prospective_audit.py` |
+| **Fig. 5** (Prediction &amp; live control) | `fig5_prediction_control.pdf` | `diurnal_24h/diurnal_hourly_tokens.csv`, `prospective_multiday_replication.csv`, `prospective_forecast_baselines.csv`, `live_testnet_grid_summary.csv`, `live_testnet_perturbation_summary.csv`, `live_testnet_runs.csv`, `wild_libp2p_gossipsub_runs.csv` | `experiments/live_testnet/run_and_analyze_live_testnet.py`, `experiments/prospective_wild/pillar{1,2,3}_*.py`, `exp_final_precision_audits.py` |
+| **SI Fig. B1** (Atlas overview) | `fig1_atlas_overview.pdf` | `atlas_iet_winners.csv`, `feature_invariance_benchmark.csv`, `group_product_additive_classified.csv`, `node_clock_subsample.csv` | `scripts/generate_supp_legacy_figures.py` |
+| **SI Fig. B2** (481-system UMAP) | `fig2_invariant_umap_atlas.pdf` | `fundamental_invariant_umap_481.csv`, `archetype_cluster_stability.csv` | `scripts/generate_supp_legacy_figures.py` |
+| **SI Fig. B3** (Full multiplicity phase diagram) | `fig2_multiplicity_phase_diagram.pdf` | `multiplicity_spectrum_phase_diagram.csv`, `same_vs_distinct_partner_contagion.csv`, `multiplicity_ordering_dominance.csv` | `scripts/generate_supp_v2_figures.py` |
+| **SI Fig. C1** (Quantitative universality &amp; $D^*$) | `fig3_quantitative_universality_dstar.pdf` | `two_step_exact_dmp_collapse.csv`, `atlas_domain_holdout_benchmark.csv`, `horizon_ladder_curves.csv`, `horizon_dstar_predictions.csv` | `scripts/generate_supp_v2_figures.py` |
+| **SI Fig. D1** (Perturbations &amp; bio diagnostics) | `edfig2_perturbation_bio_diagnostics.pdf` | `perturbation_exact_dmp_benchmark.csv`, `certified_bounds_perturbations.csv`, `stroeymeyt2018_*.csv` | `scripts/generate_supp_v2_figures.py` |
+| **SI Fig. E1** (Live 64-node UDP testbed) | `fig10_live_testnet_experiment.pdf` | `live_testnet_grid_summary.csv`, `live_testnet_perturbation_summary.csv`, `live_testnet_runs.csv` | `scripts/generate_supp_legacy_figures.py` |
+| **SI Fig. E2** (Prospective streams &amp; GossipSub) | `fig11_prospective_wild_validation.pdf` | `wild_mainnet_token_shifts.csv`, `wild_bluesky_burst_strata.csv`, `wild_eth_mempool_blocks.csv`, `wild_libp2p_gossipsub_summary.csv` | `scripts/generate_supp_legacy_figures.py` |
+| **SI Fig. F1** (Epidemiology, RG &amp; neural null) | `fig5_epidemiology_neuro_rg.pdf` | `contact_matrix_ground_truth.csv`, `epi_realistic_beta_and_duration.csv`, `rg_microscopic_weibull_theory.csv`, `neural_coarsening_curves.csv` | `scripts/generate_supp_v2_figures.py` |
+| **SI Fig. G1** (Domain extensions &amp; compression) | `edfig5_domain_extensions_compression.pdf` | `defi_wave_theory_curve.csv`, `decision_hardware_curves.csv`, `blinded_recovery.csv` | `scripts/generate_supp_v2_figures.py` |
+
+---
+
+## 3. Experiment Scripts → Source Data Mapping
+
+| Group | Executable Script | Primary Outputs (`data/...`) | Data Prerequisites |
+| :--- | :--- | :--- | :--- |
+| `verify` | `experiments/theory_benchmarks/reproduce_core_from_raw.py` | stdout pass report | None (uses bundled `data/stroeymeyt2018_ant_level_qpcr.csv`) |
+| `verify` | `experiments/theory_benchmarks/verify_reproducibility_audit.py` | `reproducibility_audit_report.json` | None (checks 40 headline invariants &amp; SHA-256 manifest) |
+| `theory` | `experiments/theory_benchmarks/exp_multiplicity_spectrum_and_phase.py` | `multiplicity_spectrum_phase_diagram.csv`, `same_vs_distinct_partner_contagion.csv` | Atlas shards (`$TNC_ATLAS_DIR`) |
+| `theory` | `experiments/theory_benchmarks/exp_exact_twohop_and_dmp.py` | `two_step_exact_dmp_collapse.csv`, `perturbation_exact_dmp_benchmark.csv`, `atlas_domain_holdout_benchmark.csv` | Atlas shards (`$TNC_ATLAS_DIR`) |
+| `theory` | `experiments/theory_benchmarks/exp_ordering_certified_and_crossovers.py` | `multiplicity_ordering_dominance.csv`, `certified_bounds_atlas.csv`, `certified_bounds_perturbations.csv`, `horizon_crossover_failure_audit.csv` | Atlas shards (`$TNC_ATLAS_DIR`) |
+| `theory` | `experiments/theory_benchmarks/exp_horizon_ladder_dstar.py` | `horizon_ladder_curves.csv`, `horizon_dstar_predictions.csv`, `horizon_ladder_fixed8_cohort.csv` | Atlas shards (`$TNC_ATLAS_DIR`) |
+| `theory` | `experiments/theory_benchmarks/exp_rg_exponent_derivation.py` | `rg_microscopic_weibull_theory.csv`, `rg_microscopic_weibull_curves.csv` | None (synthetic Weibull simulation + `data/rg_*.csv`) |
+| `theory` | `experiments/theory_benchmarks/exp_final_precision_audits.py` | `multiplicity_ordering_bootstrap_stability.csv`, `prospective_forecast_baselines.csv`, `certified_bounds_perturbations.csv` | Atlas shards + `data/diurnal_24h/` |
+| `biology` | `experiments/theory_benchmarks/exp_stroeymeyt_bio_pathogen.py` | `stroeymeyt2018_colony_pathogen_validation.csv`, `stroeymeyt2018_ant_level_qpcr.csv` | Stroeymeyt Zenodo `1480665` (`$TNC_STROEYMEYT_DIR`) |
+| `biology` | `experiments/theory_benchmarks/exp_stroeymeyt_baselines_holdout.py` | `stroeymeyt2018_baselines_comparison.csv`, `stroeymeyt2018_cross_cohort_holdout.csv` | `data/stroeymeyt2018_ant_level_qpcr.csv` (+ optional raw tracking) |
+| `biology` | `experiments/theory_benchmarks/exp_epi_cluster_prospective_audit.py` | `epi_realistic_beta_and_duration.csv`, `archetype_cluster_stability.csv`, `prospective_autocorr_lag1_audit.csv`, `prospective_multiday_replication.csv` | SocioPatterns shards (`atlas_v1_shards_cc_by_nc_sa_3_noncommercial.zip`) + `data/` |
+| `live` | `experiments/live_testnet/run_and_analyze_live_testnet.py` | `live_testnet_runs.csv`, `live_testnet_grid_summary.csv`, `live_testnet_perturbation_summary.csv` | Go 1.22+ (local loopback `127.0.0.1`) |
+| `live` | `experiments/prospective_wild/pillar3_libp2p_sweep.py` | `wild_libp2p_gossipsub_runs.csv`, `wild_libp2p_gossipsub_summary.csv` | Go 1.22+ (`go-libp2p v0.41.1`, local TCP/Noise) |
+| `wild` | `experiments/prospective_wild/pillar1_mainnet_capture_and_analyze.py` &amp; `pillar2_*.py` &amp; `run_24h_diurnal_daemon.py` | `wild_*.csv`, `diurnal_24h/*.csv` | Public HTTPS/WSS RPCs (Ethereum/Polygon/Base, RIPE RIS, Bluesky, Wikimedia) |
+
+---
+
+## 4. Lean 4 / Mathlib Formalization (`lean/`)
+
+Pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`162` `.lean` files). To verify locally (requires `elan`):
+
+```bash
+cd lean
+lake exe cache get
+lake build
+```
+
+See `lean/AXIOM_AUDIT.md` and `lean/FORMALIZATION_STATUS.md` for full axiom and theorem ledgers.

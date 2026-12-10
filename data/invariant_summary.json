@@ -1,0 +1,63 @@
+{
+  "records_with_invariant_features": 1375,
+  "independent_families": 477,
+  "features": [
+    "log_group_order_mean",
+    "marginal_group_order_cv",
+    "marginal_group_order_entropy",
+    "marginal_participant_entropy",
+    "neglog_participant_collision",
+    "marginal_participant_top1_share",
+    "marginal_weight_abs_cv",
+    "marginal_negative_weight_fraction",
+    "marginal_nonunit_weight_fraction",
+    "marginal_interval_fraction"
+  ],
+  "clusters": 2,
+  "silhouette": 0.5574141160514522,
+  "fine_clusters": 6,
+  "fine_silhouette": 0.4488372041749759,
+  "pca_explained_variance": [
+    0.2711244170916634,
+    0.22912513467967174
+  ],
+  "clinical_representation_test": {
+    "native_triplet_mean_pair_distance": 1.8740017885500115,
+    "common_dyad_triplet_mean_pair_distance": 1.5928988789028882,
+    "distance_reduction_fraction": 0.15000140947817542,
+    "atlas_random_pair_median_distance": 3.1116468453884467,
+    "native_pair_distances": [
+      2.4258189000903085,
+      1.4336998432286367,
+      1.7624866223310893
+    ],
+    "common_dyad_pair_distances": [
+      2.284338420733167,
+      0.8411923554521928,
+      1.6531658605233046
+    ],
+    "original_full_feature_native_triplet_mean_pair_distance": 5.77511108336044,
+    "original_full_feature_common_dyad_mean_pair_distance": 3.444178994714672,
+    "original_full_feature_random_pair_median_distance": 6.548342793201384,
+    "original_full_feature_native_pair_distances": [
+      6.701053271000588,
+      3.4373086560110653,
+      7.186971323069667
+    ],
+    "original_full_feature_common_pair_distances": [
+      3.522997288773872,
+      3.11176609065142,
+      3.697773604718723
+    ],
+    "original_native_distance_over_background": 0.8819194818811673,
+    "invariant_native_distance_over_background": 0.6022540094250535,
+    "original_common_distance_over_background": 0.5259619270833661,
+    "invariant_common_distance_over_background": 0.5119150591474131
+  },
+  "thinning_validation_datasets": 23,
+  "geometry_comparison": {
+    "old_cluster_ari": 0.12922159813368853,
+    "old_cluster_nmi": 0.2156832112314542,
+    "domain_cluster_nmi": 0.05524174113762035
+  }
+}

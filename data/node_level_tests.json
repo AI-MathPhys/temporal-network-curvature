@@ -1,0 +1,222 @@
+{
+  "n_records": 384,
+  "n_nodes": 674715,
+  "by_class": [
+    {
+      "cls": "animal",
+      "n_nodes": 2717,
+      "n_records": 6,
+      "kappa_median": 0.5535076477430694,
+      "kappa_q25": 0.4659909029602392,
+      "kappa_q75": 0.6160111358646666,
+      "frac_regular": 0.0,
+      "frac_bursty": 0.9919028340080972,
+      "lag1": 0.1265010489324249
+    },
+    {
+      "cls": "human",
+      "n_nodes": 669868,
+      "n_records": 375,
+      "kappa_median": 0.7034295773277426,
+      "kappa_q25": 0.49084194667690284,
+      "kappa_q75": 0.9487292178270998,
+      "frac_regular": 0.09099852508255357,
+      "frac_bursty": 0.6014826801698245,
+      "lag1": 0.1313817907713197
+    },
+    {
+      "cls": "infrastructure",
+      "n_nodes": 2123,
+      "n_records": 2,
+      "kappa_median": 0.8709801143305325,
+      "kappa_q25": 0.7875541862201232,
+      "kappa_q75": 0.9656365688768906,
+      "frac_regular": 0.05322656617993406,
+      "frac_bursty": 0.2826189354686764,
+      "lag1": 0.0446208678453058
+    },
+    {
+      "cls": "machine_benign_iot",
+      "n_nodes": 7,
+      "n_records": 1,
+      "kappa_median": 0.415930700447141,
+      "kappa_q25": 0.23967634083066913,
+      "kappa_q75": 0.6868870351900853,
+      "frac_regular": 0.0,
+      "frac_bursty": 1.0,
+      "lag1": 0.0444353643534499
+    }
+  ],
+  "record_level": {
+    "n_families": 81,
+    "machine_families": 1,
+    "kappa_median_machine": 0.415930700447141,
+    "kappa_median_human": 0.7907762934830647,
+    "kappa_median_animal": 0.4318435409539982,
+    "kappa_median_market": null,
+    "frac_regular_machine": 0.0,
+    "frac_regular_human": 0.07572711213749085
+  },
+  "separation": {
+    "auc_kappa_machine_vs_human": NaN,
+    "auc_kappa_machine_vs_animal": 0.43298806456701194,
+    "n_machine_nodes": 7,
+    "n_human_nodes": 669868,
+    "n_animal_nodes": 2717,
+    "rule_kappa_gt_1p2": {
+      "tpr_machine": 0.0,
+      "fpr_human": 0.09099852508255357,
+      "fpr_animal": 0.0
+    },
+    "rule_kappa_gt_1": {
+      "tpr_machine": 0.0,
+      "fpr_human": 0.20552108773668842,
+      "fpr_animal": 0.001104158998895841
+    },
+    "per_machine_record": {
+      "rescan:unsw-iotraffic": {
+        "n": 7,
+        "kappa_median": 0.415930700447141,
+        "frac_gt_1p2": 0.0
+      }
+    }
+  },
+  "human_records_most_regular": [
+    {
+      "dataset_id": "konect:edit-cywiki",
+      "subdomain": "communication_or_information",
+      "n_nodes": 4155,
+      "kappa_median": 2.636874179679185,
+      "frac_regular": 0.926835138387485
+    },
+    {
+      "dataset_id": "network-repository:copresence-lyonschool",
+      "subdomain": "physical_contact",
+      "n_nodes": 233,
+      "kappa_median": 3.5497165303921188,
+      "frac_regular": 0.8540772532188842
+    },
+    {
+      "dataset_id": "stanford:flu-high-school",
+      "subdomain": "physical_contact",
+      "n_nodes": 759,
+      "kappa_median": 3.262516311506808,
+      "frac_regular": 0.7101449275362319
+    },
+    {
+      "dataset_id": "konect:edit-bugwiki",
+      "subdomain": "communication_or_information",
+      "n_nodes": 8033,
+      "kappa_median": 1.324737028132453,
+      "frac_regular": 0.6195692767334744
+    },
+    {
+      "dataset_id": "konect:edit-ganwiki",
+      "subdomain": "communication_or_information",
+      "n_nodes": 5524,
+      "kappa_median": 1.1389404550410414,
+      "frac_regular": 0.42577842143374367
+    },
+    {
+      "dataset_id": "konect:edit-napwiki",
+      "subdomain": "communication_or_information",
+      "n_nodes": 4196,
+      "kappa_median": 1.12271250425648,
+      "frac_regular": 0.40800762631077214
+    },
+    {
+      "dataset_id": "konect:edit-hrwiktionary",
+      "subdomain": "online_social",
+      "n_nodes": 2897,
+      "kappa_median": 1.12543348908838,
+      "frac_regular": 0.402140144977563
+    },
+    {
+      "dataset_id": "konect:edit-bpywiki",
+      "subdomain": "communication_or_information",
+      "n_nodes": 2608,
+      "kappa_median": 1.1083088203917342,
+      "frac_regular": 0.3688650306748466
+    },
+    {
+      "dataset_id": "konect:edit-htwiki",
+      "subdomain": "communication_or_information",
+      "n_nodes": 1411,
+      "kappa_median": 1.0634572311727177,
+      "frac_regular": 0.34443656980864634
+    },
+    {
+      "dataset_id": "konect:edit-kywiktionary",
+      "subdomain": "online_social",
+      "n_nodes": 1433,
+      "kappa_median": 1.0638270487929904,
+      "frac_regular": 0.316817864619679
+    },
+    {
+      "dataset_id": "konect:edit-itwikinews",
+      "subdomain": "communication_or_information",
+      "n_nodes": 76,
+      "kappa_median": 0.5414276207972523,
+      "frac_regular": 0.3157894736842105
+    },
+    {
+      "dataset_id": "konect:edit-gvwiktionary",
+      "subdomain": "online_social",
+      "n_nodes": 303,
+      "kappa_median": 1.0358905569225856,
+      "frac_regular": 0.31353135313531355
+    },
+    {
+      "dataset_id": "konect:edit-ocwiktionary",
+      "subdomain": "online_social",
+      "n_nodes": 4232,
+      "kappa_median": 1.038096913646518,
+      "frac_regular": 0.2965500945179584
+    },
+    {
+      "dataset_id": "konect:edit-scnwiki",
+      "subdomain": "communication_or_information",
+      "n_nodes": 4961,
+      "kappa_median": 1.0321298800223346,
+      "frac_regular": 0.28744204797419876
+    },
+    {
+      "dataset_id": "konect:edit-csbwiktionary",
+      "subdomain": "online_social",
+      "n_nodes": 1202,
+      "kappa_median": 1.024415919871979,
+      "frac_regular": 0.281198003327787
+    }
+  ],
+  "partner_loss": {
+    "n_records": 324,
+    "n_families": 48,
+    "n_losers_total": 76527,
+    "frac_families_losers_more_toward_exponential": 0.5208333333333334,
+    "binomial_p": 0.4427167486432568,
+    "median_d_abs_kappa1_losers": -0.0009209980696354425,
+    "median_d_abs_kappa1_controls": -0.0014230110831159326,
+    "wilcoxon_p": 0.7442240676231551,
+    "frac_records_p_below_0p05": 0.16666666666666666,
+    "median_d_log_rate_losers": -0.077420286460598,
+    "median_d_log_rate_controls": 0.0,
+    "by_class": {
+      "animal": {
+        "n": 2,
+        "frac_toward_exp": 1.0,
+        "median_diff": -0.029321562007275287
+      },
+      "human": {
+        "n": 45,
+        "frac_toward_exp": 0.5111111111111111,
+        "median_diff": -0.0001683263394118839
+      },
+      "infrastructure": {
+        "n": 1,
+        "frac_toward_exp": 0.0,
+        "median_diff": 0.04258779517467187
+      }
+    },
+    "spearman_lostfrac_median": -0.013597311288848925
+  }
+}
