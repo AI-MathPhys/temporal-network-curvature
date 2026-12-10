@@ -3,9 +3,9 @@
 This document records the complete theorem-by-theorem Lean 4 / Mathlib formalization of **all 10 formal mathematical statements** (theorems, lemmas, propositions, and corollaries) plus **all 4 Supplementary Part G analytical derivations** in *"A curvature principle governs spreading in temporal networks"*.
 
 - **Toolchain:** Lean `4.30.0`, Mathlib `v4.30.0` (commit `c5ea00351c28e24afc9f0f84379aa41082b1188f`)
-- **Modules:** `Curvature.lean` + 7 submodules under `Curvature/` (reusing `Renewal.Additive` for the cavity-survival quadratic bound)
-- **Proof completeness:** **100% proved** — **0 `sorry`**, **0 `admit`**, **0 custom axioms**
-- **Axiom verification:** Verified by `lake build Curvature --wfail` and `lake env lean Audit/CurvatureAxiomAudit.lean` (every audited theorem depends strictly on Lean's standard logical axioms `[propext, Classical.choice, Quot.sound]`).
+- **Modules:** `Curvature.lean` + 4 reusable mathematical infrastructure modules under `Curvature/MathlibExt/` (`1,001` lines, `61` declarations) + 7 paper theorem modules under `Curvature/` (`2,775` lines, `114` declarations); total `12` `.lean` files, `3,818` lines, `175` declarations (reusing `Renewal.Additive` inside `Curvature/MathlibExt/LogSumExp.lean`)
+- **Proof completeness:** **100% proved** — **0 `sorry`**, **0 `admit`**, **0 custom axioms**, **0 warnings** (`--wfail`)
+- **Axiom verification:** Verified by `lake build Curvature --wfail`, `lake env lean Audit/CurvatureAxiomAudit.lean` (`47/47` audited theorems depend strictly on `[propext, Classical.choice, Quot.sound]`), and `python3 scripts/check_lean_placeholders.py` (`174` Lean files scanned).
 
 ---
 

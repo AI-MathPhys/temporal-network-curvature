@@ -8,8 +8,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OWNED = [ROOT / "Renewal.lean", *sorted((ROOT / "Renewal").rglob("*.lean")),
-         *sorted((ROOT / "Audit").rglob("*.lean"))]
+OWNED = [
+    ROOT / "Curvature.lean",
+    *sorted((ROOT / "Curvature").rglob("*.lean")),
+    ROOT / "Renewal.lean",
+    *sorted((ROOT / "Renewal").rglob("*.lean")),
+    *sorted((ROOT / "Audit").rglob("*.lean")),
+]
 PLACEHOLDER = re.compile(r"\b(?:sorry|admit|by\?|exact\?)\b")
 AXIOM_DECL = re.compile(
     r"(?m)^[ \t]*(?:(?:public|private|protected)\s+)?axioms?\b"

@@ -70,12 +70,12 @@ pytest -q
 
 ---
 
-## 4. Lean 4 / Mathlib Formalization (`lean/`)
+## 4. Lean 4 / Mathlib Formalization ([`lean/README.md`](lean/README.md))
 
-Pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`171` `.lean` files total):
+Pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`174` owned `.lean` files total, `0 sorry`, `0 custom axioms`):
 
-- **`Curvature` (`lean/Curvature.lean` + 7 submodules under `lean/Curvature/`, `3,732` lines, `175` declarations, `0 sorry`):** Complete machine-verified proofs of **all 10 formal statements** in the manuscript plus **all 4 Supplementary Part G analytical derivations** (`47/47` audited theorems verified strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/CURVATURE_FORMALIZATION.md`](lean/CURVATURE_FORMALIZATION.md).
-- **`Renewal` (`lean/Renewal/`, `157` modules):** Companion renewal, balancing, thinning-semigroup, and cavity-survival foundations. See `lean/AXIOM_AUDIT.md` and `lean/FORMALIZATION_STATUS.md`.
+- **`Curvature` (`12` `.lean` files, `3,818` lines, `175` declarations):** Layered into `4` reusable Mathlib-style foundation modules under `lean/Curvature/MathlibExt/` (`DiscreteCalculus`, `BinomialPMF`, `ProductBernoulli`, `LogSumExp`) and `7` paper theorem modules under `lean/Curvature/`, proving **all 10 formal manuscript statements** plus **all 4 Supplementary Part G analytical derivations** (`47/47` audited theorems verified strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/README.md`](lean/README.md) and [`lean/CURVATURE_FORMALIZATION.md`](lean/CURVATURE_FORMALIZATION.md).
+- **`Renewal` (`lean/Renewal/`, `160` files):** Companion renewal, balancing, thinning-semigroup, and cavity-survival foundations (`Renewal.Additive` is reused by `Curvature.MathlibExt.LogSumExp`). See `lean/AXIOM_AUDIT.md` and `lean/FORMALIZATION_STATUS.md`.
 
 To verify locally (requires `elan`):
 
@@ -84,6 +84,7 @@ cd lean
 lake exe cache get
 lake build Curvature --wfail
 lake env lean Audit/CurvatureAxiomAudit.lean
+python3 scripts/check_lean_placeholders.py
 # Optional full build including companion Renewal library:
 lake build --wfail
 ```

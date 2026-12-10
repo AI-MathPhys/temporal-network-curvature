@@ -155,6 +155,10 @@ def test_atlas_geometry_outputs_and_lean_curvature_integrity():
     lean_dir = p.repo_root / "lean"
     lean_files = [
         lean_dir / "Curvature.lean",
+        lean_dir / "Curvature" / "MathlibExt" / "DiscreteCalculus.lean",
+        lean_dir / "Curvature" / "MathlibExt" / "BinomialPMF.lean",
+        lean_dir / "Curvature" / "MathlibExt" / "ProductBernoulli.lean",
+        lean_dir / "Curvature" / "MathlibExt" / "LogSumExp.lean",
         lean_dir / "Curvature" / "MultiplicitySpectrum.lean",
         lean_dir / "Curvature" / "MultiplicityOrdering.lean",
         lean_dir / "Curvature" / "ThresholdCurvature.lean",

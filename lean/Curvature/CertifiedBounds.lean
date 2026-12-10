@@ -1,9 +1,11 @@
+import Curvature.MathlibExt.ProductBernoulli
 import Curvature.TwoHopReachability
 
 /-!
 # Certified Multi-Hop Reach Bounds and Reversal Certificate (Theorem `thm:certified`)
 
-This module formalizes the Boole–monotone propagation operator `Φ_p`, the exact
+Built directly on `Curvature.MathlibExt.ProductBernoulli` and `Curvature.TwoHopReachability`,
+this module formalizes the Boole–monotone propagation operator `Φ_p`, the exact
 independent-contact union inequality `eq:supp_boole`, the inductive single-contact and
 simultaneous-batch upper bounds on arbitrary-length (`ā_ℓ`) and length-`≥ 3` (`f̄_ℓ`)
 causal paths, the certified reach sandwich `N_2^X ≤ E[N_SI^X] ≤ N_2^X + U_X`, and the
