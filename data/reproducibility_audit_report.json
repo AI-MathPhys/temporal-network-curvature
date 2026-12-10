@@ -1,6 +1,6 @@
 {
-  "audit_utc": "2026-12-10T04:56:45.924802+00:00",
-  "total_checks": 40,
+  "audit_utc": "2026-12-10T07:19:24.448635+00:00",
+  "total_checks": 46,
   "all_passed": true,
   "checks": [
     {
@@ -282,20 +282,76 @@
       "expected": 0.713,
       "tol": 0.003,
       "passed": true
+    },
+    {
+      "check": "atlas_geom_k9_modularity",
+      "observed": 0.747376,
+      "expected": 0.747,
+      "tol": 0.005,
+      "passed": true
+    },
+    {
+      "check": "atlas_geom_k9_umap_sil",
+      "observed": 0.505989,
+      "expected": 0.506,
+      "tol": 0.005,
+      "passed": true
+    },
+    {
+      "check": "atlas_geom_k9_subsample_ari",
+      "observed": 0.856815,
+      "expected": 0.857,
+      "tol": 0.01,
+      "passed": true
+    },
+    {
+      "check": "atlas_geom_k9_min_jaccard",
+      "observed": 0.803698,
+      "expected": 0.804,
+      "tol": 0.015,
+      "passed": true
+    },
+    {
+      "check": "atlas_geom_lodo_struct_r",
+      "observed": 0.614963,
+      "expected": 0.615,
+      "tol": 0.01,
+      "passed": true
+    },
+    {
+      "check": "atlas_geom_lodo_mech_r",
+      "observed": 0.889232,
+      "expected": 0.889,
+      "tol": 0.005,
+      "passed": true
     }
   ],
-  "sha256_manifest_count": 147,
+  "sha256_manifest_count": 161,
   "sha256_manifest": {
+    "configs/atlas_geometry.json": "61993adf6382c28e562f8741ae29b5f1d000b6095eab75b81f843b600c242fbf",
     "data/ambiguity_ladder_confirm.csv": "3295f924f9a813875ac9ca5beeb4b12ea24146550fd5f9e6704775603fc889e9",
     "data/animal_summary.csv": "1122330659b0cdfee72fc46200d7d131e7692541c23cc4c94af1bb7fc2677c59",
     "data/archetype_cluster_stability.csv": "a1422744824a5138b96db485523196f316d97a1699b49f193d579c52831fb4be",
     "data/atlas_catalogue_metadata.csv": "244472fe984fb91aa01f693596cdabd8292205eaf683d5711fbad5c60f52e381",
+    "data/atlas_clustering_sensitivity.csv": "4444c0dbccacc17714d5fbcd04ad779ba9fe831576fb5736385e2227364b5b0a",
+    "data/atlas_consensus_matrix.npz": "48817fb23a976c9b6e5d6da9253f370d106eb6b5eeb589e489dc8ad560a8a6c8",
     "data/atlas_contagion_165_block.csv": "88b8cc18012c2157e707bae34bbe6a7b849e7c796ba3e5aa666cd6bbacee79e0",
     "data/atlas_contagion_165_short.csv": "d9fb969749ebaf26f795fca9979fe8f824eca7c5e2a6a351c0852d1647135518",
     "data/atlas_contagion_76_long.csv": "4960b3d7c9115b805c3a10f358e6f63189bc3dec8cb8042cb8d56eabd63a3211",
+    "data/atlas_descriptor_audit.csv": "009c7aba5000ae75c1a9c203082dd09d331041b380fcfaf615ec68f8421b60a6",
     "data/atlas_domain_families.csv": "601a037222fade8070db95e76085ad6884aada392235c66c2ad8bfdba124aca1",
     "data/atlas_domain_holdout_benchmark.csv": "94c663d9c3cc1000496e9a235d69f5ec173fc7d861785f6401153f480f4f6369",
+    "data/atlas_embedding_consensus.csv": "388259d6123eaee3a77ca30a391bbc97355aa6452bc8b46f9dd5b0906840a0ec",
+    "data/atlas_embedding_sensitivity.csv": "686a8c276145b338309cc5ad1f1f3935bbe505920f216a26ee1971c0a3eb890d",
+    "data/atlas_geometry_manifest.json": "a002e7f088f9dd21dd1e5ac2637d979a0eb560c3b43027b7b282e16afa8c1deb",
     "data/atlas_iet_winners.csv": "5c28ebccebe6e5558e132ae8bbe7eb193d2e2b3ae8ec0376d53c212bef5df604",
+    "data/atlas_invariance_116_extended.csv": "22d7749fdfa383fb190aa165cb120d82ad458fa183d5ea47177394f247e9031d",
+    "data/atlas_neighborhood_graph.npz": "62b807717795d9631d4296cd90e5f6accb11132d76e526ba784ffd6a48a68726",
+    "data/atlas_region_domain_composition.csv": "538edec6cc81ec4d67b55f78501b01f5929e7e799e2cdc605ddc4491bd81dbe5",
+    "data/atlas_region_dynamical_prediction.csv": "b2f353667518d62447a8ac29d6004d38751e290db4a0b37e4ab2b50f32a75786",
+    "data/atlas_region_stability.csv": "e39fd3f467daa954003ea7a13d0daa7b2f57c14cd75078405f56ad8037262d9b",
+    "data/atlas_region_summary.csv": "bb0fa46422766a724bc981d3d2c8c443b97e754ecad3bbc0d1a90819147a2cb3",
+    "data/atlas_structural_descriptors.csv": "56ec4b484774382302d8ac00e926b892bb7501873a094d4bc90de9f945022ce8",
     "data/atlas_v1_catalogue_public.csv": "1e66c3dd5ba89c7d79068f281e8ade6d75be6608eb07a550a8426f0659b2c8d1",
     "data/blinded_recovery.csv": "a0e0cbacce1ee5776a0366ecf0e69355195fa537e1d83b01d32ebce67fd76d7a",
     "data/burstiness_law_analytic.csv": "db2bb8d511712deeefa423595d95a46259628fad72e654ddf3ee9984dcdd4ea9",

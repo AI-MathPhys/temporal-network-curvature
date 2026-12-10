@@ -1,0 +1,417 @@
+{
+  "schema_version": "2.0.0",
+  "generated_utc": "2026-12-10T06:41:21Z",
+  "elapsed_seconds": 119.5,
+  "config": {
+    "version": "2.0.0",
+    "description": "Frozen reproducible configuration for Temporal Network Atlas structural geometry reconstruction",
+    "input_table": "data/fundamental_invariant_umap_481.csv",
+    "row_order_key": "independent_family",
+    "descriptors": [
+      "I1_macro_modulation",
+      "I2_participation_entropy",
+      "I3_active_core_ratio",
+      "I4_hub_dominance",
+      "I5_tie_recurrence",
+      "I6_neighborhood_breadth",
+      "I7_partner_heterogeneity",
+      "I8_native_log_arity",
+      "I9_native_order_entropy"
+    ],
+    "representations": {
+      "primary": "A_original",
+      "A_original": {
+        "imputation": "median",
+        "scaling": "zscore",
+        "transforms": {}
+      },
+      "B_transformed": {
+        "imputation": "median",
+        "scaling": "zscore",
+        "transforms": {
+          "I6_neighborhood_breadth": "log(x + 1e-6)",
+          "I8_native_log_arity": "log1p(max(x - ln(2), 0))",
+          "I9_native_order_entropy": "log1p(max(x, 0))"
+        }
+      },
+      "C_size_spline": {
+        "size_covariate": "log10(nodes)",
+        "adjustment": "cubic_spline",
+        "n_knots": 5,
+        "degree": 3,
+        "imputation": "median_residual",
+        "scaling": "zscore"
+      },
+      "C_size_linear": {
+        "size_covariate": "log10(nodes)",
+        "adjustment": "ols_linear",
+        "imputation": "median_residual",
+        "scaling": "zscore"
+      }
+    },
+    "graph_clustering": {
+      "primary_graph": "umap_fuzzy_simplicial_set",
+      "sensitivity_graph": "locally_scaled_gaussian_knn",
+      "k_grid": [
+        20,
+        30,
+        40
+      ],
+      "primary_k": 30,
+      "algorithm": "leiden_rb_configuration",
+      "sensitivity_algorithm": "louvain",
+      "resolution_grid": [
+        0.8,
+        1.0,
+        1.2
+      ],
+      "n_seeds": 20,
+      "base_seed": 2026,
+      "consensus_linkage": "average",
+      "candidate_k_regions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "primary_k_regions": 9,
+      "uncertain_margin_threshold": 0.25
+    },
+    "stability": {
+      "n_subsamples": 200,
+      "subsample_fraction": 0.8,
+      "subsample_seeds_per_cell": 10,
+      "base_seed": 20261210
+    },
+    "umap": {
+      "primary": {
+        "n_components": 2,
+        "n_neighbors": 30,
+        "min_dist": 0.1,
+        "metric": "euclidean",
+        "init": "spectral",
+        "random_state": 2026,
+        "n_jobs": 1
+      },
+      "sensitivity": {
+        "n_neighbors": [
+          10,
+          20,
+          30,
+          40,
+          60
+        ],
+        "min_dist": [
+          0.05,
+          0.1,
+          0.2,
+          0.3
+        ],
+        "random_states": [
+          2026,
+          2027,
+          2028,
+          2029,
+          2030,
+          2031,
+          2032,
+          2033,
+          2034,
+          2035
+        ],
+        "metrics": [
+          "euclidean",
+          "cosine",
+          "manhattan",
+          "correlation"
+        ]
+      }
+    },
+    "dynamics": {
+      "target_column": "spread_eff_10mu",
+      "cv_folds": 5,
+      "cv_repeats": 10,
+      "oos_knn_k": 15,
+      "ridge_alpha": 1.0,
+      "min_domain_size_lodo": 3
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-7.1.6-1rodete1-amd64-x86_64-with-glibc2.43",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.8.0",
+    "umap_learn": "0.5.11",
+    "igraph": "1.0.0",
+    "leidenalg": "0.12.0",
+    "networkx": "3.6.1",
+    "matplotlib": "3.10.8"
+  },
+  "row_ordering": "Sorted lexicographically by independent_family (481 unique systems)",
+  "primary_summary": {
+    "representation": "A_original",
+    "k_regions": 9,
+    "region_names": {
+      "1": "Persistent dense cliques",
+      "2": "Recurrent localized meshes",
+      "3": "Higher-order collectives",
+      "4": "Steady recurrent core-periphery",
+      "5": "Modulated hub core-periphery",
+      "6": "Extreme broadcast stars",
+      "7": "Exploratory localized meshes",
+      "8": "Steady exploratory web-scale",
+      "9": "Modulated exploratory web-scale"
+    },
+    "primary_metrics": {
+      "representation": "A_original",
+      "method": "umap_fuzzy_leiden_consensus",
+      "k_regions": 9,
+      "feature_silhouette": 0.24460342526435852,
+      "graph_modularity": 0.74737615924118,
+      "graph_conductance": 0.12262605614335038,
+      "umap_silhouette": 0.5059890151023865,
+      "knn9d_agreement": 0.8795564795564795,
+      "knn2d_agreement": 0.9761607761607761,
+      "median_consensus_margin": 0.7185926727593394,
+      "mean_consensus_margin": 0.7067592854771093,
+      "frac_uncertain_lt025": 0.018711018711018712,
+      "weighted_domain_entropy": 1.0829219352607276,
+      "domain_nmi": 0.18214504364533937,
+      "domain_ari": 0.06696431995606533,
+      "log10_nodes_eta2": 0.5476225028325283,
+      "min_region_size": 18,
+      "max_region_size": 85
+    },
+    "sensitivity_aris": {
+      "k20_vs_consensus": 0.857726146989221,
+      "k30_vs_consensus": 0.9811540325347614,
+      "k40_vs_consensus": 0.9916582543466463,
+      "res0.8_vs_consensus": 0.9968252383164424,
+      "res1.0_vs_consensus": 0.9859068541560504,
+      "res1.2_vs_consensus": 0.75929582815073,
+      "mean_k_range_ari": 0.9435128112902097,
+      "mean_resolution_ari": 0.9140093068744076,
+      "locally_scaled_knn_ari": 0.7053336026362335,
+      "louvain_vs_leiden_ari": 0.9345871195798755,
+      "rep_B_transformed_ari": 0.7616140889469789,
+      "rep_C_size_spline_k9_ari": 0.38651973168333476,
+      "rep_C_size_spline_k8_ari": 0.37594448178746365,
+      "rep_C_size_linear_k9_ari": 0.4180944855190758,
+      "legacy_ward_k5_ari": 0.4197776592782926,
+      "legacy_ward_k5_nmi": 0.6558656705708391
+    },
+    "primary_umap_metrics": {
+      "sweep_axis": "primary",
+      "n_neighbors": 30,
+      "min_dist": 0.1,
+      "metric": "euclidean",
+      "random_state": 2026,
+      "trustworthiness_k15": 0.9662251435177199,
+      "trustworthiness_k30": 0.9521699037198463,
+      "knn30_overlap_preservation": 0.6864171864171863,
+      "global_distance_spearman": 0.6277295550163098,
+      "umap_silhouette": 0.5059890151023865,
+      "umap_knn15_label_agreement": 0.9761607761607761
+    },
+    "size_adjustment_r2_spline": {
+      "I1_macro_modulation": 0.02095100913989767,
+      "I2_participation_entropy": 0.24108892524220638,
+      "I3_active_core_ratio": 0.3031647544378502,
+      "I4_hub_dominance": 0.7515816757658048,
+      "I5_tie_recurrence": 0.4234682453255887,
+      "I6_neighborhood_breadth": 0.44710997413487064,
+      "I7_partner_heterogeneity": 0.38677001527656896,
+      "I8_native_log_arity": 0.002684044540357089,
+      "I9_native_order_entropy": 0.005648390493048661
+    },
+    "size_adjustment_r2_linear": {
+      "I1_macro_modulation": 0.0034058519942288257,
+      "I2_participation_entropy": 0.13141584369432302,
+      "I3_active_core_ratio": 0.23128987882797403,
+      "I4_hub_dominance": 0.7385524811042037,
+      "I5_tie_recurrence": 0.4034998011997656,
+      "I6_neighborhood_breadth": 0.2235133294213093,
+      "I7_partner_heterogeneity": 0.31725405673121654,
+      "I8_native_log_arity": 0.00021157173721797484,
+      "I9_native_order_entropy": 0.0009225713137041014
+    }
+  },
+  "input_sha256": {
+    "data/fundamental_invariant_umap_481.csv": "02b256a8d90c881023d060a011b5e383dea69013ceb2116536725f7a547d52e7",
+    "configs/atlas_geometry.json": "61993adf6382c28e562f8741ae29b5f1d000b6095eab75b81f843b600c242fbf"
+  },
+  "output_sha256": {
+    "data/atlas_structural_descriptors.csv": "56ec4b484774382302d8ac00e926b892bb7501873a094d4bc90de9f945022ce8",
+    "data/atlas_descriptor_audit.csv": "009c7aba5000ae75c1a9c203082dd09d331041b380fcfaf615ec68f8421b60a6",
+    "data/atlas_embedding_consensus.csv": "388259d6123eaee3a77ca30a391bbc97355aa6452bc8b46f9dd5b0906840a0ec",
+    "data/atlas_region_summary.csv": "bb0fa46422766a724bc981d3d2c8c443b97e754ecad3bbc0d1a90819147a2cb3",
+    "data/atlas_clustering_sensitivity.csv": "4444c0dbccacc17714d5fbcd04ad779ba9fe831576fb5736385e2227364b5b0a",
+    "data/atlas_embedding_sensitivity.csv": "686a8c276145b338309cc5ad1f1f3935bbe505920f216a26ee1971c0a3eb890d",
+    "data/atlas_region_domain_composition.csv": "538edec6cc81ec4d67b55f78501b01f5929e7e799e2cdc605ddc4491bd81dbe5",
+    "data/atlas_neighborhood_graph.npz": "62b807717795d9631d4296cd90e5f6accb11132d76e526ba784ffd6a48a68726",
+    "data/atlas_consensus_matrix.npz": "48817fb23a976c9b6e5d6da9253f370d106eb6b5eeb589e489dc8ad560a8a6c8",
+    "figures/atlas_geometry_diagnostics.pdf": "0b84cbe5e374263b49f39e333c9ac1fae499984124578f4cf908e3ce96275a8d",
+    "data/atlas_region_stability.csv": "e39fd3f467daa954003ea7a13d0daa7b2f57c14cd75078405f56ad8037262d9b",
+    "data/atlas_region_dynamical_prediction.csv": "b2f353667518d62447a8ac29d6004d38751e290db4a0b37e4ab2b50f32a75786"
+  },
+  "stability_summary": {
+    "n_subsamples": 200,
+    "subsample_fraction": 0.8,
+    "elapsed_seconds": 507.83,
+    "primary_subsample_ari_mean": 0.8568145290012151,
+    "primary_subsample_ari_sd": 0.07462423351985517,
+    "primary_mean_region_jaccard": 0.8581715447770963,
+    "primary_min_region_jaccard": 0.8036981911704811,
+    "ward_k5_subsample_ari_mean": 0.4375995389461272,
+    "ward_k5_subsample_ari_sd": 0.09129385839537046
+  },
+  "dynamics_summary": {
+    "n_eligible_families": 128,
+    "n_lodo_domains": 6,
+    "lodo_domains": [
+      "Human social",
+      "Biology & neural",
+      "Tech & cyber",
+      "Markets & finance",
+      "Communication",
+      "Civic & institutions"
+    ],
+    "strict_oos_5fold": [
+      {
+        "model_id": "M1_network_size",
+        "pearson_r": 0.4657851193620033,
+        "spearman_rho": 0.581917335813074,
+        "mae": 0.7498208795582405,
+        "rmse": 1.0152107407499549,
+        "r2": 0.21649976153702388,
+        "sign_accuracy": 0.75390625
+      },
+      {
+        "model_id": "M2_conventional_timing",
+        "pearson_r": 0.33894072670580994,
+        "spearman_rho": 0.49049942914003813,
+        "mae": 0.784093793351609,
+        "rmse": 1.0844074096415928,
+        "r2": 0.10593101400315644,
+        "sign_accuracy": 0.72734375
+      },
+      {
+        "model_id": "M3_nine_structural",
+        "pearson_r": 0.6265662935230155,
+        "spearman_rho": 0.7308116645303058,
+        "mae": 0.6108301336022082,
+        "rmse": 0.9010007138573274,
+        "r2": 0.37997213997746443,
+        "sign_accuracy": 0.80703125
+      },
+      {
+        "model_id": "M4_consensus_regions",
+        "pearson_r": 0.6192646539256254,
+        "spearman_rho": 0.5873624228259137,
+        "mae": 0.6781931879728165,
+        "rmse": 0.9020852094453533,
+        "r2": 0.3812471344272067,
+        "sign_accuracy": 0.7234375
+      },
+      {
+        "model_id": "M5_size_plus_regions",
+        "pearson_r": 0.6566204839558438,
+        "spearman_rho": 0.7099499068919045,
+        "mae": 0.6468019911605556,
+        "rmse": 0.8675476535178046,
+        "r2": 0.42765743550330837,
+        "sign_accuracy": 0.778125
+      },
+      {
+        "model_id": "M6_structural_plus_regions",
+        "pearson_r": 0.6216137017590704,
+        "spearman_rho": 0.7126031103590037,
+        "mae": 0.6253389911019563,
+        "rmse": 0.9113022697115813,
+        "r2": 0.3648983030870867,
+        "sign_accuracy": 0.79296875
+      },
+      {
+        "model_id": "M7_mechanistic_curvature",
+        "pearson_r": 0.8902767071685964,
+        "spearman_rho": 0.906110945797473,
+        "mae": 0.37449403760316474,
+        "rmse": 0.5224014983304299,
+        "r2": 0.7924852271355032,
+        "sign_accuracy": 0.86953125
+      }
+    ],
+    "strict_lodo": [
+      {
+        "model_id": "M1_network_size",
+        "pearson_r": 0.346679904460815,
+        "spearman_rho": 0.44650608253058055,
+        "mae": 0.8504855382459785,
+        "rmse": 1.0947028969386863,
+        "r2": 0.11176313252194703,
+        "sign_accuracy": 0.6363636363636364
+      },
+      {
+        "model_id": "M2_conventional_timing",
+        "pearson_r": 0.1150544700490676,
+        "spearman_rho": 0.2864754188792484,
+        "mae": 0.928197105240827,
+        "rmse": 1.2020502744620205,
+        "r2": -0.07098040360625757,
+        "sign_accuracy": 0.628099173553719
+      },
+      {
+        "model_id": "M3_nine_structural",
+        "pearson_r": 0.6149628496442269,
+        "spearman_rho": 0.6922854157397403,
+        "mae": 0.6904264789227581,
+        "rmse": 0.9302343432749984,
+        "r2": 0.3586117511194018,
+        "sign_accuracy": 0.7355371900826446
+      },
+      {
+        "model_id": "M4_consensus_regions",
+        "pearson_r": 0.4750550987287111,
+        "spearman_rho": 0.5324356658857555,
+        "mae": 0.7678143076701395,
+        "rmse": 1.0518397213746642,
+        "r2": 0.17995932362204636,
+        "sign_accuracy": 0.743801652892562
+      },
+      {
+        "model_id": "M5_size_plus_regions",
+        "pearson_r": 0.4865319393186977,
+        "spearman_rho": 0.5297034566444601,
+        "mae": 0.7832636732086752,
+        "rmse": 1.0497498281180604,
+        "r2": 0.18321475290195965,
+        "sign_accuracy": 0.7355371900826446
+      },
+      {
+        "model_id": "M6_structural_plus_regions",
+        "pearson_r": 0.5159334754182486,
+        "spearman_rho": 0.5956045854306491,
+        "mae": 0.7736428224635865,
+        "rmse": 1.0540802342677789,
+        "r2": 0.17646208256859597,
+        "sign_accuracy": 0.7107438016528925
+      },
+      {
+        "model_id": "M7_mechanistic_curvature",
+        "pearson_r": 0.8892321039575971,
+        "spearman_rho": 0.9006977374339518,
+        "mae": 0.39905940412470214,
+        "rmse": 0.534114821920761,
+        "r2": 0.7885510560584166,
+        "sign_accuracy": 0.8512396694214877
+      }
+    ]
+  }
+}

@@ -303,12 +303,33 @@ def make_fig2_umap(audit_dir: Path | None = None) -> None:
     from matplotlib.colors import TwoSlopeNorm
     from matplotlib.patches import Rectangle
 
-    df = pd.read_csv(DATA / "fundamental_invariant_umap_481.csv")
-    dom_mat = pd.read_csv(DATA / "domain_vs_archetype_matrix.csv").set_index("clean_domain")
+    cons_csv = DATA / "atlas_embedding_consensus.csv"
+    if cons_csv.exists():
+        df = pd.read_csv(cons_csv)
+        reg_col = "region_id"
+        name_col = "region_short_name" if "region_short_name" in df.columns else "region_name"
+        reg_ids = sorted(int(x) for x in df[reg_col].dropna().unique())
+        cmap_reg = plt.get_cmap("tab10")
+        arch_colors = {r: cmap_reg((r - 1) % 10) for r in reg_ids}
+        arch_labels = {
+            r: f"R{r} {df.loc[df[reg_col] == r, name_col].iloc[0]} ({int((df[reg_col] == r).sum())})"
+            for r in reg_ids
+        }
+        dom_ct = pd.crosstab(df["clean_domain"], df[reg_col])
+    else:
+        df = pd.read_csv(DATA / "fundamental_invariant_umap_481.csv")
+        reg_col = "archetype"
+        reg_ids = [1, 2, 3, 4, 5]
+        arch_colors = {1: PAL["purple"], 2: PAL["blue"], 3: PAL["green"], 4: PAL["orange"], 5: PAL["red"]}
+        arch_labels = {
+            1: "A1 Cliques (20)", 2: "A2 Meshes (121)", 3: "A3 Groups (30)",
+            4: "A4 Core-per. (183)", 5: "A5 Stars (127)",
+        }
+        dom_ct = pd.crosstab(df["clean_domain"], df[reg_col])
 
     fig = plt.figure(figsize=(TEXTWIDTH_IN, 6.20))
 
-    # Top row: Hero UMAP (Panel a) + Domain x Archetype matrix (Panel b)
+    # Top row: Hero UMAP (Panel a) + Domain x Region matrix (Panel b)
     gs_top = gridspec.GridSpec(
         1, 2, figure=fig, left=0.068, right=0.985, top=0.940, bottom=0.515,
         width_ratios=[1.88, 1.0], wspace=0.46,
@@ -325,70 +346,40 @@ def make_fig2_umap(audit_dir: Path | None = None) -> None:
     ax_d = fig.add_subplot(gs_bot[0, 1])
     ax_e = fig.add_subplot(gs_bot[0, 2])
 
-    arch_colors = {
-        1: PAL["purple"],  # A1 Persistent cliques
-        2: PAL["blue"],    # A2 Localized meshes
-        3: PAL["green"],   # A3 Multi-body groups
-        4: PAL["orange"],  # A4 Core-periphery
-        5: PAL["red"],     # A5 Broadcast stars
-    }
-    arch_labels = {
-        1: "A1 Cliques (20)",
-        2: "A2 Meshes (121)",
-        3: "A3 Groups (30)",
-        4: "A4 Core-per. (183)",
-        5: "A5 Stars (127)",
-    }
+    x_lo, x_hi = float(df["umap1"].min()), float(df["umap1"].max())
+    y_lo, y_hi = float(df["umap2"].min()), float(df["umap2"].max())
+    dx, dy = 0.08 * (x_hi - x_lo), 0.10 * (y_hi - y_lo)
+    xlim_u = (x_lo - dx, x_hi + dx)
+    ylim_u = (y_lo - dy, y_hi + dy)
 
-    xlim_u = (-0.4, 15.8)
-    ylim_u = (-5.5, 6.25)
-
-    # Panel a: Hero UMAP colored by 5 mechanistic archetypes + crisp landmark callouts
-    for a_id in [1, 2, 3, 4, 5]:
-        sub = df[df["archetype"] == a_id]
-        col = arch_colors[a_id]
+    # Panel a: Consensus UMAP colored by dynamically loaded organizational regions
+    for r_id in reg_ids:
+        sub = df[df[reg_col] == r_id]
+        col = arch_colors[r_id]
         ax_a.scatter(
             sub["umap1"], sub["umap2"], s=14, color=col, alpha=0.82,
-            edgecolor="white", linewidth=0.25, label=arch_labels[a_id], zorder=3,
+            edgecolor="white", linewidth=0.25, label=arch_labels[r_id], zorder=3,
         )
-
-    # Highlight cross-domain benchmark landmarks with star markers & collision-free callouts
-    landmarks = [
-        ("quantum:entanglement-delivery-stack", "A1: Ants,\nQuantum link", (13.9, 2.55), "center", PAL["purple"]),
-        ("google:surface-code-d29", "A2: QEC d=29,\nSchools, Bees", (13.4, -1.65), "center", PAL["blue"]),
-        ("ibl:neuropixels-brainwide", "A3: Brain, Cosmic rays,\nDeFi DEXs, Songbirds", (11.5, 5.35), "center", PAL["green"]),
-        ("konect:dblp-coauthor", "A4: ToN-IoT, Wind,\nHiggs, Enron", (12.8, -4.45), "center", PAL["orange"]),
-        ("snap:erc20-stablecoins", "A5: Wiki bots,\nLANL, Stablecoins", (2.35, -0.25), "center", PAL["red"]),
-    ]
-    df_idx = df.set_index("independent_family")
-    for fam_id, txt, xy_txt, ha_v, col in landmarks:
-        if fam_id not in df_idx.index:
-            continue
-        row = df_idx.loc[fam_id]
-        if isinstance(row, pd.DataFrame):
-            row = row.iloc[0]
-        x0, y0 = float(row["umap1"]), float(row["umap2"])
-        ax_a.scatter([x0], [y0], s=50, marker="*", color=col, edgecolor=PAL["dark"], linewidth=0.55, zorder=6)
-        ax_a.annotate(
-            txt, xy=(x0, y0), xytext=xy_txt,
-            ha=ha_v, va="center", fontsize=6.7, fontweight="bold", color=PAL["dark"],
-            arrowprops=dict(arrowstyle="-", color=PAL["slate"], lw=0.65, shrinkA=2.0, shrinkB=4.0),
-            zorder=7,
+        ax_a.text(
+            float(sub["umap1"].median()), float(sub["umap2"].median()),
+            f"R{r_id}" if reg_col == "region_id" else f"A{r_id}",
+            fontsize=6.5, fontweight="bold", ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec=PAL["slate"], alpha=0.78, lw=0.5),
+            zorder=6,
         )
 
     ax_a.set_xlim(*xlim_u)
     ax_a.set_ylim(*ylim_u)
-    ax_a.set_xticks([0, 5, 10, 15])
-    ax_a.set_xlabel("Robust-descriptor UMAP 1")
-    ax_a.set_ylabel("Robust-descriptor UMAP 2")
-    ax_a.set_title("Coarse-graining-robust atlas (481 families)")
+    ax_a.set_xlabel("Descriptor UMAP 1")
+    ax_a.set_ylabel("Descriptor UMAP 2")
+    ax_a.set_title(f"Consensus structural atlas (n = {len(df)}, K = {len(reg_ids)})")
     ax_a.legend(
-        loc="lower left", bbox_to_anchor=(-0.01, 0.00), fontsize=6.6,
-        markerscale=1.0, handletextpad=0.25, labelspacing=0.22, borderaxespad=0.35,
+        loc="upper right", fontsize=5.8,
+        markerscale=0.95, handletextpad=0.25, labelspacing=0.18, borderaxespad=0.30,
     )
     clean_ax(ax_a)
 
-    # Panel b: Domain x Archetype cross-tabulation (row-normalized shading + integer counts)
+    # Panel b: Domain x Region cross-tabulation (row-normalized shading + integer counts)
     dom_order = [
         ("Human social", "Human social"),
         ("Biology & neural", "Biology & neural"),
@@ -402,7 +393,8 @@ def make_fig2_umap(audit_dir: Path | None = None) -> None:
         ("Infrastructure", "Infrastructure"),
     ]
     mat_counts = np.array([
-        [int(dom_mat.loc[k, str(c)]) for c in range(1, 6)] for k, _ in dom_order
+        [int(dom_ct.loc[k, c]) if (k in dom_ct.index and c in dom_ct.columns) else 0 for c in reg_ids]
+        for k, _ in dom_order
     ], dtype=float)
     row_totals = mat_counts.sum(axis=1, keepdims=True)
     mat_frac = mat_counts / np.maximum(row_totals, 1.0)
@@ -413,25 +405,30 @@ def make_fig2_umap(audit_dir: Path | None = None) -> None:
             cnt = int(mat_counts[r_i, c_i])
             if cnt > 0:
                 txt_col = "white" if mat_frac[r_i, c_i] >= 0.44 else PAL["dark"]
-                ax_b.text(c_i, r_i, str(cnt), ha="center", va="center", fontsize=7.1, fontweight="bold", color=txt_col)
+                ax_b.text(c_i, r_i, str(cnt), ha="center", va="center", fontsize=6.4, fontweight="bold", color=txt_col)
             else:
-                ax_b.text(c_i, r_i, "\u00b7", ha="center", va="center", fontsize=7.5, color=PAL["grey"])
-    ax_b.set_xticks(np.arange(5))
-    ax_b.set_xticklabels(["A1", "A2", "A3", "A4", "A5"], fontsize=7.3, fontweight="bold")
+                ax_b.text(c_i, r_i, "\u00b7", ha="center", va="center", fontsize=7.0, color=PAL["grey"])
+    ax_b.set_xticks(np.arange(len(reg_ids)))
+    ax_b.set_xticklabels(
+        [f"R{c}" if reg_col == "region_id" else f"A{c}" for c in reg_ids],
+        fontsize=6.6, fontweight="bold",
+    )
     ax_b.set_yticks(np.arange(len(dom_order)))
     ax_b.set_yticklabels([lbl for _, lbl in dom_order], fontsize=7.0)
-    ax_b.set_xlabel("Mechanistic archetype")
-    ax_b.set_title("Domain split (NMI = 0.14)")
+    ax_b.set_xlabel("Consensus region")
+    ax_b.set_title("Domain composition")
     for sp in ax_b.spines.values():
         sp.set_visible(True)
         sp.set_linewidth(0.6)
         sp.set_color(PAL["slate"])
     ax_b.tick_params(length=0)
 
-    # Helper to draw a compact data-coordinate colorbar inside empty lower-left UMAP pocket (zero extra Axes)
+    # Helper to draw a compact data-coordinate colorbar in open lower-right/upper-right area
     def draw_mini_cbar(ax: plt.Axes, cmap, norm, title_lbl: str, left_lbl: str, mid_lbl: str, right_lbl: str) -> None:
-        x_start, x_end = 0.15, 4.75
-        y_bot, y_h = -4.15, 0.72
+        x_start = xlim_u[0] + 0.56 * (xlim_u[1] - xlim_u[0])
+        x_end = xlim_u[0] + 0.96 * (xlim_u[1] - xlim_u[0])
+        y_bot = ylim_u[0] + 0.80 * (ylim_u[1] - ylim_u[0])
+        y_h = 0.065 * (ylim_u[1] - ylim_u[0])
         n_steps = 36
         xs_c = np.linspace(x_start, x_end, n_steps + 1)
         vals_c = np.linspace(norm.vmin, norm.vmax, n_steps)
@@ -442,10 +439,10 @@ def make_fig2_umap(audit_dir: Path | None = None) -> None:
             )
             ax.add_patch(rect)
         ax.add_patch(Rectangle((x_start, y_bot), x_end - x_start, y_h, facecolor="none", edgecolor=PAL["dark"], linewidth=0.55, zorder=5))
-        ax.text(0.5 * (x_start + x_end), y_bot + y_h + 0.35, title_lbl, ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=PAL["dark"], zorder=6)
-        ax.text(x_start, y_bot - 0.32, left_lbl, ha="left", va="top", fontsize=6.4, color=PAL["slate"], zorder=6)
-        ax.text(0.5 * (x_start + x_end), y_bot - 0.32, mid_lbl, ha="center", va="top", fontsize=6.4, color=PAL["slate"], zorder=6)
-        ax.text(x_end, y_bot - 0.32, right_lbl, ha="right", va="top", fontsize=6.4, color=PAL["slate"], zorder=6)
+        ax.text(0.5 * (x_start + x_end), y_bot + y_h + 0.03 * (ylim_u[1] - ylim_u[0]), title_lbl, ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=PAL["dark"], zorder=6)
+        ax.text(x_start, y_bot - 0.025 * (ylim_u[1] - ylim_u[0]), left_lbl, ha="left", va="top", fontsize=6.1, color=PAL["slate"], zorder=6)
+        ax.text(0.5 * (x_start + x_end), y_bot - 0.025 * (ylim_u[1] - ylim_u[0]), mid_lbl, ha="center", va="top", fontsize=6.1, color=PAL["slate"], zorder=6)
+        ax.text(x_end, y_bot - 0.025 * (ylim_u[1] - ylim_u[0]), right_lbl, ha="right", va="top", fontsize=6.1, color=PAL["slate"], zorder=6)
 
     # Panel c: Waiting-time IET family across the UMAP
     iet_specs = [
@@ -465,12 +462,11 @@ def make_fig2_umap(audit_dir: Path | None = None) -> None:
         )
     ax_c.set_xlim(*xlim_u)
     ax_c.set_ylim(*ylim_u)
-    ax_c.set_xticks([0, 5, 10, 15])
-    ax_c.set_xlabel("Robust-descriptor UMAP 1")
-    ax_c.set_ylabel("Robust-descriptor UMAP 2")
+    ax_c.set_xlabel("Descriptor UMAP 1")
+    ax_c.set_ylabel("Descriptor UMAP 2")
     ax_c.set_title("Waiting-time laws (n = 472)")
     ax_c.legend(
-        loc="lower left", bbox_to_anchor=(-0.03, 0.00), fontsize=6.5,
+        loc="upper right", fontsize=6.2,
         markerscale=1.0, handletextpad=0.22, labelspacing=0.20, borderaxespad=0.30,
     )
     clean_ax(ax_c)
@@ -489,8 +485,7 @@ def make_fig2_umap(audit_dir: Path | None = None) -> None:
     draw_mini_cbar(ax_d, cmap_div, norm_s, "Coupling C", "Add", "0", "Prod")
     ax_d.set_xlim(*xlim_u)
     ax_d.set_ylim(*ylim_u)
-    ax_d.set_xticks([0, 5, 10, 15])
-    ax_d.set_xlabel("Robust-descriptor UMAP 1")
+    ax_d.set_xlabel("Descriptor UMAP 1")
     ax_d.set_yticklabels([])
     ax_d.set_title("Group coupling (n = 164)")
     clean_ax(ax_d)
@@ -508,10 +503,9 @@ def make_fig2_umap(audit_dir: Path | None = None) -> None:
     draw_mini_cbar(ax_e, cmap_div, norm_sp, "Burst shift", "Fast", "0", "Slow")
     ax_e.set_xlim(*xlim_u)
     ax_e.set_ylim(*ylim_u)
-    ax_e.set_xticks([0, 5, 10, 15])
-    ax_e.set_xlabel("Robust-descriptor UMAP 1")
+    ax_e.set_xlabel("Descriptor UMAP 1")
     ax_e.set_yticklabels([])
-    ax_e.set_title("Spread regime (CV \u03c1 = 0.74)")
+    ax_e.set_title("Spread regime (OOS \u03c1 = 0.73)")
     clean_ax(ax_e)
 
     add_panel_labels(fig, [ax_a, ax_b, ax_c, ax_d, ax_e], dx_list=[-0.056, -0.138, -0.056, -0.025, -0.025], dy=0.022)

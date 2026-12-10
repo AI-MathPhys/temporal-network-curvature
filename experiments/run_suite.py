@@ -4,6 +4,7 @@
 Usage examples:
     python -m experiments.run_suite --list
     python -m experiments.run_suite --group verify       # <5 s, no external downloads
+    python -m experiments.run_suite --group geometry     # reproducible 481-system Atlas geometry, stability & dynamics
     python -m experiments.run_suite --group theory       # requires Temporal Network Atlas shards
     python -m experiments.run_suite --group biology      # Stroeymeyt 2018 + SocioPatterns epidemiology
     python -m experiments.run_suite --group live         # 64-node local UDP + 32-host go-libp2p GossipSub
@@ -24,7 +25,12 @@ from temporal_curvature.paths import get_paths
 GROUPS: dict[str, list[tuple[str, str]]] = {
     "verify": [
         ("theory_benchmarks/reproduce_core_from_raw.py", "Independent raw-to-result reproduction of 3 core findings"),
-        ("theory_benchmarks/verify_reproducibility_audit.py", "40-check headline audit + SHA-256 manifest"),
+        ("theory_benchmarks/verify_reproducibility_audit.py", "46-check headline audit (incl. Atlas geometry) + SHA-256 manifest"),
+    ],
+    "geometry": [
+        ("theory_benchmarks/exp_atlas_geometry.py", "Descriptor audit, fuzzy-graph Leiden consensus (A/B/C), UMAP sweep & diagnostic figure"),
+        ("theory_benchmarks/exp_atlas_geometry_stability.py", "200-subsample full-refit ARI & per-region Jaccard stability audit"),
+        ("theory_benchmarks/exp_atlas_region_dynamics.py", "7-model strict out-of-sample CV & leave-one-domain-out Delta_sp benchmark"),
     ],
     "theory": [
         ("theory_benchmarks/exp_multiplicity_spectrum_and_phase.py", "Rank-tail spectrum & r=1..4 phase diagram (n=165/138)"),

@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "description": "Frozen reproducible configuration for Temporal Network Atlas structural geometry reconstruction",
+  "input_table": "data/fundamental_invariant_umap_481.csv",
+  "row_order_key": "independent_family",
+  "descriptors": [
+    "I1_macro_modulation",
+    "I2_participation_entropy",
+    "I3_active_core_ratio",
+    "I4_hub_dominance",
+    "I5_tie_recurrence",
+    "I6_neighborhood_breadth",
+    "I7_partner_heterogeneity",
+    "I8_native_log_arity",
+    "I9_native_order_entropy"
+  ],
+  "representations": {
+    "primary": "A_original",
+    "A_original": {
+      "imputation": "median",
+      "scaling": "zscore",
+      "transforms": {}
+    },
+    "B_transformed": {
+      "imputation": "median",
+      "scaling": "zscore",
+      "transforms": {
+        "I6_neighborhood_breadth": "log(x + 1e-6)",
+        "I8_native_log_arity": "log1p(max(x - ln(2), 0))",
+        "I9_native_order_entropy": "log1p(max(x, 0))"
+      }
+    },
+    "C_size_spline": {
+      "size_covariate": "log10(nodes)",
+      "adjustment": "cubic_spline",
+      "n_knots": 5,
+      "degree": 3,
+      "imputation": "median_residual",
+      "scaling": "zscore"
+    },
+    "C_size_linear": {
+      "size_covariate": "log10(nodes)",
+      "adjustment": "ols_linear",
+      "imputation": "median_residual",
+      "scaling": "zscore"
+    }
+  },
+  "graph_clustering": {
+    "primary_graph": "umap_fuzzy_simplicial_set",
+    "sensitivity_graph": "locally_scaled_gaussian_knn",
+    "k_grid": [20, 30, 40],
+    "primary_k": 30,
+    "algorithm": "leiden_rb_configuration",
+    "sensitivity_algorithm": "louvain",
+    "resolution_grid": [0.8, 1.0, 1.2],
+    "n_seeds": 20,
+    "base_seed": 2026,
+    "consensus_linkage": "average",
+    "candidate_k_regions": [4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "primary_k_regions": 9,
+    "uncertain_margin_threshold": 0.25
+  },
+  "stability": {
+    "n_subsamples": 200,
+    "subsample_fraction": 0.80,
+    "subsample_seeds_per_cell": 10,
+    "base_seed": 20261210
+  },
+  "umap": {
+    "primary": {
+      "n_components": 2,
+      "n_neighbors": 30,
+      "min_dist": 0.10,
+      "metric": "euclidean",
+      "init": "spectral",
+      "random_state": 2026,
+      "n_jobs": 1
+    },
+    "sensitivity": {
+      "n_neighbors": [10, 20, 30, 40, 60],
+      "min_dist": [0.05, 0.10, 0.20, 0.30],
+      "random_states": [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035],
+      "metrics": ["euclidean", "cosine", "manhattan", "correlation"]
+    }
+  },
+  "dynamics": {
+    "target_column": "spread_eff_10mu",
+    "cv_folds": 5,
+    "cv_repeats": 10,
+    "oos_knn_k": 15,
+    "ridge_alpha": 1.0,
+    "min_domain_size_lodo": 3
+  }
+}

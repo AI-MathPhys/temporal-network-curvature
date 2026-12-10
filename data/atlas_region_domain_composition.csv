@@ -1,0 +1,11 @@
+clean_domain,R1_Dense cliques,R2_Recurrent meshes,R3_Higher-order,R4_Steady core-periph.,R5_Mod. hub core-periph.,R6_Broadcast stars,R7_Exploratory meshes,R8_Steady exploratory,R9_Mod. exploratory,total
+Academic & coauth.,0,0,2,0,0,0,2,0,2,6
+Biology & neural,9,16,4,0,0,0,20,1,0,50
+Civic & institutions,2,0,2,8,1,0,1,0,0,14
+Clinical & health,0,3,1,3,1,0,0,0,0,8
+Communication,0,2,4,2,0,0,0,2,0,10
+Human social,4,47,7,31,79,43,27,30,24,292
+Infrastructure,0,2,0,2,0,0,0,0,0,4
+Markets & finance,1,1,1,4,1,2,9,8,22,49
+Quantum & physical,1,4,4,2,0,0,1,0,0,12
+Tech & cyber,1,6,2,3,3,4,4,3,10,36

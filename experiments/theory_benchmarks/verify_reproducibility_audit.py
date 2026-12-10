@@ -136,11 +136,34 @@ def main() -> None:
     check(checks, "prosp_fcst_persist_rmse", float(fb[fb["model"].str.contains("Lag-1 Persistence")]["RMSE"].iloc[0]), 0.424, 0.003)
     check(checks, "prosp_fcst_vol_rmse", float(fb[fb["model"].str.contains("Linear volume")]["RMSE"].iloc[0]), 0.713, 0.003)
 
+    # 6b. Reproducible Atlas Geometry Reconstruction (Fuzzy-Graph Leiden Consensus, 200-Subsample Stability & LODO Dynamics)
+    if (DATA / "atlas_clustering_sensitivity.csv").exists():
+        gs = pd.read_csv(DATA / "atlas_clustering_sensitivity.csv")
+        g9 = gs[
+            (gs["representation"] == "A_original")
+            & (gs["method"] == "umap_fuzzy_leiden_consensus")
+            & (gs["k_regions"] == 9)
+        ].iloc[0]
+        check(checks, "atlas_geom_k9_modularity", float(g9["graph_modularity"]), 0.747, 0.005)
+        check(checks, "atlas_geom_k9_umap_sil", float(g9["umap_silhouette"]), 0.506, 0.005)
+        check(checks, "atlas_geom_k9_subsample_ari", float(g9["subsample_ari_mean"]), 0.857, 0.010)
+        st = pd.read_csv(DATA / "atlas_region_stability.csv")
+        check(checks, "atlas_geom_k9_min_jaccard", float(st["jaccard_mean"].min()), 0.804, 0.015)
+        dyn = pd.read_csv(DATA / "atlas_region_dynamical_prediction.csv")
+        lodo = dyn[dyn["protocol"] == "strict_lodo_refit"]
+        check(checks, "atlas_geom_lodo_struct_r", float(lodo[lodo["model_id"] == "M3_nine_structural"]["pearson_r"].iloc[0]), 0.615, 0.010)
+        check(checks, "atlas_geom_lodo_mech_r", float(lodo[lodo["model_id"] == "M7_mechanistic_curvature"]["pearson_r"].iloc[0]), 0.889, 0.005)
+
     # 7. SHA-256 Provenance Manifest across key data files & protocol
     manifest_files = sorted(
         list(DATA.glob("*.csv"))
         + list((DATA / "diurnal_24h").glob("*.csv"))
-        + [REPO / "experiments/prospective_wild/preregistered_wild_protocol.json"]
+        + list(DATA.glob("atlas_*.npz"))
+        + [
+            DATA / "atlas_geometry_manifest.json",
+            REPO / "configs/atlas_geometry.json",
+            REPO / "experiments/prospective_wild/preregistered_wild_protocol.json",
+        ]
     )
     sha_map = {str(p.relative_to(REPO)): sha256_file(p) for p in manifest_files if p.exists()}
 

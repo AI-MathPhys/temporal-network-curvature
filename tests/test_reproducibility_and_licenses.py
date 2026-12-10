@@ -49,10 +49,10 @@ def test_fetch_data_offline_license_gate():
     assert "REFUSED" in res_refuse.stderr
 
 
-def test_reproduce_core_from_raw_and_40_check_audit():
+def test_reproduce_core_from_raw_and_46_check_audit():
     res = _run_py(["-m", "experiments.run_suite", "--group", "verify"])
     assert "ALL THREE CORE FINDINGS INDEPENDENTLY REPRODUCED" in res.stdout
-    assert "REPRODUCIBILITY AUDIT PASSED: 40/40" in res.stdout
+    assert "REPRODUCIBILITY AUDIT PASSED: 46/46" in res.stdout
 
 
 def test_publication_assets_and_zero_personal_path_leaks():
@@ -106,3 +106,66 @@ def test_standalone_atlas_toolkit_smoke(tmp_path: Path):
     assert (tmp_path / "umap_pca" / "atlas_embedding_pca.csv").exists()
     assert (tmp_path / "umap_pca" / "atlas_embedding_pca.pdf").exists()
     assert "Ward silhouette scores" in res.stdout
+
+
+def test_atlas_geometry_outputs_and_lean_curvature_integrity():
+    import json
+    import re
+    import numpy as np
+    import pandas as pd
+
+    p = get_paths()
+    required_data = [
+        "atlas_structural_descriptors.csv",
+        "atlas_descriptor_audit.csv",
+        "atlas_invariance_116_extended.csv",
+        "atlas_embedding_consensus.csv",
+        "atlas_region_summary.csv",
+        "atlas_clustering_sensitivity.csv",
+        "atlas_embedding_sensitivity.csv",
+        "atlas_region_stability.csv",
+        "atlas_region_domain_composition.csv",
+        "atlas_region_dynamical_prediction.csv",
+        "atlas_geometry_manifest.json",
+        "atlas_neighborhood_graph.npz",
+        "atlas_consensus_matrix.npz",
+    ]
+    for fname in required_data:
+        fp = p.data_dir / fname
+        assert fp.exists() and fp.stat().st_size > 100, f"Missing or empty geometry export: {fp}"
+
+    diag_fig = p.figures_dir / "atlas_geometry_diagnostics.pdf"
+    assert diag_fig.exists() and diag_fig.stat().st_size > 10_000
+
+    emb = pd.read_csv(p.data_dir / "atlas_embedding_consensus.csv")
+    assert len(emb) == 481
+    assert emb["independent_family"].is_unique
+    assert emb["region_id"].nunique() == 9
+    assert emb[["umap1", "umap2", "consensus_margin"]].notna().all().all()
+
+    manifest = json.loads((p.data_dir / "atlas_geometry_manifest.json").read_text())
+    assert manifest["primary_summary"]["k_regions"] == 9
+    assert manifest["stability_summary"]["n_subsamples"] == 200
+    assert manifest["stability_summary"]["primary_subsample_ari_mean"] > 0.80
+
+    cons = np.load(p.data_dir / "atlas_consensus_matrix.npz", allow_pickle=False)
+    assert cons["consensus_matrix"].shape == (481, 481)
+    assert len(cons["independent_family"]) == 481
+
+    lean_dir = p.repo_root / "lean"
+    lean_files = [
+        lean_dir / "Curvature.lean",
+        lean_dir / "Curvature" / "MultiplicitySpectrum.lean",
+        lean_dir / "Curvature" / "MultiplicityOrdering.lean",
+        lean_dir / "Curvature" / "ThresholdCurvature.lean",
+        lean_dir / "Curvature" / "TwoHopReachability.lean",
+        lean_dir / "Curvature" / "CertifiedBounds.lean",
+        lean_dir / "Curvature" / "ObservationContraction.lean",
+        lean_dir / "Curvature" / "DomainExtensions.lean",
+        lean_dir / "Audit" / "CurvatureAxiomAudit.lean",
+    ]
+    for lf in lean_files:
+        assert lf.exists(), f"Missing Lean Curvature file: {lf}"
+        code = re.sub(r"/-[\s\S]*?-/", "", lf.read_text(encoding="utf-8"))
+        code = re.sub(r"--.*", "", code)
+        assert not re.search(r"\b(?:sorry|admit|axiom)\b", code), f"Forbidden token in {lf}"

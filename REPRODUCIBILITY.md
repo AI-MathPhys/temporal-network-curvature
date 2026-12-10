@@ -10,7 +10,7 @@ This document maps every main claim, theorem, publication figure (**5 main + 9 s
 # 1. Core library analytical self-check (6-contact schematic, Abel identity, 0.375 two-hop counterexample)
 tnc-info --check
 
-# 2. Independent raw-to-result reproduction of the 3 central findings + 40-check SHA-256 audit
+# 2. Independent raw-to-result reproduction of the 3 central findings + 46-check SHA-256 audit
 python -m experiments.run_suite --group verify
 
 # 3. Complete automated pytest suite
@@ -34,7 +34,8 @@ pytest -q
 | **Fig. 4** (Biological transfer &amp; observation) | `fig4_biology_observation.pdf` | `stroeymeyt2018_baselines_comparison.csv`, `stroeymeyt2018_cross_cohort_holdout.csv`, `contact_matrix_ground_truth.csv`, `epi_realistic_beta_and_duration.csv`, `neural_coarsening_curves.csv`, `neural_shift_sessions.csv` | `exp_stroeymeyt_bio_pathogen.py`, `exp_stroeymeyt_baselines_holdout.py`, `exp_epi_cluster_prospective_audit.py` |
 | **Fig. 5** (Prediction &amp; live control) | `fig5_prediction_control.pdf` | `diurnal_24h/diurnal_hourly_tokens.csv`, `prospective_multiday_replication.csv`, `prospective_forecast_baselines.csv`, `live_testnet_grid_summary.csv`, `live_testnet_perturbation_summary.csv`, `live_testnet_runs.csv`, `wild_libp2p_gossipsub_runs.csv` | `experiments/live_testnet/run_and_analyze_live_testnet.py`, `experiments/prospective_wild/pillar{1,2,3}_*.py`, `exp_final_precision_audits.py` |
 | **SI Fig. B1** (Atlas overview) | `fig1_atlas_overview.pdf` | `atlas_iet_winners.csv`, `feature_invariance_benchmark.csv`, `group_product_additive_classified.csv`, `node_clock_subsample.csv` | `scripts/generate_supp_legacy_figures.py` |
-| **SI Fig. B2** (481-system UMAP) | `fig2_invariant_umap_atlas.pdf` | `fundamental_invariant_umap_481.csv`, `archetype_cluster_stability.csv` | `scripts/generate_supp_legacy_figures.py` |
+| **SI Fig. B2** (481-system UMAP) | `fig2_invariant_umap_atlas.pdf` | `atlas_embedding_consensus.csv`, `atlas_region_summary.csv` (legacy baseline: `fundamental_invariant_umap_481.csv`, `archetype_cluster_stability.csv`) | `scripts/generate_supp_legacy_figures.py`, `exp_atlas_geometry.py` |
+| **Geometry Diagnostics** (8-panel Atlas audit) | `atlas_geometry_diagnostics.pdf` | `atlas_embedding_consensus.csv`, `atlas_region_summary.csv`, `atlas_consensus_matrix.npz`, `atlas_clustering_sensitivity.csv` | `experiments/theory_benchmarks/exp_atlas_geometry.py` |
 | **SI Fig. B3** (Full multiplicity phase diagram) | `fig2_multiplicity_phase_diagram.pdf` | `multiplicity_spectrum_phase_diagram.csv`, `same_vs_distinct_partner_contagion.csv`, `multiplicity_ordering_dominance.csv` | `scripts/generate_supp_v2_figures.py` |
 | **SI Fig. C1** (Quantitative universality &amp; $D^*$) | `fig3_quantitative_universality_dstar.pdf` | `two_step_exact_dmp_collapse.csv`, `atlas_domain_holdout_benchmark.csv`, `horizon_ladder_curves.csv`, `horizon_dstar_predictions.csv` | `scripts/generate_supp_v2_figures.py` |
 | **SI Fig. D1** (Perturbations &amp; bio diagnostics) | `edfig2_perturbation_bio_diagnostics.pdf` | `perturbation_exact_dmp_benchmark.csv`, `certified_bounds_perturbations.csv`, `stroeymeyt2018_*.csv` | `scripts/generate_supp_v2_figures.py` |
@@ -50,7 +51,10 @@ pytest -q
 | Group | Executable Script | Primary Outputs (`data/...`) | Data Prerequisites |
 | :--- | :--- | :--- | :--- |
 | `verify` | `experiments/theory_benchmarks/reproduce_core_from_raw.py` | stdout pass report | None (uses bundled `data/stroeymeyt2018_ant_level_qpcr.csv`) |
-| `verify` | `experiments/theory_benchmarks/verify_reproducibility_audit.py` | `reproducibility_audit_report.json` | None (checks 40 headline invariants &amp; SHA-256 manifest) |
+| `verify` | `experiments/theory_benchmarks/verify_reproducibility_audit.py` | `reproducibility_audit_report.json` | None (checks 46 headline invariants &amp; SHA-256 manifest) |
+| `geometry` | `experiments/theory_benchmarks/exp_atlas_geometry.py` | `atlas_structural_descriptors.csv`, `atlas_descriptor_audit.csv`, `atlas_embedding_consensus.csv`, `atlas_region_summary.csv`, `atlas_clustering_sensitivity.csv`, `atlas_embedding_sensitivity.csv`, `atlas_region_domain_composition.csv`, `atlas_neighborhood_graph.npz`, `atlas_consensus_matrix.npz`, `atlas_geometry_manifest.json`, `figures/atlas_geometry_diagnostics.pdf` | None (uses `data/fundamental_invariant_umap_481.csv` + `configs/atlas_geometry.json`; optional 116 shards for extended invariance audit) |
+| `geometry` | `experiments/theory_benchmarks/exp_atlas_geometry_stability.py` | `atlas_region_stability.csv`, updates `atlas_clustering_sensitivity.csv`, `atlas_region_summary.csv`, `atlas_geometry_manifest.json` | None (200 full-refit 80% subsamples) |
+| `geometry` | `experiments/theory_benchmarks/exp_atlas_region_dynamics.py` | `atlas_region_dynamical_prediction.csv`, updates `atlas_geometry_manifest.json` | None (strict 10×5-fold OOS &amp; LODO full-refit evaluation of `spread_eff_10mu`) |
 | `theory` | `experiments/theory_benchmarks/exp_multiplicity_spectrum_and_phase.py` | `multiplicity_spectrum_phase_diagram.csv`, `same_vs_distinct_partner_contagion.csv` | Atlas shards (`$TNC_ATLAS_DIR`) |
 | `theory` | `experiments/theory_benchmarks/exp_exact_twohop_and_dmp.py` | `two_step_exact_dmp_collapse.csv`, `perturbation_exact_dmp_benchmark.csv`, `atlas_domain_holdout_benchmark.csv` | Atlas shards (`$TNC_ATLAS_DIR`) |
 | `theory` | `experiments/theory_benchmarks/exp_ordering_certified_and_crossovers.py` | `multiplicity_ordering_dominance.csv`, `certified_bounds_atlas.csv`, `certified_bounds_perturbations.csv`, `horizon_crossover_failure_audit.csv` | Atlas shards (`$TNC_ATLAS_DIR`) |
@@ -68,12 +72,18 @@ pytest -q
 
 ## 4. Lean 4 / Mathlib Formalization (`lean/`)
 
-Pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`162` `.lean` files). To verify locally (requires `elan`):
+Pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`171` `.lean` files total):
+
+- **`Curvature` (`lean/Curvature.lean` + 7 submodules under `lean/Curvature/`, `3,732` lines, `175` declarations, `0 sorry`):** Complete machine-verified proofs of **all 10 formal statements** in the manuscript plus **all 4 Supplementary Part G analytical derivations** (`47/47` audited theorems verified strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/CURVATURE_FORMALIZATION.md`](lean/CURVATURE_FORMALIZATION.md).
+- **`Renewal` (`lean/Renewal/`, `157` modules):** Companion renewal, balancing, thinning-semigroup, and cavity-survival foundations. See `lean/AXIOM_AUDIT.md` and `lean/FORMALIZATION_STATUS.md`.
+
+To verify locally (requires `elan`):
 
 ```bash
 cd lean
 lake exe cache get
-lake build
+lake build Curvature --wfail
+lake env lean Audit/CurvatureAxiomAudit.lean
+# Optional full build including companion Renewal library:
+lake build --wfail
 ```
-
-See `lean/AXIOM_AUDIT.md` and `lean/FORMALIZATION_STATUS.md` for full axiom and theorem ledgers.

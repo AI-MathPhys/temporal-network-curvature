@@ -1,11 +1,28 @@
-# Hazard-Preserving Renewal Dynamics in Lean 4
+# Lean 4 Formalization: Temporal Network Curvature (`Curvature`) & Companion Renewal Dynamics (`Renewal`)
 
 [![Lean verification](https://github.com/AI-MathPhys/temporal-network-curvature/actions/workflows/lean.yml/badge.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/actions/workflows/lean.yml)
-[![API documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://OWNER.github.io/REPOSITORY/)
 
-Lean 4 formalization accompanying *Fidelity, Selection, and Freezing of
-Node-Level Renewal Dynamics in Higher-Order Temporal Networks*. The current
-formal development covers the finite/algebraic core: static balancing,
+This directory contains the Lean 4.30.0 / Mathlib `v4.30.0` formalization accompanying
+***A curvature principle governs spreading in temporal networks*** (Aurélien Pélissier, 2026).
+
+It consists of two libraries built under the same pinned toolchain:
+
+1. **`Curvature` (`Curvature.lean` + 7 submodules under `Curvature/`, 0 `sorry`, 0 custom axioms)** —
+   Complete machine-checked proofs of **all 10 formal theorems, lemmas, propositions, and corollaries**
+   in the manuscript plus **all 4 Supplementary Part G analytical derivations**:
+   - `Curvature.MultiplicitySpectrum`: marginal-response identity (`lem:rank_response`), finite & countably infinite summation-by-parts multiplicity-spectrum law (`thm:spectrum`), automatic summability for nonnegative concave kernels, and bounded oscillatory counterexample;
+   - `Curvature.MultiplicityOrdering`: necessary-and-sufficient first-order stochastic dominance ordering (`thm:ordering`), capacity-clipping identity $\eta_{\Psi_K}^X = 1 - L_X(K)$, and crossing-spectra opposite-ordering corollary;
+   - `Curvature.ThresholdCurvature`: single-hit curvature & bounds, general $r$-hit Binomial curvature formula & sign boundary $p(c+1)=r-1$ (`prop:rhit`), and canonical 6-contact single-hit vs. two-hit reversal;
+   - `Curvature.TwoHopReachability`: first-exposure-time conditioned escape & streaming/batch recurrences (`lem:first_exposure`), 3-node counterexample ($0.375$ vs. $0.4375$), graph-exact two-hop reachability on arbitrary cyclic temporal graphs (`thm:twohop`), and branching–saturation factorization (`prop:factorization`);
+   - `Curvature.CertifiedBounds`: inductive Boole–monotone multi-hop upper bounds $\bar a_\ell, \bar f_\ell$, certified sandwich $N_2 \le \mathbb{E}[N_{\mathrm{SI}}] \le N_2 + U$, and certified spreading-reversal guarantee (`thm:certified`);
+   - `Curvature.ObservationContraction`: shift-invariance, AM–GM nonnegativity, softmax-variance Hessian, full measure-theoretic nested-filtration contraction with strictness (`thm:obs_renorm`), static heterogeneous Poisson counterexample $J(\ln 1, \ln 4)=\ln(5/4)>0$, and cavity-survival variance bound (importing `Renewal.Additive`);
+   - `Curvature.DomainExtensions`: compensated shared-wave multi-pool derivative & finite-horizon sign reversal (`supp:G1`), XOR Markov flip & zero-pair-correlation collective-tail counterexamples (`supp:G3`), Bayes risk concavity & Reid–Williamson binary-entropy integral (`supp:G4`), and Bernstein-ellipse excursion bound (`supp:G5`).
+
+   See **[`CURVATURE_FORMALIZATION.md`](CURVATURE_FORMALIZATION.md)** for the full theorem-to-Lean ledger and **`Audit/CurvatureAxiomAudit.lean`** for `#print axioms` verification (`lake build Curvature --wfail && lake env lean Audit/CurvatureAxiomAudit.lean`).
+
+2. **`Renewal` (`Renewal.lean` + 157 modules under `Renewal/`)** —
+   Companion formalization of hazard-preserving node-level renewal dynamics, static balancing, exact cavity survival, additive-vs-multiplicative hazards, thinning semigroups, causal-cone locality, and finite-state PDMP foundations:
+   The current formal development covers the finite/algebraic core: static balancing,
 exact cavity survival, uniform survival fidelity, cavity-mean arithmetic, effective-degree inequalities,
 additive-limit algebra,
 endpoint criteria, selection-map identities, finite hidden-phase covariance,
@@ -78,13 +95,13 @@ major new probability, PDE, or large-deviation developments.
 Install [Elan](https://github.com/leanprover/elan). From the repository root:
 
 ```bash
-lake update
 lake exe cache get
+lake build Curvature --wfail
+lake env lean Audit/CurvatureAxiomAudit.lean
 lake build --wfail
 bash scripts/check_no_placeholders.sh
 python3 scripts/check_statement_coverage.py
 lake env lean Audit/AxiomAudit.lean
-lake env leanchecker Renewal
 ```
 
 On systems without a POSIX shell, run
