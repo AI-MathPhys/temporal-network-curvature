@@ -72,3 +72,37 @@ def test_publication_assets_and_zero_personal_path_leaks():
         txt = fp.read_text(encoding="utf-8", errors="ignore")
         for forbidden in ("/usr/local/google", "5ec0a81c-e359-4ad1", "apelissier/tn-atlas", "apelissier/temporal-network"):
             assert forbidden not in txt, f"Leaked personal path {forbidden!r} in {fp}"
+
+
+def test_standalone_atlas_toolkit_smoke(tmp_path: Path):
+    p = get_paths()
+    tk = p.repo_root / "scripts" / "atlas_toolkit"
+    for fname in (
+        "atlas_io.py",
+        "compute_atlas_features.py",
+        "compute_coarse_graining.py",
+        "generate_atlas_umap.py",
+        "predict_spreading.py",
+        "download_and_unpack.py",
+    ):
+        assert (tk / fname).exists()
+
+    # Run generate_atlas_umap.py in fast PCA mode directly against bundled data/
+    res = subprocess.run(
+        [
+            sys.executable,
+            str(tk / "generate_atlas_umap.py"),
+            "--atlas-table",
+            str(p.data_dir / "fundamental_invariant_umap_481.csv"),
+            "--method",
+            "pca",
+            "--output-dir",
+            str(tmp_path / "umap_pca"),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert (tmp_path / "umap_pca" / "atlas_embedding_pca.csv").exists()
+    assert (tmp_path / "umap_pca" / "atlas_embedding_pca.pdf").exists()
+    assert "Ward silhouette scores" in res.stdout
