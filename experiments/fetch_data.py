@@ -12,6 +12,7 @@ Examples:
     python -m experiments.fetch_data --list
     python -m experiments.fetch_data --licenses
     python -m experiments.fetch_data --restricted-summary
+    python -m experiments.fetch_data --zenodo-record 25033850 --only-permissive --skip-lanl --accept-licenses
     python -m experiments.fetch_data --env
 """
 from __future__ import annotations
@@ -27,7 +28,20 @@ from pathlib import Path
 
 from temporal_curvature.paths import get_paths
 
+DEFAULT_ZENODO_ATLAS_RECORD = "25033850"
+DEFAULT_ZENODO_ATLAS_DOI = "10.5281/zenodo.25033850"
+
 DIRECT_UPSTREAM_SOURCES = {
+    "temporal_network_atlas_v1": {
+        "name": "Temporal Network Atlas v1.0 (Tier 1 catalogue/metrics + 136 anonymized Tier 2 shards + toolkit)",
+        "host": "Zenodo",
+        "doi": DEFAULT_ZENODO_ATLAS_DOI,
+        "url": f"https://zenodo.org/records/{DEFAULT_ZENODO_ATLAS_RECORD}",
+        "license": "Multi-license (MIT / CC-BY-4.0 / CC0 / ODbL / NC-SA)",
+        "permissive": True,
+        "size_approx": "~1.0 GB (excluding optional 4.7 GB LANL Cyber1); 5.7 GB total",
+        "note": "Use --zenodo-record 25033850 --only-permissive --skip-lanl --accept-licenses for commercially permissive bundles.",
+    },
     "stroeymeyt2018": {
         "name": "Stroeymeyt et al. (2018) Ant Colony Pathogen Transmission (Science)",
         "host": "Zenodo",
@@ -127,7 +141,7 @@ def cmd_restricted_summary() -> None:
         print(f"  {rep:45s}: {cnt:5d}")
 
 
-def cmd_download_zenodo(record_id: str, only_permissive: bool, accept_licenses: bool) -> None:
+def cmd_download_zenodo(record_id: str, only_permissive: bool, skip_lanl: bool, accept_licenses: bool) -> None:
     if not accept_licenses:
         print(
             "REFUSED: You must explicitly pass --accept-licenses after reviewing DATA_LICENSES.md.",
@@ -147,6 +161,9 @@ def cmd_download_zenodo(record_id: str, only_permissive: bool, accept_licenses: 
         key = finfo["key"]
         if only_permissive and ("noncommercial" in key.lower() or "nc_sa" in key.lower()):
             print(f"  [SKIP non-commercial] {key}")
+            continue
+        if skip_lanl and "lanl_cyber1" in key.lower():
+            print(f"  [SKIP optional 4.7 GB LANL] {key}")
             continue
         link = finfo["links"]["self"]
         dst = out_dir / key
@@ -169,8 +186,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list", action="store_true", help="List datasets and Tier 1/2/3 counts")
     parser.add_argument("--licenses", action="store_true", help="Print DATA_LICENSES.md")
     parser.add_argument("--restricted-summary", action="store_true", help="Summarize excluded/restricted datasets")
-    parser.add_argument("--zenodo-record", type=str, help="Download Temporal Network Atlas bundles from a Zenodo record ID")
+    parser.add_argument("--zenodo-record", type=str, help=f"Download Temporal Network Atlas bundles from a Zenodo record ID (default Atlas v1.0: {DEFAULT_ZENODO_ATLAS_RECORD})")
     parser.add_argument("--only-permissive", action="store_true", help="Skip NonCommercial (CC BY-NC-SA) bundles")
+    parser.add_argument("--skip-lanl", action="store_true", help="Skip optional 4.7 GB LANL Cyber1 bundle")
     parser.add_argument("--accept-licenses", action="store_true", help="Acknowledge upstream dataset licenses before downloading")
     parser.add_argument("--env", action="store_true", help="Print shell export lines for TNC_* paths")
     args = parser.parse_args(argv)
@@ -185,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
         cmd_restricted_summary()
         return 0
     if args.zenodo_record:
-        cmd_download_zenodo(args.zenodo_record, args.only_permissive, args.accept_licenses)
+        cmd_download_zenodo(args.zenodo_record, args.only_permissive, args.skip_lanl, args.accept_licenses)
         return 0
     cmd_list()
     return 0

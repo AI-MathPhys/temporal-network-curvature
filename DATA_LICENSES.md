@@ -1,7 +1,8 @@
 # Temporal Network Atlas v1.0 — Dataset Provenance, Licensing & Multi-Tier Release Policy
 
 Accompanying: **Aurélien Pélissier**, *"A curvature principle governs spreading in temporal networks"* (2026).  
-Companion Code & Reproducibility Repository: [`AI-MathPhys/temporal-network-curvature`](https://github.com/AI-MathPhys/temporal-network-curvature).
+Companion Code & Reproducibility Repository: [`AI-MathPhys/temporal-network-curvature`](https://github.com/AI-MathPhys/temporal-network-curvature).  
+Published Zenodo Dataset Archive: **Temporal Network Atlas v1.0** — [`https://zenodo.org/records/25033850`](https://zenodo.org/records/25033850) (DOI [`10.5281/zenodo.25033850`](https://doi.org/10.5281/zenodo.25033850); Concept DOI [`10.5281/zenodo.25033849`](https://doi.org/10.5281/zenodo.25033849)).
 
 This document summarizes our upstream license audit (verified directly against official Zenodo, Dryad, Figshare, 4TU, GitHub, GBIF, DataSF, and institutional portals on **2026-12-10**) across all **1,537 catalogued logical records**, **477 deduplicated source families**, and **136 upstream archives**.
 
@@ -15,7 +16,7 @@ This document summarizes our upstream license audit (verified directly against o
 | :--- | :--- | ---: | :--- | :--- | :--- |
 | **Tier 1** | `atlas_v1_catalogue_and_derived_metrics.zip` | **1,537 / 1,537** records (477 families) | **CC BY 4.0** | Permitted w/ attribution | Sanitized harmonized catalogue, 109 coarse-grained structural & waiting-time descriptors (`1,381` records), multiplicity spectra, two-hop/DMP/certified bounds, 8-horizon crossovers, 47 perturbation summaries, Stroeymeyt 22-colony/2,061-ant summaries, epidemiological matrices, 21 IBL neural coarsening curves, 102 UDP & 21 GossipSub runs, 24-h & 5-date wild stream summaries |
 | **Tier 2a** | `atlas_v1_shards_cc0_public_domain.zip` | **57** anonymized shards | **CC0 1.0 / PDDL 1.0 / USGov-PD** | Permitted without restriction | 43 Dryad biological/engineered/mechanism datasets, 9 NOAA GOES-R lightning networks, USGS GCCEL seismic arrivals, NASA IVS VLBI, DataSF Fire/EMS (PDDL), Zenodo 4744654 pollination (CC0), NUWiNS 5G (CC0) |
-| **Tier 2b** | `atlas_v1_shards_cc0_lanl_cyber1.zip` | **1** optional massive shard | **CC0 1.0** | Permitted without restriction | Los Alamos National Laboratory Comprehensive Multi-Source Cyber-Security Events (~5.4 GB; isolated as optional download) |
+| **Tier 2b** | `atlas_v1_shards_cc0_lanl_cyber1.zip` | **1** optional massive shard | **CC0 1.0** | Permitted without restriction | Los Alamos National Laboratory Comprehensive Multi-Source Cyber-Security Events (~4.7 GB; isolated as optional download) |
 | **Tier 2c** | `atlas_v1_shards_cc_by_4.zip` | **53** anonymized shards | **CC BY 4.0** | Permitted w/ attribution | 22 Open University OULAD courses, 16 Zenodo 21320892 Paneth-cell organoids, 5 Zenodo OCEL 2.0 logs, Hill of Towie wind farm, WDSEventDB, Heavy Clay LSS, ORBITAAL Bitcoin entities, 4TU 16912522 quantum stack, UCI Online Retail II, UCDP GED, GWOSC GWTC, GBIF NEON ticks, EuPPollNet |
 | **Tier 2d** | `atlas_v1_shards_cc_by_sa_4.zip` | **1** anonymized shard | **CC BY-SA 4.0** | Permitted w/ attribution + ShareAlike | Pierre Auger Observatory Open Data cosmic-ray shower hypergraph (Zenodo `10488964`) |
 | **Tier 2e** | `atlas_v1_shards_odbl_1.zip` | **10** anonymized shards | **ODbL 1.0** | Permitted w/ attribution + Share-Alike | ANEEL Brazilian Electricity Regulatory Agency Open Data emergency occurrences (2017–2026) |

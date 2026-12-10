@@ -1,5 +1,7 @@
 # Temporal Network Atlas v1.0 — Standalone Analysis Toolkit
 
+**Zenodo Dataset Archive:** <https://zenodo.org/records/25033850> · **DOI:** [`10.5281/zenodo.25033850`](https://doi.org/10.5281/zenodo.25033850) (Concept DOI: [`10.5281/zenodo.25033849`](https://doi.org/10.5281/zenodo.25033849))
+
 This self-contained MIT-licensed toolkit accompanies the **Temporal Network Atlas v1.0** Zenodo dataset release (no external GitHub repository installation required). It enables researchers to unpack the Atlas, compute structural and temporal network properties, run coarse-graining and thinning stability benchmarks, generate the 9-invariant UMAP embedding (and project new networks onto it), and make zero-parameter curvature-principle spreading predictions.
 
 ## Setup

@@ -6,9 +6,17 @@ version: "1.0.0"
 date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/AI-MathPhys/temporal-network-curvature"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25033850"
+    description: "Temporal Network Atlas v1.0 (Zenodo dataset archive, version 1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25033849"
+    description: "Temporal Network Atlas (Zenodo concept DOI, all versions)"
 authors:
   - family-names: "Pélissier"
     given-names: "Aurélien"
+    orcid: "https://orcid.org/0000-0001-6638-5829"
     email: "aurelien.pelissier.38@gmail.com"
 keywords:
   - temporal networks
@@ -24,5 +32,6 @@ preferred-citation:
   authors:
     - family-names: "Pélissier"
       given-names: "Aurélien"
+      orcid: "https://orcid.org/0000-0001-6638-5829"
   year: 2026
   url: "https://github.com/AI-MathPhys/temporal-network-curvature"

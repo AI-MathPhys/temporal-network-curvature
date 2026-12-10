@@ -1,7 +1,8 @@
 # Temporal Network Curvature
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/LICENSE)
-[![Data License: CC BY 4.0](https://img.shields.io/badge/Derived%20Data-CC%20BY%204.0-blue.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_LICENSES.md)
+[![Data License: Multi-license](https://img.shields.io/badge/Derived%20Data-CC%20BY%204.0-blue.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_LICENSES.md)
+[![Temporal Network Atlas v1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25033850.svg)](https://doi.org/10.5281/zenodo.25033850)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/pyproject.toml)
 [![Lean 4.30.0](https://img.shields.io/badge/Lean%204-162%20files%20%2F%20Mathlib-7c3aed.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/lean)
 [![Manuscript](https://img.shields.io/badge/Manuscript-PDF%20(58%20pp.)-red.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/manuscript/Temporal_Network_Curvature_manuscript.pdf)
@@ -9,7 +10,7 @@
 Interactions in biological, social, and technological networks occur unevenly in time, yet no single timing statistic explains when temporal clustering accelerates or suppresses collective spreading. This repository provides the complete mathematical library (`temporal_curvature`), Lean 4 formalization (`lean/`), live communication testbeds (Go UDP & unmodified `go-libp2p` GossipSub v1.1), protocol-anchored public stream capture pipelines, and end-to-end experiment reproducibility suite accompanying:
 
 > **A curvature principle governs spreading in temporal networks** — Aurélien Pélissier (2026)  
-> [Manuscript &amp; Supplementary PDF (58 pp.)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/manuscript/Temporal_Network_Curvature_manuscript.pdf) · [Reproducibility Map](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/REPRODUCIBILITY.md) · [Dataset Licenses &amp; Zenodo Policy](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_LICENSES.md) · [Anonymization Policy](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/ANONYMIZATION_POLICY.md) · [Restricted Data Access Guide](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_ACCESS_AND_RECONSTRUCTION.md)
+> [Temporal Network Atlas v1.0 (Zenodo `10.5281/zenodo.25033850`)](https://doi.org/10.5281/zenodo.25033850) · [Manuscript &amp; Supplementary PDF (58 pp.)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/manuscript/Temporal_Network_Curvature_manuscript.pdf) · [Reproducibility Map](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/REPRODUCIBILITY.md) · [Dataset Licenses &amp; Zenodo Policy](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_LICENSES.md) · [Anonymization Policy](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/ANONYMIZATION_POLICY.md) · [Restricted Data Access Guide](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_ACCESS_AND_RECONSTRUCTION.md)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/AI-MathPhys/temporal-network-curvature/main/figures/fig1_temporal_atlas.png" width="92%" alt="Figure 1: Diversity and organization across the Temporal Network Atlas"/>
@@ -41,7 +42,7 @@ Interactions in biological, social, and technological networks occur unevenly in
   - 64-process local UDP loopback network (`102` sessions, `4.82M` datagrams): `24/25` grid sign agreement and P4 opposite-sign steering (`+41%` packet rate → single-hit gossip `−0.122`, two-hit quorum `+0.380`).
   - Unmodified `go-libp2p v0.41.1` GossipSub v1.1 on 32 local TCP/Noise hosts (`21` runs, `688,186` wire RPCs): matched-volume interval regularization cuts validator drops `10.32% → 0.30%` (`34×`), latency `10.15 → 1.22 ms` (`8.3×`), and increases 20-ms reach `+69%`.
 - **Protocol-Anchored Prospective Public Streams (`experiments/prospective_wild/`):** 24-hour capture (`31.3M` events across Ethereum, Polygon, Base, RIPE RIS BGP, Bluesky Jetstream, Wikimedia SSE), five-date replication (`35` windows), and competing strictly causal next-hour forecasting baselines (persistence, expanding token means, linear volume, distinct partners).
-- **Standalone Temporal Network Atlas Toolkit (`scripts/atlas_toolkit/`, also packaged as `atlas_v1_toolkit.zip` on Zenodo):** Self-contained CLI scripts to unpack the Atlas (`download_and_unpack.py`), extract all 8 timing + 9 coarse-graining-invariant network properties &amp; 5-family AIC waiting-time fits (`compute_atlas_features.py`), run binning/thinning stability benchmarks (`compute_coarse_graining.py`), generate the 481-system 9-invariant UMAP manifold and project custom `.npz` shards (`generate_atlas_umap.py`), and compute zero-parameter curvature-principle spreading, certified bounds, DMP, and crossover $D^*$ predictions (`predict_spreading.py`).
+- **Standalone Temporal Network Atlas Toolkit (`scripts/atlas_toolkit/`, also packaged as `atlas_v1_toolkit.zip` on [Zenodo `10.5281/zenodo.25033850`](https://doi.org/10.5281/zenodo.25033850)):** Self-contained CLI scripts to unpack the Atlas (`download_and_unpack.py`), extract all 8 timing + 9 coarse-graining-invariant network properties &amp; 5-family AIC waiting-time fits (`compute_atlas_features.py`), run binning/thinning stability benchmarks (`compute_coarse_graining.py`), generate the 481-system 9-invariant UMAP manifold and project custom `.npz` shards (`generate_atlas_umap.py`), and compute zero-parameter curvature-principle spreading, certified bounds, DMP, and crossover $D^*$ predictions (`predict_spreading.py`).
 - **Companion Renewal / Cavity-Survival Lean 4 Modules (`lean/`):** `162` `.lean` files pinned to Lean `4.30.0` / Mathlib `v4.30.0` formalizing the underlying renewal, balancing, additive-vs-multiplicative hazard, and cavity-survival foundations (`AXIOM_AUDIT.md`, `FORMALIZATION_STATUS.md`). *(Excluded from the Zenodo Atlas dataset release, which focuses strictly on the Temporal Network Atlas data and analysis toolkit; Lean formalization of the new curvature-ordering and two-hop theorems is planned as a separate follow-up.)*
 
 ---
@@ -111,18 +112,21 @@ python -m experiments.run_suite --group verify
 pytest -q
 ```
 
-### Step 2 — Temporal Network Atlas v1.0 (Companion Zenodo Archive) &amp; License Inspection
+### Step 2 — Temporal Network Atlas v1.0 (Zenodo [`10.5281/zenodo.25033850`](https://doi.org/10.5281/zenodo.25033850)) &amp; License Inspection
 
-Raw third-party event streams are **not** bundled inside this MIT repository. All **1,537** catalogued records (`477` source families) are organized in the companion **Temporal Network Atlas v1.0** Zenodo release under a strict, license-audited three-tier model (see **[`DATA_LICENSES.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_LICENSES.md)**, **[`ANONYMIZATION_POLICY.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/ANONYMIZATION_POLICY.md)**, and **[`DATA_ACCESS_AND_RECONSTRUCTION.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_ACCESS_AND_RECONSTRUCTION.md)**):
+Raw third-party event streams are **not** bundled inside this MIT repository. All **1,537** catalogued records (`477` source families) are published on Zenodo as **Temporal Network Atlas v1.0** ([`https://zenodo.org/records/25033850`](https://zenodo.org/records/25033850); Version DOI [`10.5281/zenodo.25033850`](https://doi.org/10.5281/zenodo.25033850), Concept DOI [`10.5281/zenodo.25033849`](https://doi.org/10.5281/zenodo.25033849)) under a strict, license-audited three-tier model (see **[`DATA_LICENSES.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_LICENSES.md)**, **[`ANONYMIZATION_POLICY.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/ANONYMIZATION_POLICY.md)**, and **[`DATA_ACCESS_AND_RECONSTRUCTION.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_ACCESS_AND_RECONSTRUCTION.md)**):
 
 - **Tier 1 (CC BY 4.0 — 100% coverage, all 1,537 records):** Sanitized master catalogue (`atlas_v1_catalogue_public.csv`), 109 coarse-grained structural &amp; timing descriptors (`1,381` records), and all derived benchmark tables (`data/`).
-- **Tier 2 (License-segregated ZIP bundles — `136` explicitly cleared, zero-PII anonymized CSR `.npz` shards):** Separate bundles for `CC0-1.0/PDDL/USGov-PD` (`57` shards), optional `CC0-1.0` LANL Cyber1 (`1` shard), `CC-BY-4.0` (`53` shards), `CC-BY-SA-4.0` (`1` shard), `ODbL-1.0` (`10` shards), and clearly segregated Non-Commercial `CC-BY-NC-SA-3.0` SocioPatterns (`14` shards), each shipping `LICENSE.txt`, `ATTRIBUTION.md`, and `MANIFEST.json`.
+- **Tier 2 (License-segregated ZIP bundles — `136` explicitly cleared, zero-PII anonymized CSR `.npz` shards):** Separate bundles for `CC0-1.0/PDDL/USGov-PD` (`57` shards), optional `CC0-1.0` LANL Cyber1 (`1` shard, `4.7 GB`), `CC-BY-4.0` (`53` shards), `CC-BY-SA-4.0` (`1` shard), `ODbL-1.0` (`10` shards), and clearly segregated Non-Commercial `CC-BY-NC-SA-3.0` SocioPatterns (`14` shards), each shipping `LICENSE.txt`, `ATTRIBUTION.md`, and `MANIFEST.json`.
 - **Tier 3 (`atlas_v1_restricted_datasets_manifest.json` — `1,401` records):** Complete provenance and step-by-step upstream retrieval recipes for credentialed (PhysioNet MIMIC-IV/eICU/INSPIRE), mixed-aggregator (KONECT, Network Repository, SNAP, TGB, Cornell), API-gated (Global Fishing Watch, CRAWDAD), and unspecified-license archives.
 
 ```bash
 # Inspect all tiers, verified licenses, and excluded datasets
 python -m experiments.fetch_data --list
 python -m experiments.fetch_data --restricted-summary
+
+# Download commercially permissive Atlas bundles directly from Zenodo (skip optional 4.7 GB LANL Cyber1 with --skip-lanl)
+python -m experiments.fetch_data --zenodo-record 25033850 --only-permissive --skip-lanl --accept-licenses
 
 # Point experiment scripts to your extracted Atlas cache
 eval "$(python -m experiments.fetch_data --env)"
@@ -170,5 +174,15 @@ temporal-network-curvature/
   title   = {A curvature principle governs spreading in temporal networks},
   year    = {2026},
   url     = {https://github.com/AI-MathPhys/temporal-network-curvature}
+}
+
+@dataset{pelissier2026atlas,
+  author    = {P{\'e}lissier, Aur{\'e}lien},
+  title     = {Temporal Network Atlas v1.0: Harmonized Cross-Domain Derived Metrics and License-Audited Anonymized Event Shards},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.25033850},
+  url       = {https://doi.org/10.5281/zenodo.25033850}
 }
 ```

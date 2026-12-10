@@ -1,5 +1,7 @@
 # Data Access & Reconstruction Guide for Excluded / Restricted Datasets (Tier 3)
 
+**Published Zenodo Release:** Temporal Network Atlas v1.0 — <https://zenodo.org/records/25033850> (DOI [`10.5281/zenodo.25033850`](https://doi.org/10.5281/zenodo.25033850)).
+
 While **Tier 1** (`atlas_v1_catalogue_and_derived_metrics.zip`, CC BY 4.0) provides complete **coarse-grained derived metrics, structural descriptors, waiting-time fits, multiplicity spectra, spreading benchmarks, and perturbation summaries for all 1,537 catalogued records**, raw event shards for **1,401 records** are intentionally omitted from Tier-2 redistribution to respect upstream licenses, credentialed Data Use Agreements (DUAs), and provider Terms of Use.
 
 Every excluded record is listed in machine-readable JSON in [`atlas_v1_restricted_datasets_manifest.json`](atlas_v1_restricted_datasets_manifest.json) with its `dataset_id`, `repository`, `license_spdx`, `exclusion_reason`, `upstream_url`, `doi`, and `citation`.
