@@ -1,12 +1,11 @@
 import Mathlib
-import Renewal.Additive
 
 /-!
 # Log-Sum-Exp Convexity, Softmax Hessian & Exponential Sandwiches (`Curvature.MathlibExt.LogSumExp`)
 
 General-purpose finite-dimensional convex analysis for the normalized log-sum-exp /
 AM–GM divergence functional `J(z) = ln((1/k) ∑_i exp(z_i)) - (1/k) ∑_i z_i`, together
-with a pointwise quadratic exponential sandwich building on `Renewal.Additive`.
+with a self-contained pointwise quadratic exponential sandwich.
 
 Main reusable results:
 * `isConstVec`, `softmax`, `logHazardGap`.
@@ -16,8 +15,9 @@ Main reusable results:
   `J(z) ≥ J(a) + ⟨softmax a - 1/k, z - a⟩` with strictness iff `z - a ∉ span(1)`.
 * `logHazardGap_nonneg_and_zero_iff`: AM–GM nonnegativity and exact zero locus `span(1)`.
 * `abs_softmax_sub_inv_le_one`: uniform gradient bound `|softmax a i - 1/k| ≤ 1`.
+* `exp_neg_le_one_sub_add_sq_half`: `exp(-x) ≤ 1 - x + x^2 / 2` for `x ≥ 0`.
 * `cavity_survival_pointwise_bound`: `0 ≤ exp(-x) - exp(-μ) + exp(-μ)(x - μ) ≤ (x - μ)^2 / 2`
-  for all `x, μ ≥ 0` (using `Renewal.exp_neg_le_one_sub_add_sq_half`).
+  for all `x, μ ≥ 0`.
 -/
 
 namespace Curvature
@@ -252,9 +252,23 @@ lemma abs_softmax_sub_inv_le_one {k : ℕ} [NeZero k] (a : Fin k → ℝ) (i : F
   rw [abs_le]
   constructor <;> linarith
 
+/-- Second-order exponential upper bound: `exp(-x) ≤ 1 - x + x^2 / 2` for `x ≥ 0`. -/
+theorem exp_neg_le_one_sub_add_sq_half (x : ℝ) (hx : 0 ≤ x) :
+    Real.exp (-x) ≤ 1 - x + x ^ 2 / 2 := by
+  let p : ℝ := 1 + x + x ^ 2 / 2
+  have hp : 0 < p := by dsimp [p]; positivity
+  have hInv : (Real.exp x)⁻¹ ≤ p⁻¹ :=
+    (inv_le_inv₀ (Real.exp_pos x) hp).2 (by
+      simpa [p] using Real.quadratic_le_exp_of_nonneg hx)
+  rw [Real.exp_neg]
+  refine hInv.trans ?_
+  rw [show p⁻¹ = 1 / p by simp]
+  apply (div_le_iff₀ hp).2
+  dsimp [p]
+  nlinarith [sq_nonneg (x ^ 2)]
+
 /-- Pointwise quadratic sandwich for `exp(-x)` around any `μ ≥ 0` on `x ≥ 0`:
-`0 ≤ exp(-x) - exp(-μ) + exp(-μ) * (x - μ) ≤ (1/2) * (x - μ)^2`.
-Proved using `Renewal.exp_neg_le_one_sub_add_sq_half` from `Renewal.Additive`. -/
+`0 ≤ exp(-x) - exp(-μ) + exp(-μ) * (x - μ) ≤ (1/2) * (x - μ)^2`. -/
 theorem cavity_survival_pointwise_bound {x μ : ℝ} (hx : 0 ≤ x) (hμ : 0 ≤ μ) :
     0 ≤ Real.exp (-x) - Real.exp (-μ) + Real.exp (-μ) * (x - μ) ∧
     Real.exp (-x) - Real.exp (-μ) + Real.exp (-μ) * (x - μ) ≤ (x - μ) ^ 2 / 2 := by
@@ -269,7 +283,7 @@ theorem cavity_survival_pointwise_bound {x μ : ℝ} (hx : 0 ≤ x) (hμ : 0 ≤
     rcases le_total μ x with hμx | hxμ
     · set d := x - μ
       have hd : 0 ≤ d := sub_nonneg.mpr hμx
-      have hren := Renewal.exp_neg_le_one_sub_add_sq_half d hd
+      have hren := exp_neg_le_one_sub_add_sq_half d hd
       have hmul := mul_le_mul_of_nonneg_left hren (le_of_lt (Real.exp_pos (-μ)))
       have hexp : Real.exp (-μ) * Real.exp (-d) = Real.exp (-x) := by
         rw [← Real.exp_add]; congr 1; simp only [d]; ring

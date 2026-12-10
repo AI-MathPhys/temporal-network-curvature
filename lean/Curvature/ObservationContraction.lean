@@ -4,7 +4,7 @@ import Curvature.MathlibExt.LogSumExp
 # Conditional Contraction of Log-Hazard Heterogeneity (Theorem `thm:obs_renorm`)
 & Cavity-Survival Quadratic Variance Bound
 
-Built on `Curvature.MathlibExt.LogSumExp` (which itself reuses `Renewal.Additive`),
+Built on `Curvature.MathlibExt.LogSumExp`,
 this module formalizes:
 * **Theorem (`thm:obs_renorm`)**: General measure-theoretic `MeasureTheory.condExp`
   conditional contraction under nested `σ`-algebras `m₂ ≤ m₁ ≤ m₀`:
@@ -239,7 +239,7 @@ theorem static_poisson_gap_pos :
   rw [heq]
   exact Real.log_pos (by norm_num)
 
-/-! ### Cavity-Survival Quadratic Variance Bound (`eq` in Section `supp:F3`, via `LogSumExp` & `Renewal.Additive`) -/
+/-! ### Cavity-Survival Quadratic Variance Bound (`eq` in Section `supp:F3`, via `LogSumExp`) -/
 
 /-- **Cavity-survival integrated variance bound (Section `supp:F3`)**:
 For any nonnegative integrable random variable `I : Ω → ℝ` with finite second moment and

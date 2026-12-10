@@ -72,19 +72,17 @@ pytest -q
 
 ## 4. Lean 4 / Mathlib Formalization ([`lean/README.md`](lean/README.md))
 
-Pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`174` owned `.lean` files total, `0 sorry`, `0 custom axioms`):
+Self-contained library pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`12` library `.lean` files + `Audit/CurvatureAxiomAudit.lean`, `4,455` lines, `212` declarations, `0 sorry`, `0 custom axioms`):
 
-- **`Curvature` (`12` `.lean` files, `4,442` lines, `211` declarations):** Layered into `4` reusable Mathlib-style foundation modules under `lean/Curvature/MathlibExt/` (`DiscreteCalculus`, `BinomialPMF`, `ProductBernoulli`, `LogSumExp`) and `7` paper theorem modules under `lean/Curvature/`, proving **all 10 formal manuscript statements** end-to-end on raw models plus **all 4 Supplementary Part G analytical derivations** (`52/52` audited theorems verified strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/README.md`](lean/README.md) and [`lean/CURVATURE_FORMALIZATION.md`](lean/CURVATURE_FORMALIZATION.md).
-- **`Renewal` (`lean/Renewal/`, `160` files):** Companion renewal, balancing, thinning-semigroup, and cavity-survival foundations (`Renewal.Additive` is reused by `Curvature.MathlibExt.LogSumExp`). See `lean/AXIOM_AUDIT.md` and `lean/FORMALIZATION_STATUS.md`.
+- **Reusable foundations (`lean/Curvature/MathlibExt/`, `4` files, `1,015` lines):** `DiscreteCalculus`, `BinomialPMF`, `ProductBernoulli`, `LogSumExp`.
+- **Paper theorem modules (`lean/Curvature/`, `7` files, `3,399` lines):** Proves **all 10 formal manuscript statements** end-to-end on raw models plus **all 4 Supplementary Part G analytical derivations** (`52/52` audited theorems verified strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/README.md`](lean/README.md).
 
 To verify locally (requires `elan`):
 
 ```bash
 cd lean
 lake exe cache get
-lake build Curvature --wfail
+lake build --wfail
 lake env lean Audit/CurvatureAxiomAudit.lean
 python3 scripts/check_lean_placeholders.py
-# Optional full build including companion Renewal library:
-lake build --wfail
 ```

@@ -11,8 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OWNED = [
     ROOT / "Curvature.lean",
     *sorted((ROOT / "Curvature").rglob("*.lean")),
-    ROOT / "Renewal.lean",
-    *sorted((ROOT / "Renewal").rglob("*.lean")),
     *sorted((ROOT / "Audit").rglob("*.lean")),
 ]
 PLACEHOLDER = re.compile(r"\b(?:sorry|admit|by\?|exact\?)\b")

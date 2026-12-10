@@ -26,8 +26,7 @@ Root umbrella module importing:
 * `Curvature.MathlibExt.ProductBernoulli`: exact finite product Bernoulli(`p`) probability space,
   coordinate-support predicates `DependsOn`, marginalization, and disjoint independence.
 * `Curvature.MathlibExt.LogSumExp`: normalized log-sum-exp / AM–GM divergence, softmax-variance
-  Hessian, global strict supporting-hyperplane inequality, and pointwise exponential sandwich
-  (built on `Renewal.Additive`).
+  Hessian, global strict supporting-hyperplane inequality, and pointwise exponential sandwich.
 
 ### Manuscript Theorems (`Curvature.*`)
 * `Curvature.MultiplicitySpectrum` — Lemma `lem:rank_response` & Theorem `thm:spectrum`.

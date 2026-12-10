@@ -4,7 +4,7 @@
 [![Data License: Multi-license](https://img.shields.io/badge/Derived%20Data-CC%20BY%204.0-blue.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/DATA_LICENSES.md)
 [![Temporal Network Atlas v1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25033850.svg)](https://doi.org/10.5281/zenodo.25033850)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/pyproject.toml)
-[![Lean 4.30.0](https://img.shields.io/badge/Lean%204-Curvature%20%2B%20Renewal%20(0%20sorry)-7c3aed.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/lean)
+[![Lean 4.30.0](https://img.shields.io/badge/Lean%204-52%20theorems%20%2F%200%20sorry-7c3aed.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/lean)
 [![Manuscript](https://img.shields.io/badge/Manuscript-PDF%20(61%20pp.)-red.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/manuscript/Temporal_Network_Curvature_manuscript.pdf)
 
 Interactions in biological, social, and technological networks occur unevenly in time, yet no single timing statistic explains when temporal clustering accelerates or suppresses collective spreading. This repository provides the complete mathematical library (`temporal_curvature`), Lean 4 formalization (`lean/`), live communication testbeds (Go UDP & unmodified `go-libp2p` GossipSub v1.1), protocol-anchored public stream capture pipelines, and end-to-end experiment reproducibility suite accompanying:
@@ -44,9 +44,7 @@ Interactions in biological, social, and technological networks occur unevenly in
 - **Protocol-Anchored Prospective Public Streams (`experiments/prospective_wild/`):** 24-hour capture (`31.3M` events across Ethereum, Polygon, Base, RIPE RIS BGP, Bluesky Jetstream, Wikimedia SSE), five-date replication (`35` windows), and competing strictly causal next-hour forecasting baselines (persistence, expanding token means, linear volume, distinct partners).
 - **Reproducible Temporal Network Atlas Geometry (`experiments/theory_benchmarks/exp_atlas_*.py`, `configs/atlas_geometry.json`):** Full descriptor audit and missingness reconciliation (`data/atlas_structural_descriptors.csv`, `data/atlas_descriptor_audit.csv`, 116-shard coarsening/thinning/truncation benchmark `data/atlas_invariance_116_extended.csv`), three structural representations (`A_original`, log-transformed `B_transformed`, spline/linear size-adjusted `C_size_*`), UMAP fuzzy-simplicial-set Leiden consensus clustering (`k ∈ {20, 30, 40}`, `γ ∈ {0.8, 1.0, 1.2}`, 20 seeds, `K = 4..12`) with 200 full-refit 80%-subsample stability evaluations (peaking at `K = 9` regions with `ARI = 0.857 ± 0.075`, mean region Jaccard `0.858`, UMAP silhouette `0.506` vs. `0.250` for legacy Ward), strict 10×5-fold OOS and leave-one-domain-out dynamical prediction benchmarks, and 8-panel diagnostic figure [`figures/atlas_geometry_diagnostics.pdf`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/figures/atlas_geometry_diagnostics.pdf).
 - **Standalone Temporal Network Atlas Toolkit (`scripts/atlas_toolkit/`, also packaged as `atlas_v1_toolkit.zip` on [Zenodo `10.5281/zenodo.25033850`](https://doi.org/10.5281/zenodo.25033850)):** Self-contained CLI scripts to unpack the Atlas (`download_and_unpack.py`), extract all 8 timing + 9 structural network properties &amp; 5-family AIC waiting-time fits (`compute_atlas_features.py`), run binning/thinning stability benchmarks (`compute_coarse_graining.py`), generate the 481-system UMAP manifold and project custom `.npz` shards (`generate_atlas_umap.py`), and compute zero-parameter curvature-principle spreading, certified bounds, DMP, and crossover $D^*$ predictions (`predict_spreading.py`).
-- **Complete Lean 4.30.0 / Mathlib Formalization ([`lean/README.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/lean/README.md)):**
-  - **`Curvature` (`12` `.lean` files, `4,442` lines, `211` declarations, `0 sorry`, `0` warnings under `--wfail`):** Cleanly layered into `4` reusable Mathlib-style foundation modules under `lean/Curvature/MathlibExt/` (`DiscreteCalculus`, `BinomialPMF`, `ProductBernoulli`, `LogSumExp`; `1,001` lines) and `7` paper theorem modules under `lean/Curvature/` (`3,399` lines). Mechanically verifies **all 10 formal manuscript statements** end-to-end (including full raw-graph multi-hop SI certified bounds &amp; spreading-reversal guarantees on arbitrary cyclic `TemporalGraph` walks) plus **all 4 Supplementary Part G derivations** (`52/52` audited theorems in `lean/Audit/CurvatureAxiomAudit.lean` depend strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/README.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/lean/README.md) and [`lean/CURVATURE_FORMALIZATION.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/lean/CURVATURE_FORMALIZATION.md).
-  - **`Renewal` (`lean/Renewal/`, `160` files, `0 sorry`):** Companion formalization of hazard-preserving renewal dynamics, static balancing, thinning semigroups, and cavity-survival foundations (`Renewal.Additive` is reused by `Curvature.MathlibExt.LogSumExp`). *(Lean proofs live in this GitHub repository; the Zenodo Atlas release focuses strictly on the Temporal Network Atlas data and analysis toolkit.)*
+- **Complete Lean 4.30.0 / Mathlib Formalization ([`lean/README.md`](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/lean/README.md)):** Self-contained `Curvature` library (`12` `.lean` files, `4,455` lines, `212` declarations, `0 sorry`, `0` warnings under `--wfail`), cleanly layered into `4` reusable Mathlib-style foundation modules under `lean/Curvature/MathlibExt/` (`DiscreteCalculus`, `BinomialPMF`, `ProductBernoulli`, `LogSumExp`; `1,015` lines) and `7` paper theorem modules under `lean/Curvature/` (`3,399` lines). Mechanically verifies **all 10 formal manuscript statements** end-to-end (including full raw-graph multi-hop SI certified bounds &amp; spreading-reversal guarantees on arbitrary cyclic `TemporalGraph` walks) plus **all 4 Supplementary Part G derivations** (`52/52` audited theorems in `lean/Audit/CurvatureAxiomAudit.lean` depend strictly on `[propext, Classical.choice, Quot.sound]`). *(Lean proofs live in this GitHub repository; the Zenodo Atlas release focuses strictly on the Temporal Network Atlas data and analysis toolkit.)*
 
 ---
 
@@ -131,8 +129,9 @@ python -m experiments.run_suite --group geometry
 ```bash
 cd lean
 lake exe cache get
-lake build Curvature --wfail
+lake build --wfail
 lake env lean Audit/CurvatureAxiomAudit.lean
+python3 scripts/check_lean_placeholders.py
 ```
 
 ### Step 2 — Temporal Network Atlas v1.0 (Zenodo [`10.5281/zenodo.25033850`](https://doi.org/10.5281/zenodo.25033850)) &amp; License Inspection
@@ -182,7 +181,7 @@ temporal-network-curvature/
 │   ├── live_testnet/            # 64-process Go UDP loopback harness & steering runner
 │   └── prospective_wild/        # Unmodified go-libp2p GossipSub v1.1 + public stream capture
 ├── scripts/                     # Figure regeneration & Zenodo Atlas v1.0 anonymization/packaging scripts
-├── lean/                        # Lean 4.30.0 / Mathlib formalization: Curvature (all paper theorems) + Renewal
+├── lean/                        # Self-contained Lean 4.30.0 / Mathlib formalization (all paper theorems, 0 sorry)
 ├── data/                        # Derived Tier-1 source tables, Atlas geometry exports, manifest & SHA-256 audit
 ├── figures/                     # Publication vector PDFs (5 main + 9 SI) + Atlas geometry diagnostics PDF
 ├── manuscript/                  # Compiled manuscript + Supplementary Information PDF
