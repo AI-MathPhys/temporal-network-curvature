@@ -74,7 +74,7 @@ pytest -q
 
 Pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`174` owned `.lean` files total, `0 sorry`, `0 custom axioms`):
 
-- **`Curvature` (`12` `.lean` files, `3,818` lines, `175` declarations):** Layered into `4` reusable Mathlib-style foundation modules under `lean/Curvature/MathlibExt/` (`DiscreteCalculus`, `BinomialPMF`, `ProductBernoulli`, `LogSumExp`) and `7` paper theorem modules under `lean/Curvature/`, proving **all 10 formal manuscript statements** plus **all 4 Supplementary Part G analytical derivations** (`47/47` audited theorems verified strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/README.md`](lean/README.md) and [`lean/CURVATURE_FORMALIZATION.md`](lean/CURVATURE_FORMALIZATION.md).
+- **`Curvature` (`12` `.lean` files, `4,442` lines, `211` declarations):** Layered into `4` reusable Mathlib-style foundation modules under `lean/Curvature/MathlibExt/` (`DiscreteCalculus`, `BinomialPMF`, `ProductBernoulli`, `LogSumExp`) and `7` paper theorem modules under `lean/Curvature/`, proving **all 10 formal manuscript statements** end-to-end on raw models plus **all 4 Supplementary Part G analytical derivations** (`52/52` audited theorems verified strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/README.md`](lean/README.md) and [`lean/CURVATURE_FORMALIZATION.md`](lean/CURVATURE_FORMALIZATION.md).
 - **`Renewal` (`lean/Renewal/`, `160` files):** Companion renewal, balancing, thinning-semigroup, and cavity-survival foundations (`Renewal.Additive` is reused by `Curvature.MathlibExt.LogSumExp`). See `lean/AXIOM_AUDIT.md` and `lean/FORMALIZATION_STATUS.md`.
 
 To verify locally (requires `elan`):

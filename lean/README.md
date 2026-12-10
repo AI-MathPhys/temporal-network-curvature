@@ -19,7 +19,7 @@ lake exe cache get
 # 2. Build the entire Curvature library with warnings treated as errors
 lake build Curvature --wfail
 
-# 3. Verify that all 47 audited theorems depend strictly on Lean's standard logical axioms
+# 3. Verify that all 52 audited theorems depend strictly on Lean's standard logical axioms
 #    [propext, Classical.choice, Quot.sound] — zero sorryAx, zero custom axioms
 lake env lean Audit/CurvatureAxiomAudit.lean
 
@@ -31,7 +31,7 @@ python3 scripts/check_lean_placeholders.py
 
 ## Architecture: Reusable Mathlib Infrastructure vs. Paper Theorems
 
-To keep proofs modular and reusable, general-purpose mathematical machinery that does not currently live in Mathlib `v4.30.0` is separated into **`Curvature/MathlibExt/`** (`4` files, `1,001` lines, `61` declarations), and the paper's domain theorem files under **`Curvature/`** (`7` files, `2,775` lines, `114` declarations) build cleanly on top of it:
+To keep proofs modular and reusable, general-purpose mathematical machinery that does not currently live in Mathlib `v4.30.0` is separated into **`Curvature/MathlibExt/`** (`4` files, `1,001` lines, `63` declarations), and the paper's domain theorem files under **`Curvature/`** (`7` files, `3,399` lines, `148` declarations) build cleanly on top of it:
 
 ```text
 Mathlib v4.30.0 ──┬──► Curvature/MathlibExt/DiscreteCalculus.lean   (180 lines)
@@ -64,7 +64,7 @@ Mathlib v4.30.0 ──┬──► Curvature/MathlibExt/DiscreteCalculus.lean   
 | **Theorem 2** (`thm:ordering`, SI A.4) & **Crossing-Spectra Corollary** — First-order stochastic dominance $L_X \ge L_Y \iff e_\Psi^X \le e_\Psi^Y$ for all concave kernels via capacity clipping $\Psi_K(c)=\min(c,K)$ | [`MultiplicityOrdering.lean`](Curvature/MultiplicityOrdering.lean) | `capacity_clipping_efficiency`, `multiplicity_ordering_iff`, `multiplicity_ordering_efficiency_iff`, `crossing_spectra_opposite_orderings`, `equal_spectra_equal_response` |
 | **Proposition** (`prop:rhit`, SI A.5) — Single-hit concavity & bounds; general $r$-hit Binomial curvature $\Delta^2\Psi_r(c;p)=p^2[\mathbb P(B_c=r-2)-\mathbb P(B_c=r-1)]$, sign change at $p(c+1)=r-1$, and 6-contact reversal | [`ThresholdCurvature.lean`](Curvature/ThresholdCurvature.lean) | `single_hit_curvature_neg`, `single_hit_efficiency_bounds`, `rhit_first_diff`, `rhit_curvature_formula`, `rhit_curvature_zero_below_support`, `rhit_curvature_sign_boundary`, `six_contact_reversal_example` |
 | **Lemma** (`lem:first_exposure`, SI C.1), **Theorem 3** (`thm:twohop`, SI C.2), & **Proposition** (`prop:factorization`, SI C.3) — First-exposure conditioning, streaming/batch recurrences, 3-node counterexample (`3/8` vs. `7/16`), graph-exact two-hop reachability on arbitrary cyclic graphs, and $\ln(N_2^{\mathrm{shuf}}/N_2^{\mathrm{orig}})=\mathcal S_{\mathrm{cone}}-\mathcal B_{\mathrm{tree}}$ | [`TwoHopReachability.lean`](Curvature/TwoHopReachability.lean) | `TemporalGraph.first_exposure_escape_explicit`, `streaming_twohop_recurrence`, `batch_twohop_recurrence`, `three_node_twohop_counterexample`, `TemporalGraph.exact_twohop_reachability`, `branching_saturation_decomposition` |
-| **Theorem 4** (`thm:certified`, SI C.5) — Boole–monotone update $\Phi_p$, inductive multi-hop upper bounds $\bar a_\ell,\bar f_\ell$, certified sandwich $N_2 \le \mathbb E[N_{\mathrm{SI}}] \le N_2 + U$, and spreading-reversal certificate | [`CertifiedBounds.lean`](Curvature/CertifiedBounds.lean) | `phiUpdate_eq_min`, `phiUpdate_mono`, `boole_independent_update`, `CertifiedStepSpec.prob_reach_le_aBar`, `prob_long_le_fBar`, `certified_multihop_sandwich`, `certified_spreading_reversal` |
+| **Theorem 4** (`thm:certified`, SI C.5) — Boole–monotone update $\Phi_p$, inductive multi-hop upper bounds $\bar a_\ell,\bar f_\ell$, raw-graph cycle-shortcut theorem (`OpenWalkIn.exists_simplePath`), canonical `TemporalGraph.toCertifiedStepSpec` instantiation, and unconditional raw-graph certified sandwich $N_2 \le \mathbb E[N_{\mathrm{SI}}] \le N_2 + U$ & spreading-reversal certificate | [`CertifiedBounds.lean`](Curvature/CertifiedBounds.lean) | `phiUpdate_eq_min`, `boole_independent_update`, `CertifiedStepSpec.prob_reach_le_aBar`, `prob_long_le_fBar`, `TemporalGraph.OpenWalkIn.exists_simplePath`, `TemporalGraph.certified_multihop_sandwich_exact`, `TemporalGraph.certified_spreading_reversal_exact` |
 | **Theorem 5** (`thm:obs_renorm`, SI F.2–F.3) — Measure-theoretic nested-filtration conditional contraction (`MeasureTheory.condExp`) with strictness, heterogeneous Poisson counterexample $J(\ln 1,\ln 4)=\ln(5/4)>0$, and cavity-survival variance bound | [`ObservationContraction.lean`](Curvature/ObservationContraction.lean) | `condExp_logHazardGap_le`, `conditional_contraction_log_hazard_measure`, `static_poisson_gap_pos`, `cavity_survival_variance_bound` |
 | **Supplementary Part G** (`supp:G1`, `G3`, `G4`, `G5`) — Multi-pool shared-wave derivative & finite-horizon sign reversal; XOR Markov flip & zero-pair-correlation collective-tail mixture; Bayes risk concavity & Reid–Williamson binary-entropy integral; Bernstein-ellipse excursion bound | [`DomainExtensions.lean`](Curvature/DomainExtensions.lean) | `multipool_shared_wave_deriv_zero`, `multipool_shared_wave_sign_reversal`, `xor_markov_flip_probability`, `zero_pair_correlation_collective_tail`, `bayesLoss_concave`, `bayesValue_nonneg`, `binary_entropy_eq_integral_bayesLoss`, `bernstein_ellipse_excursion_le_one` |
 
@@ -74,8 +74,7 @@ See [`CURVATURE_FORMALIZATION.md`](CURVATURE_FORMALIZATION.md) for the full clai
 
 ## Scope Notes
 
-- All theorems in `Curvature/` are proved without `sorry` or custom axioms.
-- In [`CertifiedBounds.lean`](Curvature/CertifiedBounds.lean), `prob_reach_le_aBar` and `prob_long_le_fBar` are proved over a chronological-batch SI specification (`CertifiedStepSpec`) that encodes causal step containment (`reach_step_sub`, `long_step_sub`); exact two-hop reachability in [`TwoHopReachability.lean`](Curvature/TwoHopReachability.lean) is proved directly on raw `TemporalGraph` objects.
+- All 10 formal theorems, lemmas, propositions, and corollaries in the manuscript are proved end-to-end without `sorry`, custom axioms, or abstract interface assumptions — including full multi-hop SI certified bounds and spreading-reversal guarantees instantiated directly on arbitrary raw cyclic `TemporalGraph` causal walks (`TemporalGraph.certified_multihop_sandwich_exact`, `TemporalGraph.certified_spreading_reversal_exact`).
 - In [`DomainExtensions.lean`](Curvature/DomainExtensions.lean) (`supp:G5`), the Bernstein-ellipse leftmost-excursion bound $W s_{\max}(\rho-1)^2/(4\rho)\le 1$ is proved directly; the classical Trefethen Chebyshev-interpolation theorem itself is a cited textbook estimate outside Mathlib `v4.30.0`.
 - Purely numerical scaling diagnostics (e.g., the Weibull effective coarsening exponent $\beta_{\mathrm{eff}}=0.659$) and empirical Atlas benchmarks are verified in the Python test and audit suite (`../experiments/theory_benchmarks/`).
 
@@ -117,7 +116,7 @@ lean/
 │   ├── ObservationContraction.lean     # Theorem 5 (thm:obs_renorm) & cavity-survival variance bound
 │   └── DomainExtensions.lean           # Supplementary Part G (G1, G3, G4, G5)
 ├── Audit/
-│   ├── CurvatureAxiomAudit.lean        # #print axioms audit for all 47 Curvature theorems
+│   ├── CurvatureAxiomAudit.lean        # #print axioms audit for all 52 Curvature theorems
 │   └── AxiomAudit.lean                 # Representative #print axioms audit for Renewal
 ├── CURVATURE_FORMALIZATION.md          # Claim-by-claim manuscript-to-Lean ledger
 ├── Renewal.lean & Renewal/             # Companion hazard-preserving renewal dynamics library

@@ -52,6 +52,11 @@ networks"* depends strictly on Lean's standard logical axioms (`propext`, `Class
 #print axioms Curvature.CertifiedStepSpec.prob_long_le_fBar
 #print axioms Curvature.certified_multihop_sandwich
 #print axioms Curvature.certified_spreading_reversal
+#print axioms Curvature.TemporalGraph.OpenWalkIn.exists_simplePath
+#print axioms Curvature.TemporalGraph.fullReachEvent_iff_stageReach
+#print axioms Curvature.TemporalGraph.reachLe2Event_iff_simple12
+#print axioms Curvature.TemporalGraph.certified_multihop_sandwich_exact
+#print axioms Curvature.TemporalGraph.certified_spreading_reversal_exact
 
 -- 7. Theorem thm:obs_renorm & cavity-survival quadratic bound
 #print axioms Curvature.logHazardGap_shift_invariant
