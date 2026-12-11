@@ -51,6 +51,15 @@ experiments = [
   "statsmodels>=0.14",
   "scikit-learn>=1.4"
 ]
+geometry = [
+  "scikit-learn>=1.5",
+  "umap-learn>=0.5.7",
+  "igraph>=0.11",
+  "leidenalg>=0.10",
+  "networkx>=3.3",
+  "statsmodels>=0.14",
+  "matplotlib>=3.9"
+]
 dev = [
   "pytest>=8.0",
   "ruff>=0.4"

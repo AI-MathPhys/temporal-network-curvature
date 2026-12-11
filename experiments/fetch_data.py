@@ -119,7 +119,9 @@ def cmd_list() -> None:
 
 def cmd_licenses() -> None:
     p = get_paths()
-    doc = p.repo_root / "DATA_LICENSES.md"
+    doc = p.repo_root / "docs" / "DATA_LICENSES.md"
+    if not doc.exists():
+        doc = p.repo_root / "DATA_LICENSES.md"
     if doc.exists():
         print(doc.read_text(encoding="utf-8"))
     else:
