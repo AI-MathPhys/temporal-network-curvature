@@ -11,19 +11,23 @@ from temporal_curvature.paths import get_paths
 
 EXPECTED_FIGURES = [
     "fig1_temporal_atlas.pdf",
+    "fig1_temporal_atlas.png",
     "fig2_curvature_principle.pdf",
     "fig3_spreading_crossovers.pdf",
     "fig4_biology_observation.pdf",
     "fig5_prediction_control.pdf",
-    "fig1_atlas_overview.pdf",
-    "fig2_invariant_umap_atlas.pdf",
-    "fig2_multiplicity_phase_diagram.pdf",
-    "fig3_quantitative_universality_dstar.pdf",
-    "edfig2_perturbation_bio_diagnostics.pdf",
-    "fig10_live_testnet_experiment.pdf",
-    "fig11_prospective_wild_validation.pdf",
-    "fig5_epidemiology_neuro_rg.pdf",
-    "edfig5_domain_extensions_compression.pdf",
+    "figS1_descriptor_robustness.pdf",
+    "figB2_atlas_structural_geometry.pdf",
+    "figB3_atlas_timing_and_dynamics.pdf",
+    "figS4_response_curvature.pdf",
+    "figS5_spreading_robustness.pdf",
+    "figS6_biological_validation.pdf",
+    "figS7_retrospective_perturbations.pdf",
+    "figS8_live_communication.pdf",
+    "figS9_prospective_validation.pdf",
+    "figS10_observation_effects.pdf",
+    "figS11_domain_extensions.pdf",
+    "atlas_geometry_diagnostics.pdf",
 ]
 
 

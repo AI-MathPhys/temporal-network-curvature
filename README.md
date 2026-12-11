@@ -14,7 +14,7 @@ Interactions in biological, social, neural, and technological networks unfold in
   <img src="https://raw.githubusercontent.com/AI-MathPhys/temporal-network-curvature/main/figures/fig1_temporal_atlas.png" width="94%" alt="Figure 1: The Temporal Network Atlas and the shift from interaction concentration to response curvature"/>
 </p>
 
-*Figure 1 — The Temporal Network Atlas spans 7.4 billion timestamped events across 477 source families and 12 domains (**a**), revealing heterogeneous temporal clocks (**b, c**) and recurring cross-domain structural organization (**d**) that motivate shifting from timing summaries to response curvature (**e**). All 5 main figures and 9 supplementary figures are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/figures).*
+*Figure 1 — The Temporal Network Atlas spans 7.4 billion timestamped events across 477 source families and 12 domains (**a**), revealing heterogeneous temporal clocks (**b, c**) and nine recurring cross-domain structural regions (**d**) that motivate shifting from timing summaries to response curvature (**e**). All 5 main figures and 11 supplementary figures are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/figures).*
 
 > **Accompanying Paper & Archival Data**  
 > **A curvature principle governs spreading in temporal networks** — Aurélien Pélissier (2026)  
@@ -110,7 +110,7 @@ temporal-network-curvature/
 ├── scripts/                  # Standalone Atlas toolkit & figure-generation scripts
 ├── configs/                  # Atlas geometry reconstruction configuration
 ├── data/                     # Derived Tier-1 source tables & Atlas geometry exports
-├── figures/                  # All 5 main & 9 supplementary vector PDFs (+ Figure 1 PNG)
+├── figures/                  # All 5 main & 11 supplementary vector PDFs (+ Figure 1 PNG)
 ├── manuscript/               # Compiled manuscript & Supplementary Information PDF
 ├── docs/                     # Reproducibility guide, data licenses & anonymization policy
 └── tests/                    # Automated pytest suite
