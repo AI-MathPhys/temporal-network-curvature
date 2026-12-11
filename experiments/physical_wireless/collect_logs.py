@@ -16,8 +16,12 @@ import numpy as np
 from experiments.common.event_schema import EventRecord, save_event_stream
 
 
-def parse_oml_power_file(oml_path: Path) -> dict[str, float]:
-    """Integrate an IoT-LAB M3 OML consumption trace (timestamp_s, power_w, voltage_v, current_a)."""
+def parse_oml_power_file(oml_path: Path, t_start_unix: float | None = None, t_end_unix: float | None = None) -> dict[str, float]:
+    """Integrate a real FIT IoT-LAB M3 OML v5 consumption trace.
+
+    Columns (schema 1, control_node_measures_consumption):
+        0: rel_t  1: stream_id  2: seq  3: timestamp_s  4: timestamp_us  5: power_w  6: voltage_v  7: current_a
+    """
     ts: list[float] = []
     pw: list[float] = []
     with oml_path.open("r", encoding="utf-8") as f:
@@ -26,21 +30,24 @@ def parse_oml_power_file(oml_path: Path) -> dict[str, float]:
             if not line or line.startswith("#") or ":" in line.split()[0]:
                 continue
             parts = line.split()
-            # Standard IoT-LAB OML consumption columns: seq, src, ts_s, ts_us, power_w, voltage_v, current_a
-            if len(parts) >= 7:
-                t = float(parts[2]) + float(parts[3]) * 1e-6
-                p = float(parts[4])
+            if len(parts) >= 8 and parts[1] == "1":
+                t = float(parts[3]) + float(parts[4]) * 1e-6
+                if t_start_unix is not None and t < t_start_unix:
+                    continue
+                if t_end_unix is not None and t > t_end_unix:
+                    continue
+                p = float(parts[5])
                 ts.append(t)
                 pw.append(p)
     if len(ts) < 2:
-        return {"duration_s": 0.0, "energy_j": 0.0, "mean_power_w": 0.0}
+        return {"duration_s": 0.0, "energy_j": 0.0, "mean_power_w": 0.0, "n_samples": len(ts)}
     t_arr = np.asarray(ts, dtype=np.float64)
     p_arr = np.asarray(pw, dtype=np.float64)
     order = np.argsort(t_arr)
     t_arr, p_arr = t_arr[order], p_arr[order]
     energy = float(np.trapezoid(p_arr, t_arr))
     dur = float(t_arr[-1] - t_arr[0])
-    return {"duration_s": dur, "energy_j": energy, "mean_power_w": energy / max(dur, 1e-9)}
+    return {"duration_s": dur, "energy_j": energy, "mean_power_w": energy / max(dur, 1e-9), "n_samples": len(ts)}
 
 
 def parse_serial_aggregator_log(log_path: Path, *, condition: str, run_id: str) -> list[EventRecord]:

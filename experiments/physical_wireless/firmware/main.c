@@ -1,26 +1,32 @@
 /*
- * FIT IoT-LAB RIOT OS experiment controller for curvature-guided wireless scheduling.
+ * FIT IoT-LAB RIOT OS 2022.07 firmware for physical IEEE 802.15.4 experiments.
  *
- * Uses RIOT's established GNRC UDP / IEEE 802.15.4 stack with default CSMA-CA
- * contention management enabled. Serial shell commands:
- *   cfg <exp_id> <node_id> <n_nodes> <policy> <period_ms> <duration_s> <seed>
- *   nbr <neighbor_id> <p_link_milli>
- *   start
- *   stop
- *   reset
+ * Uses RIOT's unmodified GNRC IEEE 802.15.4 MAC (AT86RF231 CSMA-CA, auto-ACK,
+ * hardware RSSI/LQI, and L2 netstats). Controlled via serial_aggregator commands:
+ *
+ *   setradio <node_id> <channel> <tx_dbm> <retrans>
+ *   probe    <exp_id> <n_probes> <period_ms>
+ *   txsched  <exp_id> <policy_id> <period_ms> <phase_ms> <n_pkts> <target_id>
+ *   txlist   <exp_id> <msg_id> <policy_id> <gap_ms> <dst1> [dst2 ... dst20]
+ *   stats    [reset]
  */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #ifdef RIOT_VERSION
+#include "msg.h"
 #include "shell.h"
 #include "thread.h"
 #include "ztimer.h"
 #include "net/gnrc.h"
-#include "net/gnrc/ipv6.h"
-#include "net/gnrc/udp.h"
-#include "net/sock/udp.h"
+#include "net/gnrc/netif.h"
+#include "net/gnrc/netif/hdr.h"
+#include "net/gnrc/netreg.h"
+#include "net/gnrc/pktbuf.h"
+#include "net/netif.h"
+#include "net/netopt.h"
+#include "net/netstats.h"
 #endif
 
 #include "messages.h"
@@ -29,135 +35,440 @@
 extern void telemetry_emit_header(void);
 extern void telemetry_emit_record(const curvature_telemetry_rec_t *rec);
 
+static uint16_t g_node_id = 1u;
+static uint32_t g_seq_counter = 0u;
 static curvature_scheduler_t g_sched;
-static uint16_t g_exp_id = 1u;
-static uint32_t g_duration_s = 60u;
-static volatile int g_running = 0;
-
-static int cmd_cfg(int argc, char **argv) {
-    if (argc < 8) {
-        printf("ERR usage: cfg <exp_id> <node_id> <n_nodes> <policy> <period_ms> <duration_s> <seed>\n");
-        return 1;
-    }
-    g_exp_id = (uint16_t)atoi(argv[1]);
-    uint16_t node_id = (uint16_t)atoi(argv[2]);
-    uint16_t n_nodes = (uint16_t)atoi(argv[3]);
-    curvature_policy_t pol = (curvature_policy_t)atoi(argv[4]);
-    uint32_t period_ms = (uint32_t)strtoul(argv[5], NULL, 10);
-    g_duration_s = (uint32_t)strtoul(argv[6], NULL, 10);
-    uint32_t seed = (uint32_t)strtoul(argv[7], NULL, 10);
-    scheduler_init(&g_sched, node_id, n_nodes, pol, period_ms * 1000u, seed);
-    printf("OK cfg exp=%u node=%u pol=%u period_ms=%lu dur=%lu\n",
-           (unsigned)g_exp_id, (unsigned)node_id, (unsigned)pol,
-           (unsigned long)period_ms, (unsigned long)g_duration_s);
-    return 0;
-}
-
-static int cmd_nbr(int argc, char **argv) {
-    if (argc < 3) {
-        printf("ERR usage: nbr <neighbor_id> <p_link_milli>\n");
-        return 1;
-    }
-    uint16_t nid = (uint16_t)atoi(argv[1]);
-    float p_link = (float)atoi(argv[2]) / 1000.0f;
-    if (scheduler_add_neighbor(&g_sched, nid, p_link) != 0) {
-        printf("ERR neighbor_table_full\n");
-        return 1;
-    }
-    printf("OK nbr id=%u p=%.3f\n", (unsigned)nid, (double)p_link);
-    return 0;
-}
-
-static int cmd_reset(int argc, char **argv) {
-    (void)argc;
-    (void)argv;
-    g_running = 0;
-    scheduler_reset_message_counts(&g_sched);
-    printf("OK reset\n");
-    return 0;
-}
-
-static int cmd_stop(int argc, char **argv) {
-    (void)argc;
-    (void)argv;
-    g_running = 0;
-    printf("OK stop\n");
-    return 0;
-}
-
-static int cmd_start(int argc, char **argv) {
-    (void)argc;
-    (void)argv;
-    telemetry_emit_header();
-    g_running = 1;
-#ifdef RIOT_VERSION
-    uint32_t t0_us = ztimer_now(ZTIMER_USEC);
-    uint32_t end_us = t0_us + g_duration_s * 1000000u;
-    uint32_t k = 0u;
-    uint32_t seq = 0u;
-    while (g_running) {
-        uint32_t rel_sched_us = scheduler_next_tx_time_us(&g_sched, k);
-        uint32_t target_us = t0_us + rel_sched_us;
-        if (target_us >= end_us) {
-            break;
-        }
-        uint32_t now_us = ztimer_now(ZTIMER_USEC);
-        if (target_us > now_us) {
-            ztimer_sleep(ZTIMER_USEC, target_us - now_us);
-        }
-        uint16_t rcv_id = 0u;
-        if (scheduler_select_recipient(&g_sched, &rcv_id) == 0) {
-            curvature_telemetry_rec_t rec = {
-                .experiment_id = g_exp_id,
-                .node_id = g_sched.node_id,
-                .message_id = seq / 4u,
-                .source_id = g_sched.node_id,
-                .sender_id = g_sched.node_id,
-                .receiver_id = rcv_id,
-                .seq_num = seq,
-                .hop_count = 1u,
-                .event_kind = 1u,
-                .retries = 0u,
-                .rssi_dbm = 0,
-                .lqi = 0u,
-                .sched_us = rel_sched_us,
-                .actual_us = ztimer_now(ZTIMER_USEC) - t0_us
-            };
-            telemetry_emit_record(&rec);
-            seq++;
-        }
-        k++;
-    }
-#else
-    printf("OK start (host compile check)\n");
-#endif
-    g_running = 0;
-    printf("OK done\n");
-    return 0;
-}
 
 #ifdef RIOT_VERSION
+static gnrc_netif_t *g_netif = NULL;
+static char rx_thread_stack[THREAD_STACKSIZE_DEFAULT + 512];
+static msg_t rx_msg_queue[64];
+
+/* Over-the-air hardware SYNC barrier for sub-millisecond alignment in Experiment A */
+static volatile int g_sync_armed = 0;
+static volatile uint16_t g_sync_exp_id = 0u;
+static volatile uint32_t g_sync_rx_us = 0u;
+static volatile int g_sync_fired = 0;
+
+static gnrc_netif_t *get_radio_netif(void) {
+    if (g_netif == NULL) {
+        g_netif = gnrc_netif_iter(NULL);
+    }
+    return g_netif;
+}
+
+static void read_l2_stats(netstats_t *st) {
+    memset(st, 0, sizeof(*st));
+    gnrc_netif_t *nif = get_radio_netif();
+    if (nif != NULL) {
+        netif_get_opt(&nif->netif, NETOPT_STATS, NETSTATS_LAYER2, st, sizeof(*st));
+    }
+}
+
+static void reset_l2_stats(void) {
+    gnrc_netif_t *nif = get_radio_netif();
+    if (nif != NULL) {
+        netif_set_opt(&nif->netif, NETOPT_STATS, NETSTATS_LAYER2, NULL, 0);
+    }
+}
+
+static int send_l2_frame(const curvature_packet_t *pkt_data, uint16_t target_id, int is_bcast) {
+    gnrc_netif_t *nif = get_radio_netif();
+    if (nif == NULL) {
+        return -1;
+    }
+    gnrc_pktsnip_t *payload = gnrc_pktbuf_add(NULL, pkt_data, sizeof(*pkt_data), GNRC_NETTYPE_UNDEF);
+    if (payload == NULL) {
+        return -2;
+    }
+    uint8_t dst[2];
+    size_t dst_len = 0;
+    uint8_t flags = 0;
+    if (is_bcast) {
+        flags |= GNRC_NETIF_HDR_FLAGS_BROADCAST;
+    } else {
+        dst[0] = (uint8_t)CURVATURE_ADDR_PREFIX;
+        dst[1] = (uint8_t)(target_id & 0xFFu);
+        dst_len = 2;
+    }
+    gnrc_pktsnip_t *hdr = gnrc_netif_hdr_build(NULL, 0, dst, dst_len);
+    if (hdr == NULL) {
+        gnrc_pktbuf_release(payload);
+        return -3;
+    }
+    gnrc_netif_hdr_t *nh = (gnrc_netif_hdr_t *)hdr->data;
+    nh->flags = flags;
+    gnrc_pktsnip_t *full = gnrc_pkt_prepend(payload, hdr);
+    int res = gnrc_netif_send(nif, full);
+    if (res < 1) {
+        gnrc_pktbuf_release(full);
+        return -4;
+    }
+    return 0;
+}
+
+static void *rx_thread_fn(void *arg) {
+    (void)arg;
+    msg_init_queue(rx_msg_queue, 64);
+    gnrc_netreg_entry_t entry = GNRC_NETREG_ENTRY_INIT_PID(
+        GNRC_NETREG_DEMUX_CTX_ALL, thread_getpid()
+    );
+    gnrc_netreg_register(GNRC_NETTYPE_UNDEF, &entry);
+
+    msg_t m;
+    while (1) {
+        msg_receive(&m);
+        if (m.type == GNRC_NETAPI_MSG_TYPE_RCV) {
+            gnrc_pktsnip_t *pkt = (gnrc_pktsnip_t *)m.content.ptr;
+            uint32_t rx_us = ztimer_now(ZTIMER_USEC);
+            int16_t rssi = 0;
+            uint8_t lqi = 0;
+
+            gnrc_pktsnip_t *nh_snip = gnrc_pktsnip_search_type(pkt, GNRC_NETTYPE_NETIF);
+            if (nh_snip != NULL && nh_snip->size >= sizeof(gnrc_netif_hdr_t)) {
+                const gnrc_netif_hdr_t *nh = (const gnrc_netif_hdr_t *)nh_snip->data;
+                rssi = nh->rssi;
+                lqi = nh->lqi;
+            }
+            gnrc_pktsnip_t *u_snip = gnrc_pktsnip_search_type(pkt, GNRC_NETTYPE_UNDEF);
+            if (u_snip != NULL && u_snip->size >= sizeof(curvature_packet_t)) {
+                curvature_packet_t p;
+                memcpy(&p, u_snip->data, sizeof(p));
+                if (p.magic == CURVATURE_MAGIC) {
+                    if (p.policy_id == 88u) {
+                        if (g_sync_armed && p.experiment_id == g_sync_exp_id) {
+                            g_sync_rx_us = rx_us;
+                            g_sync_fired = 1;
+                            g_sync_armed = 0;
+                        }
+                    } else {
+                        printf("RX,%u,%u,%lu,%u,%u,%u,%lu,%u,%d,%u,%lu\n",
+                               (unsigned)p.experiment_id,
+                               (unsigned)g_node_id,
+                               (unsigned long)p.message_id,
+                               (unsigned)p.source_id,
+                               (unsigned)p.sender_id,
+                               (unsigned)p.policy_id,
+                               (unsigned long)p.seq_num,
+                               (unsigned)p.hop_count,
+                               (int)rssi,
+                               (unsigned)lqi,
+                               (unsigned long)rx_us);
+                    }
+                }
+            }
+            gnrc_pktbuf_release(pkt);
+        }
+    }
+    return NULL;
+}
+
+static int cmd_setradio(int argc, char **argv) {
+    if (argc < 5) {
+        printf("ERR usage: setradio <node_id> <channel> <tx_dbm> <retrans>\n");
+        return 1;
+    }
+    gnrc_netif_t *nif = get_radio_netif();
+    if (nif == NULL) {
+        printf("ERR no_netif\n");
+        return 1;
+    }
+    g_node_id = (uint16_t)atoi(argv[1]);
+    uint16_t chan = (uint16_t)atoi(argv[2]);
+    int16_t tx_dbm = (int16_t)atoi(argv[3]);
+    uint8_t retrans = (uint8_t)atoi(argv[4]);
+    uint16_t pan_id = CURVATURE_PAN_ID;
+    uint16_t src_len = 2u;
+    uint8_t short_addr[2] = { (uint8_t)CURVATURE_ADDR_PREFIX, (uint8_t)(g_node_id & 0xFFu) };
+    netopt_enable_t en = NETOPT_ENABLE;
+
+    netif_set_opt(&nif->netif, NETOPT_NID, 0, &pan_id, sizeof(pan_id));
+    netif_set_opt(&nif->netif, NETOPT_ADDRESS, 0, short_addr, sizeof(short_addr));
+    netif_set_opt(&nif->netif, NETOPT_SRC_LEN, 0, &src_len, sizeof(src_len));
+    netif_set_opt(&nif->netif, NETOPT_CHANNEL, 0, &chan, sizeof(chan));
+    netif_set_opt(&nif->netif, NETOPT_TX_POWER, 0, &tx_dbm, sizeof(tx_dbm));
+    netif_set_opt(&nif->netif, NETOPT_CSMA, 0, &en, sizeof(en));
+    netif_set_opt(&nif->netif, NETOPT_AUTOACK, 0, &en, sizeof(en));
+    netif_set_opt(&nif->netif, NETOPT_RETRANS, 0, &retrans, sizeof(retrans));
+    reset_l2_stats();
+
+    int16_t actual_tx = 0;
+    uint16_t actual_ch = 0;
+    netif_get_opt(&nif->netif, NETOPT_TX_POWER, 0, &actual_tx, sizeof(actual_tx));
+    netif_get_opt(&nif->netif, NETOPT_CHANNEL, 0, &actual_ch, sizeof(actual_ch));
+    printf("OK radio node=%u ch=%u tx_dbm=%d retrans=%u\n",
+           (unsigned)g_node_id, (unsigned)actual_ch, (int)actual_tx, (unsigned)retrans);
+    return 0;
+}
+
+static int cmd_probe(int argc, char **argv) {
+    if (argc < 4) {
+        printf("ERR usage: probe <exp_id> <n_probes> <period_ms>\n");
+        return 1;
+    }
+    uint16_t exp_id = (uint16_t)atoi(argv[1]);
+    uint32_t n_probes = (uint32_t)strtoul(argv[2], NULL, 10);
+    uint32_t period_ms = (uint32_t)strtoul(argv[3], NULL, 10);
+    if (period_ms < 5u) {
+        period_ms = 5u;
+    }
+
+    curvature_packet_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    pkt.magic = CURVATURE_MAGIC;
+    pkt.experiment_id = exp_id;
+    pkt.source_id = g_node_id;
+    pkt.sender_id = g_node_id;
+    pkt.target_id = 0xFFFFu;
+    pkt.hop_count = 1u;
+    pkt.policy_id = 99u; /* probe marker */
+    memset(pkt.payload, 0xA5, CURVATURE_PAYLOAD_BYTES);
+
+    uint32_t t0 = ztimer_now(ZTIMER_USEC);
+    uint32_t sent = 0u;
+    for (uint32_t k = 0; k < n_probes; ++k) {
+        uint32_t target_us = t0 + k * period_ms * 1000u;
+        uint32_t now = ztimer_now(ZTIMER_USEC);
+        if (target_us > now) {
+            ztimer_sleep(ZTIMER_USEC, target_us - now);
+        }
+        pkt.message_id = k;
+        pkt.seq_num = g_seq_counter++;
+        pkt.sched_tx_us = k * period_ms * 1000u;
+        pkt.ota_tx_us = ztimer_now(ZTIMER_USEC) - t0;
+        if (send_l2_frame(&pkt, 0xFFFFu, 1) == 0) {
+            sent++;
+        }
+    }
+    printf("PROBE_DONE,%u,%u,%lu\n", (unsigned)exp_id, (unsigned)g_node_id, (unsigned long)sent);
+    return 0;
+}
+
+static int cmd_syncbeacon(int argc, char **argv) {
+    if (argc < 2) {
+        printf("ERR usage: syncbeacon <exp_id>\n");
+        return 1;
+    }
+    uint16_t exp_id = (uint16_t)atoi(argv[1]);
+    curvature_packet_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    pkt.magic = CURVATURE_MAGIC;
+    pkt.experiment_id = exp_id;
+    pkt.source_id = g_node_id;
+    pkt.sender_id = g_node_id;
+    pkt.target_id = 0xFFFFu;
+    pkt.policy_id = 88u; /* hardware OTA sync marker */
+    /* Send 3 rapid beacons 3 ms apart for >99.999% capture; first triggers g_sync_fired */
+    send_l2_frame(&pkt, 0xFFFFu, 1);
+    ztimer_sleep(ZTIMER_MSEC, 3);
+    send_l2_frame(&pkt, 0xFFFFu, 1);
+    ztimer_sleep(ZTIMER_MSEC, 3);
+    send_l2_frame(&pkt, 0xFFFFu, 1);
+    printf("SYNC_SENT,%u,%lu\n", (unsigned)exp_id, (unsigned long)ztimer_now(ZTIMER_USEC));
+    return 0;
+}
+
+static int run_txsched_core(uint16_t exp_id, uint8_t policy_id, uint32_t period_ms,
+                            uint32_t phase_ms, uint32_t n_pkts, uint16_t target_id,
+                            int wait_ota_sync) {
+    reset_l2_stats();
+    uint32_t t0 = 0u;
+    if (wait_ota_sync) {
+        g_sync_exp_id = exp_id;
+        g_sync_fired = 0;
+        g_sync_armed = 1;
+        printf("ARMED,%u,%u\n", (unsigned)exp_id, (unsigned)g_node_id);
+        uint32_t deadline = ztimer_now(ZTIMER_USEC) + 2500000u; /* 2.5 s safety timeout */
+        while (!g_sync_fired && (int32_t)(deadline - ztimer_now(ZTIMER_USEC)) > 0) {
+            ztimer_sleep(ZTIMER_USEC, 200u);
+        }
+        g_sync_armed = 0;
+        if (!g_sync_fired) {
+            printf("TXSKIP,%u,%u,%u\n", (unsigned)exp_id, (unsigned)g_node_id, (unsigned)policy_id);
+            return 0;
+        }
+        t0 = g_sync_rx_us + 25000u;
+    } else {
+        t0 = ztimer_now(ZTIMER_USEC);
+    }
+
+    curvature_packet_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    pkt.magic = CURVATURE_MAGIC;
+    pkt.experiment_id = exp_id;
+    pkt.source_id = g_node_id;
+    pkt.sender_id = g_node_id;
+    pkt.target_id = target_id;
+    pkt.hop_count = 1u;
+    pkt.policy_id = policy_id;
+    memset(pkt.payload, 0x5A, CURVATURE_PAYLOAD_BYTES);
+
+    uint32_t queued_ok = 0u;
+    uint32_t max_jitter_us = 0u;
+    uint64_t sum_jitter_us = 0u;
+    for (uint32_t k = 0; k < n_pkts; ++k) {
+        uint32_t rel_sched_us = (k * period_ms + phase_ms) * 1000u;
+        uint32_t target_us = t0 + rel_sched_us;
+        uint32_t now = ztimer_now(ZTIMER_USEC);
+        if ((int32_t)(target_us - now) > 0) {
+            ztimer_sleep(ZTIMER_USEC, target_us - now);
+        }
+        uint32_t pre_tx = ztimer_now(ZTIMER_USEC);
+        pkt.message_id = k;
+        pkt.seq_num = g_seq_counter++;
+        pkt.sched_tx_us = rel_sched_us;
+        pkt.ota_tx_us = pre_tx - t0;
+        if (send_l2_frame(&pkt, target_id, 0) == 0) {
+            queued_ok++;
+        }
+        uint32_t post_tx = ztimer_now(ZTIMER_USEC);
+        uint32_t tx_dur = post_tx - pre_tx;
+        sum_jitter_us += tx_dur;
+        if (tx_dur > max_jitter_us) {
+            max_jitter_us = tx_dur;
+        }
+    }
+    ztimer_sleep(ZTIMER_MSEC, 60);
+    netstats_t st;
+    read_l2_stats(&st);
+    uint32_t mean_tx_us = (queued_ok > 0u) ? (uint32_t)(sum_jitter_us / queued_ok) : 0u;
+    printf("TXSUM,%u,%u,%u,%lu,%lu,%lu,%lu,%lu,%lu,%lu\n",
+           (unsigned)exp_id, (unsigned)g_node_id, (unsigned)policy_id,
+           (unsigned long)queued_ok,
+           (unsigned long)st.tx_unicast_count,
+           (unsigned long)st.tx_success,
+           (unsigned long)st.tx_failed,
+           (unsigned long)st.rx_count,
+           (unsigned long)mean_tx_us,
+           (unsigned long)max_jitter_us);
+    return 0;
+}
+
+static int cmd_txsched(int argc, char **argv) {
+    if (argc < 7) {
+        printf("ERR usage: txsched <exp_id> <policy_id> <period_ms> <phase_ms> <n_pkts> <target_id>\n");
+        return 1;
+    }
+    return run_txsched_core(
+        (uint16_t)atoi(argv[1]), (uint8_t)atoi(argv[2]),
+        (uint32_t)strtoul(argv[3], NULL, 10), (uint32_t)strtoul(argv[4], NULL, 10),
+        (uint32_t)strtoul(argv[5], NULL, 10), (uint16_t)atoi(argv[6]), 0
+    );
+}
+
+static int cmd_waitsched(int argc, char **argv) {
+    if (argc < 7) {
+        printf("ERR usage: waitsched <exp_id> <policy_id> <period_ms> <phase_ms> <n_pkts> <target_id>\n");
+        return 1;
+    }
+    return run_txsched_core(
+        (uint16_t)atoi(argv[1]), (uint8_t)atoi(argv[2]),
+        (uint32_t)strtoul(argv[3], NULL, 10), (uint32_t)strtoul(argv[4], NULL, 10),
+        (uint32_t)strtoul(argv[5], NULL, 10), (uint16_t)atoi(argv[6]), 1
+    );
+}
+
+static int cmd_txlist(int argc, char **argv) {
+    if (argc < 6) {
+        printf("ERR usage: txlist <exp_id> <msg_id> <policy_id> <gap_ms> <dst1> [dst2...]\n");
+        return 1;
+    }
+    uint16_t exp_id = (uint16_t)atoi(argv[1]);
+    uint32_t msg_id = (uint32_t)strtoul(argv[2], NULL, 10);
+    uint8_t policy_id = (uint8_t)atoi(argv[3]);
+    uint32_t gap_ms = (uint32_t)strtoul(argv[4], NULL, 10);
+    if (gap_ms < 5u) {
+        gap_ms = 5u;
+    }
+
+    reset_l2_stats();
+    uint32_t t0 = ztimer_now(ZTIMER_USEC);
+    curvature_packet_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    pkt.magic = CURVATURE_MAGIC;
+    pkt.experiment_id = exp_id;
+    pkt.message_id = msg_id;
+    pkt.source_id = g_node_id;
+    pkt.sender_id = g_node_id;
+    pkt.hop_count = 1u;
+    pkt.policy_id = policy_id;
+    memset(pkt.payload, 0x3C, CURVATURE_PAYLOAD_BYTES);
+
+    uint32_t sent = 0u;
+    for (int i = 5; i < argc; ++i) {
+        uint16_t dst_id = (uint16_t)atoi(argv[i]);
+        uint32_t rel_us = (uint32_t)(i - 5) * gap_ms * 1000u;
+        uint32_t target_us = t0 + rel_us;
+        uint32_t now = ztimer_now(ZTIMER_USEC);
+        if (target_us > now) {
+            ztimer_sleep(ZTIMER_USEC, target_us - now);
+        }
+        pkt.target_id = dst_id;
+        pkt.seq_num = g_seq_counter++;
+        pkt.sched_tx_us = rel_us;
+        pkt.ota_tx_us = ztimer_now(ZTIMER_USEC) - t0;
+        if (send_l2_frame(&pkt, dst_id, 0) == 0) {
+            sent++;
+        }
+    }
+    ztimer_sleep(ZTIMER_MSEC, 30);
+    netstats_t st;
+    read_l2_stats(&st);
+    printf("TXLIST_DONE,%u,%u,%lu,%u,%lu,%lu,%lu,%lu\n",
+           (unsigned)exp_id, (unsigned)g_node_id, (unsigned long)msg_id,
+           (unsigned)policy_id, (unsigned long)sent,
+           (unsigned long)st.tx_unicast_count,
+           (unsigned long)st.tx_success,
+           (unsigned long)st.tx_failed);
+    return 0;
+}
+
+static int cmd_stats(int argc, char **argv) {
+    netstats_t st;
+    read_l2_stats(&st);
+    printf("STATS,%u,%lu,%lu,%lu,%lu,%lu\n",
+           (unsigned)g_node_id,
+           (unsigned long)st.tx_unicast_count,
+           (unsigned long)st.tx_success,
+           (unsigned long)st.tx_failed,
+           (unsigned long)st.rx_count,
+           (unsigned long)st.tx_bytes);
+    if (argc > 1 && strcmp(argv[1], "reset") == 0) {
+        reset_l2_stats();
+    }
+    return 0;
+}
+
 static const shell_command_t shell_commands[] = {
-    { "cfg",   "Configure trial parameters", cmd_cfg },
-    { "nbr",   "Register calibrated neighbor link", cmd_nbr },
-    { "start", "Start scheduled transmission trial", cmd_start },
-    { "stop",  "Abort active trial", cmd_stop },
-    { "reset", "Reset scheduler state", cmd_reset },
+    { "setradio",   "Configure short addr, channel, TX dBm, retrans", cmd_setradio },
+    { "probe",      "Broadcast link-characterization probes", cmd_probe },
+    { "syncbeacon", "Broadcast OTA hardware sync trigger", cmd_syncbeacon },
+    { "txsched",    "Run Exp A periodic unicast schedule immediately", cmd_txsched },
+    { "waitsched",  "Arm Exp A periodic unicast schedule on OTA sync", cmd_waitsched },
+    { "txlist",     "Run Exp B frozen recipient attempt list", cmd_txlist },
+    { "stats",      "Print (and optionally reset) L2 netstats", cmd_stats },
     { NULL, NULL, NULL }
 };
 
 int main(void) {
-    char line_buf[SHELL_DEFAULT_BUFSIZE];
-    shell_run(shell_commands, line_buf, SHELL_DEFAULT_BUFSIZE);
+    scheduler_init(&g_sched, 1u, 16u, POLICY_CURVATURE_GUIDED, 250000u, 2026u);
+    thread_create(
+        rx_thread_stack, sizeof(rx_thread_stack),
+        THREAD_PRIORITY_MAIN - 1, THREAD_CREATE_STACKTEST,
+        rx_thread_fn, NULL, "rx_curvature"
+    );
+    telemetry_emit_header();
+    printf("READY curvature_wireless\n");
+    char line_buf[SHELL_BUFSIZE];
+    shell_run(shell_commands, line_buf, SHELL_BUFSIZE);
     return 0;
 }
 #else
 int main(void) {
-    (void)cmd_cfg;
-    (void)cmd_nbr;
-    (void)cmd_start;
-    (void)cmd_stop;
-    (void)cmd_reset;
+    scheduler_init(&g_sched, 1u, 16u, POLICY_CURVATURE_GUIDED, 250000u, 2026u);
+    (void)g_node_id;
+    (void)g_seq_counter;
+    telemetry_emit_header();
     return 0;
 }
 #endif

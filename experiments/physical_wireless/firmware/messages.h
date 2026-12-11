@@ -1,6 +1,7 @@
 /*
  * Wire packet schema and telemetry structs for FIT IoT-LAB curvature experiments.
- * Every packet carries experiment_id, message_id, source_id, seq_num, and hop_count.
+ * Every over-the-air IEEE 802.15.4 frame carries experiment_id, message_id,
+ * source_id, sender_id, target_id, seq_num, hop_count, and a 32-byte payload.
  */
 #ifndef CURVATURE_MESSAGES_H
 #define CURVATURE_MESSAGES_H
@@ -12,6 +13,8 @@
 #endif
 
 #define CURVATURE_MAGIC 0x4356u /* 'CV' */
+#define CURVATURE_PAN_ID 0xCAFEu
+#define CURVATURE_ADDR_PREFIX 0x43u
 #define CURVATURE_UDP_PORT 8808u
 #define CURVATURE_MAX_NEIGHBORS 32
 

@@ -1,0 +1,939 @@
+{
+  "programme": "fit_iotlab_physical_wireless",
+  "execution_mode": "live_fit_iotlab_grenoble_m3",
+  "site": "grenoble",
+  "hardware": "IoT-LAB M3 (STM32F103REY + AT86RF231 IEEE 802.15.4, RIOT OS 2022.07 unmodified GNRC MAC)",
+  "hardware_status": "Live physical FIT IoT-LAB Grenoble M3 hardware execution complete with real OML power traces",
+  "exp_a_iotlab_exp_id": 463400,
+  "exp_a_n_active_nodes": 17,
+  "exp_a_oml_nodes_monitored": 17,
+  "exp_a_idle_power_w_total": 1.675199146765353,
+  "exp_a_idle_power_mw_per_node": 98.54112628031488,
+  "exp_a_total_trials": 108,
+  "exp_a_full_participation_trials": 108,
+  "exp_a_by_n_tx": {
+    "4": {
+      "random_phase": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 0.999375,
+        "delivery_fraction_ci_half": 0.0008792321891424573,
+        "raw_delivery_fraction_mean": 0.999375,
+        "raw_delivery_fraction_ci_half": 0.0008792321891424573,
+        "l2_ack_fraction_mean": 0.9991666666666666,
+        "l2_ack_fraction_ci_half": 0.001255553320816809,
+        "l2_fail_rate_mean": 0.0008333333333333334,
+        "deliveries_per_joule_mean": 25.602846750123106,
+        "deliveries_per_joule_ci_half": 8.740047300840873,
+        "mean_power_w": 1.6660135695906257,
+        "mean_energy_total_j": 8.8298718393886
+      },
+      "staggered": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "raw_delivery_fraction_mean": 1.0,
+        "raw_delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_ack_fraction_ci_half": 0.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 25.695254782018036,
+        "deliveries_per_joule_ci_half": 8.854048999296129,
+        "mean_power_w": 1.6655791810592417,
+        "mean_energy_total_j": 8.827569580192979
+      },
+      "synchronized": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 0.9704166666666666,
+        "delivery_fraction_ci_half": 0.011393491186381003,
+        "raw_delivery_fraction_mean": 0.9704166666666666,
+        "raw_delivery_fraction_ci_half": 0.011393491186381003,
+        "l2_ack_fraction_mean": 0.9654166666666666,
+        "l2_ack_fraction_ci_half": 0.011345495924717348,
+        "l2_fail_rate_mean": 0.034583333333333334,
+        "deliveries_per_joule_mean": 25.417262928138133,
+        "deliveries_per_joule_ci_half": 9.019150263808237,
+        "mean_power_w": 1.653599062027195,
+        "mean_energy_total_j": 8.764074949894384
+      }
+    },
+    "8": {
+      "random_phase": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 0.9755208333333334,
+        "delivery_fraction_ci_half": 0.014239469073049148,
+        "raw_delivery_fraction_mean": 0.9755208333333334,
+        "raw_delivery_fraction_ci_half": 0.014239469073049148,
+        "l2_ack_fraction_mean": 0.9691666666666666,
+        "l2_ack_fraction_ci_half": 0.018428952778306484,
+        "l2_fail_rate_mean": 0.030833333333333334,
+        "deliveries_per_joule_mean": 49.41749540131834,
+        "deliveries_per_joule_ci_half": 16.635582780324004,
+        "mean_power_w": 1.6703133444853846,
+        "mean_energy_total_j": 8.852660646125793
+      },
+      "staggered": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "raw_delivery_fraction_mean": 1.0,
+        "raw_delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_ack_fraction_ci_half": 0.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 51.35469155598102,
+        "deliveries_per_joule_ci_half": 17.51464853091393,
+        "mean_power_w": 1.6566702427391349,
+        "mean_energy_total_j": 8.780352207521222
+      },
+      "synchronized": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 0.6985416666666667,
+        "delivery_fraction_ci_half": 0.012137501105285553,
+        "raw_delivery_fraction_mean": 0.6985416666666667,
+        "raw_delivery_fraction_ci_half": 0.012137501105285553,
+        "l2_ack_fraction_mean": 0.6636458333333334,
+        "l2_ack_fraction_ci_half": 0.013328957792939383,
+        "l2_fail_rate_mean": 0.3363541666666667,
+        "deliveries_per_joule_mean": 35.93900748271627,
+        "deliveries_per_joule_ci_half": 12.486952886451057,
+        "mean_power_w": 1.6670124957707635,
+        "mean_energy_total_j": 8.835166148095697
+      }
+    },
+    "16": {
+      "random_phase": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 0.7366145833333334,
+        "delivery_fraction_ci_half": 0.15521084866148716,
+        "raw_delivery_fraction_mean": 0.7366145833333334,
+        "raw_delivery_fraction_ci_half": 0.15521084866148716,
+        "l2_ack_fraction_mean": 0.7066666666666666,
+        "l2_ack_fraction_ci_half": 0.1714778142215547,
+        "l2_fail_rate_mean": 0.29328124999999994,
+        "deliveries_per_joule_mean": 62.124980719701504,
+        "deliveries_per_joule_ci_half": 9.827411531797026,
+        "mean_power_w": 1.6003391485464855,
+        "mean_energy_total_j": 8.481797410986257
+      },
+      "staggered": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 0.7982291666666667,
+        "delivery_fraction_ci_half": 0.16864176778373963,
+        "raw_delivery_fraction_mean": 0.7982291666666667,
+        "raw_delivery_fraction_ci_half": 0.16864176778373963,
+        "l2_ack_fraction_mean": 0.7756770833333334,
+        "l2_ack_fraction_ci_half": 0.18748185345163,
+        "l2_fail_rate_mean": 0.22427083333333334,
+        "deliveries_per_joule_mean": 68.98102320515402,
+        "deliveries_per_joule_ci_half": 14.166993080710986,
+        "mean_power_w": 1.5994540741283467,
+        "mean_energy_total_j": 8.477106516612324
+      },
+      "synchronized": {
+        "n_trials": 12,
+        "delivery_fraction_mean": 0.4050520833333333,
+        "delivery_fraction_ci_half": 0.018537894864491616,
+        "raw_delivery_fraction_mean": 0.4050520833333333,
+        "raw_delivery_fraction_ci_half": 0.018537894864491616,
+        "l2_ack_fraction_mean": 0.3599479166666666,
+        "l2_ack_fraction_ci_half": 0.018570980859875276,
+        "l2_fail_rate_mean": 0.6397395833333333,
+        "deliveries_per_joule_mean": 40.763243227461956,
+        "deliveries_per_joule_ci_half": 12.233285485780447,
+        "mean_power_w": 1.61533357828573,
+        "mean_energy_total_j": 8.561267887889262
+      }
+    }
+  },
+  "exp_a_by_cell": {
+    "n4_T50": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.998125,
+        "delivery_fraction_ci_half": 0.002345696414003026,
+        "l2_ack_fraction_mean": 0.9975,
+        "l2_fail_rate_mean": 0.0025,
+        "deliveries_per_joule_mean": 44.95188148235073,
+        "deliveries_per_joule_ci_half": 0.24644424271285445,
+        "mean_power_w": 1.675830389677738
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 45.36638343966391,
+        "deliveries_per_joule_ci_half": 0.36992319907787535,
+        "mean_power_w": 1.6636903345068088
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.9768749999999999,
+        "delivery_fraction_ci_half": 0.009462414684776137,
+        "l2_ack_fraction_mean": 0.97125,
+        "l2_fail_rate_mean": 0.02875,
+        "deliveries_per_joule_mean": 45.53310492326934,
+        "deliveries_per_joule_ci_half": 1.579915321710865,
+        "mean_power_w": 1.6207240409375687
+      }
+    },
+    "n4_T100": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 22.80196129142913,
+        "deliveries_per_joule_ci_half": 0.297661470676044,
+        "mean_power_w": 1.655158956725308
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 22.67257082760807,
+        "deliveries_per_joule_ci_half": 0.25404558782512304,
+        "mean_power_w": 1.664545098749106
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.975,
+        "delivery_fraction_ci_half": 0.008001666493091723,
+        "l2_ack_fraction_mean": 0.96875,
+        "l2_fail_rate_mean": 0.03125,
+        "deliveries_per_joule_mean": 22.057347462665653,
+        "deliveries_per_joule_ci_half": 0.25946596074230927,
+        "mean_power_w": 1.668109085120212
+      }
+    },
+    "n4_T250": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 9.054697476589457,
+        "deliveries_per_joule_ci_half": 0.04611648278338135,
+        "mean_power_w": 1.6670513623688312
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 9.046810078782128,
+        "deliveries_per_joule_ci_half": 0.04423666301993965,
+        "mean_power_w": 1.668502109921811
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.9593750000000001,
+        "delivery_fraction_ci_half": 0.03221695658603817,
+        "l2_ack_fraction_mean": 0.95625,
+        "l2_fail_rate_mean": 0.04375,
+        "deliveries_per_joule_mean": 8.6613363984794,
+        "deliveries_per_joule_ci_half": 0.2972155325447562,
+        "mean_power_w": 1.6719640600238037
+      }
+    },
+    "n8_T50": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.9553125,
+        "delivery_fraction_ci_half": 0.01828973271856828,
+        "l2_ack_fraction_mean": 0.943125,
+        "l2_fail_rate_mean": 0.056874999999999995,
+        "deliveries_per_joule_mean": 86.31990618256464,
+        "deliveries_per_joule_ci_half": 1.7779289076284555,
+        "mean_power_w": 1.6705502218906443
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 90.34309089852893,
+        "deliveries_per_joule_ci_half": 0.18590200084997952,
+        "mean_power_w": 1.67078516581783
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.7053125,
+        "delivery_fraction_ci_half": 0.009349406732515176,
+        "l2_ack_fraction_mean": 0.6725000000000001,
+        "l2_fail_rate_mean": 0.3275,
+        "deliveries_per_joule_mean": 63.76108314114961,
+        "deliveries_per_joule_ci_half": 0.8718461648573327,
+        "mean_power_w": 1.6697152387606935
+      }
+    },
+    "n8_T100": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.9712500000000001,
+        "delivery_fraction_ci_half": 0.024129701614400423,
+        "l2_ack_fraction_mean": 0.9643750000000001,
+        "l2_fail_rate_mean": 0.035625,
+        "deliveries_per_joule_mean": 43.83454316122072,
+        "deliveries_per_joule_ci_half": 1.0833164644608624,
+        "mean_power_w": 1.672246845447078
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 45.18094758004844,
+        "deliveries_per_joule_ci_half": 0.07882434584150386,
+        "mean_power_w": 1.670435923501818
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.6887500000000001,
+        "delivery_fraction_ci_half": 0.025105029376600987,
+        "l2_ack_fraction_mean": 0.654375,
+        "l2_fail_rate_mean": 0.34562499999999996,
+        "deliveries_per_joule_mean": 31.43338946714598,
+        "deliveries_per_joule_ci_half": 0.9070820112434469,
+        "mean_power_w": 1.6535744321418684
+      }
+    },
+    "n8_T250": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 18.09803686016965,
+        "deliveries_per_joule_ci_half": 0.14113085207813653,
+        "mean_power_w": 1.6681429661184315
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 18.540036189365683,
+        "deliveries_per_joule_ci_half": 0.361339257973352,
+        "mean_power_w": 1.628789638897756
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.7015625,
+        "delivery_fraction_ci_half": 0.026639642882678945,
+        "l2_ack_fraction_mean": 0.6640625,
+        "l2_fail_rate_mean": 0.3359375,
+        "deliveries_per_joule_mean": 12.62254983985323,
+        "deliveries_per_joule_ci_half": 0.4410359428370035,
+        "mean_power_w": 1.6777478164097286
+      }
+    },
+    "n16_T50": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.37906249999999997,
+        "delivery_fraction_ci_half": 0.012636910635779075,
+        "l2_ack_fraction_mean": 0.31203125000000004,
+        "l2_fail_rate_mean": 0.6878124999999999,
+        "deliveries_per_joule_mean": 68.58686092612074,
+        "deliveries_per_joule_ci_half": 2.528788582296244,
+        "mean_power_w": 1.6686292936874567
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.39468749999999997,
+        "delivery_fraction_ci_half": 0.006792953610175785,
+        "l2_ack_fraction_mean": 0.32703125,
+        "l2_fail_rate_mean": 0.6728125,
+        "deliveries_per_joule_mean": 72.72035583732256,
+        "deliveries_per_joule_ci_half": 1.2398022356869183,
+        "mean_power_w": 1.6384784076870003
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.37249999999999994,
+        "delivery_fraction_ci_half": 0.008762532691332262,
+        "l2_ack_fraction_mean": 0.32609374999999996,
+        "l2_fail_rate_mean": 0.6739062499999999,
+        "deliveries_per_joule_mean": 67.27963694292251,
+        "deliveries_per_joule_ci_half": 1.486600474144753,
+        "mean_power_w": 1.6713888616109855
+      }
+    },
+    "n16_T100": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.839375,
+        "delivery_fraction_ci_half": 0.06659089183214176,
+        "l2_ack_fraction_mean": 0.818125,
+        "l2_fail_rate_mean": 0.181875,
+        "deliveries_per_joule_mean": 78.1582730138277,
+        "deliveries_per_joule_ci_half": 5.0282708654119865,
+        "mean_power_w": 1.6219552371432502
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 96.04761451550021,
+        "deliveries_per_joule_ci_half": 5.665131616304478,
+        "mean_power_w": 1.5758153317053478
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.4090625,
+        "delivery_fraction_ci_half": 0.004169201312401839,
+        "l2_ack_fraction_mean": 0.3678125,
+        "l2_fail_rate_mean": 0.63125,
+        "deliveries_per_joule_mean": 38.06173217383914,
+        "deliveries_per_joule_ci_half": 2.2620404115777957,
+        "mean_power_w": 1.6265410458975702
+      }
+    },
+    "n16_T250": {
+      "random_phase": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.99140625,
+        "delivery_fraction_ci_half": 0.006313505489227044,
+        "l2_ack_fraction_mean": 0.98984375,
+        "l2_fail_rate_mean": 0.01015625,
+        "deliveries_per_joule_mean": 39.62980821915607,
+        "deliveries_per_joule_ci_half": 0.1899271541860418,
+        "mean_power_w": 1.5104329148087496
+      },
+      "staggered": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 1.0,
+        "delivery_fraction_ci_half": 0.0,
+        "l2_ack_fraction_mean": 1.0,
+        "l2_fail_rate_mean": 0.0,
+        "deliveries_per_joule_mean": 38.175099262639264,
+        "deliveries_per_joule_ci_half": 1.6890650658090838,
+        "mean_power_w": 1.584068482992692
+      },
+      "synchronized": {
+        "n_trials": 4,
+        "delivery_fraction_mean": 0.43359375000000006,
+        "delivery_fraction_ci_half": 0.03557205037988627,
+        "l2_ack_fraction_mean": 0.38593750000000004,
+        "l2_fail_rate_mean": 0.6140625,
+        "deliveries_per_joule_mean": 16.94836056562423,
+        "deliveries_per_joule_ci_half": 1.7010114437915307,
+        "mean_power_w": 1.5480708273486337
+      }
+    }
+  },
+  "exp_a_staggered_vs_synchronized_delivery": {
+    "n_pairs": 36,
+    "mean_x": 0.9327430555555556,
+    "mean_y": 0.6913368055555557,
+    "mean_diff": 0.24140624999999996,
+    "median_diff": 0.28125,
+    "sd_diff": 0.22034000588173788,
+    "ci_low": 0.1714032118055555,
+    "ci_high": 0.3117747395833333,
+    "wilcoxon_stat": 0.0,
+    "wilcoxon_p": 1.6751662646701127e-07,
+    "t_stat": 6.573647369227235,
+    "t_p": 1.365845389122367e-07,
+    "frac_positive": 1.0
+  },
+  "exp_a_staggered_vs_synchronized_l2_ack": {
+    "n_pairs": 36,
+    "mean_x": 0.9252256944444444,
+    "mean_y": 0.6630034722222222,
+    "mean_diff": 0.2622222222222222,
+    "median_diff": 0.3125,
+    "sd_diff": 0.2401412086652483,
+    "ci_low": 0.18593619791666668,
+    "ci_high": 0.33838715277777776,
+    "wilcoxon_stat": 4.0,
+    "wilcoxon_p": 2.3532676193438635e-07,
+    "t_stat": 6.551700735072613,
+    "t_p": 1.4589405721802482e-07,
+    "frac_positive": 0.9444444444444444
+  },
+  "exp_a_staggered_vs_synchronized_energy_eff": {
+    "n_pairs": 36,
+    "mean_x": 48.67698984771769,
+    "mean_y": 34.03983787943879,
+    "mean_diff": 14.637151968278898,
+    "median_diff": 6.381687873427949,
+    "sd_diff": 18.205762961963863,
+    "ci_low": 8.90836875190393,
+    "ci_high": 20.94793307450028,
+    "wilcoxon_stat": 20.0,
+    "wilcoxon_p": 1.0797521099448204e-08,
+    "t_stat": 4.823907242621811,
+    "t_p": 2.727761117640239e-05,
+    "frac_positive": 0.9444444444444444
+  },
+  "exp_a_staggered_vs_random_delivery": {
+    "n_pairs": 36,
+    "mean_x": 0.9327430555555556,
+    "mean_y": 0.9038368055555556,
+    "mean_diff": 0.028906249999999998,
+    "median_diff": 0.009062500000000001,
+    "sd_diff": 0.054213404172439555,
+    "ci_low": 0.013158854166666664,
+    "ci_high": 0.048299045138888885,
+    "wilcoxon_stat": 0.0,
+    "wilcoxon_p": 5.9264183246226055e-05,
+    "t_stat": 3.1991626913583553,
+    "t_p": 0.0029253711531733863,
+    "frac_positive": 0.5833333333333334
+  },
+  "exp_a_unsat_staggered_vs_synchronized_delivery": {
+    "n_pairs": 32,
+    "mean_x": 1.0,
+    "mean_y": 0.73119140625,
+    "mean_diff": 0.26880859375,
+    "median_diff": 0.28874999999999995,
+    "sd_diff": 0.21867575695032446,
+    "ci_low": 0.19435449218749998,
+    "ci_high": 0.34319238281249986,
+    "wilcoxon_stat": 0.0,
+    "wilcoxon_p": 7.922154891506939e-07,
+    "t_stat": 6.953724807273393,
+    "t_p": 8.414062392971007e-08,
+    "frac_positive": 1.0
+  },
+  "exp_a_unsat_staggered_vs_synchronized_energy_eff": {
+    "n_pairs": 32,
+    "mean_x": 45.67156909901708,
+    "mean_y": 29.884862996503323,
+    "mean_diff": 15.786706102513758,
+    "median_diff": 9.551732706260605,
+    "sd_diff": 19.008135143687763,
+    "ci_low": 9.52941159742376,
+    "ci_high": 22.739534192453256,
+    "wilcoxon_stat": 20.0,
+    "wilcoxon_p": 1.7276033759117126e-07,
+    "t_stat": 4.69815133501658,
+    "t_p": 5.092771013286966e-05,
+    "frac_positive": 0.9375
+  },
+  "exp_b_iotlab_exp_ids": [
+    463396,
+    463397,
+    463398,
+    463399
+  ],
+  "exp_b_n_topologies": 4,
+  "exp_b_distinct_m3_boards": 64,
+  "exp_b_total_runs": 120,
+  "exp_b_total_transmissions": 24000,
+  "exp_b_sent_confirmed_all": true,
+  "exp_b_oml_coverage_all": true,
+  "exp_b_prediction_locks_all_verified": true,
+  "exp_b_prediction_locks": [
+    {
+      "topology_idx": 0,
+      "iotlab_exp_id": 463396,
+      "tx_power_dbm": -5,
+      "idle_power_mw_per_node": 99.80886779958384,
+      "sha256_verified": true,
+      "sha256": "522cb2da249dc16f7be97c9b17bec414b8c4969f5477299cd7e7359c2087b618"
+    },
+    {
+      "topology_idx": 1,
+      "iotlab_exp_id": 463397,
+      "tx_power_dbm": -12,
+      "idle_power_mw_per_node": 100.13459146820658,
+      "sha256_verified": true,
+      "sha256": "68c37c94f6692cff0cece8290c8132f7cafda6cb223bbf1ea4c98516d2da18bf"
+    },
+    {
+      "topology_idx": 2,
+      "iotlab_exp_id": 463398,
+      "tx_power_dbm": -9,
+      "idle_power_mw_per_node": 100.28046632322389,
+      "sha256_verified": true,
+      "sha256": "ca5c56b610ed6a3db2b10c3a4eefa55fb8bd671aa23727389c453d45b6b93507"
+    },
+    {
+      "topology_idx": 3,
+      "iotlab_exp_id": 463399,
+      "tx_power_dbm": -5,
+      "idle_power_mw_per_node": 99.59536304245466,
+      "sha256_verified": true,
+      "sha256": "cf51a0abe2f3160f09a7105af8b34389a70966edcd698c0a7bcca60e08cca574"
+    }
+  ],
+  "exp_b_link_topology_stats": {
+    "total_active_links": 656,
+    "total_intermediate_links_0p10_0p85": 44,
+    "per_topology": [
+      {
+        "topology_idx": 0,
+        "iotlab_exp_id": 463396,
+        "tx_power_dbm": -5,
+        "n_active_links": 124,
+        "n_intermediate_links": 15,
+        "mean_active_p": 0.903763440860215
+      },
+      {
+        "topology_idx": 1,
+        "iotlab_exp_id": 463397,
+        "tx_power_dbm": -12,
+        "n_active_links": 181,
+        "n_intermediate_links": 9,
+        "mean_active_p": 0.9686003683241252
+      },
+      {
+        "topology_idx": 2,
+        "iotlab_exp_id": 463398,
+        "tx_power_dbm": -9,
+        "n_active_links": 209,
+        "n_intermediate_links": 11,
+        "mean_active_p": 0.9587719298245614
+      },
+      {
+        "topology_idx": 3,
+        "iotlab_exp_id": 463399,
+        "tx_power_dbm": -5,
+        "n_active_links": 142,
+        "n_intermediate_links": 9,
+        "mean_active_p": 0.9586854460093897
+      }
+    ]
+  },
+  "exp_b_policies": {
+    "curvature_guided": {
+      "n_blocks": 24,
+      "n_topologies": 4,
+      "unique_deliveries_per_msg_mean": 8.995833333333332,
+      "unique_deliveries_per_msg_ci_half": 0.2858333333333334,
+      "predicted_unique_per_msg_mean": 9.004035007716046,
+      "mean_prediction_error_unique": -0.00820167438271506,
+      "physical_reach_fraction_mean": 0.5997222222222222,
+      "deliveries_per_joule_mean": 18.25646250127294,
+      "deliveries_per_joule_ci_half": 0.5725169557876212,
+      "mean_energy_total_j": 9.854406652331301,
+      "mean_power_w": 1.5757510311039196,
+      "mean_offered_tx": 200.0,
+      "sent_confirmed_frac": 1.0
+    },
+    "persistent": {
+      "n_blocks": 24,
+      "n_topologies": 4,
+      "unique_deliveries_per_msg_mean": 1.9645833333333333,
+      "unique_deliveries_per_msg_ci_half": 0.01816170488017547,
+      "predicted_unique_per_msg_mean": 1.9628724705664868,
+      "mean_prediction_error_unique": 0.0017108627668465666,
+      "physical_reach_fraction_mean": 0.13097222222222218,
+      "deliveries_per_joule_mean": 3.988719859258563,
+      "deliveries_per_joule_ci_half": 0.0393040443284376,
+      "mean_energy_total_j": 9.851250226137184,
+      "mean_power_w": 1.5752225984053794,
+      "mean_offered_tx": 200.0,
+      "sent_confirmed_frac": 1.0
+    },
+    "round_robin": {
+      "n_blocks": 24,
+      "n_topologies": 4,
+      "unique_deliveries_per_msg_mean": 8.779166666666667,
+      "unique_deliveries_per_msg_ci_half": 0.25981431264104765,
+      "predicted_unique_per_msg_mean": 8.826065972222223,
+      "mean_prediction_error_unique": -0.04689930555555536,
+      "physical_reach_fraction_mean": 0.5852777777777778,
+      "deliveries_per_joule_mean": 17.825810169439368,
+      "deliveries_per_joule_ci_half": 0.5420876392891414,
+      "mean_energy_total_j": 9.851509160357239,
+      "mean_power_w": 1.5753052753012433,
+      "mean_offered_tx": 200.0,
+      "sent_confirmed_frac": 1.0
+    },
+    "strength_round_robin": {
+      "n_blocks": 24,
+      "n_topologies": 4,
+      "unique_deliveries_per_msg_mean": 8.956249999999999,
+      "unique_deliveries_per_msg_ci_half": 0.29900606635550275,
+      "predicted_unique_per_msg_mean": 8.94895486111111,
+      "mean_prediction_error_unique": 0.00729513888888957,
+      "physical_reach_fraction_mean": 0.5970833333333333,
+      "deliveries_per_joule_mean": 18.203293197695192,
+      "deliveries_per_joule_ci_half": 0.6137536194349701,
+      "mean_energy_total_j": 9.840856914002778,
+      "mean_power_w": 1.5735698339384259,
+      "mean_offered_tx": 200.0,
+      "sent_confirmed_frac": 1.0
+    },
+    "uniform_random": {
+      "n_blocks": 24,
+      "n_topologies": 4,
+      "unique_deliveries_per_msg_mean": 6.108333333333334,
+      "unique_deliveries_per_msg_ci_half": 0.10759105794066845,
+      "predicted_unique_per_msg_mean": 6.116867730516975,
+      "mean_prediction_error_unique": -0.008534397183641884,
+      "physical_reach_fraction_mean": 0.40722222222222215,
+      "deliveries_per_joule_mean": 12.400234736356973,
+      "deliveries_per_joule_ci_half": 0.22589755710217582,
+      "mean_energy_total_j": 9.852709161598613,
+      "mean_power_w": 1.575458766307305,
+      "mean_offered_tx": 200.0,
+      "sent_confirmed_frac": 1.0
+    }
+  },
+  "exp_b_by_topology": {
+    "0": {
+      "curvature_guided": {
+        "unique_deliveries_per_msg_mean": 8.575,
+        "predicted_unique_per_msg_mean": 8.588701157407407,
+        "deliveries_per_joule_mean": 17.347889687496114
+      },
+      "persistent": {
+        "unique_deliveries_per_msg_mean": 1.9083333333333332,
+        "predicted_unique_per_msg_mean": 1.8981047678755143,
+        "deliveries_per_joule_mean": 3.863357388036493
+      },
+      "round_robin": {
+        "unique_deliveries_per_msg_mean": 8.408333333333333,
+        "predicted_unique_per_msg_mean": 8.55786111111111,
+        "deliveries_per_joule_mean": 16.94973971672925
+      },
+      "strength_round_robin": {
+        "unique_deliveries_per_msg_mean": 8.516666666666666,
+        "predicted_unique_per_msg_mean": 8.516652777777777,
+        "deliveries_per_joule_mean": 17.23524687857138
+      },
+      "uniform_random": {
+        "unique_deliveries_per_msg_mean": 5.908333333333332,
+        "predicted_unique_per_msg_mean": 5.938676851851851,
+        "deliveries_per_joule_mean": 11.958660602941267
+      }
+    },
+    "1": {
+      "curvature_guided": {
+        "unique_deliveries_per_msg_mean": 9.3,
+        "predicted_unique_per_msg_mean": 9.312230547839505,
+        "deliveries_per_joule_mean": 18.92145383375907
+      },
+      "persistent": {
+        "unique_deliveries_per_msg_mean": 2.0,
+        "predicted_unique_per_msg_mean": 1.9998702534722224,
+        "deliveries_per_joule_mean": 4.047339501947463
+      },
+      "round_robin": {
+        "unique_deliveries_per_msg_mean": 8.991666666666667,
+        "predicted_unique_per_msg_mean": 9.01783333333333,
+        "deliveries_per_joule_mean": 18.29736865062452
+      },
+      "strength_round_robin": {
+        "unique_deliveries_per_msg_mean": 9.283333333333333,
+        "predicted_unique_per_msg_mean": 9.254166666666665,
+        "deliveries_per_joule_mean": 18.863573397740158
+      },
+      "uniform_random": {
+        "unique_deliveries_per_msg_mean": 6.233333333333333,
+        "predicted_unique_per_msg_mean": 6.244258885030866,
+        "deliveries_per_joule_mean": 12.684385959214415
+      }
+    },
+    "2": {
+      "curvature_guided": {
+        "unique_deliveries_per_msg_mean": 9.966666666666667,
+        "predicted_unique_per_msg_mean": 9.966666666666663,
+        "deliveries_per_joule_mean": 20.17275498890986
+      },
+      "persistent": {
+        "unique_deliveries_per_msg_mean": 1.95,
+        "predicted_unique_per_msg_mean": 1.9555094341563788,
+        "deliveries_per_joule_mean": 3.970652004046055
+      },
+      "round_robin": {
+        "unique_deliveries_per_msg_mean": 9.691666666666665,
+        "predicted_unique_per_msg_mean": 9.6825,
+        "deliveries_per_joule_mean": 19.73448642667189
+      },
+      "strength_round_robin": {
+        "unique_deliveries_per_msg_mean": 9.966666666666667,
+        "predicted_unique_per_msg_mean": 9.966666666666663,
+        "deliveries_per_joule_mean": 20.299014721839004
+      },
+      "uniform_random": {
+        "unique_deliveries_per_msg_mean": 6.466666666666666,
+        "predicted_unique_per_msg_mean": 6.4532851851851865,
+        "deliveries_per_joule_mean": 13.142468696903313
+      }
+    },
+    "3": {
+      "curvature_guided": {
+        "unique_deliveries_per_msg_mean": 8.141666666666667,
+        "predicted_unique_per_msg_mean": 8.148541658950618,
+        "deliveries_per_joule_mean": 16.58375149492671
+      },
+      "persistent": {
+        "unique_deliveries_per_msg_mean": 2.0,
+        "predicted_unique_per_msg_mean": 1.998005426761832,
+        "deliveries_per_joule_mean": 4.0735305430042414
+      },
+      "round_robin": {
+        "unique_deliveries_per_msg_mean": 8.025,
+        "predicted_unique_per_msg_mean": 8.046069444444443,
+        "deliveries_per_joule_mean": 16.32164588373181
+      },
+      "strength_round_robin": {
+        "unique_deliveries_per_msg_mean": 8.058333333333332,
+        "predicted_unique_per_msg_mean": 8.058333333333335,
+        "deliveries_per_joule_mean": 16.415337792630222
+      },
+      "uniform_random": {
+        "unique_deliveries_per_msg_mean": 5.824999999999999,
+        "predicted_unique_per_msg_mean": 5.83125,
+        "deliveries_per_joule_mean": 11.815423686368897
+      }
+    }
+  },
+  "exp_b_contrasts": {
+    "curvature_vs_persistent_deliv_per_j": {
+      "n_pairs": 24,
+      "mean_x": 18.25646250127294,
+      "mean_y": 3.988719859258563,
+      "mean_diff": 14.267742642014374,
+      "median_diff": 14.199125171626093,
+      "sd_diff": 1.4390808907843078,
+      "ci_low": 13.69998407706996,
+      "ci_high": 14.846602453108398,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 1.1920928955078125e-07,
+      "t_stat": 48.5708475153709,
+      "t_p": 1.1042509167685001e-24,
+      "frac_positive": 1.0
+    },
+    "curvature_vs_persistent_unique": {
+      "n_pairs": 24,
+      "mean_x": 8.995833333333332,
+      "mean_y": 1.9645833333333333,
+      "mean_diff": 7.03125,
+      "median_diff": 7.0,
+      "sd_diff": 0.7194219448853426,
+      "ci_low": 6.747864583333333,
+      "ci_high": 7.314687499999999,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 1.798354792980129e-05,
+      "t_stat": 47.88003723375194,
+      "t_p": 1.5304181288506106e-24,
+      "frac_positive": 1.0
+    },
+    "curvature_vs_uniform_random_deliv_per_j": {
+      "n_pairs": 24,
+      "mean_x": 18.25646250127294,
+      "mean_y": 12.400234736356973,
+      "mean_diff": 5.856227764915965,
+      "median_diff": 5.933231803529049,
+      "sd_diff": 0.8903952605272405,
+      "ci_low": 5.508363442677018,
+      "ci_high": 6.209872448558194,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 1.1920928955078125e-07,
+      "t_stat": 32.22112802592766,
+      "t_p": 1.2131870520121388e-20,
+      "frac_positive": 1.0
+    },
+    "curvature_vs_uniform_random_unique": {
+      "n_pairs": 24,
+      "mean_x": 8.995833333333332,
+      "mean_y": 6.108333333333334,
+      "mean_diff": 2.8874999999999997,
+      "median_diff": 2.925,
+      "sd_diff": 0.45570060728318207,
+      "ci_low": 2.7083333333333335,
+      "ci_high": 3.066718749999999,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p": 1.812588280620125e-05,
+      "t_stat": 31.04187933588236,
+      "t_p": 2.8075114609393965e-20,
+      "frac_positive": 1.0
+    },
+    "curvature_vs_round_robin_deliv_per_j": {
+      "n_pairs": 24,
+      "mean_x": 18.25646250127294,
+      "mean_y": 17.825810169439368,
+      "mean_diff": 0.43065233183357066,
+      "median_diff": 0.5041794625756655,
+      "sd_diff": 0.3055730536325995,
+      "ci_low": 0.3113499433141705,
+      "ci_high": 0.5494994832547048,
+      "wilcoxon_stat": 7.0,
+      "wilcoxon_p": 2.2649765014648438e-06,
+      "t_stat": 6.9042636907395885,
+      "t_p": 4.870357521933297e-07,
+      "frac_positive": 0.9166666666666666
+    },
+    "curvature_vs_round_robin_unique": {
+      "n_pairs": 24,
+      "mean_x": 8.995833333333332,
+      "mean_y": 8.779166666666667,
+      "mean_diff": 0.21666666666666645,
+      "median_diff": 0.25,
+      "sd_diff": 0.14269659715837554,
+      "ci_low": 0.16249999999999964,
+      "ci_high": 0.270885416666666,
+      "wilcoxon_stat": 4.0,
+      "wilcoxon_p": 4.3393582522744935e-05,
+      "t_stat": 7.4384783964257375,
+      "t_p": 1.460528453312004e-07,
+      "frac_positive": 0.9166666666666666
+    },
+    "curvature_vs_strength_round_robin_deliv_per_j": {
+      "n_pairs": 24,
+      "mean_x": 18.25646250127294,
+      "mean_y": 18.203293197695192,
+      "mean_diff": 0.05316930357774563,
+      "median_diff": 0.0014406069926753418,
+      "sd_diff": 0.2776776590796811,
+      "ci_low": -0.058889015027492636,
+      "ci_high": 0.15333014939914025,
+      "wilcoxon_stat": 116.0,
+      "wilcoxon_p": 0.344876766204834,
+      "t_stat": 0.9380492775419174,
+      "t_p": 0.3579660425349714,
+      "frac_positive": 0.5416666666666666
+    },
+    "curvature_vs_strength_round_robin_unique": {
+      "n_pairs": 24,
+      "mean_x": 8.995833333333332,
+      "mean_y": 8.956249999999999,
+      "mean_diff": 0.039583333333333116,
+      "median_diff": 0.0,
+      "sd_diff": 0.10630060602169551,
+      "ci_low": -0.002083333333333548,
+      "ci_high": 0.0812499999999996,
+      "wilcoxon_stat": 39.0,
+      "wilcoxon_p": 0.13249426068418826,
+      "t_stat": 1.8242411330256765,
+      "t_p": 0.08113543001365463,
+      "frac_positive": 0.4583333333333333
+    }
+  },
+  "exp_b_prediction_calibration": {
+    "n": 20,
+    "mae": 0.01733403398598258,
+    "rmse": 0.0361964529510955,
+    "r": 0.9999244645589397,
+    "slope": 0.9982177998130405,
+    "intercept": 0.0014991954714593803,
+    "sign_accuracy": 0.9946808510638298,
+    "n_sign_pairs": 188
+  },
+  "event_schema_audit": {
+    "n_total": 4000,
+    "n_success": 3822,
+    "n_failure": 178,
+    "failure_rate": 0.0445,
+    "retains_failures": true
+  }
+}

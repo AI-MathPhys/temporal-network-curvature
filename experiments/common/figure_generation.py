@@ -69,45 +69,110 @@ def build_three_programmes_figure(
 
     # --- Panel a: FIT IoT-LAB Exp A (Synchronized vs Random vs Staggered) ---
     ax = axes[0, 0]
-    exp_a = w["exp_a_by_n_tx"]
-    n_list = sorted(int(k) for k in exp_a.keys())
-    x = np.arange(len(n_list))
-    width = 0.25
-    for idx, (cond, label, color) in enumerate([
-        ("synchronized", "Synchronized", PALETTE["brick"]),
-        ("random_phase", "Random phase", PALETTE["amber"]),
-        ("staggered", "Staggered", PALETTE["teal"]),
-    ]):
-        means = [exp_a[str(n)][cond]["delivery_fraction_mean"] * 100.0 for n in n_list]
-        errs = [exp_a[str(n)][cond]["delivery_fraction_ci_half"] * 100.0 for n in n_list]
-        ax.bar(x + (idx - 1) * width, means, width, yerr=errs, capsize=2.5,
-               color=color, edgecolor="white", linewidth=0.5, label=label, zorder=3)
-    ax.set_xticks(x)
-    ax.set_xticklabels([f"n = {n}" for n in n_list])
+    is_live_hw = w.get("execution_mode") == "live_fit_iotlab_grenoble_m3"
+    if is_live_hw and "exp_a_by_cell" in w:
+        cells = w["exp_a_by_cell"]
+        exp_a = w["exp_a_by_n_tx"]
+        # Separate n=16 non-saturated (T=100,250ms) from the physical sink-saturation wall (T=50ms)
+        group_labels = ["n = 4", "n = 8", "n = 16\n(T≥100ms)", "n = 16\n(T=50ms)"]
+        x = np.arange(len(group_labels))
+        width = 0.25
+        for idx, (cond, label, color) in enumerate([
+            ("synchronized", "Synchronized", PALETTE["brick"]),
+            ("random_phase", "Random phase", PALETTE["amber"]),
+            ("staggered", "Staggered", PALETTE["teal"]),
+        ]):
+            # Combine T=100 and T=250 at n=16 cleanly
+            m16_unsat = 0.5 * (
+                cells["n16_T100"][cond]["delivery_fraction_mean"]
+                + cells["n16_T250"][cond]["delivery_fraction_mean"]
+            ) * 100.0
+            e16_unsat = 0.5 * np.hypot(
+                cells["n16_T100"][cond]["delivery_fraction_ci_half"],
+                cells["n16_T250"][cond]["delivery_fraction_ci_half"],
+            ) * 100.0
+            means = [
+                exp_a["4"][cond]["delivery_fraction_mean"] * 100.0,
+                exp_a["8"][cond]["delivery_fraction_mean"] * 100.0,
+                m16_unsat,
+                cells["n16_T50"][cond]["delivery_fraction_mean"] * 100.0,
+            ]
+            errs = [
+                exp_a["4"][cond]["delivery_fraction_ci_half"] * 100.0,
+                exp_a["8"][cond]["delivery_fraction_ci_half"] * 100.0,
+                e16_unsat,
+                cells["n16_T50"][cond]["delivery_fraction_ci_half"] * 100.0,
+            ]
+            ax.bar(x + (idx - 1) * width, means, width, yerr=errs, capsize=2.2,
+                   color=color, edgecolor="white", linewidth=0.5, label=label, zorder=3)
+        ax.axvline(2.5, color="#94A3B8", linestyle=":", linewidth=0.9, zorder=1)
+        ax.text(3.0, 56, "sink\nsat.", ha="center", va="bottom", fontsize=6.8, color="#64748B", style="italic")
+        ax.set_xticks(x)
+        ax.set_xticklabels(group_labels, fontsize=7.3)
+    else:
+        exp_a = w["exp_a_by_n_tx"]
+        n_list = sorted(int(k) for k in exp_a.keys())
+        x = np.arange(len(n_list))
+        width = 0.25
+        for idx, (cond, label, color) in enumerate([
+            ("synchronized", "Synchronized", PALETTE["brick"]),
+            ("random_phase", "Random phase", PALETTE["amber"]),
+            ("staggered", "Staggered", PALETTE["teal"]),
+        ]):
+            means = [exp_a[str(n)][cond]["delivery_fraction_mean"] * 100.0 for n in n_list]
+            errs = [exp_a[str(n)][cond]["delivery_fraction_ci_half"] * 100.0 for n in n_list]
+            ax.bar(x + (idx - 1) * width, means, width, yerr=errs, capsize=2.5,
+                   color=color, edgecolor="white", linewidth=0.5, label=label, zorder=3)
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"n = {n}" for n in n_list])
     ax.set_ylabel("Packet delivery (%)")
-    ax.set_ylim(0, 119)
-    ax.set_title("a  Wireless Exp A: identical clocks, phase control", loc="left")
-    ax.legend(frameon=False, loc="upper center", ncol=3, handlelength=1.2, columnspacing=0.9)
+    ax.set_ylim(0, 122)
+    title_a = (
+        "a  IoT-LAB M3 Exp A: phase control (live)"
+        if is_live_hw
+        else "a  Wireless Exp A: identical clocks, phase control"
+    )
+    ax.set_title(title_a, loc="left")
+    ax.legend(frameon=False, loc="upper center", ncol=3, handlelength=1.1, columnspacing=0.8)
 
     # --- Panel b: FIT IoT-LAB Exp B (Curvature-guided vs baselines: Unique deliveries per Joule) ---
     ax = axes[0, 1]
     exp_b = w["exp_b_policies"]
-    pols = ["persistent", "uniform_random", "round_robin", "curvature_guided"]
-    pol_labels = ["Persistent", "Uniform\nrandom", "Round\nrobin", "Curvature-\nguided"]
-    pol_colors = [PALETTE["brick"], PALETTE["slate"], PALETTE["amber"], PALETTE["navy"]]
+    if "strength_round_robin" in exp_b:
+        pols = ["persistent", "uniform_random", "round_robin", "strength_round_robin", "curvature_guided"]
+        pol_labels = ["Persistent", "Uniform\nrand.", "Round\nrobin", "Strength\nRR", "Curvature-\nguided"]
+        pol_colors = [PALETTE["brick"], PALETTE["slate"], PALETTE["amber"], PALETTE["blue"], PALETTE["navy"]]
+    else:
+        pols = ["persistent", "uniform_random", "round_robin", "curvature_guided"]
+        pol_labels = ["Persistent", "Uniform\nrandom", "Round\nrobin", "Curvature-\nguided"]
+        pol_colors = [PALETTE["brick"], PALETTE["slate"], PALETTE["amber"], PALETTE["navy"]]
     eff_means = [exp_b[p]["deliveries_per_joule_mean"] for p in pols]
     eff_errs = [exp_b[p]["deliveries_per_joule_ci_half"] for p in pols]
     xp = np.arange(len(pols))
-    bars = ax.bar(xp, eff_means, width=0.58, yerr=eff_errs, capsize=3,
+    bars = ax.bar(xp, eff_means, width=0.58, yerr=eff_errs, capsize=2.5,
                   color=pol_colors, edgecolor="white", linewidth=0.6, zorder=3)
     for bar, val in zip(bars, eff_means):
-        ax.text(bar.get_x() + bar.get_width() / 2.0, val + max(eff_errs) * 1.25,
-                f"{val:.1f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#1E293B")
+        ax.text(bar.get_x() + bar.get_width() / 2.0, val + max(eff_errs) * 1.15 + max(eff_means) * 0.02,
+                f"{val:.2f}" if is_live_hw else f"{val:.1f}",
+                ha="center", va="bottom", fontsize=7.1, fontweight="bold", color="#1E293B")
+    if is_live_hw and "exp_b_prediction_calibration" in w:
+        cal_hw = w["exp_b_prediction_calibration"]
+        ax.text(
+            0.03, 0.96,
+            f"Frozen pred. r = {cal_hw['r']:.4f}\nMAE = {cal_hw['mae']:.3f} deliv/msg",
+            transform=ax.transAxes, va="top", ha="left", fontsize=7.0,
+            bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E1", alpha=0.92),
+        )
     ax.set_xticks(xp)
     ax.set_xticklabels(pol_labels)
-    ax.set_ylabel("Unique deliveries / J")
-    ax.set_ylim(0, max(eff_means) * 1.24)
-    ax.set_title("b  Wireless Exp B: energy efficiency (pre-deploy)", loc="left")
+    ax.set_ylabel("Unique deliveries / J (OML)" if is_live_hw else "Unique deliveries / J")
+    ax.set_ylim(0, max(eff_means) * (1.36 if is_live_hw else 1.26))
+    title_b = (
+        "b  IoT-LAB M3 Exp B: energy efficiency (live)"
+        if is_live_hw
+        else "b  Wireless Exp B: energy efficiency (pre-deploy)"
+    )
+    ax.set_title(title_b, loc="left")
 
     # --- Panel c: Robotarium Empirical Response Curves (Task A vs Task B) ---
     ax = axes[1, 0]

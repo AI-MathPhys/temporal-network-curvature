@@ -106,3 +106,33 @@ def test_wireless_and_programme_prediction_locks_and_artifacts():
     assert w["exp_b_total_trials"] == 400
     assert r["total_trials"] == 360
     assert g["exact_clipping_identity_max_err"] < 1e-12
+
+
+def test_live_fit_iotlab_grenoble_m3_hardware_artifacts():
+    hw_dir = REPO_ROOT / "experiments/physical_wireless/results_hardware"
+    summary_path = hw_dir / "wireless_hardware_summary.json"
+    assert summary_path.exists(), f"Missing live hardware summary: {summary_path}"
+    hw = json.loads(summary_path.read_text())
+
+    assert hw["execution_mode"] == "live_fit_iotlab_grenoble_m3"
+    assert hw["exp_a_iotlab_exp_id"] == 463400
+    assert hw["exp_a_total_trials"] == 108
+    assert hw["exp_a_full_participation_trials"] == 108
+    assert hw["exp_a_oml_nodes_monitored"] == 17
+    assert hw["exp_a_staggered_vs_synchronized_delivery"]["mean_diff"] > 0.20
+    assert hw["exp_a_staggered_vs_synchronized_energy_eff"]["mean_diff"] > 10.0
+
+    assert hw["exp_b_n_topologies"] == 4
+    assert hw["exp_b_total_runs"] == 120
+    assert hw["exp_b_sent_confirmed_all"] is True
+    assert hw["exp_b_oml_coverage_all"] is True
+    assert hw["exp_b_prediction_locks_all_verified"] is True
+    assert hw["exp_b_prediction_calibration"]["r"] > 0.999
+    assert hw["event_schema_audit"]["retains_failures"] is True
+
+    # Independently re-verify all 4 per-topology SHA-256 frozen prediction locks on disk
+    for t_idx in range(4):
+        lock_fp = hw_dir / f"hw_exp_b_topo{t_idx}_frozen_lock.json"
+        assert lock_fp.exists(), f"Missing live Exp B SHA-256 lock: {lock_fp}"
+        ok, _ = verify_prediction_artifact(lock_fp)
+        assert ok, f"SHA-256 mismatch on {lock_fp}"
