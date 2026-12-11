@@ -1,0 +1,31 @@
+{
+  "initial_blocked_attempt": {
+    "recorded_utc": "2026-12-11T05:48:17.892034+00:00",
+    "timestamp_note": "Time this status record was written, not the exact submission-attempt time.",
+    "status": "awaiting_account_administrator_approval",
+    "prepared_trials": 40,
+    "submission_attempts": 1,
+    "accepted_submissions": 0,
+    "physical_trials_started": 0,
+    "physical_trials_completed": 0,
+    "first_attempt_run_id": "tnc_v13_ps_910001",
+    "portal_notice": "Your account is still under review. You'll be able to submit experiments once an administrator approves it.",
+    "portal": "https://www.robotarium.gatech.edu/experiment",
+    "measurement_return_tested": false,
+    "publication_authorization": "User requested publication of the prepared batch and simulator results while physical execution is blocked."
+  },
+  "first_block_observation": {
+    "observed_utc": "2026-12-11T16:39:29.843813+00:00",
+    "status": "Submitted",
+    "experiment_ids": {
+      "ps": "6b1c21ff809a4d4ef6441f90",
+      "ru": "6b1c22cc809a4d4ef6441f91",
+      "pu": "6b1c22e930d01d7762218dba",
+      "rs": "6b1c270b809a4d4ef6441fe2"
+    },
+    "queue_position": 37,
+    "queue_total": 42,
+    "completed_experiments": 0,
+    "time_note": "Portal date strings preserved without assuming their time zone; observed_utc is the record time."
+  }
+}
