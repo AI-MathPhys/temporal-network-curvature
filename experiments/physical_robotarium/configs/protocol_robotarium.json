@@ -1,0 +1,45 @@
+{
+  "programme": "robotarium_collective_navigation",
+  "protocol_version": "1.0.0",
+  "simulator": "Georgia Tech robotarium_python_simulator v2.1.0 (official CVXOPT barrier certificates)",
+  "swarm_size": 8,
+  "initial_informed_robots": 2,
+  "arena_boundaries_m": [-1.6, 1.6, -1.0, 1.0],
+  "time_step_s": 0.033,
+  "safety_radius_m": 0.15,
+  "encounter_radius_m": 0.28,
+  "encounter_min_duration_s": 0.30,
+  "encounter_separation_m": 0.34,
+  "information_phase_s": 72.0,
+  "navigation_phase_s": 36.0,
+  "target_center_m": [0.95, 0.0],
+  "target_slot_radius_m": 0.34,
+  "arrival_tolerance_m": 0.28,
+  "task_a_single_cue": {
+    "acquisition_prob_p": 0.80,
+    "description": "Accurate virtual destination cue with single-hit concave response Psi_1(c) = 1 - (1 - p)^c"
+  },
+  "task_b_uncertain_evidence": {
+    "measurement_sigma_m": 0.32,
+    "min_confidence_obs": 3,
+    "description": "Independent 2D Gaussian measurements z_k = x* + N(0, sigma^2 I_2); robot navigates once c >= 3 (posterior std <= 0.185 m)"
+  },
+  "factorial_design": {
+    "encounter_organizations": ["persistent", "random", "rotating"],
+    "response_mechanisms": ["single_cue", "uncertain_evidence"],
+    "encounter_rates": {
+      "low": {"n_epochs": 4, "epoch_duration_s": 18.0},
+      "high": {"n_epochs": 6, "epoch_duration_s": 12.0}
+    },
+    "repetitions": 30,
+    "total_simulation_trials": 360
+  },
+  "confirmatory_physical_design": {
+    "encounter_organizations": ["persistent", "rotating"],
+    "response_mechanisms": ["single_cue", "uncertain_evidence"],
+    "rate": "high",
+    "planned_physical_repetitions": 10,
+    "total_planned_physical_trials": 40
+  },
+  "seed": 20261211
+}

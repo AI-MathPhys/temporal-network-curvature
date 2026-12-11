@@ -1,0 +1,318 @@
+{
+  "programme": "robotarium_collective_navigation",
+  "execution_mode": "official_robotarium_simulator",
+  "hardware_status": "360-trial official simulator factorial complete; standalone physical submission script generated for robotarium.gatech.edu web upload",
+  "prediction_lock_verified": true,
+  "prediction_lock_sha256": "bc73d7ad1c2830dbf2d1e9b8e76f254ac15ad94c338e59cf642decf7973bc7e5",
+  "event_schema_audit": {
+    "n_events": 150,
+    "n_success": 92,
+    "n_failure": 58,
+    "failure_fraction": 0.38666666666666666,
+    "retains_failures": true
+  },
+  "total_trials": 360,
+  "factorial_summary": {
+    "single_cue": {
+      "persistent": {
+        "n_trials": 60,
+        "arrival_fraction_mean": 0.43333333333333335,
+        "arrival_fraction_ci_half": 0.02925919410070061,
+        "all_robots_arrival_mean": 0.575,
+        "confident_fraction_mean": 0.43333333333333335,
+        "mean_nav_error_m": 1.23029359568944,
+        "mean_beacon_encounters": 16.233333333333334,
+        "mean_distinct_recipients": 2.716666666666667,
+        "mean_L1": 0.8289702558936305,
+        "mean_L2": 0.6990238826074742,
+        "mean_travel_info_m": 4.506492123009972,
+        "mean_barrier_correction": 0.1066726469903641
+      },
+      "random": {
+        "n_trials": 60,
+        "arrival_fraction_mean": 0.8111111111111112,
+        "arrival_fraction_ci_half": 0.036803363293272384,
+        "all_robots_arrival_mean": 0.8583333333333333,
+        "confident_fraction_mean": 0.8111111111111112,
+        "mean_nav_error_m": 0.43153772231522936,
+        "mean_beacon_encounters": 11.716666666666667,
+        "mean_distinct_recipients": 5.166666666666667,
+        "mean_L1": 0.5498761831850066,
+        "mean_L2": 0.25246890636596514,
+        "mean_travel_info_m": 4.2440870453056085,
+        "mean_barrier_correction": 0.11351211476655455
+      },
+      "rotating": {
+        "n_trials": 60,
+        "arrival_fraction_mean": 0.8805555555555554,
+        "arrival_fraction_ci_half": 0.03480376038253645,
+        "all_robots_arrival_mean": 0.9104166666666667,
+        "confident_fraction_mean": 0.8805555555555554,
+        "mean_nav_error_m": 0.27227812441467614,
+        "mean_beacon_encounters": 11.2,
+        "mean_distinct_recipients": 5.933333333333334,
+        "mean_L1": 0.46063672438672426,
+        "mean_L2": 0.15652629777629776,
+        "mean_travel_info_m": 4.436849897551982,
+        "mean_barrier_correction": 0.09552536457992687
+      }
+    },
+    "uncertain_evidence": {
+      "persistent": {
+        "n_trials": 60,
+        "arrival_fraction_mean": 0.29722222222222217,
+        "arrival_fraction_ci_half": 0.017520567532784196,
+        "all_robots_arrival_mean": 0.47291666666666665,
+        "confident_fraction_mean": 0.3333333333333332,
+        "mean_nav_error_m": 1.4719219746181595,
+        "mean_beacon_encounters": 16.133333333333333,
+        "mean_distinct_recipients": 2.6666666666666665,
+        "mean_L1": 0.832329601656227,
+        "mean_L2": 0.699158140764178,
+        "mean_travel_info_m": 4.464195843845759,
+        "mean_barrier_correction": 0.1057887407904441
+      },
+      "random": {
+        "n_trials": 60,
+        "arrival_fraction_mean": 0.22222222222222218,
+        "arrival_fraction_ci_half": 0.03777345715848792,
+        "all_robots_arrival_mean": 0.41458333333333336,
+        "confident_fraction_mean": 0.30833333333333335,
+        "mean_nav_error_m": 1.5493969917027222,
+        "mean_beacon_encounters": 11.45,
+        "mean_distinct_recipients": 5.133333333333334,
+        "mean_L1": 0.5449727124727125,
+        "mean_L2": 0.2441145891145891,
+        "mean_travel_info_m": 4.303358271160074,
+        "mean_barrier_correction": 0.12537187875872172
+      },
+      "rotating": {
+        "n_trials": 60,
+        "arrival_fraction_mean": 0.17222222222222217,
+        "arrival_fraction_ci_half": 0.031982797740796994,
+        "all_robots_arrival_mean": 0.37916666666666665,
+        "confident_fraction_mean": 0.24444444444444438,
+        "mean_nav_error_m": 1.6703871535718375,
+        "mean_beacon_encounters": 11.183333333333334,
+        "mean_distinct_recipients": 6.0,
+        "mean_L1": 0.45698468198468184,
+        "mean_L2": 0.16120786620786617,
+        "mean_travel_info_m": 4.4428620280687925,
+        "mean_barrier_correction": 0.10772364052249543
+      }
+    }
+  },
+  "rate_stratified_summary": {
+    "single_cue": {
+      "persistent": {
+        "low": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.4333333333333334,
+          "arrival_fraction_ci_half": 0.040237608454027386,
+          "mean_nav_error_m": 1.2303862082997403,
+          "mean_beacon_encounters": 13.633333333333333,
+          "mean_travel_info_m": 3.783338359816747
+        },
+        "high": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.43333333333333335,
+          "arrival_fraction_ci_half": 0.04317844408041609,
+          "mean_nav_error_m": 1.2302009830791403,
+          "mean_beacon_encounters": 18.833333333333332,
+          "mean_travel_info_m": 5.229645886203196
+        }
+      },
+      "random": {
+        "low": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.7777777777777776,
+          "arrival_fraction_ci_half": 0.05929714625386877,
+          "mean_nav_error_m": 0.5159904250783421,
+          "mean_beacon_encounters": 10.3,
+          "mean_travel_info_m": 3.551407352642956
+        },
+        "high": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.8444444444444443,
+          "arrival_fraction_ci_half": 0.04124119421729061,
+          "mean_nav_error_m": 0.3470850195521165,
+          "mean_beacon_encounters": 13.133333333333333,
+          "mean_travel_info_m": 4.936766737968261
+        }
+      },
+      "rotating": {
+        "low": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.861111111111111,
+          "arrival_fraction_ci_half": 0.049735015156850935,
+          "mean_nav_error_m": 0.311603172611438,
+          "mean_beacon_encounters": 11.066666666666666,
+          "mean_travel_info_m": 3.7186413174218944
+        },
+        "high": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.8999999999999999,
+          "arrival_fraction_ci_half": 0.04852838171026955,
+          "mean_nav_error_m": 0.2329530762179143,
+          "mean_beacon_encounters": 11.333333333333334,
+          "mean_travel_info_m": 5.155058477682069
+        }
+      }
+    },
+    "uncertain_evidence": {
+      "persistent": {
+        "low": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.3,
+          "arrival_fraction_ci_half": 0.024264190855134784,
+          "mean_nav_error_m": 1.4674933044868437,
+          "mean_beacon_encounters": 13.6,
+          "mean_travel_info_m": 3.7603066010720716
+        },
+        "high": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.2944444444444444,
+          "arrival_fraction_ci_half": 0.025656505593470314,
+          "mean_nav_error_m": 1.4763506447494759,
+          "mean_beacon_encounters": 18.666666666666668,
+          "mean_travel_info_m": 5.168085086619445
+        }
+      },
+      "random": {
+        "low": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.1722222222222222,
+          "arrival_fraction_ci_half": 0.053075510279229486,
+          "mean_nav_error_m": 1.676105531774281,
+          "mean_beacon_encounters": 10.4,
+          "mean_travel_info_m": 3.650799262126349
+        },
+        "high": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.2722222222222222,
+          "arrival_fraction_ci_half": 0.048232603010708336,
+          "mean_nav_error_m": 1.422688451631164,
+          "mean_beacon_encounters": 12.5,
+          "mean_travel_info_m": 4.955917280193799
+        }
+      },
+      "rotating": {
+        "low": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.14999999999999997,
+          "arrival_fraction_ci_half": 0.028667023075392883,
+          "mean_nav_error_m": 1.7475754729050046,
+          "mean_beacon_encounters": 11.1,
+          "mean_travel_info_m": 3.7049283499343733
+        },
+        "high": {
+          "n_trials": 30,
+          "arrival_fraction_mean": 0.19444444444444445,
+          "arrival_fraction_ci_half": 0.05665254124900489,
+          "mean_nav_error_m": 1.5931988342386711,
+          "mean_beacon_encounters": 11.266666666666667,
+          "mean_travel_info_m": 5.180795706203211
+        }
+      }
+    }
+  },
+  "interaction_all_rates": {
+    "delta_task_a_rot_minus_pers": 0.4472222222222221,
+    "delta_task_b_rot_minus_pers": -0.125,
+    "interaction_a_minus_b": 0.5722222222222221,
+    "se_interaction": 0.02973781645578684,
+    "z_stat": 19.24224070294409,
+    "z_p": 0.0,
+    "perm_p": 9.999000099990002e-05,
+    "ci_low": 0.5166666666666666,
+    "ci_high": 0.627777777777778
+  },
+  "interaction_high_rate": {
+    "delta_task_a_rot_minus_pers": 0.46666666666666656,
+    "delta_task_b_rot_minus_pers": -0.09999999999999995,
+    "interaction_a_minus_b": 0.5666666666666665,
+    "se_interaction": 0.045881925941917846,
+    "z_stat": 12.35054228944122,
+    "z_p": 0.0,
+    "perm_p": 9.999000099990002e-05,
+    "ci_low": 0.47222222222222243,
+    "ci_high": 0.6555555555555554
+  },
+  "paired_task_a_rot_minus_pers": {
+    "n_pairs": 60,
+    "mean_x": 0.8805555555555554,
+    "mean_y": 0.43333333333333335,
+    "mean_diff": 0.4472222222222222,
+    "median_diff": 0.5,
+    "sd_diff": 0.17220095853180323,
+    "ci_low": 0.4027777777777778,
+    "ci_high": 0.49166666666666675,
+    "wilcoxon_stat": 0.0,
+    "wilcoxon_p": 1.6624706102127744e-11,
+    "t_stat": 20.117010189587834,
+    "t_p": 4.260859968670927e-28,
+    "frac_positive": 0.9833333333333333
+  },
+  "paired_task_b_rot_minus_pers": {
+    "n_pairs": 60,
+    "mean_x": 0.17222222222222217,
+    "mean_y": 0.29722222222222217,
+    "mean_diff": -0.12500000000000003,
+    "median_diff": -0.1666666666666667,
+    "sd_diff": 0.13935890339265108,
+    "ci_low": -0.15833333333333335,
+    "ci_high": -0.08888888888888892,
+    "wilcoxon_stat": 74.0,
+    "wilcoxon_p": 2.17241739818576e-07,
+    "t_stat": -6.947857747012908,
+    "t_p": 3.3147459934435348e-09,
+    "frac_positive": 0.08333333333333333
+  },
+  "response_curves": {
+    "c_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "task_a_theory": [
+      0.0,
+      0.8,
+      0.96,
+      0.992,
+      0.9984,
+      0.99968,
+      0.999936
+    ],
+    "task_b_theory": [
+      0.0,
+      0.0,
+      0.0,
+      0.6828680989479072,
+      0.7837348331701127,
+      0.8525199696757207,
+      0.8994273573350856
+    ],
+    "task_a_empirical": [
+      0.0,
+      0.8109965635738832,
+      0.9583333333333334,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "task_b_empirical": [
+      0.0,
+      0.0,
+      0.0,
+      0.7099236641221374,
+      0.6833333333333333,
+      0.8571428571428571,
+      0.7272727272727273
+    ]
+  }
+}

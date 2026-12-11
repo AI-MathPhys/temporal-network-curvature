@@ -1,0 +1,55 @@
+{
+  "programme": "fit_iotlab_physical_wireless",
+  "protocol_version": "1.0.0",
+  "target_hardware": {
+    "platform": "FIT IoT-LAB",
+    "site": "grenoble",
+    "board": "iotlab-m3",
+    "radio": "AT86RF231 (IEEE 802.15.4, 2.4 GHz, 250 kbps)",
+    "os": "RIOT OS (gnrc_networking stack, CSMA-CA enabled)",
+    "channel": 26,
+    "tx_power_dbm": 0,
+    "power_profile": {
+      "name": "curvature_energy",
+      "period_us": 8244,
+      "average": 4,
+      "m3_idle_power_mw": 35.0,
+      "m3_rx_active_power_mw": 42.5,
+      "m3_tx_0dbm_power_mw": 53.0,
+      "m3_cca_power_mw": 41.0
+    }
+  },
+  "experiment_a": {
+    "description": "Identical periodic microscopic clocks under synchronized, random-phase, and uniformly staggered collective alignment",
+    "n_transmitters": [4, 8, 16],
+    "periods_ms": [250, 500, 1000],
+    "conditions": ["synchronized", "random_phase", "staggered"],
+    "payload_bytes": 32,
+    "duration_s": 60.0,
+    "repetitions": 10,
+    "total_trials": 270,
+    "primary_endpoint": "packet_delivery_fraction",
+    "secondary_endpoints": ["unique_deliveries_per_joule", "mac_retry_rate", "p95_latency_ms", "cca_failure_rate"]
+  },
+  "experiment_b": {
+    "description": "Held-out heterogeneous 16-node multi-hop topologies at strictly matched offered transmissions and payload bytes comparing persistent, uniform_random, round_robin, and curvature_guided scheduling",
+    "n_nodes": 16,
+    "n_heldout_topologies": 20,
+    "repetitions_per_topology": 5,
+    "messages_per_trial": 20,
+    "attempts_per_message": 10,
+    "policies": ["persistent", "uniform_random", "round_robin", "curvature_guided"],
+    "total_trials": 400,
+    "calibration_probes_per_link": 100,
+    "channel_non_independence": {
+      "gilbert_elliott_bad_entry_prob": 0.08,
+      "gilbert_elliott_bad_stay_prob": 0.65,
+      "bad_state_attenuation": 0.55,
+      "co_channel_congestion_penalty": 0.04,
+      "mac_max_frame_retries": 3
+    },
+    "primary_endpoint": "unique_deliveries_per_joule",
+    "secondary_endpoints": ["unique_deliveries_per_message", "physical_reach_fraction", "prediction_mae_under_burst_loss"]
+  },
+  "seed": 20261211
+}

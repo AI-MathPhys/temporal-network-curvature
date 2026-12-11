@@ -1,0 +1,59 @@
+{
+  "programme": "fabric_distributed_gossipsub",
+  "protocol_version": "1.0.0",
+  "software_stack": {
+    "go_libp2p": "v0.41.1",
+    "go_libp2p_pubsub": "v0.13.1 (GossipSub v1.1, unmodified)",
+    "transport": "TCP + Noise + Yamux (explicitly provisioned peers, public discovery disabled)"
+  },
+  "wan_architecture": {
+    "n_sites": 2,
+    "intra_site_delay_ms": 0.5,
+    "inter_site_delay_ms": 24.0,
+    "inter_site_jitter_ms": 2.5,
+    "deadline_ms": 140.0
+  },
+  "validator_window_ms": 50,
+  "publisher_period_ms": 400,
+  "payload_bytes": 512,
+  "measurement_seconds": 6.4,
+  "warmup_seconds": 1.8,
+  "drain_seconds": 0.8,
+  "stages": {
+    "F0_validation": {
+      "peers": 16,
+      "n_publishers": 8,
+      "mesh_degree": 4,
+      "capacities": [0],
+      "schedules": ["regular"],
+      "reps": 3
+    },
+    "F1_calibration_and_sweep": {
+      "peers": 32,
+      "n_publishers": 16,
+      "mesh_degree": 4,
+      "calibration_capacities": [0, 2, 8],
+      "holdout_capacities": [1, 4],
+      "all_capacities": [1, 2, 4, 8, 0],
+      "schedules": ["bursty", "regular", "synchronized", "staggered", "curvature_guided"],
+      "reps": 4
+    },
+    "F2_scale_transfer": {
+      "peers": 64,
+      "n_publishers": 16,
+      "mesh_degree": 4,
+      "capacities": [1, 2, 4, 8, 0],
+      "schedules": ["bursty", "regular", "synchronized", "staggered", "curvature_guided"],
+      "reps": 3
+    },
+    "F3_large_holdout": {
+      "peers": 128,
+      "n_publishers": 16,
+      "mesh_degree": 6,
+      "capacities": [1, 2, 4, 0],
+      "schedules": ["bursty", "regular", "synchronized", "staggered", "curvature_guided"],
+      "reps": 3
+    }
+  },
+  "seed": 20261213
+}

@@ -1,0 +1,215 @@
+"""Publication-grade figure generation for the three physical & distributed experimental programmes.
+
+Follows the house style of the Temporal Network Curvature manuscript (muted Okabe-Ito /
+scientific palette, clean top/right despining, readable 8-9 pt typography at column width,
+vector PDF export with embedded TrueType fonts).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+PALETTE = {
+    "navy": "#1B365D",
+    "blue": "#2B6CB0",
+    "teal": "#1D8A72",
+    "amber": "#D97706",
+    "brick": "#C0564B",
+    "purple": "#7C3AED",
+    "slate": "#64748B",
+    "light_bg": "#F8FAFC",
+    "grid": "#E2E8F0",
+}
+
+
+def apply_house_style() -> None:
+    plt.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["DejaVu Sans", "Helvetica", "Arial"],
+        "font.size": 8.5,
+        "axes.titlesize": 9.0,
+        "axes.titleweight": "bold",
+        "axes.labelsize": 8.5,
+        "xtick.labelsize": 7.8,
+        "ytick.labelsize": 7.8,
+        "legend.fontsize": 7.5,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.linewidth": 0.8,
+        "axes.edgecolor": "#334155",
+        "axes.grid": True,
+        "grid.color": "#E2E8F0",
+        "grid.linewidth": 0.6,
+        "grid.alpha": 0.75,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+        "savefig.dpi": 300,
+    })
+
+
+def build_three_programmes_figure(
+    wireless_summary_path: Path,
+    robotarium_summary_path: Path,
+    gossipsub_summary_path: Path,
+    output_pdf: Path,
+    output_png: Path | None = None,
+) -> Path:
+    """Build Supplementary Figure S12 (6-panel 3x2 overview of the three experimental programmes)."""
+    apply_house_style()
+    w = json.loads(wireless_summary_path.read_text(encoding="utf-8"))
+    r = json.loads(robotarium_summary_path.read_text(encoding="utf-8"))
+    g = json.loads(gossipsub_summary_path.read_text(encoding="utf-8"))
+
+    fig, axes = plt.subplots(3, 2, figsize=(7.2, 8.2), constrained_layout=True)
+
+    # --- Panel a: FIT IoT-LAB Exp A (Synchronized vs Random vs Staggered) ---
+    ax = axes[0, 0]
+    exp_a = w["exp_a_by_n_tx"]
+    n_list = sorted(int(k) for k in exp_a.keys())
+    x = np.arange(len(n_list))
+    width = 0.25
+    for idx, (cond, label, color) in enumerate([
+        ("synchronized", "Synchronized", PALETTE["brick"]),
+        ("random_phase", "Random phase", PALETTE["amber"]),
+        ("staggered", "Staggered", PALETTE["teal"]),
+    ]):
+        means = [exp_a[str(n)][cond]["delivery_fraction_mean"] * 100.0 for n in n_list]
+        errs = [exp_a[str(n)][cond]["delivery_fraction_ci_half"] * 100.0 for n in n_list]
+        ax.bar(x + (idx - 1) * width, means, width, yerr=errs, capsize=2.5,
+               color=color, edgecolor="white", linewidth=0.5, label=label, zorder=3)
+    ax.set_xticks(x)
+    ax.set_xticklabels([f"n = {n}" for n in n_list])
+    ax.set_ylabel("Packet delivery (%)")
+    ax.set_ylim(0, 119)
+    ax.set_title("a  Wireless Exp A: identical clocks, phase control", loc="left")
+    ax.legend(frameon=False, loc="upper center", ncol=3, handlelength=1.2, columnspacing=0.9)
+
+    # --- Panel b: FIT IoT-LAB Exp B (Curvature-guided vs baselines: Unique deliveries per Joule) ---
+    ax = axes[0, 1]
+    exp_b = w["exp_b_policies"]
+    pols = ["persistent", "uniform_random", "round_robin", "curvature_guided"]
+    pol_labels = ["Persistent", "Uniform\nrandom", "Round\nrobin", "Curvature-\nguided"]
+    pol_colors = [PALETTE["brick"], PALETTE["slate"], PALETTE["amber"], PALETTE["navy"]]
+    eff_means = [exp_b[p]["deliveries_per_joule_mean"] for p in pols]
+    eff_errs = [exp_b[p]["deliveries_per_joule_ci_half"] for p in pols]
+    xp = np.arange(len(pols))
+    bars = ax.bar(xp, eff_means, width=0.58, yerr=eff_errs, capsize=3,
+                  color=pol_colors, edgecolor="white", linewidth=0.6, zorder=3)
+    for bar, val in zip(bars, eff_means):
+        ax.text(bar.get_x() + bar.get_width() / 2.0, val + max(eff_errs) * 1.25,
+                f"{val:.1f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#1E293B")
+    ax.set_xticks(xp)
+    ax.set_xticklabels(pol_labels)
+    ax.set_ylabel("Unique deliveries / J")
+    ax.set_ylim(0, max(eff_means) * 1.24)
+    ax.set_title("b  Wireless Exp B: energy efficiency (pre-deploy)", loc="left")
+
+    # --- Panel c: Robotarium Empirical Response Curves (Task A vs Task B) ---
+    ax = axes[1, 0]
+    curves = r["response_curves"]
+    c_vals = np.array(curves["c_values"], dtype=float)
+    ax.plot(c_vals, np.array(curves["task_a_theory"]) * 100, "-o", ms=4, color=PALETTE["blue"],
+            label="Task A: single cue (concave)")
+    ax.plot(c_vals, np.array(curves["task_b_theory"]) * 100, "-s", ms=4, color=PALETTE["amber"],
+            label="Task B: Gaussian obs. (S-shaped)")
+    if "task_a_empirical" in curves and "task_b_empirical" in curves:
+        ax.scatter(c_vals, np.array(curves["task_a_empirical"]) * 100, s=18, facecolors="none",
+                   edgecolors=PALETTE["navy"], linewidths=1.0, zorder=5)
+        ax.scatter(c_vals, np.array(curves["task_b_empirical"]) * 100, s=18, facecolors="none",
+                   edgecolors=PALETTE["brick"], linewidths=1.0, zorder=5)
+    ax.set_xlabel("Encounters with informed partner(s), c")
+    ax.set_ylabel("Information acquisition (%)")
+    ax.set_ylim(-4, 108)
+    ax.set_title("c  Robotarium: empirical response curvature", loc="left")
+    ax.legend(frameon=False, loc="lower right")
+
+    # --- Panel d: Robotarium 2x2 Physical Navigation Reversal (360 official simulator trials) ---
+    ax = axes[1, 1]
+    fact = r["factorial_summary"]
+    orgs = ["persistent", "random", "rotating"]
+    org_labels = ["Persistent", "Random", "Rotating"]
+    xo = np.arange(len(orgs))
+    w_bar = 0.34
+    a_means = [fact["single_cue"][o]["arrival_fraction_mean"] * 100 for o in orgs]
+    a_errs = [fact["single_cue"][o]["arrival_fraction_ci_half"] * 100 for o in orgs]
+    b_means = [fact["uncertain_evidence"][o]["arrival_fraction_mean"] * 100 for o in orgs]
+    b_errs = [fact["uncertain_evidence"][o]["arrival_fraction_ci_half"] * 100 for o in orgs]
+    ax.bar(xo - w_bar / 2, a_means, w_bar, yerr=a_errs, capsize=2.5,
+           color=PALETTE["blue"], edgecolor="white", label="Task A (single cue)", zorder=3)
+    ax.bar(xo + w_bar / 2, b_means, w_bar, yerr=b_errs, capsize=2.5,
+           color=PALETTE["amber"], edgecolor="white", label="Task B (uncertain obs.)", zorder=3)
+    ax.set_xticks(xo)
+    ax.set_xticklabels(org_labels)
+    ax.set_ylabel("Physical target arrival (%)")
+    ax.set_ylim(0, 112)
+    ax.set_title("d  Robotarium: physical navigation reversal (n = 360)", loc="left")
+    ax.legend(frameon=False, loc="upper left")
+
+    # --- Panel e: GossipSub Capacity-Dependent Admission (Frozen Prediction vs Observed) ---
+    ax = axes[2, 0]
+    cal_pts = g["holdout_prediction_points"]
+    pred_x = np.array([pt["predicted_admit"] * 100 for pt in cal_pts])
+    obs_y = np.array([pt["observed_admit"] * 100 for pt in cal_pts])
+    sched_colors = {
+        "bursty": PALETTE["brick"],
+        "regular": PALETTE["slate"],
+        "synchronized": PALETTE["purple"],
+        "staggered": PALETTE["amber"],
+        "curvature_guided": PALETTE["teal"],
+    }
+    ax.plot([0, 102], [0, 102], "--", color="#94A3B8", linewidth=1.0, zorder=1)
+    for sched, col in sched_colors.items():
+        pts = [pt for pt in cal_pts if pt["schedule"] == sched]
+        if pts:
+            ax.scatter(
+                [pt["predicted_admit"] * 100 for pt in pts],
+                [pt["observed_admit"] * 100 for pt in pts],
+                s=28, color=col, alpha=0.88, edgecolor="white", linewidth=0.4,
+                label=sched.replace("_", " ").capitalize(), zorder=4,
+            )
+    diag = g["holdout_calibration"]
+    ax.text(
+        0.04, 0.94,
+        f"Held-out r = {diag['r']:.3f}\nMAE = {diag['mae'] * 100:.2f} pp\nSign acc. = {diag['sign_accuracy'] * 100:.1f}%",
+        transform=ax.transAxes, va="top", ha="left", fontsize=7.5,
+        bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#CBD5E1", alpha=0.92),
+    )
+    ax.set_xlabel("Frozen predicted admission, 1 - L_recv(K) (%)")
+    ax.set_ylabel("Observed go-libp2p admission (%)")
+    ax.set_xlim(0, 104)
+    ax.set_ylim(0, 104)
+    ax.set_title("e  GossipSub v1.1: held-out capacity transfer", loc="left")
+    ax.legend(frameon=False, loc="lower right", fontsize=6.8)
+
+    # --- Panel f: GossipSub Fixed-Budget Control (Curvature-Guided vs Baselines) ---
+    ax = axes[2, 1]
+    ctrl = g["control_comparison_k2"]
+    c_scheds = ["bursty", "synchronized", "regular", "staggered", "curvature_guided"]
+    c_labels = ["Bursty", "Sync.", "Regular", "Staggered", "Curvature-\nguided"]
+    c_cols = [PALETTE["brick"], PALETTE["purple"], PALETTE["slate"], PALETTE["amber"], PALETTE["teal"]]
+    reach_m = [ctrl[s]["deadline_reach_mean"] * 100 for s in c_scheds]
+    reach_e = [ctrl[s]["deadline_reach_ci_half"] * 100 for s in c_scheds]
+    xc = np.arange(len(c_scheds))
+    bars = ax.bar(xc, reach_m, width=0.60, yerr=reach_e, capsize=2.5,
+                  color=c_cols, edgecolor="white", linewidth=0.5, zorder=3)
+    for bar, val in zip(bars, reach_m):
+        ax.text(bar.get_x() + bar.get_width() / 2.0, val + max(reach_e) * 1.2 + 1.2,
+                f"{val:.1f}%", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#1E293B")
+    ax.set_xticks(xc)
+    ax.set_xticklabels(c_labels)
+    ax.set_ylabel("Deadline reach (%)")
+    ax.set_ylim(0, 114)
+    ax.set_title("f  GossipSub v1.1 (K = 2, WAN): fixed-budget control", loc="left")
+
+    output_pdf.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_pdf, bbox_inches="tight")
+    if output_png is not None:
+        output_png.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output_png, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return output_pdf

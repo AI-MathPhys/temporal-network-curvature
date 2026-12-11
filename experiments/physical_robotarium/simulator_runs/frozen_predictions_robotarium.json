@@ -1,0 +1,110 @@
+{
+  "frozen_utc": "2026-12-11T01:43:47Z",
+  "payload": {
+    "abel_task_a_rot_minus_pers": {
+      "abel_delta": 0.31334399999999996,
+      "direct_delta": 0.31334399999999996,
+      "e_x": 0.48,
+      "e_y": 0.166656,
+      "identity_abs_error": 0.0
+    },
+    "abel_task_b_rot_minus_pers": {
+      "abel_delta": -0.14990455955584758,
+      "direct_delta": -0.1499045595558476,
+      "e_x": 0.0,
+      "e_y": 0.1499045595558476,
+      "identity_abs_error": 2.7755575615628914e-17
+    },
+    "c_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "curvature_a": {
+      "delta2_values": [
+        -0.6400000000000001,
+        -0.1279999999999999,
+        -0.025600000000000067,
+        -0.005119999999999902,
+        -0.0010240000000000249,
+        -0.000204800000000116,
+        -4.095999999986777e-05
+      ],
+      "inflection_m": [],
+      "max_positive_curvature": -4.095999999986777e-05,
+      "min_negative_curvature": -0.6400000000000001,
+      "regime": "globally_concave"
+    },
+    "curvature_b": {
+      "delta2_values": [
+        0.0,
+        0.6828680989479072,
+        -0.5820013647257017,
+        -0.032081597716597465,
+        -0.02187774884624316,
+        -0.014919328482560612,
+        -0.010174098072653126
+      ],
+      "inflection_m": [
+        2
+      ],
+      "max_positive_curvature": 0.6828680989479072,
+      "min_negative_curvature": -0.5820013647257017,
+      "regime": "s_shaped_mixed_curvature"
+    },
+    "frozen_confirmatory_physical_predictions": {
+      "single_cue": {
+        "persistent": {
+          "predicted_physical_arrival_fraction": 0.43333333333333335,
+          "sd_across_sim_runs": 0.12066228480009847
+        },
+        "rotating": {
+          "predicted_physical_arrival_fraction": 0.8999999999999999,
+          "sd_across_sim_runs": 0.13561270072416207
+        }
+      },
+      "uncertain_evidence": {
+        "persistent": {
+          "predicted_physical_arrival_fraction": 0.2944444444444444,
+          "sd_across_sim_runs": 0.07169717785867939
+        },
+        "rotating": {
+          "predicted_physical_arrival_fraction": 0.19444444444444445,
+          "sd_across_sim_runs": 0.15831568766363202
+        }
+      }
+    },
+    "predicted_interaction_sign": "positive (Task A favors rotating; Task B favors persistent)",
+    "psi_a_theory": [
+      0.0,
+      0.8,
+      0.96,
+      0.992,
+      0.9984,
+      0.99968,
+      0.999936,
+      0.9999872,
+      0.99999744
+    ],
+    "psi_b_theory": [
+      0.0,
+      0.0,
+      0.0,
+      0.6828680989479072,
+      0.7837348331701127,
+      0.8525199696757207,
+      0.8994273573350856,
+      0.9314154165118899,
+      0.953229377616041
+    ]
+  },
+  "payload_sha256": "bc73d7ad1c2830dbf2d1e9b8e76f254ac15ad94c338e59cf642decf7973bc7e5",
+  "programme": "robotarium_collective_navigation",
+  "protocol_version": "1.0.0"
+}

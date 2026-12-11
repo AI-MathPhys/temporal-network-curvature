@@ -1,0 +1,25 @@
+# Example per-peer configuration for distributed go-libp2p GossipSub v1.1 (FABRIC & local WAN)
+peer_id: 0
+site_id: 0
+listen_address: "10.77.0.10"
+port: 9000
+
+protocol: gossipsub
+mesh_degree: 4
+
+validator:
+  capacity: 2
+  window_ms: 50
+  enabled: true
+
+publisher:
+  enabled: true
+  period_ms: 160
+  phase_ms: 0
+  schedule: curvature_guided
+
+experiment:
+  seed: 2026
+  warmup_seconds: 3
+  measurement_seconds: 8
+  drain_seconds: 2

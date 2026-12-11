@@ -17,3 +17,6 @@ data/reproducibility_audit_report.json
 lean/.lake/
 experiments/live_testnet/p2p_node
 experiments/prospective_wild/libp2p_gossipsub/gossipsub_node
+experiments/distributed_gossipsub/peer/gossipsub_peer
+experiments/physical_wireless/firmware/bin/
+*.elf
