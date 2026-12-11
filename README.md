@@ -98,6 +98,7 @@ python -m experiments.run_suite --group theory    # Multiplicity spectra, exact 
 python -m experiments.run_suite --group biology   # Ant qPCR holdouts & SocioPatterns epidemiology
 python -m experiments.run_suite --group live        # Go UDP loopback & go-libp2p GossipSub testbeds
 python -m experiments.run_suite --group validation  # Alternative references, wild songbirds & GossipSub capacity
+python -m experiments.run_suite --group atlas_wide  # Atlas-wide group propensity (501 fam.) & 17-descriptor stability (411 fam.)
 ```
 
 ---

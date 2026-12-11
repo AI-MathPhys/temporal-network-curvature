@@ -31,6 +31,12 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("theory_benchmarks/exp_atlas_geometry.py", "Descriptor audit, fuzzy-graph Leiden consensus (A/B/C), UMAP sweep & diagnostic figure"),
         ("theory_benchmarks/exp_atlas_geometry_stability.py", "200-subsample full-refit ARI & per-region Jaccard stability audit"),
         ("theory_benchmarks/exp_atlas_region_dynamics.py", "7-model strict out-of-sample CV & leave-one-domain-out Delta_sp benchmark"),
+        ("theory_benchmarks/exp_atlas_wide_group_propensity.py", "Atlas-wide within-order group-propensity classification (additive vs. multiplicative)"),
+        ("theory_benchmarks/exp_atlas_wide_descriptor_stability.py", "Atlas-wide 17-descriptor coarsening, thinning & truncation stability benchmark"),
+    ],
+    "atlas_wide": [
+        ("theory_benchmarks/exp_atlas_wide_group_propensity.py", "Atlas-wide within-order group-propensity classification (501 families)"),
+        ("theory_benchmarks/exp_atlas_wide_descriptor_stability.py", "Atlas-wide 17-descriptor coarsening, thinning & truncation stability"),
     ],
     "theory": [
         ("theory_benchmarks/exp_multiplicity_spectrum_and_phase.py", "Rank-tail spectrum & r=1..4 phase diagram (n=165/138)"),

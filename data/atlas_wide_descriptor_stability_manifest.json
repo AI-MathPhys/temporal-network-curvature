@@ -1,0 +1,191 @@
+{
+  "elapsed_sec": 1661.67,
+  "max_contiguous_events": 80000,
+  "min_events": 1500,
+  "min_nodes": 15,
+  "n_bootstrap": 1000,
+  "n_total_canonical_systems": 481,
+  "n_eligible_families": 411,
+  "n_excluded_families": 70,
+  "exclusion_reasons": {
+    "too_few_events": 38,
+    "zero_time_span": 12,
+    "empty_or_invalid_shard": 8,
+    "external_or_metadata_only_no_shard": 7,
+    "too_few_nodes": 5
+  },
+  "eligible_domain_composition": {
+    "Human social": 258,
+    "Markets & finance": 47,
+    "Biology & neural": 33,
+    "Tech & cyber": 27,
+    "Civic & institutions": 14,
+    "Communication": 10,
+    "Quantum & physical": 6,
+    "Academic & coauth.": 6,
+    "Clinical & health": 6,
+    "Infrastructure": 4
+  },
+  "class_medians_pooled": {
+    "bin_0.1mu": {
+      "n_families": 411,
+      "timing_median_rho": 0.6269163605567452,
+      "timing_rho_ci": [
+        0.55888791933426,
+        0.6637846863371533
+      ],
+      "structural_median_rho": 0.9956121296113928,
+      "structural_rho_ci": [
+        0.9931395552445892,
+        0.997102943314351
+      ],
+      "gap_structural_minus_timing": 0.3686957690546476,
+      "gap_ci": [
+        0.332867223677507,
+        0.43630383951124385
+      ],
+      "timing_median_drift": 0.6710974971046687,
+      "structural_median_drift": 0.009114473623728905
+    },
+    "bin_0.5mu": {
+      "n_families": 411,
+      "timing_median_rho": 0.4887114205790425,
+      "timing_rho_ci": [
+        0.4362002455378242,
+        0.5452959641219365
+      ],
+      "structural_median_rho": 0.9933305185351703,
+      "structural_rho_ci": [
+        0.9887765144223645,
+        0.9958344220607865
+      ],
+      "gap_structural_minus_timing": 0.5046190979561278,
+      "gap_ci": [
+        0.4475160952154049,
+        0.5555093542963643
+      ],
+      "timing_median_drift": 1.0298623676192742,
+      "structural_median_drift": 0.013853780752839719
+    },
+    "bin_2mu": {
+      "n_families": 410,
+      "timing_median_rho": 0.26954462740125795,
+      "timing_rho_ci": [
+        0.20096307331911914,
+        0.3488982704723423
+      ],
+      "structural_median_rho": 0.9900704164381613,
+      "structural_rho_ci": [
+        0.9844801290300846,
+        0.9938063544758099
+      ],
+      "gap_structural_minus_timing": 0.7205257890369033,
+      "gap_ci": [
+        0.639533943725922,
+        0.7882849252357211
+      ],
+      "timing_median_drift": 1.6033439738483568,
+      "structural_median_drift": 0.02318622455807243
+    },
+    "bin_10mu": {
+      "n_families": 391,
+      "timing_median_rho": 0.11065953931539181,
+      "timing_rho_ci": [
+        0.051478216115756106,
+        0.23574410720200625
+      ],
+      "structural_median_rho": 0.9849699658283807,
+      "structural_rho_ci": [
+        0.9789972388768879,
+        0.9906042645506387
+      ],
+      "gap_structural_minus_timing": 0.8743104265129888,
+      "gap_ci": [
+        0.7495799343334615,
+        0.9342508804911002
+      ],
+      "timing_median_drift": 2.5485076724946643,
+      "structural_median_drift": 0.044273701335708765
+    },
+    "thin_p0.5": {
+      "n_families": 411,
+      "timing_median_rho": 0.9771919414286914,
+      "timing_rho_ci": [
+        0.960781901492714,
+        0.9899186537206801
+      ],
+      "structural_median_rho": 0.9974966283149536,
+      "structural_rho_ci": [
+        0.996509935963776,
+        0.9980340330719416
+      ],
+      "gap_structural_minus_timing": 0.02030468688626219,
+      "gap_ci": [
+        0.0075346570289731496,
+        0.03675923283325468
+      ],
+      "timing_median_drift": 0.08471554030323476,
+      "structural_median_drift": 0.03310431932038477
+    },
+    "thin_p0.2": {
+      "n_families": 411,
+      "timing_median_rho": 0.9312307783232338,
+      "timing_rho_ci": [
+        0.9031016133739823,
+        0.9522904237741561
+      ],
+      "structural_median_rho": 0.9902451836064573,
+      "structural_rho_ci": [
+        0.9872567073608999,
+        0.9920571749935948
+      ],
+      "gap_structural_minus_timing": 0.05901440528322355,
+      "gap_ci": [
+        0.037490421762713104,
+        0.08572962697910676
+      ],
+      "timing_median_drift": 0.17226268886384802,
+      "structural_median_drift": 0.08548733949262453
+    },
+    "trunc_0.5T": {
+      "n_families": 394,
+      "timing_median_rho": 0.8397457967099291,
+      "timing_rho_ci": [
+        0.7946778726252085,
+        0.8700997020903433
+      ],
+      "structural_median_rho": 0.8847867416669616,
+      "structural_rho_ci": [
+        0.8525587856254806,
+        0.9143995310981916
+      ],
+      "gap_structural_minus_timing": 0.04504094495703248,
+      "gap_ci": [
+        0.019716887425139946,
+        0.08093042511055404
+      ],
+      "timing_median_drift": 0.15008061937690714,
+      "structural_median_drift": 0.07892715740824387
+    },
+    "trunc_0.25T": {
+      "n_families": 378,
+      "timing_median_rho": 0.7372589619232877,
+      "timing_rho_ci": [
+        0.6802371770775713,
+        0.7797059437380184
+      ],
+      "structural_median_rho": 0.8414586004501649,
+      "structural_rho_ci": [
+        0.7962340038212998,
+        0.8770058957349901
+      ],
+      "gap_structural_minus_timing": 0.10419963852687719,
+      "gap_ci": [
+        0.05733960764397627,
+        0.15762460142327447
+      ],
+      "timing_median_drift": 0.2891328407069944,
+      "structural_median_drift": 0.12388194481349774
+    }
+  }
+}
