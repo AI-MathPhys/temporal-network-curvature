@@ -1,0 +1,306 @@
+{
+  "n_canonical_families_evaluated": 176,
+  "exact_arithmetic_checks_passed": true,
+  "overall_degree_k_homogeneous": {
+    "evaluated": 176,
+    "scored": 113,
+    "qualified": 84,
+    "multiplicative": 53,
+    "additive": 17,
+    "inconclusive": 14
+  },
+  "overall_degree_1_legacy": {
+    "evaluated": 176,
+    "scored": 113,
+    "qualified": 84,
+    "multiplicative": 41,
+    "additive": 32,
+    "inconclusive": 11
+  },
+  "by_mutually_exclusive_stratum_degree_k": {
+    "dyadic_only": {
+      "evaluated": 132,
+      "scored": 85,
+      "qualified": 60,
+      "multiplicative": 39,
+      "additive": 12,
+      "inconclusive": 9
+    },
+    "higher_order_k_ge_3": {
+      "evaluated": 44,
+      "scored": 28,
+      "qualified": 24,
+      "multiplicative": 14,
+      "additive": 5,
+      "inconclusive": 5
+    }
+  },
+  "by_mutually_exclusive_stratum_degree_1": {
+    "dyadic_only": {
+      "evaluated": 132,
+      "scored": 85,
+      "qualified": 60,
+      "multiplicative": 30,
+      "additive": 21,
+      "inconclusive": 9
+    },
+    "higher_order_k_ge_3": {
+      "evaluated": 44,
+      "scored": 28,
+      "qualified": 24,
+      "multiplicative": 11,
+      "additive": 11,
+      "inconclusive": 2
+    }
+  },
+  "by_canonical_domain_degree_k": {
+    "Biology & ecology": {
+      "evaluated": 35,
+      "scored": 22,
+      "qualified": 18,
+      "multiplicative": 14,
+      "additive": 3,
+      "inconclusive": 1
+    },
+    "Clinical & health": {
+      "evaluated": 4,
+      "scored": 2,
+      "qualified": 2,
+      "multiplicative": 1,
+      "additive": 1,
+      "inconclusive": 0
+    },
+    "Commerce & markets": {
+      "evaluated": 20,
+      "scored": 8,
+      "qualified": 7,
+      "multiplicative": 3,
+      "additive": 2,
+      "inconclusive": 2
+    },
+    "Communication": {
+      "evaluated": 12,
+      "scored": 12,
+      "qualified": 9,
+      "multiplicative": 6,
+      "additive": 1,
+      "inconclusive": 2
+    },
+    "Computing & cyber": {
+      "evaluated": 17,
+      "scored": 12,
+      "qualified": 9,
+      "multiplicative": 5,
+      "additive": 3,
+      "inconclusive": 1
+    },
+    "Human social": {
+      "evaluated": 51,
+      "scored": 38,
+      "qualified": 25,
+      "multiplicative": 19,
+      "additive": 2,
+      "inconclusive": 4
+    },
+    "Infrastructure & mobility": {
+      "evaluated": 10,
+      "scored": 7,
+      "qualified": 7,
+      "multiplicative": 3,
+      "additive": 2,
+      "inconclusive": 2
+    },
+    "Physical & quantum": {
+      "evaluated": 9,
+      "scored": 4,
+      "qualified": 3,
+      "multiplicative": 0,
+      "additive": 2,
+      "inconclusive": 1
+    },
+    "Politics & governance": {
+      "evaluated": 9,
+      "scored": 7,
+      "qualified": 4,
+      "multiplicative": 2,
+      "additive": 1,
+      "inconclusive": 1
+    },
+    "Scientific & cultural": {
+      "evaluated": 9,
+      "scored": 1,
+      "qualified": 0,
+      "multiplicative": 0,
+      "additive": 0,
+      "inconclusive": 0
+    }
+  },
+  "by_canonical_domain_degree_1": {
+    "Biology & ecology": {
+      "evaluated": 35,
+      "scored": 22,
+      "qualified": 18,
+      "multiplicative": 12,
+      "additive": 4,
+      "inconclusive": 2
+    },
+    "Clinical & health": {
+      "evaluated": 4,
+      "scored": 2,
+      "qualified": 2,
+      "multiplicative": 1,
+      "additive": 1,
+      "inconclusive": 0
+    },
+    "Commerce & markets": {
+      "evaluated": 20,
+      "scored": 8,
+      "qualified": 7,
+      "multiplicative": 1,
+      "additive": 5,
+      "inconclusive": 1
+    },
+    "Communication": {
+      "evaluated": 12,
+      "scored": 12,
+      "qualified": 9,
+      "multiplicative": 4,
+      "additive": 4,
+      "inconclusive": 1
+    },
+    "Computing & cyber": {
+      "evaluated": 17,
+      "scored": 12,
+      "qualified": 9,
+      "multiplicative": 3,
+      "additive": 4,
+      "inconclusive": 2
+    },
+    "Human social": {
+      "evaluated": 51,
+      "scored": 38,
+      "qualified": 25,
+      "multiplicative": 16,
+      "additive": 5,
+      "inconclusive": 4
+    },
+    "Infrastructure & mobility": {
+      "evaluated": 10,
+      "scored": 7,
+      "qualified": 7,
+      "multiplicative": 3,
+      "additive": 4,
+      "inconclusive": 0
+    },
+    "Physical & quantum": {
+      "evaluated": 9,
+      "scored": 4,
+      "qualified": 3,
+      "multiplicative": 0,
+      "additive": 2,
+      "inconclusive": 1
+    },
+    "Politics & governance": {
+      "evaluated": 9,
+      "scored": 7,
+      "qualified": 4,
+      "multiplicative": 1,
+      "additive": 3,
+      "inconclusive": 0
+    },
+    "Scientific & cultural": {
+      "evaluated": 9,
+      "scored": 1,
+      "qualified": 0,
+      "multiplicative": 0,
+      "additive": 0,
+      "inconclusive": 0
+    }
+  },
+  "degk_vs_deg1_agreement_all_qualified": 0.6547619047619048,
+  "degk_vs_deg1_agreement_higher_order_qualified": 0.7083333333333334,
+  "higher_order_degk_vs_deg1_flips": [
+    {
+      "canonical_family_id": "canonical:stackexchange",
+      "dataset_id": "cornell-temporal-hypergraphs:tags-stack-overflow",
+      "scored_mean_order": 2.4039121482498285,
+      "degk_tb_mean": -0.0008678474780382,
+      "degk_classification": "inconclusive",
+      "deg1_tb_mean": -0.0478323090019262,
+      "deg1_classification": "additive"
+    },
+    {
+      "canonical_family_id": "curated-source:email-eu",
+      "dataset_id": "cornell-temporal-hypergraphs:email-eu",
+      "scored_mean_order": 2.1136137133745265,
+      "degk_tb_mean": 0.1114768477263239,
+      "degk_classification": "multiplicative",
+      "deg1_tb_mean": -0.1205862426730175,
+      "deg1_classification": "additive"
+    },
+    {
+      "canonical_family_id": "hgx:elem1",
+      "dataset_id": "hgx:elem1",
+      "scored_mean_order": 2.0157608695652174,
+      "degk_tb_mean": 0.1121865970609292,
+      "degk_classification": "multiplicative",
+      "deg1_tb_mean": -0.1677981951095814,
+      "deg1_classification": "additive"
+    },
+    {
+      "canonical_family_id": "hgx:mid1",
+      "dataset_id": "hgx:mid1",
+      "scored_mean_order": 2.0021574973031284,
+      "degk_tb_mean": 0.1075888799533213,
+      "degk_classification": "multiplicative",
+      "deg1_tb_mean": -0.1710359789825815,
+      "deg1_classification": "additive"
+    },
+    {
+      "canonical_family_id": "opdi:v002-seasonal-2022",
+      "dataset_id": "opdi:v002:202207",
+      "scored_mean_order": 3.0,
+      "degk_tb_mean": -0.0076175461268687,
+      "degk_classification": "inconclusive",
+      "deg1_tb_mean": 0.2633253161059372,
+      "deg1_classification": "multiplicative"
+    },
+    {
+      "canonical_family_id": "relbench:sap-salt-erp",
+      "dataset_id": "relbench:sap-salt-erp",
+      "scored_mean_order": 8.803051643192488,
+      "degk_tb_mean": 1.5294530004487037,
+      "degk_classification": "multiplicative",
+      "deg1_tb_mean": -2.152472418777124,
+      "deg1_classification": "additive"
+    },
+    {
+      "canonical_family_id": "uci:online-retail-ii",
+      "dataset_id": "uci:online-retail-ii",
+      "scored_mean_order": 2.056603773584906,
+      "degk_tb_mean": 0.0826264025744918,
+      "degk_classification": "inconclusive",
+      "deg1_tb_mean": -0.4406191434237985,
+      "deg1_classification": "additive"
+    }
+  ],
+  "legacy_37_network_roster_audit": {
+    "legacy_37_rows": 37,
+    "unique_canonical_families_in_37": 26,
+    "legacy_37_counts": {
+      "product": 16,
+      "additive": 12,
+      "inconclusive": 9
+    },
+    "matched_in_definitive_degk_counts": {
+      "multiplicative": 16,
+      "additive": 5,
+      "inconclusive": 5
+    },
+    "matched_in_definitive_deg1_counts": {
+      "multiplicative": 12,
+      "additive": 11,
+      "inconclusive": 3
+    }
+  }
+}

@@ -38,6 +38,12 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("theory_benchmarks/exp_atlas_wide_group_propensity.py", "Atlas-wide within-order group-propensity classification (501 families)"),
         ("theory_benchmarks/exp_atlas_wide_descriptor_stability.py", "Atlas-wide 17-descriptor coarsening, thinning & truncation stability"),
     ],
+    "reconcile": [
+        ("theory_benchmarks/exp_atlas_reconcile_stage1_catalogue.py", "Stage 1: Provenance-audited master catalogue (1,541 records -> 289 canonical families)"),
+        ("theory_benchmarks/exp_atlas_reconcile_stage2a_characterization.py", "Stage 2A: Recomputed IET/clocks, zero-NaN UMAP/Leiden refit & size-adjusted stability"),
+        ("theory_benchmarks/exp_atlas_reconcile_stage2b_propensity_rg_neural.py", "Stage 2B: Exact degree-k harmonization of group propensity, RG collapse & 20 Neuropixels sessions"),
+        ("theory_benchmarks/exp_atlas_reconcile_stage3_dynamics.py", "Stage 3: Canonical-family reconciliation of all dynamical, Exp 1 & LODO benchmarks"),
+    ],
     "theory": [
         ("theory_benchmarks/exp_multiplicity_spectrum_and_phase.py", "Rank-tail spectrum & r=1..4 phase diagram (n=165/138)"),
         ("theory_benchmarks/exp_exact_twohop_and_dmp.py", "Graph-exact two-hop, finite-N closure & Temporal DMP (n=241)"),

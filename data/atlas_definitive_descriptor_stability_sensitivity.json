@@ -1,0 +1,671 @@
+{
+  "n_canonical_families": 157,
+  "n_bootstrap": 1000,
+  "raw_stability": {
+    "timing_F1_F8": {
+      "bin_0.1mu": {
+        "median_rho": 0.6712165791008584,
+        "ci95_low": 0.6047100878414143,
+        "ci95_high": 0.7364091797780098
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.5468500701961644,
+        "ci95_low": 0.4599085333800812,
+        "ci95_high": 0.6330862489846822
+      },
+      "bin_2mu": {
+        "median_rho": 0.4277126307903152,
+        "ci95_low": 0.33927452123412305,
+        "ci95_high": 0.5399924102630114
+      },
+      "bin_10mu": {
+        "median_rho": 0.3113914469803423,
+        "ci95_low": 0.2166832698630263,
+        "ci95_high": 0.4585898004266602
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9874786396381303,
+        "ci95_low": 0.9737183303468456,
+        "ci95_high": 0.9941138655399111
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9529738955236493,
+        "ci95_low": 0.9277189819770761,
+        "ci95_high": 0.9703854456464749
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.9335750835299133,
+        "ci95_low": 0.8941145667422278,
+        "ci95_high": 0.9598664028618609
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.8895993386491783,
+        "ci95_low": 0.8353426367870564,
+        "ci95_high": 0.922199344813183
+      }
+    },
+    "structural_all_I1_I9": {
+      "bin_0.1mu": {
+        "median_rho": 0.9776201787408754,
+        "ci95_low": 0.9603609069456295,
+        "ci95_high": 0.9907864129607534
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.9726834078603812,
+        "ci95_low": 0.9534077488587701,
+        "ci95_high": 0.986485627309438
+      },
+      "bin_2mu": {
+        "median_rho": 0.9679997421932905,
+        "ci95_low": 0.9415410617479237,
+        "ci95_high": 0.9795759118849267
+      },
+      "bin_10mu": {
+        "median_rho": 0.9531927467198669,
+        "ci95_low": 0.9199282953767768,
+        "ci95_high": 0.9668327979706158
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9971353414269715,
+        "ci95_low": 0.9952442143447241,
+        "ci95_high": 0.9978699434978158
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9860757495490853,
+        "ci95_low": 0.9817126466248364,
+        "ci95_high": 0.9897785714836529
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.9445196821957386,
+        "ci95_low": 0.9121209713798686,
+        "ci95_high": 0.9738239013572282
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.9081197378983329,
+        "ci95_low": 0.8618543033327218,
+        "ci95_high": 0.9502856208978452
+      }
+    },
+    "structural_excl_marks_I1_I7": {
+      "bin_0.1mu": {
+        "median_rho": 0.9776201787408754,
+        "ci95_low": 0.9603609069456295,
+        "ci95_high": 0.9907864129607534
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.9726834078603812,
+        "ci95_low": 0.9534077488587701,
+        "ci95_high": 0.9864175046309787
+      },
+      "bin_2mu": {
+        "median_rho": 0.9679997421932905,
+        "ci95_low": 0.9414334399051321,
+        "ci95_high": 0.9791956922692778
+      },
+      "bin_10mu": {
+        "median_rho": 0.9531927467198669,
+        "ci95_low": 0.9196286917114597,
+        "ci95_high": 0.9665975462478076
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9971353414269715,
+        "ci95_low": 0.9950898292567705,
+        "ci95_high": 0.9975067504249268
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9853695445890882,
+        "ci95_low": 0.9804096411436193,
+        "ci95_high": 0.9886202595885806
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.9437030106044191,
+        "ci95_low": 0.9013039859472877,
+        "ci95_high": 0.9688954786740136
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.9071396568783019,
+        "ci95_low": 0.8459606032416255,
+        "ci95_high": 0.9418179527444016
+      }
+    }
+  },
+  "size_adjusted_linear_logN": {
+    "timing_F1_F8": {
+      "bin_0.1mu": {
+        "median_rho": 0.6935823605231616,
+        "ci95_low": 0.6210317528159147,
+        "ci95_high": 0.7605494194209788
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.6057216849849705,
+        "ci95_low": 0.5025944653007884,
+        "ci95_high": 0.6702449878310187
+      },
+      "bin_2mu": {
+        "median_rho": 0.5072653876518456,
+        "ci95_low": 0.4005270037732009,
+        "ci95_high": 0.5842266811011522
+      },
+      "bin_10mu": {
+        "median_rho": 0.3702190151310871,
+        "ci95_low": 0.2571695396906111,
+        "ci95_high": 0.46416654841759497
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9848099526892097,
+        "ci95_low": 0.9666469675243881,
+        "ci95_high": 0.9933990938734935
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9456927218705391,
+        "ci95_low": 0.914538127844184,
+        "ci95_high": 0.9634240117196474
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.9169789832505783,
+        "ci95_low": 0.8795336850402599,
+        "ci95_high": 0.948500509575124
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.8873380153670336,
+        "ci95_low": 0.8305683712171367,
+        "ci95_high": 0.9178881435818043
+      }
+    },
+    "structural_all_I1_I9": {
+      "bin_0.1mu": {
+        "median_rho": 0.9738648838060271,
+        "ci95_low": 0.9541559307700872,
+        "ci95_high": 0.9860100960143557
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.9688505882571834,
+        "ci95_low": 0.9462865855022387,
+        "ci95_high": 0.9804947957738028
+      },
+      "bin_2mu": {
+        "median_rho": 0.9551609680641938,
+        "ci95_low": 0.9320305836490833,
+        "ci95_high": 0.9705881539848163
+      },
+      "bin_10mu": {
+        "median_rho": 0.9345838458814185,
+        "ci95_low": 0.9071050982086736,
+        "ci95_high": 0.9544588901183406
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9980525803310614,
+        "ci95_low": 0.9962192300672443,
+        "ci95_high": 0.9988125007527515
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9903745371777299,
+        "ci95_low": 0.984529038656503,
+        "ci95_high": 0.9942779908011933
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.908696936865951,
+        "ci95_low": 0.8546877770494617,
+        "ci95_high": 0.9496502394232789
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.8361677898706293,
+        "ci95_low": 0.7590661224429307,
+        "ci95_high": 0.8988365685882179
+      }
+    },
+    "structural_excl_marks_I1_I7": {
+      "bin_0.1mu": {
+        "median_rho": 0.9738648838060271,
+        "ci95_low": 0.9541559307700872,
+        "ci95_high": 0.9860100960143557
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.9688505882571834,
+        "ci95_low": 0.9462865855022387,
+        "ci95_high": 0.9804947957738028
+      },
+      "bin_2mu": {
+        "median_rho": 0.9551609680641938,
+        "ci95_low": 0.931796439608134,
+        "ci95_high": 0.9701278319518596
+      },
+      "bin_10mu": {
+        "median_rho": 0.9345838458814185,
+        "ci95_low": 0.9064554375672975,
+        "ci95_high": 0.9527123778296663
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9935282406861864,
+        "ci95_low": 0.9903075542215048,
+        "ci95_high": 0.998089846667888
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9733253121143147,
+        "ci95_low": 0.9599521035395767,
+        "ci95_high": 0.9904131641152232
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.9041046981187826,
+        "ci95_low": 0.8403164676550586,
+        "ci95_high": 0.9432278521021717
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.8066113465379805,
+        "ci95_low": 0.7336679753583347,
+        "ci95_high": 0.878065882416299
+      }
+    }
+  },
+  "size_adjusted_spline_logN": {
+    "timing_F1_F8": {
+      "bin_0.1mu": {
+        "median_rho": 0.6936567683580064,
+        "ci95_low": 0.6216095527103336,
+        "ci95_high": 0.7573304349918882
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.6019229600802201,
+        "ci95_low": 0.5113075857403386,
+        "ci95_high": 0.6671542532396229
+      },
+      "bin_2mu": {
+        "median_rho": 0.4927604547055202,
+        "ci95_low": 0.3876803224481575,
+        "ci95_high": 0.5740839066874756
+      },
+      "bin_10mu": {
+        "median_rho": 0.3696073148766719,
+        "ci95_low": 0.23389593691632024,
+        "ci95_high": 0.46376532315521907
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9795951642798981,
+        "ci95_low": 0.9662593640366549,
+        "ci95_high": 0.9889869263227508
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9333591630361572,
+        "ci95_low": 0.910772855065938,
+        "ci95_high": 0.9458563030133803
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.893987386539143,
+        "ci95_low": 0.8556725050829915,
+        "ci95_high": 0.9300838489728298
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.8503866241293405,
+        "ci95_low": 0.7862218952502689,
+        "ci95_high": 0.8878904208789747
+      }
+    },
+    "structural_all_I1_I9": {
+      "bin_0.1mu": {
+        "median_rho": 0.9683916422205546,
+        "ci95_low": 0.9490521718245452,
+        "ci95_high": 0.9789906692905898
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.9689033050316611,
+        "ci95_low": 0.9435489081288391,
+        "ci95_high": 0.9740433119229148
+      },
+      "bin_2mu": {
+        "median_rho": 0.9490412812993458,
+        "ci95_low": 0.9259596309612809,
+        "ci95_high": 0.9644515741263808
+      },
+      "bin_10mu": {
+        "median_rho": 0.9257278532076254,
+        "ci95_low": 0.8891780686833606,
+        "ci95_high": 0.944678657225716
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9919343335049212,
+        "ci95_low": 0.986558489687694,
+        "ci95_high": 0.9941100056095442
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9513021043295977,
+        "ci95_low": 0.9198428102661101,
+        "ci95_high": 0.9742099627079032
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.8576262422120214,
+        "ci95_low": 0.8006169152228888,
+        "ci95_high": 0.8982164698143414
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.7784783542106147,
+        "ci95_low": 0.7142985520339835,
+        "ci95_high": 0.8265409281305329
+      }
+    },
+    "structural_excl_marks_I1_I7": {
+      "bin_0.1mu": {
+        "median_rho": 0.9683916422205546,
+        "ci95_low": 0.9490521718245452,
+        "ci95_high": 0.9818330629619006
+      },
+      "bin_0.5mu": {
+        "median_rho": 0.9689033050316611,
+        "ci95_low": 0.9434487776517739,
+        "ci95_high": 0.9776138006164165
+      },
+      "bin_2mu": {
+        "median_rho": 0.9490412812993458,
+        "ci95_low": 0.9259596309612809,
+        "ci95_high": 0.9645103163714436
+      },
+      "bin_10mu": {
+        "median_rho": 0.9257278532076254,
+        "ci95_low": 0.8879048431200969,
+        "ci95_high": 0.9442391908824422
+      },
+      "thin_p0.5": {
+        "median_rho": 0.9941050242187064,
+        "ci95_low": 0.9888189299811668,
+        "ci95_high": 0.9967836518948379
+      },
+      "thin_p0.2": {
+        "median_rho": 0.9742680120814443,
+        "ci95_low": 0.9515292014258022,
+        "ci95_high": 0.9838431151358081
+      },
+      "trunc_0.5T": {
+        "median_rho": 0.8828630289897895,
+        "ci95_low": 0.8085739443067198,
+        "ci95_high": 0.9174497351453134
+      },
+      "trunc_0.25T": {
+        "median_rho": 0.7784783542106147,
+        "ci95_low": 0.6918079796120679,
+        "ci95_high": 0.8421306442836397
+      }
+    }
+  },
+  "domain_stratified_all_10_domains": {
+    "Biology & ecology": {
+      "n_families": 26,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.6651102651583325,
+        "struct_all_med_rho": 0.9774358974358973,
+        "struct_no_mark_med_rho": 0.9569230769230769
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.5365938317192858,
+        "struct_all_med_rho": 0.974017094017094,
+        "struct_no_mark_med_rho": 0.9268376068376067
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.4655604366757611,
+        "struct_all_med_rho": 0.9525691699604744,
+        "struct_no_mark_med_rho": 0.8754940711462451
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.933228563615579,
+        "struct_all_med_rho": 0.987008547008547,
+        "struct_no_mark_med_rho": 0.9801709401709401
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 0.8561016511867905,
+        "struct_all_med_rho": 0.953698475437606,
+        "struct_no_mark_med_rho": 0.9525691699604744
+      }
+    },
+    "Clinical & health": {
+      "n_families": 4,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.7999999999999999,
+        "struct_all_med_rho": 0.7999999999999999,
+        "struct_no_mark_med_rho": 0.7999999999999999
+      },
+      "bin_2mu": {
+        "timing_med_rho": NaN,
+        "struct_all_med_rho": NaN,
+        "struct_no_mark_med_rho": NaN
+      },
+      "bin_10mu": {
+        "timing_med_rho": NaN,
+        "struct_all_med_rho": NaN,
+        "struct_no_mark_med_rho": NaN
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 1.0,
+        "struct_all_med_rho": 1.0,
+        "struct_no_mark_med_rho": 0.7999999999999999
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": NaN,
+        "struct_all_med_rho": NaN,
+        "struct_no_mark_med_rho": NaN
+      }
+    },
+    "Commerce & markets": {
+      "n_families": 20,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.7105263157894737,
+        "struct_all_med_rho": 0.9954887218045112,
+        "struct_no_mark_med_rho": 0.9924812030075187
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.5470588235294118,
+        "struct_all_med_rho": 0.9909774436090225,
+        "struct_no_mark_med_rho": 0.9849624060150375
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.4068627450980392,
+        "struct_all_med_rho": 0.9901960784313727,
+        "struct_no_mark_med_rho": 0.9877450980392157
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.9660401002506266,
+        "struct_all_med_rho": 0.9609022556390976,
+        "struct_no_mark_med_rho": 0.9560606060606062
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 0.8235203393098129,
+        "struct_all_med_rho": 0.9070175438596491,
+        "struct_no_mark_med_rho": 0.8070175438596491
+      }
+    },
+    "Communication": {
+      "n_families": 12,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.527972027972028,
+        "struct_all_med_rho": 0.965034965034965,
+        "struct_no_mark_med_rho": 0.9580419580419581
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.5797202797202798,
+        "struct_all_med_rho": 0.9580419580419581,
+        "struct_no_mark_med_rho": 0.9580419580419581
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.39860139860139865,
+        "struct_all_med_rho": 0.9580419580419581,
+        "struct_no_mark_med_rho": 0.9020979020979022
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.9195804195804197,
+        "struct_all_med_rho": 0.9720279720279721,
+        "struct_no_mark_med_rho": 0.9510489510489512
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 0.8571428571428572,
+        "struct_all_med_rho": 0.9523809523809524,
+        "struct_no_mark_med_rho": 0.9285714285714287
+      }
+    },
+    "Computing & cyber": {
+      "n_families": 14,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.6586161697939539,
+        "struct_all_med_rho": 0.9648351648351648,
+        "struct_no_mark_med_rho": 0.9604395604395607
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.8197802197802198,
+        "struct_all_med_rho": 0.9340659340659341,
+        "struct_no_mark_med_rho": 0.9208791208791209
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.548366240972553,
+        "struct_all_med_rho": 0.9208791208791209,
+        "struct_no_mark_med_rho": 0.9032967032967033
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.9406593406593406,
+        "struct_all_med_rho": 0.9824175824175824,
+        "struct_no_mark_med_rho": 0.956043956043956
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 0.9725274725274725,
+        "struct_all_med_rho": 0.9780219780219779,
+        "struct_no_mark_med_rho": 0.9395604395604396
+      }
+    },
+    "Human social": {
+      "n_families": 50,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.3560828918878857,
+        "struct_all_med_rho": 0.9931812725090036,
+        "struct_no_mark_med_rho": 0.9872268907563025
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.3323775340095552,
+        "struct_all_med_rho": 0.9854021608643457,
+        "struct_no_mark_med_rho": 0.9717647058823529
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.3455332959529354,
+        "struct_all_med_rho": 0.9747035573122529,
+        "struct_no_mark_med_rho": 0.9530961791831355
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.9328571428571427,
+        "struct_all_med_rho": 0.987611044417767,
+        "struct_no_mark_med_rho": 0.987611044417767
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 0.8709764114826815,
+        "struct_all_med_rho": 0.8864477335800185,
+        "struct_no_mark_med_rho": 0.8767345050878815
+      }
+    },
+    "Infrastructure & mobility": {
+      "n_families": 8,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.7857142857142858,
+        "struct_all_med_rho": 0.9761904761904763,
+        "struct_no_mark_med_rho": 0.9285714285714287
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.6367895365434538,
+        "struct_all_med_rho": 0.9642857142857145,
+        "struct_no_mark_med_rho": 0.8928571428571429
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.5357142857142858,
+        "struct_all_med_rho": 0.9642857142857145,
+        "struct_no_mark_med_rho": 0.8928571428571429
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.8892857142857143,
+        "struct_all_med_rho": 0.9761904761904763,
+        "struct_no_mark_med_rho": 0.9761904761904763
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 0.9142857142857144,
+        "struct_all_med_rho": 0.942857142857143,
+        "struct_no_mark_med_rho": 0.942857142857143
+      }
+    },
+    "Physical & quantum": {
+      "n_families": 5,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.7181848464596079,
+        "struct_all_med_rho": 0.9999999999999999,
+        "struct_no_mark_med_rho": 0.9999999999999999
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.7181848464596079,
+        "struct_all_med_rho": 0.9999999999999999,
+        "struct_no_mark_med_rho": 0.9999999999999999
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.816227766016838,
+        "struct_all_med_rho": 1.0,
+        "struct_no_mark_med_rho": 0.7999999999999999
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.7999999999999999,
+        "struct_all_med_rho": 0.9999999999999999,
+        "struct_no_mark_med_rho": 0.9746794344808964
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 1.0,
+        "struct_all_med_rho": 0.6000000000000001,
+        "struct_no_mark_med_rho": 0.39999999999999997
+      }
+    },
+    "Politics & governance": {
+      "n_families": 9,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.9333333333333332,
+        "struct_all_med_rho": 0.9,
+        "struct_no_mark_med_rho": 0.9
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.8166666666666667,
+        "struct_all_med_rho": 0.8833333333333333,
+        "struct_no_mark_med_rho": 0.8833333333333333
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.7999999999999999,
+        "struct_all_med_rho": 0.8333333333333333,
+        "struct_no_mark_med_rho": 0.8333333333333333
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.9520940906483075,
+        "struct_all_med_rho": 0.9833333333333333,
+        "struct_no_mark_med_rho": 0.9833333333333333
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 0.8809523809523809,
+        "struct_all_med_rho": 0.9833333333333333,
+        "struct_no_mark_med_rho": 0.9333333333333332
+      }
+    },
+    "Scientific & cultural": {
+      "n_families": 9,
+      "bin_0.5mu": {
+        "timing_med_rho": 0.8337219283261863,
+        "struct_all_med_rho": 0.9500000000000001,
+        "struct_no_mark_med_rho": 0.9833333333333333
+      },
+      "bin_2mu": {
+        "timing_med_rho": 0.8478165908580394,
+        "struct_all_med_rho": 0.9294117647058824,
+        "struct_no_mark_med_rho": 0.9500000000000001
+      },
+      "bin_10mu": {
+        "timing_med_rho": 0.4523809523809524,
+        "struct_all_med_rho": 0.9047619047619048,
+        "struct_no_mark_med_rho": 0.9047619047619048
+      },
+      "thin_p0.2": {
+        "timing_med_rho": 0.9797619047619048,
+        "struct_all_med_rho": 0.9500000000000001,
+        "struct_no_mark_med_rho": 0.9500000000000001
+      },
+      "trunc_0.25T": {
+        "timing_med_rho": 0.9999999999999999,
+        "struct_all_med_rho": 0.7419354838709679,
+        "struct_no_mark_med_rho": 0.5428571428571429
+      }
+    }
+  },
+  "domain_sum_verified": 157
+}

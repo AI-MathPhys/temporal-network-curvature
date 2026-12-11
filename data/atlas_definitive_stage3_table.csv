@@ -1,0 +1,12 @@
+analysis,metric,legacy_unit,legacy_value,canonical_unit,canonical_value
+Rank-tail stochastic dominance (D=10mu),Dominant share (%),164 streams,71.3,77 families,68.8
+"Convex-concave mirror (same-partner 2-hit > 0, p=0.20)",Enhanced share (%),164 streams,87.8,77 families,79.2
+Exact two-hop spreading collapse (D=10mu & 100mu),Pearson r,240 evals,0.829,120 fam-evals,0.835
+Master cap-4 spreading collapse (D=10mu & 100mu),Pearson r,240 evals,0.856,120 fam-evals,0.872
+Dynamic message passing (DMP) collapse,Pearson r,240 evals,0.976,120 fam-evals,0.975
+Certified sandwich direction agreement,Agreement / violations,43/240,100.0,30/120,100.0
+Horizon crossover log10(D*) (DMP),Pearson r,66 streams,0.939,30 families,0.923
+"Alt reference: activity_redistribution (DMP r, all DxP)",Pearson r,106 cur-fams,0.939,77 can-fams,0.936
+"Alt reference: edge_lifetime (DMP r, all DxP)",Pearson r,106 cur-fams,0.846,77 can-fams,0.814
+"Alt reference: global_shuffle (DMP r, all DxP)",Pearson r,106 cur-fams,0.969,77 can-fams,0.964
+"Alt reference: node_lifetime (DMP r, all DxP)",Pearson r,106 cur-fams,0.933,77 can-fams,0.935

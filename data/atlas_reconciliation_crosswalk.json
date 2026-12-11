@@ -1,0 +1,114 @@
+{
+  "catalogue_totals": {
+    "total_catalogued_atlas_records": 1537,
+    "external_benchmark_records": 4,
+    "non_catalogued_external_families_added": 3,
+    "total_master_records": 1541,
+    "composite_bundle_records_excluded_from_independent_counts": 1,
+    "processed_event_array_shards_in_archive": 1371,
+    "local_verified_event_shards": 619,
+    "total_catalogued_events_raw_sum": 7470416255,
+    "total_mirror_deduplicated_events": 4784276270,
+    "total_primary_family_events_deduplicated": 3568340372,
+    "total_repositories": 136,
+    "total_canonical_domains": 10
+  },
+  "family_counts_by_definition": {
+    "all_catalogued_1537": {
+      "legacy_analysis_family": 1529,
+      "legacy_curated_family": 593,
+      "mirror_dedup_family": 507,
+      "canonical_family_id_excl_composite": 286,
+      "canonical_family_id_incl_4_external": 289
+    },
+    "processed_event_archive_1371": {
+      "legacy_curated_family": 460,
+      "mirror_dedup_family": 396,
+      "canonical_family_id_excl_composite": 176,
+      "eligible_local_event_families": 176,
+      "eligible_structural_umap_families": 173,
+      "eligible_stability_families": 159
+    },
+    "legacy_umap_481_reconciliation": {
+      "legacy_rows": 481,
+      "legacy_atlas_rows": 477,
+      "legacy_external_rows": 4,
+      "legacy_unique_curated_family": 450,
+      "mirror_dedup_families_represented": 391,
+      "canonical_families_represented_incl_ext": 171,
+      "canonical_families_represented_atlas_only": 167,
+      "legacy_umap_wiktionary_editions_collapsed": 171
+    },
+    "short_horizon_165_streams": {
+      "n_streams": 165,
+      "legacy_analysis_family_count": 160,
+      "legacy_curated_family_count": 107,
+      "mirror_dedup_family_count": 86,
+      "canonical_family_count": 78,
+      "exp1_d10_n_streams": 165,
+      "exp1_d10_legacy_analysis_family": 160,
+      "exp1_d10_legacy_curated_family": 107,
+      "exp1_d10_canonical_family": 78
+    },
+    "long_horizon_streams": {
+      "atlas_contagion_76_long_rows": 78,
+      "legacy_analysis_family_count": 75,
+      "legacy_curated_family_count": 55,
+      "mirror_dedup_family_count": 45,
+      "canonical_family_count": 44,
+      "exp1_d100_n_streams": 80,
+      "exp1_d100_legacy_analysis_family": 77,
+      "exp1_d100_legacy_curated_family": 55,
+      "exp1_d100_canonical_family": 44
+    }
+  },
+  "major_provenance_corrections": {
+    "wiktionary_editions_merged_into_wikimedia": 171,
+    "amazon_category_slices_merged_into_amazon_reviews": 23,
+    "composite_sociopatterns_bundle_excluded": 1,
+    "domain_override_families_corrected": 82,
+    "explicit_cross_repo_merge_entries": 164
+  },
+  "definitive_family_breakdown": {
+    "all_canonical_families_n": 289,
+    "all_canonical_families_by_domain": {
+      "Human social": 80,
+      "Biology & ecology": 58,
+      "Computing & cyber": 32,
+      "Commerce & markets": 28,
+      "Physical & quantum": 26,
+      "Infrastructure & mobility": 20,
+      "Clinical & health": 12,
+      "Communication": 12,
+      "Politics & governance": 12,
+      "Scientific & cultural": 9
+    },
+    "all_canonical_families_by_stratum": {
+      "dyadic_only": 132,
+      "metadata_boundary": 93,
+      "higher_order_k_ge_3": 44,
+      "snapshot_only": 11,
+      "external_benchmark": 4,
+      "credentialed_clinical": 3,
+      "trajectory_boundary": 2
+    },
+    "eligible_local_event_families_n": 176,
+    "eligible_local_event_families_by_domain": {
+      "Human social": 51,
+      "Biology & ecology": 35,
+      "Commerce & markets": 20,
+      "Computing & cyber": 17,
+      "Communication": 12,
+      "Infrastructure & mobility": 10,
+      "Physical & quantum": 9,
+      "Scientific & cultural": 9,
+      "Politics & governance": 9,
+      "Clinical & health": 4
+    },
+    "eligible_local_event_families_by_stratum": {
+      "dyadic_only": 132,
+      "higher_order_k_ge_3": 44
+    },
+    "arithmetic_checks_passed": true
+  }
+}

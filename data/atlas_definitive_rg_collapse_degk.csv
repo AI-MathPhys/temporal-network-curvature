@@ -1,0 +1,820 @@
+canonical_family_id,dataset_id,canonical_domain,family_representation_stratum,ratio,w_over_tau,tau,kappa,score_degk,score_deg1,scored,order3_scored
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,0.0,0.0003766478342749529,2655.0,1.0336501489440255,-0.03779157107237209,-0.3059379476297944,7158,0
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,0.01,0.01,2655.0,1.0336501489440255,-0.03698634475514443,-0.31070219230001905,6622,0
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,0.02,0.02,2655.0,1.0336501489440255,-0.03934931447709428,-0.3174560557423683,6574,0
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,0.05,0.05,2655.0,1.0336501489440255,-0.01405901241817507,-0.3669080726583264,6415,0
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,0.1,0.1,2655.0,1.0336501489440255,-0.004768617121771916,-0.3846306250970469,6134,0
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,0.2,0.2,2655.0,1.0336501489440255,0.15398281475572395,-0.4189284090183377,5328,0
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,0.5,0.5,2655.0,1.0336501489440255,-0.009477316034096246,-0.22255344239635388,2027,0
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,1.0,1.0,2655.0,1.0336501489440255,0.03277583334926362,-0.2676688492878801,839,0
+aneel:emergency-occurrences-2017-2026,aneel:emergency-occurrences:2023,Infrastructure & mobility,dyadic_only,2.0,2.0,2655.0,1.0336501489440255,0.2050070364906439,-0.28231054961878055,230,0
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,0.0,4.541599850215316e-12,2637954.4642810225,1.0069760782335628,-0.04327646313493616,-0.844863996523184,1441,1441
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,0.01,0.01,2637954.4642810225,1.0069760782335628,-0.04747873301647221,-0.8576080636435534,1434,1434
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,0.02,0.02,2637954.4642810225,1.0069760782335628,-0.05010358835569739,-0.8714046379988597,1429,1429
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,0.05,0.05,2637954.4642810225,1.0069760782335628,-0.054338927590888805,-0.8638143313191642,1431,1431
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,0.1,0.1,2637954.4642810225,1.0069760782335628,-0.0551246124198417,-0.8182346557255299,1413,1413
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,0.2,0.2,2637954.4642810225,1.0069760782335628,-0.058203864963610276,-0.9301705354552375,1388,1388
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,0.5,0.5,2637954.4642810225,1.0069760782335628,-0.1183063917439785,-0.973716569825556,1291,1291
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,1.0,1.0,2637954.4642810225,1.0069760782335628,-0.15380316014823975,-0.7698880475309141,1379,1062
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,2.0,2.0,2637954.4642810225,1.0069760782335628,0.012813616683032037,-0.6913389908799322,1252,695
+auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,higher_order_k_ge_3,5.0,5.0,2637954.4642810225,1.0069760782335628,0.19622316348252405,-1.1280893694374072,278,222
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,0.0,0.00020828993959591752,288060.0,0.4535156916941671,0.049611686020368986,0.09926617483205294,856,0
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,0.01,0.01,288060.0,0.4535156916941671,0.000879039137230542,-0.04262761850853209,535,0
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,0.02,0.02,288060.0,0.4535156916941671,-0.009108266111626134,-0.06857813575638494,527,0
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,0.05,0.05,288060.0,0.4535156916941671,0.0042476870330318,-0.06013796742587298,526,0
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,0.1,0.1,288060.0,0.4535156916941671,0.0029129293572025114,-0.11685380570443465,522,0
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,0.2,0.2,288060.0,0.4535156916941671,0.009315524510178766,-0.10340147535666883,490,0
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,0.5,0.5,288060.0,0.4535156916941671,-0.018760773309770724,-0.1517956308973416,436,1
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,1.0,1.0,288060.0,0.4535156916941671,-0.007060905378344385,-0.13467246119529436,400,5
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,2.0,2.0,288060.0,0.4535156916941671,-0.03830359235082123,-0.15342050539982555,333,5
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,5.0,5.0,288060.0,0.4535156916941671,0.013897620472786615,-0.17012500755710636,226,8
+bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,dyadic_only,10.0,10.0,288060.0,0.4535156916941671,0.0036539526120815276,-0.09938207908948395,132,10
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,0.0,0.010101010101010102,99.0,0.737610243658145,0.06186221368020568,0.014479367597698245,21111,0
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,0.01,0.01,99.0,0.737610243658145,0.062078296208004556,0.013841309891090187,21111,0
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,0.02,0.02,99.0,0.737610243658145,0.06267519613743842,0.01673091383986555,21088,1
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,0.05,0.05,99.0,0.737610243658145,0.06361924737265026,0.020021362411848577,20990,15
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,0.1,0.1,99.0,0.737610243658145,0.06461092837965099,0.01962253145362253,20751,88
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,0.2,0.2,99.0,0.737610243658145,0.06719215979497918,0.006392311229240651,20277,271
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,0.5,0.5,99.0,0.737610243658145,0.0587596149550816,-0.11775328651234133,18666,863
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,1.0,1.0,99.0,0.737610243658145,0.05148240108074426,-0.19777129318253855,15710,1474
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,2.0,2.0,99.0,0.737610243658145,0.061088611460400406,-0.38188796359709476,11896,1733
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,5.0,5.0,99.0,0.737610243658145,-0.04117980014925033,-0.5500889635639846,7576,1566
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,10.0,10.0,99.0,0.737610243658145,-0.07360410215562224,-0.4124888497007362,5060,1417
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,20.0,20.0,99.0,0.737610243658145,0.06269081875012675,-0.36275861721073527,3147,1173
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,50.0,50.0,99.0,0.737610243658145,-0.10172536425136411,-0.44000678676659694,1421,724
+bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,dyadic_only,100.0,100.0,99.0,0.737610243658145,-0.014762210831822983,-0.07256765161149233,688,431
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,0.0,0.0035082471910220002,274.4959999322891,0.629593217452265,0.15578526387145247,0.14197550357280503,939,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,0.01,0.01,274.4959999322891,0.629593217452265,0.1532178103815005,0.14341441326171847,939,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,0.02,0.02,274.4959999322891,0.629593217452265,0.14442278143607948,0.13994987695098227,936,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,0.05,0.05,274.4959999322891,0.629593217452265,0.088574192698477,0.08667521917306542,891,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,0.1,0.1,274.4959999322891,0.629593217452265,0.03716555345448154,0.05288270778609671,861,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,0.2,0.2,274.4959999322891,0.629593217452265,0.01934025764833746,0.033109267282324883,828,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,0.5,0.5,274.4959999322891,0.629593217452265,0.020834799914081825,0.009665411252435627,799,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,1.0,1.0,274.4959999322891,0.629593217452265,0.0018588864041135561,-0.011171468680779324,784,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,2.0,2.0,274.4959999322891,0.629593217452265,0.02894000984860452,-0.02167570020300284,765,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,5.0,5.0,274.4959999322891,0.629593217452265,0.0229559454940321,-0.02268621295851897,442,0
+bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,dyadic_only,10.0,10.0,274.4959999322891,0.629593217452265,0.016284167629546282,-0.023148794953739376,122,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,0.0,0.003603102374423647,276.9835000038147,0.6320250977205506,0.1396663384619364,0.12664969238689058,1760,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,0.01,0.01,276.9835000038147,0.6320250977205506,0.14232578045424651,0.12505216440245556,1757,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,0.02,0.02,276.9835000038147,0.6320250977205506,0.1405941228297605,0.1257981797651124,1751,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,0.05,0.05,276.9835000038147,0.6320250977205506,0.0996453857930842,0.09784645526641754,1712,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,0.1,0.1,276.9835000038147,0.6320250977205506,0.06386289206851263,0.07281157274686129,1661,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,0.2,0.2,276.9835000038147,0.6320250977205506,0.03480137436580931,0.047381508084377424,1615,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,0.5,0.5,276.9835000038147,0.6320250977205506,0.08728306789979565,0.02445847812918988,1565,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,1.0,1.0,276.9835000038147,0.6320250977205506,0.05264958666993816,-0.0018789559353775767,1536,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,2.0,2.0,276.9835000038147,0.6320250977205506,0.020163506702265306,-0.005645894517696405,1477,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,5.0,5.0,276.9835000038147,0.6320250977205506,0.011122213125562936,-0.04518962763644746,1357,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,10.0,10.0,276.9835000038147,0.6320250977205506,0.019469818773543528,-0.038409103405059215,813,0
+bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,dyadic_only,20.0,20.0,276.9835000038147,0.6320250977205506,0.12660400769330984,-0.04624391414531114,317,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,0.0,0.1111111111111111,540.0,0.8285338650597793,0.09558340635452436,0.12736665156116259,749,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,0.2,0.2,540.0,0.8285338650597793,0.060093659301403014,0.042958195971543045,655,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,0.5,0.5,540.0,0.8285338650597793,0.07563415218526748,-0.1516601618811773,593,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,1.0,1.0,540.0,0.8285338650597793,0.0010084063418447785,-0.14524612389129055,539,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,2.0,2.0,540.0,0.8285338650597793,-0.08944107440168368,-0.28748322288626055,475,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,5.0,5.0,540.0,0.8285338650597793,-0.06783532429372922,-0.2992647297353508,368,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,10.0,10.0,540.0,0.8285338650597793,0.050581987852159976,-0.09907752880825291,293,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,20.0,20.0,540.0,0.8285338650597793,0.014058659390691218,-0.264419420597026,217,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,50.0,50.0,540.0,0.8285338650597793,0.05428979260272368,-0.07785824976436577,129,0
+bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,dyadic_only,100.0,100.0,540.0,0.8285338650597793,-0.02184324655335806,-0.6231491086473304,101,0
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,0.0,0.00011226654052734375,300.0,0.5634864492885167,2.572286823721578,3.1286631711639363,9052,5
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,0.01,0.01,300.0,0.5634864492885167,2.5781598855731955,3.0744898782061933,6104,5
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,0.02,0.02,300.0,0.5634864492885167,2.6010067141096336,3.081229813700179,6103,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,0.05,0.05,300.0,0.5634864492885167,2.6355640678151424,3.093117453248004,6102,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,0.1,0.1,300.0,0.5634864492885167,2.635143474492541,3.0928254066633767,6102,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,0.2,0.2,300.0,0.5634864492885167,2.6354099611993833,3.091175916862296,6101,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,0.5,0.5,300.0,0.5634864492885167,2.661123246488906,3.0899622485083644,6092,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,1.0,1.0,300.0,0.5634864492885167,2.6976789882421017,3.0928820426106887,4867,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,2.0,2.0,300.0,0.5634864492885167,2.3317358356760054,2.7334697314284777,2876,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,5.0,5.0,300.0,0.5634864492885167,1.9124333472447335,2.316541919966267,1496,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,10.0,10.0,300.0,0.5634864492885167,1.6379852969511952,1.998579804288218,827,4
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,20.0,20.0,300.0,0.5634864492885167,1.4637594441602675,1.7736013761128877,506,2
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,50.0,50.0,300.0,0.5634864492885167,0.8585020314323356,0.9387822350730846,166,2
+bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,higher_order_k_ge_3,100.0,100.0,300.0,0.5634864492885167,0.9921321633310619,1.0461784415276225,74,0
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,0.0,0.0010256410256410256,975.0,0.7338254755979053,0.09507581391064004,-0.30508620558211785,8954,4199
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,0.01,0.01,975.0,0.7338254755979053,0.09482966135589413,-0.3047147329234185,8950,4199
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,0.02,0.02,975.0,0.7338254755979053,0.09311447301293373,-0.3059517220826165,8938,4198
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,0.05,0.05,975.0,0.7338254755979053,0.09419929393322263,-0.3019838421999286,8914,4197
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,0.1,0.1,975.0,0.7338254755979053,0.08018126986935356,-0.3135354009419478,8850,4178
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,0.2,0.2,975.0,0.7338254755979053,0.05496643477659931,-0.3661322432280545,8704,4135
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,0.5,0.5,975.0,0.7338254755979053,0.054206494935654215,-0.4773715696181731,7891,3807
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,1.0,1.0,975.0,0.7338254755979053,-0.11327439162097602,-0.7046210897192717,6760,3315
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,2.0,2.0,975.0,0.7338254755979053,-0.0603391946288438,-0.6374156117045067,5308,2753
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,5.0,5.0,975.0,0.7338254755979053,-0.10894077262745049,-0.3329936649113088,2680,1591
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,10.0,10.0,975.0,0.7338254755979053,-0.050548655962432965,-0.3199405195018722,1386,831
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,20.0,20.0,975.0,0.7338254755979053,0.16080781478003026,-0.27890831762317675,785,490
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,50.0,50.0,975.0,0.7338254755979053,0.28440892263638895,-0.23070610490787,415,266
+bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,higher_order_k_ge_3,100.0,100.0,975.0,0.7338254755979053,0.5587404146483652,-0.3248543145554823,157,101
+bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,higher_order_k_ge_3,0.0,5.787037037037037e-06,172800.0,0.3121359229137486,0.17018078705799036,0.21771783209430812,72,72
+bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,higher_order_k_ge_3,0.01,0.01,172800.0,0.3121359229137486,0.5299384173683509,1.0840090646778342,37,37
+bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,higher_order_k_ge_3,0.02,0.02,172800.0,0.3121359229137486,0.488772867514024,0.7956556398497456,35,35
+bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,higher_order_k_ge_3,0.05,0.05,172800.0,0.3121359229137486,0.5128918262978865,0.52731813031377,33,33
+bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,higher_order_k_ge_3,0.1,0.1,172800.0,0.3121359229137486,0.5317957968583402,0.616599567399963,33,33
+bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,higher_order_k_ge_3,0.2,0.2,172800.0,0.3121359229137486,0.3336570294465101,0.4454190083506014,33,33
+bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,higher_order_k_ge_3,0.5,0.5,172800.0,0.3121359229137486,1.6909776370052172,0.30469107715738447,29,29
+bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,higher_order_k_ge_3,1.0,1.0,172800.0,0.3121359229137486,1.2012217067754636,0.3616792889125704,27,27
+canonical:bitcoin-alpha,konect:soc-sign-bitcoinalpha,Commerce & markets,dyadic_only,0.0,0.17424242424242425,475200.0,0.9292047157240362,-0.023598584098782963,-0.1060322063867272,118,0
+canonical:bitcoin-alpha,konect:soc-sign-bitcoinalpha,Commerce & markets,dyadic_only,0.2,0.2,475200.0,0.9292047157240362,0.008901924751237147,-0.1078465080220202,117,0
+canonical:bitcoin-alpha,konect:soc-sign-bitcoinalpha,Commerce & markets,dyadic_only,0.5,0.5,475200.0,0.9292047157240362,0.0020885083054609827,-0.03587683105090154,112,0
+canonical:bitcoin-alpha,konect:soc-sign-bitcoinalpha,Commerce & markets,dyadic_only,1.0,1.0,475200.0,0.9292047157240362,0.18096922985060818,0.007477994558199701,99,0
+canonical:bitcoin-alpha,konect:soc-sign-bitcoinalpha,Commerce & markets,dyadic_only,2.0,2.0,475200.0,0.9292047157240362,0.2091221378343366,-0.17708476734495326,88,0
+canonical:bitcoin-alpha,konect:soc-sign-bitcoinalpha,Commerce & markets,dyadic_only,5.0,5.0,475200.0,0.9292047157240362,0.14294554993997288,-0.03799002267574265,50,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,0.0,1.8329308619433028e-06,21626.668545007706,0.32222625604695015,-0.004721272701708786,-0.1380027187782558,164,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,0.01,0.01,21626.668545007706,0.32222625604695015,-0.014877284952910404,-0.13737781369573576,158,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,0.02,0.02,21626.668545007706,0.32222625604695015,0.013006360408877492,-0.13218447783315673,157,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,0.05,0.05,21626.668545007706,0.32222625604695015,0.016101035495639637,-0.12044057060066134,156,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,0.1,0.1,21626.668545007706,0.32222625604695015,0.010750072865014254,-0.11105082375828983,156,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,0.2,0.2,21626.668545007706,0.32222625604695015,-0.0057018462263132095,-0.11415214179489355,154,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,0.5,0.5,21626.668545007706,0.32222625604695015,-0.020375296146655193,-0.12762953784289952,153,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,1.0,1.0,21626.668545007706,0.32222625604695015,-0.0003824710301128827,-0.09018729133093954,152,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,2.0,2.0,21626.668545007706,0.32222625604695015,0.029142400082651076,-0.06829994998629853,151,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,5.0,5.0,21626.668545007706,0.32222625604695015,0.05271919904371161,-0.07591377304547182,145,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,10.0,10.0,21626.668545007706,0.32222625604695015,0.015961522466557004,-0.07305525880105466,136,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,20.0,20.0,21626.668545007706,0.32222625604695015,0.2378865047971624,-0.0337182113988388,128,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,50.0,50.0,21626.668545007706,0.32222625604695015,0.15340767982391054,-0.09607425518785029,101,0
+canonical:bitcoin-otc,konect:soc-sign-bitcoinotc,Commerce & markets,dyadic_only,100.0,100.0,21626.668545007706,0.32222625604695015,0.15603483675003188,0.0058791886544695615,55,0
+canonical:chess,konect:chess,Human social,dyadic_only,0.0,0.33333333333295534,7884000.0,1.6839182916004203,0.02767559478170778,-0.03839110736166287,1178,0
+canonical:chess,konect:chess,Human social,dyadic_only,0.5,0.5,7884000.0,1.6839182916004203,-0.0446089824700735,-0.27803239506904515,99,0
+canonical:chess,konect:chess,Human social,dyadic_only,1.0,1.0,7884000.0,1.6839182916004203,-0.06233189262770374,-0.27005311723237235,34,0
+canonical:copenhagen-network-study,dgb:contacts,Human social,dyadic_only,0.0,1.0,300.0,2.4719677369202664,0.1465049634192248,-0.5224672547417942,7870,0
+canonical:copenhagen-network-study,dgb:contacts,Human social,dyadic_only,1.0,1.0,300.0,2.4719677369202664,0.17309817064640615,-0.6752094189100419,5738,439
+canonical:copenhagen-network-study,dgb:contacts,Human social,dyadic_only,2.0,2.0,300.0,2.4719677369202664,0.18994618345915779,-0.6613553735711913,2913,266
+canonical:copenhagen-network-study,dgb:contacts,Human social,dyadic_only,5.0,5.0,300.0,2.4719677369202664,0.07991590925312825,-0.991392654069414,1131,122
+canonical:copenhagen-network-study,dgb:contacts,Human social,dyadic_only,10.0,10.0,300.0,2.4719677369202664,0.05032548179038583,-0.4183449014779495,509,64
+canonical:copenhagen-network-study,dgb:contacts,Human social,dyadic_only,20.0,20.0,300.0,2.4719677369202664,0.014172499267060394,-0.4441730843039821,176,15
+canonical:escorts,konect:escorts,Human social,dyadic_only,0.0,0.06666666666666667,1296000.0,1.115334037292639,0.055208461729136384,-0.028443532492612236,764,0
+canonical:escorts,konect:escorts,Human social,dyadic_only,0.1,0.1,1296000.0,1.115334037292639,0.0639725575053584,-0.03416921903908923,762,0
+canonical:escorts,konect:escorts,Human social,dyadic_only,0.2,0.2,1296000.0,1.115334037292639,0.17717697843201458,-0.08277986518097392,732,0
+canonical:escorts,konect:escorts,Human social,dyadic_only,0.5,0.5,1296000.0,1.115334037292639,0.1039495370753431,-0.10423511679728785,641,0
+canonical:escorts,konect:escorts,Human social,dyadic_only,1.0,1.0,1296000.0,1.115334037292639,0.18217914098815016,-0.2189069352366607,343,0
+canonical:escorts,konect:escorts,Human social,dyadic_only,2.0,2.0,1296000.0,1.115334037292639,0.665383994299153,-0.03797071956088695,58,0
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,0.0,0.056338028169014086,17.75,0.7720239872850465,0.2866953088725664,0.24050890360344968,5909,0
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,0.1,0.1,17.75,0.7720239872850465,0.27189639912180097,0.2410705177744973,5727,0
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,0.2,0.2,17.75,0.7720239872850465,0.2427078173549413,0.21047407194717002,5514,1
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,0.5,0.5,17.75,0.7720239872850465,0.2914399802764456,0.06164195192773114,5037,6
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,1.0,1.0,17.75,0.7720239872850465,0.21550261938369605,0.07822735293157526,4476,17
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,2.0,2.0,17.75,0.7720239872850465,0.1740336585809229,0.09612672441002454,3698,33
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,5.0,5.0,17.75,0.7720239872850465,0.20640322686269114,-0.004554773369589601,2374,61
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,10.0,10.0,17.75,0.7720239872850465,0.10443615402247129,-0.25295240457093415,1074,46
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,20.0,20.0,17.75,0.7720239872850465,0.058710792752735816,-0.20480336052445666,580,23
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,50.0,50.0,17.75,0.7720239872850465,0.37938406537299496,-0.6050045457423523,304,26
+canonical:haggle-infocom,crawdad:uoi-haggle:haggle-one-infocom2006-complete,Human social,dyadic_only,100.0,100.0,17.75,0.7720239872850465,-0.11294635474152219,-0.5553217416340887,193,32
+canonical:icews,tgb-temporal-knowledge-graph:tkgl-icews,Politics & governance,dyadic_only,0.0,0.2562674094707521,323100.0,1.338257750030276,0.02794181593383425,-0.2615657901518662,7122,0
+canonical:icews,tgb-temporal-knowledge-graph:tkgl-icews,Politics & governance,dyadic_only,0.5,0.5,323100.0,1.338257750030276,-0.0447347246495226,-0.2845267804716125,1155,51
+canonical:icews,tgb-temporal-knowledge-graph:tkgl-icews,Politics & governance,dyadic_only,1.0,1.0,323100.0,1.338257750030276,0.23473182686087463,-0.6579998536559714,337,24
+canonical:icews,tgb-temporal-knowledge-graph:tkgl-icews,Politics & governance,dyadic_only,2.0,2.0,323100.0,1.338257750030276,0.13115585102914518,-0.5088774182945263,67,6
+canonical:mag-history-coauth,cornell-temporal-hypergraphs:coauth-mag-history,Scientific & cultural,higher_order_k_ge_3,0.0,0.3333333333333333,3.0,1.4692265388194024,0.1405543036231702,0.17838535169086295,70,0
+canonical:mit-reality-mining,konect:mit,Human social,dyadic_only,0.0,1.0,600.0,1.0046422537205877,0.30024656194109983,0.27104897900040925,16792,0
+canonical:mit-reality-mining,konect:mit,Human social,dyadic_only,1.0,1.0,600.0,1.0046422537205877,0.21617771933256028,0.04492346777959196,1658,113
+canonical:mit-reality-mining,konect:mit,Human social,dyadic_only,2.0,2.0,600.0,1.0046422537205877,0.13256504665279914,-0.046976378565157496,867,54
+canonical:mit-reality-mining,konect:mit,Human social,dyadic_only,5.0,5.0,600.0,1.0046422537205877,-0.019119075028118118,-0.20313162442059277,391,22
+canonical:mit-reality-mining,konect:mit,Human social,dyadic_only,10.0,10.0,600.0,1.0046422537205877,-0.13397980134521237,-0.7861582159986813,200,10
+canonical:mit-reality-mining,konect:mit,Human social,dyadic_only,20.0,20.0,600.0,1.0046422537205877,-0.037090606790200015,-0.3936642917747702,71,5
+canonical:mit-reality-mining,konect:mit,Human social,dyadic_only,50.0,50.0,600.0,1.0046422537205877,-0.06303044279382976,-0.7269147120470234,26,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,0.0,0.00046860356138706655,2134.0,0.6123670310856832,0.03529766479823852,0.13663775685194432,16658,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,0.01,0.01,2134.0,0.6123670310856832,0.09011709185590547,0.25206148046939425,16623,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,0.02,0.02,2134.0,0.6123670310856832,0.11645574313670122,0.3135969054282869,16527,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,0.05,0.05,2134.0,0.6123670310856832,0.28167078349953234,0.4131432229692994,15907,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,0.1,0.1,2134.0,0.6123670310856832,0.11970702049793888,0.313235969301359,14765,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,0.2,0.2,2134.0,0.6123670310856832,0.05219967793809699,0.20667506637244312,13295,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,0.5,0.5,2134.0,0.6123670310856832,1.0268881211746663,0.043187407506018204,11063,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,1.0,1.0,2134.0,0.6123670310856832,0.23855501919204566,0.04854447143657662,9320,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,2.0,2.0,2134.0,0.6123670310856832,0.046789781428026804,-0.032336805446156205,7670,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,5.0,5.0,2134.0,0.6123670310856832,-0.12751530887754284,-0.13733872133425046,5016,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,10.0,10.0,2134.0,0.6123670310856832,-0.0023844221844407545,-0.20719180574351764,2052,0
+canonical:reddit-user-subreddit,tgb-dynamic-node:tgbn-reddit,Human social,dyadic_only,20.0,20.0,2134.0,0.6123670310856832,-0.0849874557320436,-0.24082788732378743,241,0
+canonical:sociopatterns-highschool-2013,cornell-temporal-hypergraphs:contact-high-school,Human social,higher_order_k_ge_3,0.0,1.0,20.0,1.1693252821608244,0.2353227743275998,-0.015886036915519815,18876,196
+canonical:sociopatterns-highschool-2013,cornell-temporal-hypergraphs:contact-high-school,Human social,higher_order_k_ge_3,1.0,1.0,20.0,1.1693252821608244,0.23532277432759968,-0.01588603691551996,18876,196
+canonical:sociopatterns-highschool-2013,cornell-temporal-hypergraphs:contact-high-school,Human social,higher_order_k_ge_3,2.0,2.0,20.0,1.1693252821608244,0.1988848187709435,-0.016657635137803134,11945,176
+canonical:sociopatterns-highschool-2013,cornell-temporal-hypergraphs:contact-high-school,Human social,higher_order_k_ge_3,5.0,5.0,20.0,1.1693252821608244,0.09137375125327761,-0.19793960135871705,6293,158
+canonical:sociopatterns-highschool-2013,cornell-temporal-hypergraphs:contact-high-school,Human social,higher_order_k_ge_3,10.0,10.0,20.0,1.1693252821608244,0.07037325203962763,-0.12164869089397297,3812,141
+canonical:sociopatterns-highschool-2013,cornell-temporal-hypergraphs:contact-high-school,Human social,higher_order_k_ge_3,20.0,20.0,20.0,1.1693252821608244,0.04890304858421904,-0.08699693359925673,2036,111
+canonical:sociopatterns-highschool-2013,cornell-temporal-hypergraphs:contact-high-school,Human social,higher_order_k_ge_3,50.0,50.0,20.0,1.1693252821608244,0.0628742071507153,0.1006623857922145,758,88
+canonical:sociopatterns-highschool-2013,cornell-temporal-hypergraphs:contact-high-school,Human social,higher_order_k_ge_3,100.0,100.0,20.0,1.1693252821608244,0.07952023628798215,0.196732975188571,40,3
+canonical:sociopatterns-hospital-lh10,network-repository:copresence-lh10,Human social,dyadic_only,0.0,1.0,20.0,2.501360799167907,0.3546929038490081,0.4768358232331588,9073,0
+canonical:sociopatterns-hospital-lh10,network-repository:copresence-lh10,Human social,dyadic_only,1.0,1.0,20.0,2.501360799167907,0.6391323655575618,0.5953826944683659,2564,497
+canonical:sociopatterns-hospital-lh10,network-repository:copresence-lh10,Human social,dyadic_only,2.0,2.0,20.0,2.501360799167907,0.412333703484351,0.2730449703500801,1436,212
+canonical:sociopatterns-hospital-lh10,network-repository:copresence-lh10,Human social,dyadic_only,5.0,5.0,20.0,2.501360799167907,0.41682682987429825,0.3970593515807988,521,115
+canonical:sociopatterns-hospital-lh10,network-repository:copresence-lh10,Human social,dyadic_only,10.0,10.0,20.0,2.501360799167907,0.3197564588131731,0.3348365296631884,201,51
+canonical:sociopatterns-hospital-lh10,network-repository:copresence-lh10,Human social,dyadic_only,20.0,20.0,20.0,2.501360799167907,0.622552405494554,0.15485617669559545,73,29
+canonical:sociopatterns-invs13,network-repository:copresence-invs13,Human social,dyadic_only,0.0,1.0,20.0,5.0,0.4033753224054872,-0.7707173692896574,21030,0
+canonical:sociopatterns-invs15,network-repository:copresence-invs15,Human social,dyadic_only,0.0,1.0,20.0,5.0,-0.012537567974843171,-0.2404561873574391,18384,0
+canonical:sociopatterns-primary-school,cornell-temporal-hypergraphs:contact-primary-school,Human social,higher_order_k_ge_3,0.0,1.0,20.0,1.489278824882903,0.20974620618663703,0.03586064180019303,14638,302
+canonical:sociopatterns-primary-school,cornell-temporal-hypergraphs:contact-primary-school,Human social,higher_order_k_ge_3,1.0,1.0,20.0,1.489278824882903,0.20974620618663697,0.03586064180019302,14638,302
+canonical:sociopatterns-primary-school,cornell-temporal-hypergraphs:contact-primary-school,Human social,higher_order_k_ge_3,2.0,2.0,20.0,1.489278824882903,0.1645319702099948,-0.0218764815574765,10612,379
+canonical:sociopatterns-primary-school,cornell-temporal-hypergraphs:contact-primary-school,Human social,higher_order_k_ge_3,5.0,5.0,20.0,1.489278824882903,-0.01521856015137575,-0.39182413704702973,6191,468
+canonical:sociopatterns-primary-school,cornell-temporal-hypergraphs:contact-primary-school,Human social,higher_order_k_ge_3,10.0,10.0,20.0,1.489278824882903,0.0967902129013744,-0.4016085466961392,3655,442
+canonical:sociopatterns-primary-school,cornell-temporal-hypergraphs:contact-primary-school,Human social,higher_order_k_ge_3,20.0,20.0,20.0,1.489278824882903,0.24254457071425503,-0.390093027578646,1887,353
+canonical:sociopatterns-primary-school,cornell-temporal-hypergraphs:contact-primary-school,Human social,higher_order_k_ge_3,50.0,50.0,20.0,1.489278824882903,0.03098545113659052,-0.6592720676798465,438,133
+canonical:sociopatterns-sfhh,network-repository:copresence-sfhh,Human social,dyadic_only,0.0,1.0,20.0,2.741258083609064,0.27174933517064104,-0.4195635938104053,5510,0
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,0.0,9.022366237694793e-08,144086370.0,0.8600353776266233,0.00729666020386527,-0.09777154366215836,4310,1179
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,0.01,0.01,144086370.0,0.8600353776266233,0.04141995825950936,-0.12288357344126022,4215,1187
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,0.02,0.02,144086370.0,0.8600353776266233,0.037385604652920595,-0.12415714543490297,4117,1196
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,0.05,0.05,144086370.0,0.8600353776266233,0.12458965016206039,-0.12731405891049677,3987,1301
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,0.1,0.1,144086370.0,0.8600353776266233,0.11808913745475459,-0.06996262676454179,3797,1452
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,0.2,0.2,144086370.0,0.8600353776266233,0.02601533713371704,-0.03834914498177461,3498,1645
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,0.5,0.5,144086370.0,0.8600353776266233,0.6498186319890553,-0.28602258964325095,2555,1690
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,1.0,1.0,144086370.0,0.8600353776266233,-0.2692748048921037,-0.8069318452178887,1351,1145
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,2.0,2.0,144086370.0,0.8600353776266233,-0.28902355846888705,-0.4168583111879054,710,683
+canonical:stackexchange,cornell-temporal-hypergraphs:tags-stack-overflow,Communication,higher_order_k_ge_3,5.0,5.0,144086370.0,0.8600353776266233,-0.042438519011270326,-0.017803583120715432,264,264
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,0.0,1.733499337441888e-05,0.057686749999959375,0.3016537386251177,0.19682684961224348,0.333582807165249,26044,0
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,0.01,0.01,0.057686749999959375,0.3016537386251177,0.16211145779274055,0.27471473384330347,9944,0
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,0.02,0.02,0.057686749999959375,0.3016537386251177,0.11867712388831368,0.22937493447398885,8949,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,0.05,0.05,0.057686749999959375,0.3016537386251177,0.07935133519344668,0.20356373029284466,8117,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,0.1,0.1,0.057686749999959375,0.3016537386251177,0.057958110364556774,0.19605238671864716,7733,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,0.2,0.2,0.057686749999959375,0.3016537386251177,0.04720980221308103,0.1922891433935903,7539,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,0.5,0.5,0.057686749999959375,0.3016537386251177,0.03961238688756825,0.19640574398389166,7391,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,1.0,1.0,0.057686749999959375,0.3016537386251177,0.04988029131045373,0.23001204378057663,7306,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,2.0,2.0,0.057686749999959375,0.3016537386251177,0.006970993940031928,0.1707383776594075,7263,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,5.0,5.0,0.057686749999959375,0.3016537386251177,0.14580464636112841,0.27243374612498983,7148,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,10.0,10.0,0.057686749999959375,0.3016537386251177,0.18415004608142438,0.2474291808241854,7030,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,20.0,20.0,0.057686749999959375,0.3016537386251177,0.07407518253840152,0.030307712224401397,6884,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,50.0,50.0,0.057686749999959375,0.3016537386251177,-0.05076185682627052,-0.25131371882314735,4934,1
+canonical:tech-ip-traffic,network-repository:tech-ip-traffic-flow,Computing & cyber,dyadic_only,100.0,100.0,0.057686749999959375,0.3016537386251177,-0.08140228050868539,-0.3785990480309012,2829,2
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,0.0,0.0008572653236176596,1166.5,0.4902551499584837,0.3430781572603494,0.27270723094893956,1957,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,0.01,0.01,1166.5,0.4902551499584837,0.3416431797704854,0.27111540976212734,1953,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,0.02,0.02,1166.5,0.4902551499584837,0.33909184315336377,0.2690067671048707,1941,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,0.05,0.05,1166.5,0.4902551499584837,0.3384321224476043,0.2563103145762951,1902,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,0.1,0.1,1166.5,0.4902551499584837,0.31048097751295234,0.22956311138295268,1845,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,0.2,0.2,1166.5,0.4902551499584837,0.265793986496486,0.18417890472699505,1773,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,0.5,0.5,1166.5,0.4902551499584837,0.18827313719334582,0.11473170143672877,1629,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,1.0,1.0,1166.5,0.4902551499584837,0.14822166717085095,0.06747593375640519,1498,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,2.0,2.0,1166.5,0.4902551499584837,0.1279662529410993,0.03195033648017517,1367,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,5.0,5.0,1166.5,0.4902551499584837,0.11480286485688004,0.04036739190615853,1220,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,10.0,10.0,1166.5,0.4902551499584837,0.11029386859595985,0.03241414898261269,1088,0
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,20.0,20.0,1166.5,0.4902551499584837,0.11656133934599858,0.0366204882413057,948,1
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,50.0,50.0,1166.5,0.4902551499584837,0.13272891512025095,-0.013351687451838824,699,1
+canonical:uci-messages,network-repository:fb-messages,Communication,dyadic_only,100.0,100.0,1166.5,0.4902551499584837,0.05337421016516747,-0.10529178934538728,315,1
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,0.0,1.3151829437637408e-06,0.760179250035435,0.7325552176893582,0.025297859136557858,-0.04783718505806482,6547,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,0.01,0.01,0.760179250035435,0.7325552176893582,0.01996749974718947,-0.04843676843770658,6490,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,0.02,0.02,0.760179250035435,0.7325552176893582,0.016725863386346844,-0.04787908194195719,6436,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,0.05,0.05,0.760179250035435,0.7325552176893582,0.009781054002605117,-0.045176906654386714,6333,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,0.1,0.1,0.760179250035435,0.7325552176893582,0.010399818086273136,-0.04541312405049746,6228,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,0.2,0.2,0.760179250035435,0.7325552176893582,0.014861788550987855,-0.03891029638006626,6123,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,0.5,0.5,0.760179250035435,0.7325552176893582,0.020174828316988667,-0.020138832947018813,5941,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,1.0,1.0,0.760179250035435,0.7325552176893582,0.033853428407256886,-0.01245798443769437,4311,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,2.0,2.0,0.760179250035435,0.7325552176893582,0.041971850346018615,0.0016933947891587015,2124,0
+citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,dyadic_only,5.0,5.0,0.760179250035435,0.7325552176893582,-0.09252873390371749,-0.26895661774006563,453,4
+cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,higher_order_k_ge_3,0.0,0.14285714285714285,7.0,1.1039007428250118,0.10536974529984958,0.09305195374931623,1354,42
+cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,higher_order_k_ge_3,0.2,0.2,7.0,1.1039007428250118,0.08739342236943218,0.08599320065969536,791,28
+cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,higher_order_k_ge_3,0.5,0.5,7.0,1.1039007428250118,0.09041038229115977,0.04923586604576905,740,37
+cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,higher_order_k_ge_3,1.0,1.0,7.0,1.1039007428250118,0.25710334407838226,0.19774822450959745,541,44
+cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,higher_order_k_ge_3,2.0,2.0,7.0,1.1039007428250118,0.16916922049723426,0.22436916645485985,430,109
+cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,higher_order_k_ge_3,5.0,5.0,7.0,1.1039007428250118,0.12560671936159098,0.2317368947917195,171,79
+cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,higher_order_k_ge_3,10.0,10.0,7.0,1.1039007428250118,0.4329768051493222,-0.08919821198540984,63,16
+cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,higher_order_k_ge_3,20.0,20.0,7.0,1.1039007428250118,0.24451849635259504,0.2693823766604838,25,11
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,0.0,7.615711212230833e-05,13130.75,0.5207557002346037,0.07788808371069708,-0.1543959132663522,15528,1607
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,0.01,0.01,13130.75,0.5207557002346037,0.06705726384981973,-0.15805443703702546,14935,1564
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,0.02,0.02,13130.75,0.5207557002346037,0.054939804157789,-0.1565951663619227,14406,1512
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,0.05,0.05,13130.75,0.5207557002346037,0.04004935503398172,-0.1539148052984457,13556,1427
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,0.1,0.1,13130.75,0.5207557002346037,-0.011115183523724096,-0.36262149592946036,12688,1368
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,0.2,0.2,13130.75,0.5207557002346037,-0.010827643096536119,-0.47840930405725673,11673,1326
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,0.5,0.5,13130.75,0.5207557002346037,-0.042816366654698075,-0.5284211515284531,9982,1260
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,1.0,1.0,13130.75,0.5207557002346037,-0.07081467093371059,-0.43941344550279215,8625,1217
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,2.0,2.0,13130.75,0.5207557002346037,-0.0311271998583684,-0.3035617236499523,7193,1147
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,5.0,5.0,13130.75,0.5207557002346037,-0.044379057759682435,-0.4549811885600802,5895,1107
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,10.0,10.0,13130.75,0.5207557002346037,-0.0007104293485426141,-0.5279641272980484,4275,937
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,20.0,20.0,13130.75,0.5207557002346037,-0.09046857342052093,-0.31527147522157695,2427,714
+curated-source:email-eu,cornell-temporal-hypergraphs:email-eu,Communication,higher_order_k_ge_3,50.0,50.0,13130.75,0.5207557002346037,0.1469801466110739,-0.746428900168311,363,214
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,0.0,0.0012503907471084713,799.75,0.6129190190610485,0.44454682613911833,0.6409818012162457,8196,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,0.01,0.01,799.75,0.6129190190610485,0.4413572819125167,0.6366635624305622,8196,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,0.02,0.02,799.75,0.6129190190610485,0.4429970188694036,0.6306017900677243,8196,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,0.05,0.05,799.75,0.6129190190610485,0.4324476273236208,0.6099948249379319,8193,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,0.1,0.1,799.75,0.6129190190610485,0.41635458866989217,0.5703044542480027,8188,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,0.2,0.2,799.75,0.6129190190610485,0.34297304559156483,0.5251445919537561,8094,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,0.5,0.5,799.75,0.6129190190610485,0.3885530051160052,0.26287002485175404,6558,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,1.0,1.0,799.75,0.6129190190610485,0.2164751770447063,0.043829432938596424,5202,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,2.0,2.0,799.75,0.6129190190610485,0.11044545106009916,0.006965153501811888,4370,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,5.0,5.0,799.75,0.6129190190610485,0.03352874594545958,-0.08679945308897748,3618,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,10.0,10.0,799.75,0.6129190190610485,0.08191671600014999,-0.2409898331069599,3138,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,20.0,20.0,799.75,0.6129190190610485,0.004290344331354702,-0.22459358399535118,2766,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,50.0,50.0,799.75,0.6129190190610485,0.4038549883365927,-0.3739693257850259,2118,0
+curated-source:lastfm,konect:lastfm-band,Human social,dyadic_only,100.0,100.0,799.75,0.6129190190610485,0.06030925729856871,-0.2879627333069261,942,0
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,0.0,0.0005627462014631402,1777.0,0.48583800984782516,0.14161744884072258,-0.16972551341431263,16499,0
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,0.01,0.01,1777.0,0.48583800984782516,0.12453650245772006,-0.16827001522539864,16161,0
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,0.02,0.02,1777.0,0.48583800984782516,0.10885348997400292,-0.16817968027702962,15904,0
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,0.05,0.05,1777.0,0.48583800984782516,0.06532361995256124,-0.16921643179741644,15291,4
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,0.1,0.1,1777.0,0.48583800984782516,0.029949612770304876,-0.1793687433383467,14623,8
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,0.2,0.2,1777.0,0.48583800984782516,0.0021053427239783613,-0.19676696259065757,13882,15
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,0.5,0.5,1777.0,0.48583800984782516,-0.014363038835292647,-0.27450919674686874,12781,59
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,1.0,1.0,1777.0,0.48583800984782516,-0.04435360111950318,-0.36715109780207367,11597,132
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,2.0,2.0,1777.0,0.48583800984782516,-0.07516797627450354,-0.44289571844207304,10272,273
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,5.0,5.0,1777.0,0.48583800984782516,-0.09177884492780715,-0.3229637477313924,7988,555
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,10.0,10.0,1777.0,0.48583800984782516,-0.0283473755777508,-0.24025436354614388,6464,778
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,20.0,20.0,1777.0,0.48583800984782516,-0.03878321346855862,-0.1198646996498276,5304,950
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,50.0,50.0,1777.0,0.48583800984782516,-0.01970803090675919,-0.28202540765995543,3812,1115
+curated-source:radoslaw-email,konect:radoslaw-email,Communication,dyadic_only,100.0,100.0,1777.0,0.48583800984782516,0.0014374049850494244,-0.046846200126220525,2354,946
+curated-source:sociopatterns-hypertext2009,konect:sociopatterns-hypertext,Human social,dyadic_only,0.0,1.0,20.0,0.822997612956077,0.5295846030829834,0.5755538890681844,5406,0
+curated-source:sociopatterns-hypertext2009,konect:sociopatterns-hypertext,Human social,dyadic_only,1.0,1.0,20.0,0.822997612956077,0.5684680407394169,0.6307035099240395,5040,42
+curated-source:sociopatterns-hypertext2009,konect:sociopatterns-hypertext,Human social,dyadic_only,2.0,2.0,20.0,0.822997612956077,0.4516908415203499,0.45271190155031454,3335,42
+curated-source:sociopatterns-hypertext2009,konect:sociopatterns-hypertext,Human social,dyadic_only,5.0,5.0,20.0,0.822997612956077,0.31115117132482367,0.23634745234695678,2011,35
+curated-source:sociopatterns-hypertext2009,konect:sociopatterns-hypertext,Human social,dyadic_only,10.0,10.0,20.0,0.822997612956077,0.2232508153605744,0.10794542106697079,1362,34
+curated-source:sociopatterns-hypertext2009,konect:sociopatterns-hypertext,Human social,dyadic_only,20.0,20.0,20.0,0.822997612956077,0.1506841374740277,-0.05889515769235373,941,40
+curated-source:sociopatterns-hypertext2009,konect:sociopatterns-hypertext,Human social,dyadic_only,50.0,50.0,20.0,0.822997612956077,0.06737006112011559,-0.30775214738180656,523,38
+curated-source:sociopatterns-hypertext2009,konect:sociopatterns-hypertext,Human social,dyadic_only,100.0,100.0,20.0,0.822997612956077,0.02878054648972161,-0.18863947706072678,330,39
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,0.0,0.00010849222924408039,9217.25,0.9551802738350857,0.05908473940682203,0.027485075956028785,12834,3481
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,0.01,0.01,9217.25,0.9551802738350857,0.05891432438314134,0.027398079389964285,12828,3479
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,0.02,0.02,9217.25,0.9551802738350857,0.05783904601991376,0.026798173059461743,12825,3479
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,0.05,0.05,9217.25,0.9551802738350857,0.05746180818329084,0.02696604104816548,12820,3478
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,0.1,0.1,9217.25,0.9551802738350857,0.05266045368956026,0.0297820857174509,12775,3465
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,0.2,0.2,9217.25,0.9551802738350857,0.05431433368816852,0.023709595295300725,12695,3456
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,0.5,0.5,9217.25,0.9551802738350857,0.13275143278977536,-0.019914172062191714,12470,3404
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,1.0,1.0,9217.25,0.9551802738350857,0.06573693959465203,-0.004813437676867795,12050,3392
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,2.0,2.0,9217.25,0.9551802738350857,0.050755770786320875,-0.008814643361513323,11102,3437
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,5.0,5.0,9217.25,0.9551802738350857,0.35201657772343375,-0.21825358418647525,8905,3231
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,10.0,10.0,9217.25,0.9551802738350857,0.2638502584180535,-0.25731048619559416,6049,2573
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,20.0,20.0,9217.25,0.9551802738350857,0.13550926916697964,-0.4850959410015978,1629,905
+datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,higher_order_k_ge_3,50.0,50.0,9217.25,0.9551802738350857,0.3178944647092481,-0.7933371177580709,22,15
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,0.0,0.0034965034965034965,286.0,1.0394742043294645,0.5232272972251858,0.7063057678701413,13817,0
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,0.01,0.01,286.0,1.0394742043294645,0.5110303457411619,0.6883397961902694,13366,5
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,0.02,0.02,286.0,1.0394742043294645,0.5114586758471343,0.6815108590070492,13336,8
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,0.05,0.05,286.0,1.0394742043294645,0.517106148928387,0.7082917832476721,13070,118
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,0.1,0.1,286.0,1.0394742043294645,0.4960487000911913,0.6976731596420327,12489,126
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,0.2,0.2,286.0,1.0394742043294645,0.44295559307166094,0.6958089986137285,12125,362
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,0.5,0.5,286.0,1.0394742043294645,0.45025169589563846,0.5718470252703503,11021,582
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,1.0,1.0,286.0,1.0394742043294645,0.4344355260267134,0.49443098769218596,9371,954
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,2.0,2.0,286.0,1.0394742043294645,0.5787747589564086,0.36728863663941935,5434,674
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,5.0,5.0,286.0,1.0394742043294645,0.26385388900879764,0.17694718932904022,2509,319
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,10.0,10.0,286.0,1.0394742043294645,0.2820873736321561,-0.0012300806509111274,1431,217
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,20.0,20.0,286.0,1.0394742043294645,0.28505688101225424,-0.08514965219279727,814,142
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,50.0,50.0,286.0,1.0394742043294645,0.07876911760903213,-0.10644828367505017,311,80
+dgb:socialevo,dgb:socialevo,Human social,dyadic_only,100.0,100.0,286.0,1.0394742043294645,0.03678694773709975,-0.10666314197799157,154,62
+dgb:unvote,dgb:unvote,Politics & governance,dyadic_only,0.0,1.0,31536000.0,5.0,-0.0035255077632249704,-0.009626071269684195,12217,0
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,0.0,0.0007400555029674475,1.3512499999999648,0.934850970386237,-0.09518156427568555,-0.08560683052070392,608,40
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,0.01,0.01,1.3512499999999648,0.934850970386237,-0.10045062483325753,-0.08358900817712374,605,40
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,0.02,0.02,1.3512499999999648,0.934850970386237,-0.09316734428462455,-0.07564846538666135,601,40
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,0.05,0.05,1.3512499999999648,0.934850970386237,-0.10168170380770492,-0.0812532823542839,599,40
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,0.1,0.1,1.3512499999999648,0.934850970386237,-0.10120571092772113,-0.08223854789027027,580,40
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,0.2,0.2,1.3512499999999648,0.934850970386237,-0.10083675125272658,-0.0666569109027849,550,40
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,0.5,0.5,1.3512499999999648,0.934850970386237,-0.10418750618777838,-0.046136961045740874,479,37
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,1.0,1.0,1.3512499999999648,0.934850970386237,-0.07319456787860278,-0.00703193781829231,408,29
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,2.0,2.0,1.3512499999999648,0.934850970386237,-0.10402633214783523,-0.036020450291446564,239,15
+dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,higher_order_k_ge_3,5.0,5.0,1.3512499999999648,0.934850970386237,-0.07224700654708335,0.2511802289694585,60,5
+dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,higher_order_k_ge_3,0.0,0.14285714285714285,4200.0,0.5270757906246413,0.9547635005432562,1.5026587601317336,6150,419
+dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,higher_order_k_ge_3,0.2,0.2,4200.0,0.5270757906246413,0.9129626675176452,1.4904819628244101,2679,287
+dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,higher_order_k_ge_3,0.5,0.5,4200.0,0.5270757906246413,0.8396872098058391,1.3583154680527776,1353,188
+dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,higher_order_k_ge_3,1.0,1.0,4200.0,0.5270757906246413,0.7684917991785828,1.1343072335961866,527,93
+dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,higher_order_k_ge_3,2.0,2.0,4200.0,0.5270757906246413,0.5797009512436267,0.7884475613720148,222,36
+dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,higher_order_k_ge_3,5.0,5.0,4200.0,0.5270757906246413,0.512315967323337,0.6876602100611162,89,16
+dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,higher_order_k_ge_3,10.0,10.0,4200.0,0.5270757906246413,0.35614843880641034,0.5298793167251221,51,9
+dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,higher_order_k_ge_3,20.0,20.0,4200.0,0.5270757906246413,0.2748708219630296,0.06662676736207149,32,5
+dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,dyadic_only,0.0,0.044427836724258304,0.7758560180664062,1.1176670886314801,-0.007008005340835863,-0.027284608207590502,2193,0
+dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,dyadic_only,0.05,0.05,0.7758560180664062,1.1176670886314801,-0.007043766416950873,-0.027248903338921875,2189,0
+dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,dyadic_only,0.1,0.1,0.7758560180664062,1.1176670886314801,-0.008048558565841805,-0.024947093669745856,2184,0
+dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,dyadic_only,0.2,0.2,0.7758560180664062,1.1176670886314801,-0.011275956975864187,-0.029209625468903645,2164,0
+dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,dyadic_only,0.5,0.5,0.7758560180664062,1.1176670886314801,-0.009018442907951464,-0.0222912120516762,1980,0
+dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,dyadic_only,1.0,1.0,0.7758560180664062,1.1176670886314801,-0.011995872249317524,-0.040449904079878536,1582,1
+dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,dyadic_only,2.0,2.0,0.7758560180664062,1.1176670886314801,-0.008817014592586382,-0.017178178627625315,889,7
+dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,dyadic_only,5.0,5.0,0.7758560180664062,1.1176670886314801,0.001563634223069352,0.004913775963405549,144,7
+dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,dyadic_only,0.0,0.3333333333333333,3.0,1.0524929337309161,0.03921160418474013,-0.121976302941838,7225,0
+dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,dyadic_only,0.5,0.5,3.0,1.0524929337309161,0.031400526063667784,-0.07958993444505669,4029,147
+dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,dyadic_only,1.0,1.0,3.0,1.0524929337309161,-0.020776389638023748,-0.17009588240814866,3735,166
+dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,dyadic_only,2.0,2.0,3.0,1.0524929337309161,0.060499178000427596,-0.06554162736596604,3227,214
+dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,dyadic_only,5.0,5.0,3.0,1.0524929337309161,0.041928824176413616,0.04168168785087435,2271,308
+dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,dyadic_only,10.0,10.0,3.0,1.0524929337309161,0.03807654970863024,0.06035970954394888,1477,358
+dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,dyadic_only,20.0,20.0,3.0,1.0524929337309161,-0.014476155576820597,-0.015891463090872526,709,327
+dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,dyadic_only,50.0,50.0,3.0,1.0524929337309161,-0.01477389775130052,-0.05202803070431955,106,84
+dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,higher_order_k_ge_3,0.0,1.0,6.0,5.0,0.5024774210127853,-0.9798288708385322,9286,9168
+dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,higher_order_k_ge_3,1.0,1.0,6.0,5.0,0.5024774210127853,-0.9798288708385322,9286,9168
+dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,higher_order_k_ge_3,2.0,2.0,6.0,5.0,0.5141092682495065,-0.9498021245813676,4646,4589
+dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,higher_order_k_ge_3,5.0,5.0,6.0,5.0,0.5913262108115662,-0.8671375515492865,1858,1844
+dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,higher_order_k_ge_3,10.0,10.0,6.0,5.0,0.6033909908072924,-0.7668877228025488,930,924
+dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,higher_order_k_ge_3,20.0,20.0,6.0,5.0,1.034456847647419,-1.1577531485892607,467,465
+dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,higher_order_k_ge_3,50.0,50.0,6.0,5.0,0.31880526098201717,-0.5736844111617813,187,186
+dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,higher_order_k_ge_3,100.0,100.0,6.0,5.0,3.9787903876589974,-5.284482465140648,91,91
+dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,dyadic_only,0.0,1.0,1.0,0.48035087304846324,0.4051010081802435,0.4581572138470412,13649,0
+dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,dyadic_only,1.0,1.0,1.0,0.48035087304846324,0.40510100818024336,0.4581572138470411,13649,0
+dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,dyadic_only,2.0,2.0,1.0,0.48035087304846324,0.21393729346742021,0.26182258473330255,9360,0
+dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,dyadic_only,5.0,5.0,1.0,0.48035087304846324,0.08967959575077927,0.1370440515540331,6563,0
+dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,dyadic_only,10.0,10.0,1.0,0.48035087304846324,0.038686625604947227,0.08347163053861992,5400,0
+dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,dyadic_only,20.0,20.0,1.0,0.48035087304846324,0.025113345052687856,0.06057421050623404,4831,0
+dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,dyadic_only,50.0,50.0,1.0,0.48035087304846324,0.04954531217839274,0.05694019955511212,4394,0
+dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,dyadic_only,100.0,100.0,1.0,0.48035087304846324,0.13025022256973914,0.07080529211420107,3846,0
+figshare:time-limited-collaboration,figshare:time-limited-collaboration:g1142,Human social,dyadic_only,0.0,0.25,4.0,1.4071536638382665,-0.027381702554860447,-0.10488630264844173,2271,0
+figshare:time-limited-collaboration,figshare:time-limited-collaboration:g1142,Human social,dyadic_only,0.5,0.5,4.0,1.4071536638382665,-0.02438863553058827,-0.23372770450297473,1805,0
+figshare:time-limited-collaboration,figshare:time-limited-collaboration:g1142,Human social,dyadic_only,1.0,1.0,4.0,1.4071536638382665,-0.06698668126762267,-0.34057572511852635,1714,0
+figshare:time-limited-collaboration,figshare:time-limited-collaboration:g1142,Human social,dyadic_only,2.0,2.0,4.0,1.4071536638382665,-0.02770399064899065,-0.3906062623241971,1463,10
+figshare:time-limited-collaboration,figshare:time-limited-collaboration:g1142,Human social,dyadic_only,5.0,5.0,4.0,1.4071536638382665,0.23546711902871956,-0.4583189399955646,1018,51
+figshare:time-limited-collaboration,figshare:time-limited-collaboration:g1142,Human social,dyadic_only,10.0,10.0,4.0,1.4071536638382665,-0.04830911558560573,-0.10982672891960873,635,127
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,0.0,3.287959492339054e-05,1824840.0,1.657849370528658,0.6856776829667108,0.43055751301669737,6147,927
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,0.01,0.01,1824840.0,1.657849370528658,0.24462430146105943,0.24285315433856955,6149,929
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,0.02,0.02,1824840.0,1.657849370528658,0.1383759078135827,0.13232928502216584,6149,929
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,0.05,0.05,1824840.0,1.657849370528658,0.05078825977414449,0.051137279671645476,6157,937
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,0.1,0.1,1824840.0,1.657849370528658,-0.003553194105189841,-0.05667154911335686,6159,940
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,0.2,0.2,1824840.0,1.657849370528658,-0.030776425599388584,-0.18401360910323264,6167,948
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,0.5,0.5,1824840.0,1.657849370528658,-0.05798271767062049,-0.39991285930116366,6142,957
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,1.0,1.0,1824840.0,1.657849370528658,0.06706011616591857,-0.5867365899329468,5958,928
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,2.0,2.0,1824840.0,1.657849370528658,0.004496692909254344,-0.33619079297464916,4154,571
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,5.0,5.0,1824840.0,1.657849370528658,0.006825922137547609,-0.5120415981001819,1713,249
+gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,higher_order_k_ge_3,10.0,10.0,1824840.0,1.657849370528658,-0.0173259018721878,-0.23402723756285954,540,120
+gharchive:public-events,gharchive:public-events,Computing & cyber,dyadic_only,0.0,0.125,8.0,1.482407346554686,0.1922799861341891,-0.20161011235124363,2546,0
+gharchive:public-events,gharchive:public-events,Computing & cyber,dyadic_only,0.2,0.2,8.0,1.482407346554686,0.20558390190114992,-0.5400939383732448,2249,0
+gharchive:public-events,gharchive:public-events,Computing & cyber,dyadic_only,0.5,0.5,8.0,1.482407346554686,0.20164057645575365,-1.7421025320861812,1748,0
+gharchive:public-events,gharchive:public-events,Computing & cyber,dyadic_only,1.0,1.0,8.0,1.482407346554686,-0.022964506897174896,-1.9138411305118823,1405,0
+gharchive:public-events,gharchive:public-events,Computing & cyber,dyadic_only,2.0,2.0,8.0,1.482407346554686,-0.0011515212248183217,-1.6951195636839742,1096,0
+gharchive:public-events,gharchive:public-events,Computing & cyber,dyadic_only,5.0,5.0,8.0,1.482407346554686,-0.0011403629117218528,-0.8215338583146585,412,0
+gharchive:public-events,gharchive:public-events,Computing & cyber,dyadic_only,10.0,10.0,8.0,1.482407346554686,-0.0047695432812184324,-0.12891647948016066,158,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,0.0,2.217061395972708e-05,45104.75,0.9568396580875522,-0.006816398119568214,0.01185650516932304,748,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,0.01,0.01,45104.75,0.9568396580875522,-0.003919771247292186,0.03323630006957287,605,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,0.02,0.02,45104.75,0.9568396580875522,0.005631160027564247,-0.06350614053088334,600,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,0.05,0.05,45104.75,0.9568396580875522,-0.0003747331877248819,-0.0274768851799911,595,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,0.1,0.1,45104.75,0.9568396580875522,-0.006587888104082933,0.010992638636698956,590,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,0.2,0.2,45104.75,0.9568396580875522,-0.007609110960997939,0.020462194250751253,587,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,0.5,0.5,45104.75,0.9568396580875522,-0.002750925964341367,0.06824376476917206,576,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,1.0,1.0,45104.75,0.9568396580875522,-0.009057215918092614,0.051323579526822594,527,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,2.0,2.0,45104.75,0.9568396580875522,0.001013922085994915,0.10819562622008863,318,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,5.0,5.0,45104.75,0.9568396580875522,0.002325663650034233,0.34130510704577244,136,0
+github:wb-msf,github:wb-msf,Human social,dyadic_only,10.0,10.0,45104.75,0.9568396580875522,0.010584693302727079,0.5655576198356722,70,0
+hgx:elem1,hgx:elem1,Human social,higher_order_k_ge_3,0.0,1.0,20.0,2.0300454068130067,0.06972914196394124,-0.1575268941851452,16401,606
+hgx:elem1,hgx:elem1,Human social,higher_order_k_ge_3,1.0,1.0,20.0,2.0300454068130067,0.06972914196394127,-0.15752689418514526,16401,606
+hgx:elem1,hgx:elem1,Human social,higher_order_k_ge_3,2.0,2.0,20.0,2.0300454068130067,0.10772294692050004,-0.2448587236220044,10030,718
+hgx:elem1,hgx:elem1,Human social,higher_order_k_ge_3,5.0,5.0,20.0,2.0300454068130067,0.14237326921717194,-0.30095517999964366,4208,707
+hgx:elem1,hgx:elem1,Human social,higher_order_k_ge_3,10.0,10.0,20.0,2.0300454068130067,0.26092327126408243,-0.6056375395132095,1652,483
+hgx:elem1,hgx:elem1,Human social,higher_order_k_ge_3,20.0,20.0,20.0,2.0300454068130067,0.019089695507010437,-0.6778215521790756,390,185
+hgx:mid1,hgx:mid1,Human social,higher_order_k_ge_3,0.0,1.0,20.0,2.200200717064527,0.07504076380225651,-0.22969166221632034,4298,69
+hgx:mid1,hgx:mid1,Human social,higher_order_k_ge_3,1.0,1.0,20.0,2.200200717064527,0.07504076380225647,-0.22969166221632034,4298,69
+hgx:mid1,hgx:mid1,Human social,higher_order_k_ge_3,2.0,2.0,20.0,2.200200717064527,0.10533680472595931,-0.15811653100931009,2416,72
+hgx:mid1,hgx:mid1,Human social,higher_order_k_ge_3,5.0,5.0,20.0,2.200200717064527,0.12380057109718592,-0.14336364205230323,951,85
+hgx:mid1,hgx:mid1,Human social,higher_order_k_ge_3,10.0,10.0,20.0,2.200200717064527,0.07620580305800605,-0.07680913723869834,287,59
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,0.0,0.00010072408711829086,29.81531536579132,0.9910377919057275,-6.245820944731117e-05,0.0010731789826735815,878,628
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,0.01,0.01,29.81531536579132,0.9910377919057275,-2.321525910071218e-05,0.0008635852108176701,874,626
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,0.02,0.02,29.81531536579132,0.9910377919057275,-0.00017199832465983653,0.00048805678082156317,873,626
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,0.05,0.05,29.81531536579132,0.9910377919057275,0.00011750823808984766,0.0006408014269915764,857,617
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,0.1,0.1,29.81531536579132,0.9910377919057275,-9.053906646169388e-05,-0.0007170592372251055,840,605
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,0.2,0.2,29.81531536579132,0.9910377919057275,0.0002878217005939955,-0.000702279425396869,806,588
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,0.5,0.5,29.81531536579132,0.9910377919057275,-0.0007749171109489915,-0.0020666739341006547,707,533
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,1.0,1.0,29.81531536579132,0.9910377919057275,-0.0017804872514232196,-0.004365756808691156,596,468
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,2.0,2.0,29.81531536579132,0.9910377919057275,-0.015850711673490423,-0.02756860655590904,442,373
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,5.0,5.0,29.81531536579132,0.9910377919057275,-0.0002066682790682791,-0.0004875382338688847,226,211
+hisparc:station-coincidences,hisparc:station-coincidences,Physical & quantum,higher_order_k_ge_3,10.0,10.0,29.81531536579132,0.9910377919057275,0.0,0.0,112,112
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,0.0,0.004524886877828055,221.0,0.8722215473329622,0.03026223167860663,0.1251889512640732,18330,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,0.01,0.01,221.0,0.8722215473329622,0.03146111351534199,0.12290134840685175,18330,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,0.02,0.02,221.0,0.8722215473329622,0.03538749124290671,0.12508176350639033,18330,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,0.05,0.05,221.0,0.8722215473329622,0.03589096665741279,0.12426752212058836,18330,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,0.1,0.1,221.0,0.8722215473329622,0.0696530412460096,0.1746124688526162,18330,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,0.2,0.2,221.0,0.8722215473329622,0.13973738344863118,0.2679394636692008,18330,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,0.5,0.5,221.0,0.8722215473329622,0.23611427802801688,0.45589989384945906,18217,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,1.0,1.0,221.0,0.8722215473329622,0.19670218033734027,0.325597044018883,16456,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,2.0,2.0,221.0,0.8722215473329622,0.27963485755192624,0.3780739298748209,11960,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,5.0,5.0,221.0,0.8722215473329622,0.01820642914042494,-0.128902008161906,6233,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,10.0,10.0,221.0,0.8722215473329622,-0.013511544579114316,-0.04702621953718663,3615,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,20.0,20.0,221.0,0.8722215473329622,0.004314737302501698,-0.013270039469368918,2239,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,50.0,50.0,221.0,0.8722215473329622,0.008907407009592234,0.009577066231777927,1253,0
+imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,dyadic_only,100.0,100.0,221.0,0.8722215473329622,-0.00492808162521626,-0.09606027014962044,734,0
+konect:webuni,konect:webuni,Human social,dyadic_only,0.0,3.205719002700818e-05,31194.25,0.7147286580820846,0.013128316621631117,-0.07844631897621825,376,0
+konect:webuni,konect:webuni,Human social,dyadic_only,0.01,0.01,31194.25,0.7147286580820846,0.01421755924820566,-0.02541739595359671,346,0
+konect:webuni,konect:webuni,Human social,dyadic_only,0.02,0.02,31194.25,0.7147286580820846,-0.010892937037046057,-0.032479256854893404,340,0
+konect:webuni,konect:webuni,Human social,dyadic_only,0.05,0.05,31194.25,0.7147286580820846,-0.0831023352330528,-0.08843126364849728,328,0
+konect:webuni,konect:webuni,Human social,dyadic_only,0.1,0.1,31194.25,0.7147286580820846,-0.026271769581393482,-0.02927469612386712,276,0
+konect:webuni,konect:webuni,Human social,dyadic_only,0.2,0.2,31194.25,0.7147286580820846,-0.035227379861703385,-0.1635454845659598,210,0
+konect:webuni,konect:webuni,Human social,dyadic_only,0.5,0.5,31194.25,0.7147286580820846,0.09969146387316435,-0.14605567873540398,72,0
+lanl:cyber1,lanl:cyber1,Computing & cyber,dyadic_only,0.0,0.14285714285714285,7.0,1.0984478396216537,0.14750440799522152,-0.018300013318521834,6380,0
+lanl:cyber1,lanl:cyber1,Computing & cyber,dyadic_only,0.2,0.2,7.0,1.0984478396216537,1.0989278850171313,-0.11189347938385666,4428,19
+lanl:cyber1,lanl:cyber1,Computing & cyber,dyadic_only,0.5,0.5,7.0,1.0984478396216537,0.8975828797413853,-0.4441991081633624,3553,30
+lanl:cyber1,lanl:cyber1,Computing & cyber,dyadic_only,1.0,1.0,7.0,1.0984478396216537,0.12518901737113639,-0.9433981597011087,2230,76
+lanl:cyber1,lanl:cyber1,Computing & cyber,dyadic_only,2.0,2.0,7.0,1.0984478396216537,-0.16214184613713817,-0.4384545398555616,599,127
+legacy-tkg:gdelt,legacy-tkg:gdelt,Politics & governance,dyadic_only,0.0,0.5,30.0,1.7431304640131737,0.06533950403615228,0.04072658990061294,11157,0
+legacy-tkg:gdelt,legacy-tkg:gdelt,Politics & governance,dyadic_only,0.5,0.5,30.0,1.7431304640131737,0.07426541669117838,0.04018622278498356,4730,480
+legacy-tkg:gdelt,legacy-tkg:gdelt,Politics & governance,dyadic_only,1.0,1.0,30.0,1.7431304640131737,0.3952178248116816,-0.32567705021513077,2436,417
+legacy-tkg:gdelt,legacy-tkg:gdelt,Politics & governance,dyadic_only,2.0,2.0,30.0,1.7431304640131737,-0.06339671541290688,-0.46191228154412484,490,84
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,0.0,2.4094934040118064e-05,41502.5,0.5736302359475225,0.0673001835655461,0.056839749290089364,2747,0
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,0.01,0.01,41502.5,0.5736302359475225,0.037136174050151724,0.02036094687196077,2528,0
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,0.02,0.02,41502.5,0.5736302359475225,0.02810364885743989,0.018204518764910797,2490,0
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,0.05,0.05,41502.5,0.5736302359475225,0.018149495714447905,0.008780346298242083,2429,0
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,0.1,0.1,41502.5,0.5736302359475225,0.02450727973861463,0.001189800620643776,2361,0
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,0.2,0.2,41502.5,0.5736302359475225,0.025530565698124067,0.018390211531421948,2270,0
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,0.5,0.5,41502.5,0.5736302359475225,0.06798596952399301,0.03461151783004884,1882,0
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,1.0,1.0,41502.5,0.5736302359475225,0.04145447706298592,0.013380358989762574,1065,1
+network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,dyadic_only,2.0,2.0,41502.5,0.5736302359475225,0.1122778663288914,-0.1983293203038991,329,0
+network-repository:mammalia-primate-association,network-repository:mammalia-primate-association,Biology & ecology,dyadic_only,0.0,1.0,1.0,4.273150121420842,-0.00019806531547136603,-0.022315447904897204,235,0
+network-repository:mammalia-raccoon-proximity,network-repository:mammalia-raccoon-proximity,Biology & ecology,dyadic_only,0.0,1.0,1.0,5.0,0.08175632680933687,0.13033773491101427,572,0
+network-repository:mammalia-raccoon-proximity,network-repository:mammalia-raccoon-proximity,Biology & ecology,dyadic_only,1.0,1.0,1.0,5.0,0.04434822213965923,0.08916641804769619,56,17
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,0.0,0.002107481559536354,474.5,0.5222592382458402,0.005265793352596491,-0.8663393522737343,5590,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,0.01,0.01,474.5,0.5222592382458402,0.004883976490289179,-0.8631891272740535,5580,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,0.02,0.02,474.5,0.5222592382458402,0.008788805312006183,-0.8551077624263501,5558,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,0.05,0.05,474.5,0.5222592382458402,0.010393855017875039,-0.8444724716323998,5528,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,0.1,0.1,474.5,0.5222592382458402,0.009489507350857415,-0.8488595684721781,5418,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,0.2,0.2,474.5,0.5222592382458402,0.012297279572980446,-0.8298884479960745,5237,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,0.5,0.5,474.5,0.5222592382458402,0.00895298875135521,-0.7774649096527595,4356,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,1.0,1.0,474.5,0.5222592382458402,0.005502329131128715,-0.8415806015916822,3431,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,2.0,2.0,474.5,0.5222592382458402,-0.003500581660456369,-0.7825869863227097,2578,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,5.0,5.0,474.5,0.5222592382458402,-0.00490303816060137,-0.6720509988747287,1639,1
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,10.0,10.0,474.5,0.5222592382458402,-0.011916935512277379,-0.7553069028630921,1223,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,20.0,20.0,474.5,0.5222592382458402,-0.012588708445373539,-0.7002639566802064,677,0
+network-repository:sms-a,network-repository:sms-a,Communication,dyadic_only,50.0,50.0,474.5,0.5222592382458402,0.003913181479843389,-0.6032619605958037,85,0
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,0.0,5.269278522270042e-08,45.24691152572632,1.4619408235764484,-0.010711250639555558,-0.05300593793366973,6072,1449
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,0.01,0.01,45.24691152572632,1.4619408235764484,-0.0173633555882093,-0.06308291992427681,6070,1447
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,0.02,0.02,45.24691152572632,1.4619408235764484,-0.019286097075505507,-0.06545837755233178,6056,1445
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,0.05,0.05,45.24691152572632,1.4619408235764484,-0.025990033371327922,-0.07624395568314281,5956,1433
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,0.1,0.1,45.24691152572632,1.4619408235764484,0.04692680013318679,-0.31853986580940724,5673,1400
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,0.2,0.2,45.24691152572632,1.4619408235764484,0.03651880244349279,-0.30601309370664187,5012,1348
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,0.5,0.5,45.24691152572632,1.4619408235764484,0.5466042609435149,-1.0420100933305776,3501,1115
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,1.0,1.0,45.24691152572632,1.4619408235764484,0.36748766277561645,-1.5226079531420151,1629,675
+noaa:goes-glm,noaa:goes-glm:g16-2024-244-00,Physical & quantum,higher_order_k_ge_3,2.0,2.0,45.24691152572632,1.4619408235764484,-0.10459024721557864,-1.143377231458372,342,195
+opdi:v002-seasonal-2022,opdi:v002:202207,Infrastructure & mobility,higher_order_k_ge_3,0.0,0.0005407597674733,9246.25,2.189119827572465,-0.0037739437720317836,-0.014072108413699701,1650,1650
+opdi:v002-seasonal-2022,opdi:v002:202207,Infrastructure & mobility,higher_order_k_ge_3,0.01,0.01,9246.25,2.189119827572465,0.012705324251333975,-0.05727373346524965,1650,1650
+opdi:v002-seasonal-2022,opdi:v002:202207,Infrastructure & mobility,higher_order_k_ge_3,0.02,0.02,9246.25,2.189119827572465,0.02213529462421624,-0.0799928585971568,1651,1651
+opdi:v002-seasonal-2022,opdi:v002:202207,Infrastructure & mobility,higher_order_k_ge_3,0.05,0.05,9246.25,2.189119827572465,0.20503647625855698,-0.07559832598746549,1729,1729
+opdi:v002-seasonal-2022,opdi:v002:202207,Infrastructure & mobility,higher_order_k_ge_3,0.1,0.1,9246.25,2.189119827572465,0.21420189054282074,0.01739347921157262,2278,2278
+opdi:v002-seasonal-2022,opdi:v002:202207,Infrastructure & mobility,higher_order_k_ge_3,0.2,0.2,9246.25,2.189119827572465,0.2988885493679605,-0.06921034461554286,1744,1744
+opdi:v002-seasonal-2022,opdi:v002:202207,Infrastructure & mobility,higher_order_k_ge_3,0.5,0.5,9246.25,2.189119827572465,0.20059343714623507,-0.14472732169464197,627,96
+opdi:v002-seasonal-2022,opdi:v002:202207,Infrastructure & mobility,higher_order_k_ge_3,1.0,1.0,9246.25,2.189119827572465,0.12589558668020548,-0.2387045472841167,81,2
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,0.0,6.612072984061598e-06,151238.5,0.539508723110831,0.6545427153397458,-1.698783531311453,2463,2463
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,0.01,0.01,151238.5,0.539508723110831,-0.4669401788728077,-2.8685013185230592,1579,1579
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,0.02,0.02,151238.5,0.539508723110831,-0.6062824919060891,-3.7129575169020677,1546,1535
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,0.05,0.05,151238.5,0.539508723110831,-0.5884612047724382,-1.0810981639249115,16301,15886
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,0.1,0.1,151238.5,0.539508723110831,-0.03996647008592658,-0.7890501714413944,12145,12051
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,0.2,0.2,151238.5,0.539508723110831,-0.08568619300576852,-0.6803352902807296,9396,9114
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,0.5,0.5,151238.5,0.539508723110831,-0.2552795114529178,-0.2617550155681575,5902,4642
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,1.0,1.0,151238.5,0.539508723110831,-0.280295067129569,-0.37560193116687124,3437,2057
+relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,higher_order_k_ge_3,2.0,2.0,151238.5,0.539508723110831,-0.2004510556713077,-0.26436755489760916,1811,1125
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,0.0,0.0061728390803280405,0.16200000001117587,0.48822720733225256,0.5082406972073283,0.6833081783153442,8587,0
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,0.01,0.01,0.16200000001117587,0.48822720733225256,0.6287271399161847,0.798374661727504,6542,741
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,0.02,0.02,0.16200000001117587,0.48822720733225256,0.6348574470030985,0.7670203198427336,4877,683
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,0.05,0.05,0.16200000001117587,0.48822720733225256,0.5546990937433834,0.5736737718888022,3036,425
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,0.1,0.1,0.16200000001117587,0.48822720733225256,0.4684385422603387,0.34094706669169356,2193,246
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,0.2,0.2,0.16200000001117587,0.48822720733225256,0.38939236083898204,0.13962897527526907,1696,170
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,0.5,0.5,0.16200000001117587,0.48822720733225256,0.26433654179719984,-0.018893492527841973,1314,120
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,1.0,1.0,0.16200000001117587,0.48822720733225256,0.19583990910871155,-0.1251071798268709,1077,94
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,2.0,2.0,0.16200000001117587,0.48822720733225256,0.1164516176509455,-0.23090455829255002,856,80
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,5.0,5.0,0.16200000001117587,0.48822720733225256,0.049479148014085345,-0.3871079346997454,619,56
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,10.0,10.0,0.16200000001117587,0.48822720733225256,0.02110669406184614,-0.5303858443783962,486,53
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,20.0,20.0,0.16200000001117587,0.48822720733225256,-0.05201031925324766,-0.39685252165418233,441,58
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,50.0,50.0,0.16200000001117587,0.48822720733225256,-0.05649928093829197,-0.25291987026797164,330,54
+rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,dyadic_only,100.0,100.0,0.16200000001117587,0.48822720733225256,-0.03780920133948979,-0.25929439230155615,252,61
+rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,dyadic_only,0.0,0.0005555555555555556,1800.0,0.9856208661947782,-0.09586806098953557,-0.18085194749571296,2480,0
+rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,dyadic_only,0.01,0.01,1800.0,0.9856208661947782,-0.14933222243833372,-0.2937222005815349,445,0
+rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,dyadic_only,0.02,0.02,1800.0,0.9856208661947782,-0.14358582804245834,-0.29672650742920575,445,0
+rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,dyadic_only,0.05,0.05,1800.0,0.9856208661947782,-0.11337696112222807,-0.23464428536563056,445,0
+rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,dyadic_only,0.1,0.1,1800.0,0.9856208661947782,-0.11313679015796418,-0.22318887139276652,445,0
+rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,dyadic_only,0.2,0.2,1800.0,0.9856208661947782,-0.0645020247539936,-0.163434394985308,445,0
+rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,dyadic_only,0.5,0.5,1800.0,0.9856208661947782,-0.08777332079234175,-0.1559417443295532,227,1
+rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,dyadic_only,1.0,1.0,1800.0,0.9856208661947782,-0.17760045730936747,-0.22732164228355387,91,2
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,0.0,0.0007462686567164179,1340.0,0.48606816732562985,-0.06576767867719481,0.03895065664864636,1835,0
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,0.01,0.01,1340.0,0.48606816732562985,-0.08032957301528791,0.035911309999617134,1808,0
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,0.02,0.02,1340.0,0.48606816732562985,-0.08996887661382451,0.0471755762382221,1807,0
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,0.05,0.05,1340.0,0.48606816732562985,-0.11815230645045255,0.09449800655184251,1802,0
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,0.1,0.1,1340.0,0.48606816732562985,-0.11448935743771352,0.14059171380330746,1786,0
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,0.2,0.2,1340.0,0.48606816732562985,-0.07567306197452588,0.1145512769287469,1761,0
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,0.5,0.5,1340.0,0.48606816732562985,0.07426804833482116,0.0901640017725682,1533,0
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,1.0,1.0,1340.0,0.48606816732562985,0.38884661540405835,0.015169158599374724,1317,0
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,2.0,2.0,1340.0,0.48606816732562985,0.018846669446495688,-0.06200930454744725,1124,5
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,5.0,5.0,1340.0,0.48606816732562985,-0.07651249312721257,-0.10511144496352777,890,18
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,10.0,10.0,1340.0,0.48606816732562985,-0.09480500178331892,-0.1290252319129045,683,25
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,20.0,20.0,1340.0,0.48606816732562985,-0.0449224234567817,-0.1785580696499938,424,20
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,50.0,50.0,1340.0,0.48606816732562985,-0.1016764432918492,-0.679326487147556,134,4
+rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,dyadic_only,100.0,100.0,1340.0,0.48606816732562985,-0.20962731955436129,-0.5544228006269057,31,0
+rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,dyadic_only,0.0,0.11111111111099467,777.5999999999767,0.9762376156869285,0.33228378886715954,0.08414512986747455,12531,0
+rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,dyadic_only,0.2,0.2,777.5999999999767,0.9762376156869285,0.1321270226895529,0.03510442497293575,7314,24
+rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,dyadic_only,0.5,0.5,777.5999999999767,0.9762376156869285,0.09147443797694656,-0.23666092709723383,5543,48
+rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,dyadic_only,1.0,1.0,777.5999999999767,0.9762376156869285,0.8248288248113356,-0.15563633442199865,4126,82
+rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,dyadic_only,2.0,2.0,777.5999999999767,0.9762376156869285,0.79352869366312,-0.11117455448787263,2800,108
+rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,dyadic_only,5.0,5.0,777.5999999999767,0.9762376156869285,0.019301265174524962,-0.8478734396385528,1531,81
+rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,dyadic_only,10.0,10.0,777.5999999999767,0.9762376156869285,-0.09737987749221463,-0.4589750413622308,860,66
+rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,dyadic_only,20.0,20.0,777.5999999999767,0.9762376156869285,-0.003067465911245262,-0.048029639118808455,347,48
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,0.0,5.92121804943235e-06,1.6508700847625732,0.3431039136099433,1.6341887862191282,2.4691853175383454,22381,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,0.01,0.01,1.6508700847625732,0.3431039136099433,1.7672320240256143,2.6239483362674583,5531,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,0.02,0.02,1.6508700847625732,0.3431039136099433,1.7609157918487677,2.6023516475683173,5502,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,0.05,0.05,1.6508700847625732,0.3431039136099433,1.5286994992272263,2.4128530190760062,5411,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,0.1,0.1,1.6508700847625732,0.3431039136099433,1.8526335875346889,2.5888508719812284,5336,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,0.2,0.2,1.6508700847625732,0.3431039136099433,1.7544802713045085,2.424504645281735,5299,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,0.5,0.5,1.6508700847625732,0.3431039136099433,2.781358846068036,2.909961286040248,5172,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,1.0,1.0,1.6508700847625732,0.3431039136099433,1.8554246021663006,2.192386208997377,2881,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,2.0,2.0,1.6508700847625732,0.3431039136099433,1.5555326079405718,1.8311636196316807,1484,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,5.0,5.0,1.6508700847625732,0.3431039136099433,1.178523032279566,1.31084232556094,601,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,10.0,10.0,1.6508700847625732,0.3431039136099433,0.7804765080308238,0.9211141112311616,317,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,20.0,20.0,1.6508700847625732,0.3431039136099433,-0.0433848275448528,-0.08770642154599863,93,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,50.0,50.0,1.6508700847625732,0.3431039136099433,-0.04379671695540214,-0.08766169115767396,49,0
+rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,dyadic_only,100.0,100.0,1.6508700847625732,0.3431039136099433,0.04476918291873981,0.05983445399872704,22,0
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,0.0,0.0016666666666666668,600.0,0.7588205707418614,-0.0388699331686732,-0.24949372201832568,29308,0
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,0.01,0.01,600.0,0.7588205707418614,-0.24417571739359353,-0.43327117389036174,17578,0
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,0.02,0.02,600.0,0.7588205707418614,-0.1841913190909332,-0.359697820034962,13244,0
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,0.05,0.05,600.0,0.7588205707418614,-0.0940988019828583,-0.11090590426572668,8463,0
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,0.1,0.1,600.0,0.7588205707418614,0.8315379236888305,-0.5756065236345769,6384,3
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,0.2,0.2,600.0,0.7588205707418614,0.7761394106310794,-0.44200260708028566,4912,3
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,0.5,0.5,600.0,0.7588205707418614,0.6477501595795218,-0.24176581700346206,3589,6
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,1.0,1.0,600.0,0.7588205707418614,0.4982918273552295,-0.24654669800353154,2845,10
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,2.0,2.0,600.0,0.7588205707418614,0.0349918038766249,-0.45958029715037363,1900,12
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,5.0,5.0,600.0,0.7588205707418614,0.020961916429994853,-0.14415742845919274,896,18
+rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,dyadic_only,10.0,10.0,600.0,0.7588205707418614,-0.013408657093506499,-0.03617320000733797,70,16
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,0.0,5.5640660623972675e-06,174.6923813999747,0.6446139740507966,0.65410284785867,1.0349647550345364,754,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,0.01,0.01,174.6923813999747,0.6446139740507966,0.5928112590438533,0.9692265127245604,748,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,0.02,0.02,174.6923813999747,0.6446139740507966,0.5975289646207691,0.9754126281883806,748,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,0.05,0.05,174.6923813999747,0.6446139740507966,0.5992544390135504,0.9803774792445936,746,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,0.1,0.1,174.6923813999747,0.6446139740507966,0.596301550007865,0.9820458553552734,744,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,0.2,0.2,174.6923813999747,0.6446139740507966,0.6032966424334094,0.9900165730052819,737,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,0.5,0.5,174.6923813999747,0.6446139740507966,0.6150700112091358,1.0019824678951954,705,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,1.0,1.0,174.6923813999747,0.6446139740507966,0.5813111456811444,0.959439214852162,659,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,2.0,2.0,174.6923813999747,0.6446139740507966,0.5937206991514143,0.9579946629804258,578,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,5.0,5.0,174.6923813999747,0.6446139740507966,0.3874091217301238,0.7308581245777687,434,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,10.0,10.0,174.6923813999747,0.6446139740507966,0.3314582459978923,0.6388315594905773,328,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,20.0,20.0,174.6923813999747,0.6446139740507966,0.34685777002646595,0.735918322212563,179,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,50.0,50.0,174.6923813999747,0.6446139740507966,0.427499264554407,1.053575037367836,73,0
+rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,dyadic_only,100.0,100.0,174.6923813999747,0.6446139740507966,0.0996756126355041,0.41312035401215214,31,0
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,0.0,0.037037036930575834,1.619999999878928,0.6413900625791221,0.32766135761752613,0.2949927601896608,3979,0
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,0.05,0.05,1.619999999878928,0.6413900625791221,0.3090386184721561,0.24943391074139878,2323,1
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,0.1,0.1,1.619999999878928,0.6413900625791221,0.26092470661071876,0.20911785321552906,2126,1
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,0.2,0.2,1.619999999878928,0.6413900625791221,0.1780849115810638,0.1532835214641764,1888,3
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,0.5,0.5,1.619999999878928,0.6413900625791221,0.1792165425660758,0.05632724747430933,1514,3
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,1.0,1.0,1.619999999878928,0.6413900625791221,0.17784953178645557,-0.06930671461154657,1157,4
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,2.0,2.0,1.619999999878928,0.6413900625791221,0.09388811138797179,-0.12594147053714105,833,10
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,5.0,5.0,1.619999999878928,0.6413900625791221,0.06211147214599175,-0.1829744747778732,505,12
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,10.0,10.0,1.619999999878928,0.6413900625791221,-0.019372321907996103,-0.15456751515804604,282,6
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,20.0,20.0,1.619999999878928,0.6413900625791221,0.4549687456124359,-0.38930883556767415,132,4
+rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,dyadic_only,50.0,50.0,1.619999999878928,0.6413900625791221,-0.19109217464480865,-0.3269208999475503,26,3
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,0.0,0.0004517163741356418,17.710000038146973,1.0191579695739141,-0.09953861388262122,-0.19951943810219125,1032,307
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,0.01,0.01,17.710000038146973,1.0191579695739141,-0.09883434592388934,-0.19893922631433192,1031,307
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,0.02,0.02,17.710000038146973,1.0191579695739141,-0.09780822543587749,-0.198258725683395,1030,307
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,0.05,0.05,17.710000038146973,1.0191579695739141,-0.09640598763778468,-0.1990692297433088,1030,307
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,0.1,0.1,17.710000038146973,1.0191579695739141,-0.0976177007829112,-0.1989712008110947,1029,306
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,0.2,0.2,17.710000038146973,1.0191579695739141,-0.07424433469770898,-0.17554424227200846,987,306
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,0.5,0.5,17.710000038146973,1.0191579695739141,-0.07782460241181391,-0.19834217051991507,759,306
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,1.0,1.0,17.710000038146973,1.0191579695739141,-0.056359622897430725,-0.1913192303328096,664,306
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,2.0,2.0,17.710000038146973,1.0191579695739141,-0.018350787460302435,-0.13747775354919753,485,244
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,5.0,5.0,17.710000038146973,1.0191579695739141,-0.011133945520857273,-0.019030472900375087,262,128
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,10.0,10.0,17.710000038146973,1.0191579695739141,-0.008192175513296013,-0.018994303441449076,161,74
+riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,higher_order_k_ge_3,20.0,20.0,17.710000038146973,1.0191579695739141,4.769441879988955e-05,-0.0011828147334806561,103,54
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,0.0,0.044444444444444446,22.5,0.5134737841004073,-0.009865399022646533,-0.022844887810926303,2407,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,0.05,0.05,22.5,0.5134737841004073,-0.009448063532803,-0.021430497651087062,2395,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,0.1,0.1,22.5,0.5134737841004073,-0.011978587363650733,-0.024696261466705994,2361,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,0.2,0.2,22.5,0.5134737841004073,-0.012702997452239996,-0.036314456283084925,2294,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,0.5,0.5,22.5,0.5134737841004073,-0.008815674348049555,-0.048842799990576266,2070,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,1.0,1.0,22.5,0.5134737841004073,-0.0117044638003921,-0.058042056798434036,1847,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,2.0,2.0,22.5,0.5134737841004073,0.04953004966986372,-0.10018731686841663,1643,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,5.0,5.0,22.5,0.5134737841004073,0.13652615237287305,-0.11275002789623449,1313,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,10.0,10.0,22.5,0.5134737841004073,0.0932658161736062,-0.04599359610580329,980,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,20.0,20.0,22.5,0.5134737841004073,0.12421121700019984,-0.033462445427885075,637,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,50.0,50.0,22.5,0.5134737841004073,0.06914704751621908,0.09647194525450384,263,0
+snap:act-mooc,snap:act-mooc,Human social,dyadic_only,100.0,100.0,22.5,0.5134737841004073,0.5726908330080565,-0.18463866964233996,88,0
+snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,dyadic_only,0.0,1.0,1.0,1.5279533101928313,0.0035493265047573243,-0.011117281294623114,19998,0
+snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,dyadic_only,1.0,1.0,1.0,1.5279533101928313,0.003898434198962476,-0.013326178265819503,17105,640
+snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,dyadic_only,2.0,2.0,1.0,1.5279533101928313,-0.008792080499316537,-0.0067298040829048425,8965,1345
+snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,dyadic_only,5.0,5.0,1.0,1.5279533101928313,0.11431202982533177,-0.06381043100906475,3690,1482
+snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,dyadic_only,10.0,10.0,1.0,1.5279533101928313,-0.13479685887519935,-0.19932490339264827,1810,1092
+snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,dyadic_only,20.0,20.0,1.0,1.5279533101928313,-0.26076776322388334,-0.3360672520123014,839,652
+snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,dyadic_only,50.0,50.0,1.0,1.5279533101928313,0.0,1.1889002468426874e-16,254,242
+snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,dyadic_only,100.0,100.0,1.0,1.5279533101928313,0.0,1.4802973661668753e-16,90,89
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,0.0,0.003472222222222222,288.0,1.1078592800901084,-0.0008472981350336178,-0.13140410299976743,2141,0
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,0.01,0.01,288.0,1.1078592800901084,-0.0007470973516732532,-0.12579998176328777,1973,1
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,0.02,0.02,288.0,1.1078592800901084,-0.00248747004211697,-0.11784243360118879,1971,1
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,0.05,0.05,288.0,1.1078592800901084,-0.008972620742842677,-0.13253823225154066,1961,1
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,0.1,0.1,288.0,1.1078592800901084,0.0381956974673762,-0.26858609200843653,1932,1
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,0.2,0.2,288.0,1.1078592800901084,-0.014285281056527346,-0.43768697330309153,1835,2
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,0.5,0.5,288.0,1.1078592800901084,0.5983222088046456,-0.33757089617973696,1545,8
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,1.0,1.0,288.0,1.1078592800901084,0.22430691876032785,-0.9232631185311416,834,11
+snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,dyadic_only,2.0,2.0,288.0,1.1078592800901084,-0.13976481921484293,-0.5119133975036192,229,19
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,0.0,0.0035971223021582736,278.0,0.6970712489550901,0.3267314092146611,-0.11944080160309647,218,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,0.01,0.01,278.0,0.6970712489550901,0.302603254335477,-0.15790680733187407,202,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,0.02,0.02,278.0,0.6970712489550901,0.2971091399306528,-0.16879718293610102,199,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,0.05,0.05,278.0,0.6970712489550901,0.3034041441486072,-0.16561317670002662,195,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,0.1,0.1,278.0,0.6970712489550901,0.304093513640248,-0.13086073279780938,187,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,0.2,0.2,278.0,0.6970712489550901,0.2476184345275214,-0.1321940971042968,148,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,0.5,0.5,278.0,0.6970712489550901,0.20960036428075698,-0.16938772302896285,129,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,1.0,1.0,278.0,0.6970712489550901,0.15478375662009702,-0.22333969517537458,98,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,2.0,2.0,278.0,0.6970712489550901,0.12280879645129818,-0.26810352833291895,73,0
+snap:higgs-twitter,snap:higgs-twitter,Human social,dyadic_only,5.0,5.0,278.0,0.6970712489550901,0.11012149212137029,-0.32783483774174865,32,0
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,0.0,5.85694413939527e-06,170737.5,0.958598043781762,0.027712945698484922,-0.020148981829156178,6735,0
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,0.01,0.01,170737.5,0.958598043781762,0.018372435611817565,0.006129360061103006,6652,0
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,0.02,0.02,170737.5,0.958598043781762,0.035166942894833325,0.015221560381120828,6621,0
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,0.05,0.05,170737.5,0.958598043781762,0.11246825636579841,0.01520613782698417,6568,0
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,0.1,0.1,170737.5,0.958598043781762,0.10332201892977971,0.036518338257633176,6470,0
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,0.2,0.2,170737.5,0.958598043781762,0.7641932365402799,-0.058527306791585285,6274,1
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,0.5,0.5,170737.5,0.958598043781762,0.5129463455628853,-0.04944770361539144,4756,14
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,1.0,1.0,170737.5,0.958598043781762,0.04048704516667934,-0.9790779667902488,1474,35
+snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,dyadic_only,2.0,2.0,170737.5,0.958598043781762,-0.019154960522819182,-0.4227954628592173,350,26
+sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,dyadic_only,0.0,1.0,20.0,0.9599895754033899,0.34672458595072253,0.3209001707764172,17396,0
+sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,dyadic_only,1.0,1.0,20.0,0.9599895754033899,0.3578301562353963,0.330127104989816,16745,251
+sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,dyadic_only,2.0,2.0,20.0,0.9599895754033899,0.21835775416282557,0.16695450415537927,12283,297
+sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,dyadic_only,5.0,5.0,20.0,0.9599895754033899,0.07005334096104998,-0.02664183039338774,8512,366
+sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,dyadic_only,10.0,10.0,20.0,0.9599895754033899,0.023259100452532752,-0.2724860118463487,6514,497
+sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,dyadic_only,20.0,20.0,20.0,0.9599895754033899,-0.05019720939388194,-0.2082402083847979,4911,619
+sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,dyadic_only,50.0,50.0,20.0,0.9599895754033899,-0.09264314270393921,-0.24775749706921585,3176,790
+sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,dyadic_only,100.0,100.0,20.0,0.9599895754033899,0.06472473889515921,-0.24877646981998644,2102,887
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,dyadic_only,0.0,1.0,20.0,0.9812010395150961,0.31156639145318504,-0.02031552832890778,15738,0
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,dyadic_only,1.0,1.0,20.0,0.9812010395150961,0.317962491634122,-0.02222252457182973,15489,102
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,dyadic_only,2.0,2.0,20.0,0.9812010395150961,0.24086782362398812,-0.1354118051757556,10345,113
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,dyadic_only,5.0,5.0,20.0,0.9812010395150961,0.18018098492483664,-0.24611843049056628,6104,141
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,dyadic_only,10.0,10.0,20.0,0.9812010395150961,0.14647856516766117,-0.3298848447776336,4225,144
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,dyadic_only,20.0,20.0,20.0,0.9812010395150961,0.09498220753446113,-0.4489920913815613,2949,151
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,dyadic_only,50.0,50.0,20.0,0.9812010395150961,0.0685363105189612,-0.41269826738761994,1768,147
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,dyadic_only,100.0,100.0,20.0,0.9812010395150961,-0.025865486839196136,-0.6082708397991677,1175,144
+sociopatterns:kenyan-households-contact-network,sociopatterns:kenyan-households-contact-network,Human social,dyadic_only,0.0,1.0,3600.0,2.1531189948667744,0.007268683633318842,-0.04495707561871741,10499,0
+sociopatterns:kenyan-households-contact-network,sociopatterns:kenyan-households-contact-network,Human social,dyadic_only,1.0,1.0,3600.0,2.1531189948667744,-0.06778189531640234,-0.22960899609298513,248,59
+sociopatterns:kenyan-households-contact-network,sociopatterns:kenyan-households-contact-network,Human social,dyadic_only,2.0,2.0,3600.0,2.1531189948667744,-0.18433365920570766,-0.5027202882121099,92,28
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,0.0,0.0008135041692088672,1229.25,0.6498920145475932,0.15047066209516388,-0.11630271624026614,1272,962
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,0.01,0.01,1229.25,0.6498920145475932,0.14498417124402926,-0.14163509112349218,630,415
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,0.02,0.02,1229.25,0.6498920145475932,0.14466620353769505,-0.09242127581236557,612,398
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,0.05,0.05,1229.25,0.6498920145475932,0.11786843479114528,-0.02656910204746866,557,355
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,0.1,0.1,1229.25,0.6498920145475932,0.07917188112050294,0.03834345311556123,506,314
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,0.2,0.2,1229.25,0.6498920145475932,0.06797157697186061,0.10967392955899236,423,244
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,0.5,0.5,1229.25,0.6498920145475932,0.24128846119407169,0.09775049541137562,322,171
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,1.0,1.0,1229.25,0.6498920145475932,0.0011464771983182944,-0.01859645655058036,246,121
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,2.0,2.0,1229.25,0.6498920145475932,0.05657736724038735,-0.0810354347590223,180,89
+source-family:ethereum,ocel:ethereum-dapps,Commerce & markets,higher_order_k_ge_3,5.0,5.0,1229.25,0.6498920145475932,0.14758917957516401,-0.6746533628068039,100,54
+source-family:oulad,oulad:fff-2014j,Human social,dyadic_only,0.0,1.0,1.0,,-0.05416466142120941,-0.09928517670846988,713,0
+source-family:oulad,oulad:fff-2014j,Human social,dyadic_only,1.0,1.0,1.0,,-0.010606400745423473,-0.01858454137848109,26,0
+stanford:flu-high-school,stanford:flu-high-school,Human social,dyadic_only,0.0,1.0,1.0,1.6624618636663644,0.2565595830712645,0.43557948706523036,2505,0
+stanford:flu-high-school,stanford:flu-high-school,Human social,dyadic_only,1.0,1.0,1.0,1.6624618636663644,0.27506499148675334,0.471778193822372,2265,0
+stanford:flu-high-school,stanford:flu-high-school,Human social,dyadic_only,2.0,2.0,1.0,1.6624618636663644,0.22362771351979932,0.4172596544336329,1271,0
+stanford:flu-high-school,stanford:flu-high-school,Human social,dyadic_only,5.0,5.0,1.0,1.6624618636663644,0.8357419990286769,0.5515621974877747,114,0
+stanford:flu-high-school,stanford:flu-high-school,Human social,dyadic_only,10.0,10.0,1.0,1.6624618636663644,1.3968069823362674,1.2289139329979768,63,0
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,0.0,0.0018148820326678765,551.0,1.0067441625296818,0.010419303260097447,-0.04176498290140358,4063,0
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,0.01,0.01,551.0,1.0067441625296818,0.009244992923231027,-0.045820370135366176,3790,1
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,0.02,0.02,551.0,1.0067441625296818,0.01688227838512957,-0.06046790847539712,3775,1
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,0.05,0.05,551.0,1.0067441625296818,0.009390387682006169,-0.11238366784639271,3705,2
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,0.1,0.1,551.0,1.0067441625296818,0.08459734762913958,-0.42069465577092163,3599,5
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,0.2,0.2,551.0,1.0067441625296818,0.859946771193222,-0.60180671108849,3313,13
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,0.5,0.5,551.0,1.0067441625296818,-0.010699275034819844,-1.2746215190600085,2792,34
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,1.0,1.0,551.0,1.0067441625296818,0.2285038602024025,-1.025057851023946,1979,48
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,2.0,2.0,551.0,1.0067441625296818,0.2235865222172513,-0.7539833252846632,605,35
+tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,dyadic_only,5.0,5.0,551.0,1.0067441625296818,-0.07860513607717905,-0.15464339397707944,42,9
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,0.0,3.986605007175889e-05,25084.0,0.5541415183560302,0.20433817460669298,0.24193933439811655,1712,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,0.01,0.01,25084.0,0.5541415183560302,0.19135328648445069,0.22560024759017588,1699,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,0.02,0.02,25084.0,0.5541415183560302,0.18270757155586473,0.2155765503221185,1679,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,0.05,0.05,25084.0,0.5541415183560302,0.14763677784935747,0.17166304405718993,1626,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,0.1,0.1,25084.0,0.5541415183560302,0.11737383195570822,0.14599639872412673,1577,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,0.2,0.2,25084.0,0.5541415183560302,0.08038955114775546,0.1369323202919068,1497,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,0.5,0.5,25084.0,0.5541415183560302,0.059437747773810355,0.12462000615129874,1352,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,1.0,1.0,25084.0,0.5541415183560302,0.04142430149431152,0.10603331881312335,1217,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,2.0,2.0,25084.0,0.5541415183560302,0.04069297582296701,0.11182065324964863,1061,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,5.0,5.0,25084.0,0.5541415183560302,0.03367137549603176,0.05501946508698019,660,0
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,10.0,10.0,25084.0,0.5541415183560302,0.0399747047437747,-0.168926466388389,230,1
+tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,dyadic_only,20.0,20.0,25084.0,0.5541415183560302,-0.014465836144211217,-0.09650016084141087,55,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,0.0,0.0004731488052992666,2113.5,0.4921824752418895,0.09390072148611818,0.12866514075020308,10783,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,0.01,0.01,2113.5,0.4921824752418895,0.11221462926577315,-0.020156648508034312,2534,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,0.02,0.02,2113.5,0.4921824752418895,0.09379142192246374,-0.04178901189945888,2321,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,0.05,0.05,2113.5,0.4921824752418895,0.03410703090485596,-0.04530221965464756,2067,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,0.1,0.1,2113.5,0.4921824752418895,-0.04101694966496592,-0.05743089916480083,1913,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,0.2,0.2,2113.5,0.4921824752418895,-0.1102076108155086,-0.14654935338413883,1701,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,0.5,0.5,2113.5,0.4921824752418895,-0.08992030225677178,-0.11865409650629424,1414,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,1.0,1.0,2113.5,0.4921824752418895,-0.21737583382707365,-0.5276906279581275,1181,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,2.0,2.0,2113.5,0.4921824752418895,-0.15321968282700918,-0.24596590408746935,956,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,5.0,5.0,2113.5,0.4921824752418895,-0.15674370702942178,-0.2156837322797838,696,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,10.0,10.0,2113.5,0.4921824752418895,-0.14230023841451944,-0.2403450497048692,561,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,20.0,20.0,2113.5,0.4921824752418895,-0.7169500580331147,-0.8394208416035658,413,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,50.0,50.0,2113.5,0.4921824752418895,-0.4492810587853592,-0.5379134842009002,235,0
+tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,dyadic_only,100.0,100.0,2113.5,0.4921824752418895,-0.019660824644063022,-0.028658193624009936,112,0
+tgb-extension:tkgl-yago,tgb-extension:tkgl-yago,Human social,dyadic_only,0.0,1.0,1.0,1.8519365618309027,0.21507602003483195,-0.13066745504525012,11284,0
+tgb-extension:tkgl-yago,tgb-extension:tkgl-yago,Human social,dyadic_only,1.0,1.0,1.0,1.8519365618309027,0.24253090348268164,-0.057712750356582056,8161,0
+tgb-extension:tkgl-yago,tgb-extension:tkgl-yago,Human social,dyadic_only,2.0,2.0,1.0,1.8519365618309027,-0.08551707331934846,-0.5021676947761885,3563,0
+tgb-extension:tkgl-yago,tgb-extension:tkgl-yago,Human social,dyadic_only,5.0,5.0,1.0,1.8519365618309027,0.22419597199677244,-0.5974438423806469,1033,0
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,0.0,0.007936507936507936,126.0,1.1517410930717802,-0.015327676751577058,-0.15666515803460723,1507,0
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,0.01,0.01,126.0,1.1517410930717802,-0.008231931154575609,-0.165825046858785,1505,0
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,0.02,0.02,126.0,1.1517410930717802,-0.006150740978624986,-0.1681444833620534,1477,0
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,0.05,0.05,126.0,1.1517410930717802,0.08699854922519362,-0.24665766072778258,1441,1
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,0.1,0.1,126.0,1.1517410930717802,0.30221646665099944,-0.2956268663487907,1429,3
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,0.2,0.2,126.0,1.1517410930717802,1.486902849679569,-0.33378347570632005,1349,12
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,0.5,0.5,126.0,1.1517410930717802,1.4082466590260754,-0.29575294002398606,957,40
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,1.0,1.0,126.0,1.1517410930717802,0.7592484630833745,-0.3213230676886259,253,23
+tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,dyadic_only,2.0,2.0,126.0,1.1517410930717802,-0.07137480334454549,-0.3716771089012746,68,13
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,0.0,0.003766478342749529,265.5,0.6842213289559737,0.011576220040423309,0.19730645538268377,86,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,0.01,0.01,265.5,0.6842213289559737,0.01855024320253158,0.20139196807459486,86,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,0.02,0.02,265.5,0.6842213289559737,0.009795832829654572,0.20029990559626168,66,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,0.05,0.05,265.5,0.6842213289559737,0.0007920756300519305,0.1552275318934979,64,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,0.1,0.1,265.5,0.6842213289559737,0.004103237945782712,0.15727269276369887,64,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,0.2,0.2,265.5,0.6842213289559737,0.00035856979026616803,0.14808129884509585,64,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,0.5,0.5,265.5,0.6842213289559737,0.0018384308143781364,0.11989158936121695,64,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,1.0,1.0,265.5,0.6842213289559737,0.003699120385391483,0.07050002651757707,64,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,2.0,2.0,265.5,0.6842213289559737,0.006624555940263344,0.06912614745525616,60,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,5.0,5.0,265.5,0.6842213289559737,0.008069526993785787,0.0018905556066232297,57,0
+tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,dyadic_only,10.0,10.0,265.5,0.6842213289559737,-0.005584993849018927,-0.08607534018978907,26,0
+tgb-temporal-knowledge-graph:tkgl-polecat,tgb-temporal-knowledge-graph:tkgl-polecat,Politics & governance,dyadic_only,0.0,1.0,86400.0,2.1818923101442564,0.42512996085137666,-0.45051003375215753,2814,0
+tgb-temporal-knowledge-graph:tkgl-polecat,tgb-temporal-knowledge-graph:tkgl-polecat,Politics & governance,dyadic_only,1.0,1.0,86400.0,2.1818923101442564,-0.03994149812795117,-0.18806349784376314,496,12
+tgb-temporal-knowledge-graph:tkgl-polecat,tgb-temporal-knowledge-graph:tkgl-polecat,Politics & governance,dyadic_only,2.0,2.0,86400.0,2.1818923101442564,-0.052951807306692626,-0.34750076113267797,91,7
+tgb-temporal-knowledge-graph:tkgl-smallpedia,tgb-temporal-knowledge-graph:tkgl-smallpedia,Computing & cyber,dyadic_only,0.0,1.0,1.0,3.891423885056389,0.018559798966671082,0.032370829274767754,13038,0
+tgb-temporal-knowledge-graph:tkgl-smallpedia,tgb-temporal-knowledge-graph:tkgl-smallpedia,Computing & cyber,dyadic_only,1.0,1.0,1.0,3.891423885056389,0.07359937329613948,0.17607263807319629,1793,8
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,0.0,0.0001092866315128002,549015.0,0.7066517345603489,0.19871776905693303,-0.12567201564938416,277,25
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,0.01,0.01,549015.0,0.7066517345603489,0.136880874477051,-0.2561533360070471,227,23
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,0.02,0.02,549015.0,0.7066517345603489,0.09187656924718506,-0.31957542076077056,222,23
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,0.05,0.05,549015.0,0.7066517345603489,0.07913202056966227,-0.2532335052234097,224,25
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,0.1,0.1,549015.0,0.7066517345603489,0.1409234150081028,-0.16402081607778954,223,24
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,0.2,0.2,549015.0,0.7066517345603489,0.04014383072631513,-0.22836413347238704,252,53
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,0.5,0.5,549015.0,0.7066517345603489,0.08473761765005275,-0.0794602544512594,374,127
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,1.0,1.0,549015.0,0.7066517345603489,0.014320906122822752,-0.15730767364800324,525,204
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,2.0,2.0,549015.0,0.7066517345603489,1.0505767467874578,-0.4014075158027534,337,145
+uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,higher_order_k_ge_3,5.0,5.0,549015.0,0.7066517345603489,-0.1262072102327776,-0.1940282266274163,76,39
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,0.0,0.007766990291262136,23175.0,0.6512713304241198,-0.38142862144139356,-0.4153176865395106,280,280
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,0.01,0.01,23175.0,0.6512713304241198,-0.3870675982598878,-0.4186413183290116,280,280
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,0.02,0.02,23175.0,0.6512713304241198,-0.3650351702092578,-0.39670734627713533,278,278
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,0.05,0.05,23175.0,0.6512713304241198,-0.46543666523297134,-0.4063908513979349,275,275
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,0.1,0.1,23175.0,0.6512713304241198,-0.4905525586299421,-0.2685530384566472,260,260
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,0.2,0.2,23175.0,0.6512713304241198,-0.5818470396524629,-0.8818636650181775,221,221
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,0.5,0.5,23175.0,0.6512713304241198,-0.6917284406253896,-1.0465234015512968,209,209
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,1.0,1.0,23175.0,0.6512713304241198,-0.36607223266349076,-0.5332915821901072,208,208
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,2.0,2.0,23175.0,0.6512713304241198,-0.1564308126801388,-0.5195329520617613,202,202
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,5.0,5.0,23175.0,0.6512713304241198,-0.25884648907878954,-0.501939284329492,215,215
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,10.0,10.0,23175.0,0.6512713304241198,-0.9146635226787022,-1.9289997236835499,208,208
+zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,higher_order_k_ge_3,20.0,20.0,23175.0,0.6512713304241198,-0.3710993853705384,-0.5614569442463215,204,204
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,0.0,0.001146131805157593,872.5,0.5088091213793635,0.1284200705109196,0.24250908087283898,20169,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,0.01,0.01,872.5,0.5088091213793635,0.11289449411820766,0.21721344191342004,20134,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,0.02,0.02,872.5,0.5088091213793635,0.11000939649021034,0.22402531054356087,20019,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,0.05,0.05,872.5,0.5088091213793635,0.11825717411142185,0.28732448877661554,19812,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,0.1,0.1,872.5,0.5088091213793635,0.15617136637273055,0.3125217091053112,19148,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,0.2,0.2,872.5,0.5088091213793635,0.09583064754892663,0.19462620855569623,15479,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,0.5,0.5,872.5,0.5088091213793635,0.033478667194524706,0.022730857259793482,11359,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,1.0,1.0,872.5,0.5088091213793635,0.025662747463275563,-0.004978570814644178,8890,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,2.0,2.0,872.5,0.5088091213793635,0.1928553785600808,-0.10459889292730981,7000,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,5.0,5.0,872.5,0.5088091213793635,0.14386799554968435,-0.07601618923397382,5201,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,10.0,10.0,872.5,0.5088091213793635,-0.010939513466542436,-0.10713813776822557,4081,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,20.0,20.0,872.5,0.5088091213793635,0.29016429581812075,-0.21714200052606686,3379,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,50.0,50.0,872.5,0.5088091213793635,-0.0477412643262353,-0.040011998529956544,2707,0
+zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,dyadic_only,100.0,100.0,872.5,0.5088091213793635,-0.1676808965078258,-0.1836225532446286,2072,0

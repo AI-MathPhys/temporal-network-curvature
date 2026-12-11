@@ -1,0 +1,43 @@
+{
+  "n_eligible_canonical_families": 176,
+  "n_characterized_ok": 172,
+  "n_missing_I1_I9": 0,
+  "n_large_hyperedge_fallback_used": 0,
+  "iet_best_fit": {
+    "n_eligible_iet_families": 167,
+    "counts": {
+      "lognormal": 92,
+      "pareto": 54,
+      "weibull": 15,
+      "gamma": 6
+    },
+    "fractions": {
+      "lognormal": 0.5508982035928144,
+      "pareto": 0.32335329341317365,
+      "weibull": 0.08982035928143713,
+      "gamma": 0.03592814371257485
+    }
+  },
+  "weibull_clock_and_timing": {
+    "n_valid_kappa": 157,
+    "kappa_median": 0.8841210192595598,
+    "kappa_iqr": [
+      0.6016178989003437,
+      1.3260601560507528
+    ],
+    "frac_bursty_kappa_lt_1": 0.5987261146496815,
+    "burstiness_B_median": 0.5892233059411459,
+    "burstiness_B_iqr": [
+      0.24236796695765228,
+      0.7930643657599445
+    ]
+  },
+  "higher_order_I6_I7_reconciliation": {
+    "n_higher_order_families": 43,
+    "n_defined_under_bounded_comembership": 43,
+    "n_defined_under_strict_native_dyads_only": 32,
+    "spearman_I6_comembership_vs_native_dyads": 0.9475806451612904,
+    "spearman_I7_comembership_vs_native_dyads": 0.7950879765395894,
+    "median_frac_native_dyads_in_higher_order": 0.1931207339565238
+  }
+}
