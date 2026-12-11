@@ -14,7 +14,7 @@ Interactions in biological, social, neural, and technological networks unfold in
   <img src="https://raw.githubusercontent.com/AI-MathPhys/temporal-network-curvature/main/figures/fig1_temporal_atlas.png" width="94%" alt="Figure 1: The Temporal Network Atlas and the shift from interaction concentration to response curvature"/>
 </p>
 
-*Figure 1 — The Temporal Network Atlas spans 7.4 billion timestamped events across 477 source families and 12 domains (**a**), revealing heterogeneous temporal clocks (**b, c**) and nine recurring cross-domain structural regions (**d**) that motivate shifting from timing summaries to response curvature (**e**). All 5 main figures and 15 supplementary figures are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/figures).*
+*Figure 1 — The Temporal Network Atlas spans 7.4 billion timestamped events across 477 source families and 12 domains (**a**), revealing heterogeneous temporal clocks (**b, c**) and nine recurring cross-domain structural regions (**d**) that motivate shifting from timing summaries to response curvature (**e**). All 5 main figures and 16 supplementary figures are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/figures).*
 
 > **Accompanying Paper & Archival Data**  
 > **A curvature principle governs spreading in temporal networks** — Aurélien Pélissier (2026)  
@@ -29,7 +29,7 @@ Interactions in biological, social, neural, and technological networks unfold in
 - **Lean 4 Formalization (`lean/`):** Self-contained Lean 4 / Mathlib library mechanically verifying all manuscript theorems and supplementary derivations, layered into reusable finite-calculus foundations (`lean/Curvature/MathlibExt/`) and paper modules (`lean/Curvature/`).
 - **Temporal Network Atlas & Cross-Domain Validation (`experiments/theory_benchmarks/`, `scripts/atlas_toolkit/`):** Reproducible 481-system Atlas structural geometry (fuzzy-graph Leiden consensus and out-of-sample dynamical prediction), robustness across five constrained reference models including activity-preserving partner redistribution, independent biological validations in ant-colony pathogen transfer (Stroeymeyt *et al.*) and wild-songbird information diffusion (Firth *et al.*), wearable-sensor epidemiology, coarse-graining contraction, and a standalone Atlas analysis toolkit.
 - **Live Communication Testbeds & Public Streams (`experiments/live_testnet/`, `experiments/prospective_wild/`):** Controlled 64-node UDP loopback and 32–128 host unmodified `go-libp2p` GossipSub v1.1 capacity-sweep testbeds (including phase-controlled matched clocks and isolated Linux network-namespace `tc netem` emulation), plus protocol-anchored prospective public stream captures (Ethereum, Polygon, Base, BGP, Bluesky, Wikimedia).
-- **Physical & Distributed Hardware Programmes (`experiments/physical_wireless/`, `experiments/physical_robotarium/`, `experiments/distributed_gossipsub/`):** Live physical FIT IoT-LAB Grenoble M3 IEEE 802.15.4 experiments (RIOT OS 2022.07 firmware, 5 hardware reservations across 81 physical M3 boards, 228 live runs with real OML power traces and SHA-256 frozen predictions), 360 full-physics Georgia Tech Robotarium simulator trials (CVXOPT barrier certificates + hardware upload template), and 274 multi-site WAN `go-libp2p` GossipSub v1.1 runs with latency-aware curvature-guided phase control and FABlib `L2STS` orchestration.
+- **Physical & Distributed Hardware Programmes (`experiments/physical_wireless/`, `experiments/physical_robotarium/`, `experiments/distributed_gossipsub/`):** Live physical FIT IoT-LAB Grenoble M3 IEEE 802.15.4 experiments (RIOT OS 2022.07 firmware, 11 hardware reservations across 189 physical M3 boards, 438 live runs spanning phase control, quiet corridors, co-channel burst interference, and live 2-hop multi-hop forwarding with real OML power traces and 10 SHA-256 frozen prediction locks), 360 full-physics Georgia Tech Robotarium simulator trials (CVXOPT barrier certificates + hardware upload template), and 274 multi-site WAN `go-libp2p` GossipSub v1.1 runs with latency-aware curvature-guided phase control and FABlib `L2STS` orchestration.
 
 ---
 
@@ -113,7 +113,7 @@ temporal-network-curvature/
 ├── scripts/                  # Standalone Atlas toolkit & figure-generation scripts
 ├── configs/                  # Frozen Atlas geometry & validation protocol configurations
 ├── data/                     # Derived Tier-1 source tables & Atlas geometry exports
-├── figures/                  # All 5 main & 15 supplementary vector PDFs (+ Figure 1 PNG)
+├── figures/                  # All 5 main & 16 supplementary vector PDFs (+ Figure 1 PNG)
 ├── manuscript/               # Compiled manuscript & Supplementary Information PDF
 ├── docs/                     # Reproducibility guide, data licenses & anonymization policy
 └── tests/                    # Automated pytest suite

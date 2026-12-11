@@ -278,3 +278,118 @@ def build_three_programmes_figure(
         fig.savefig(output_png, dpi=220, bbox_inches="tight")
     plt.close(fig)
     return output_pdf
+
+
+def build_wireless_followups_figure(
+    wireless_hw_summary_path: Path,
+    output_pdf: Path,
+    output_png: Path | None = None,
+) -> Path:
+    """Build Supplementary Figure S16 (2x2 live Grenoble M3 follow-ups: burst interference & 2-hop forwarding)."""
+    apply_house_style()
+    w = json.loads(wireless_hw_summary_path.read_text(encoding="utf-8"))
+    b2 = w["exp_b2_burst"]
+    b3 = w["exp_b3_twohop"]
+
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.7), constrained_layout=True)
+
+    # --- Panel a: Exp B2 (physical co-channel burst interference) unique deliveries / J ---
+    ax = axes[0, 0]
+    pols2 = ["persistent", "uniform_random", "round_robin", "strength_round_robin", "curvature_guided"]
+    lbls2 = ["Persistent", "Uniform\nrand.", "Round\nrobin", "Strength\nRR", "Curvature-\nguided"]
+    cols2 = [PALETTE["brick"], PALETTE["slate"], PALETTE["amber"], PALETTE["blue"], PALETTE["navy"]]
+    eff2 = [b2["policies"][p]["deliveries_per_joule_mean"] for p in pols2]
+    err2 = [b2["policies"][p]["deliveries_per_joule_ci_half"] for p in pols2]
+    x2 = np.arange(len(pols2))
+    bars = ax.bar(x2, eff2, width=0.58, yerr=err2, capsize=2.5, color=cols2, edgecolor="white", linewidth=0.6, zorder=3)
+    for bar, val, err in zip(bars, eff2, err2):
+        ax.text(bar.get_x() + bar.get_width() / 2.0, val + err + 0.18, f"{val:.2f}",
+                ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#1E293B")
+    ax.text(
+        0.03, 0.96,
+        "+21.7% vs RR (P = 1.3e-4)\n+21.9% L2 ACK/tx vs SRR (P = 8.3e-7)",
+        transform=ax.transAxes, va="top", ha="left", fontsize=6.9,
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E1", alpha=0.92),
+    )
+    ax.set_xticks(x2)
+    ax.set_xticklabels(lbls2)
+    ax.set_ylabel("Unique deliveries / J (OML)")
+    ax.set_ylim(0, max(eff2) * 1.44)
+    ax.set_title("a  Exp B2: burst load (77.7% trans. links)", loc="left")
+
+    # --- Panel b: Quiet (Exp B1) vs physical burst (Exp B2) frozen prediction vs observed ---
+    ax = axes[0, 1]
+    pts1 = w["exp_b_calibration_points"]
+    pts2 = b2["calibration_points"]
+    cal1 = w["exp_b_prediction_calibration"]
+    cal2 = b2["prediction_calibration"]
+    ax.plot([0, 10.5], [0, 10.5], "--", color="#94A3B8", linewidth=1.0, zorder=1, label="Independent-attempt y = x")
+    ax.scatter(
+        [p["predicted"] for p in pts1], [p["observed"] for p in pts1],
+        s=32, color=PALETTE["teal"], edgecolor="white", linewidth=0.5, zorder=4,
+        label=f"Quiet ch. 26 (B1: r={cal1['r']:.4f}, slope={cal1['slope']:.2f})",
+    )
+    ax.scatter(
+        [p["predicted"] for p in pts2], [p["observed"] for p in pts2],
+        s=36, marker="s", color=PALETTE["brick"], edgecolor="white", linewidth=0.5, zorder=5,
+        label=f"Burst load (B2: r={cal2['r']:.3f}, slope={cal2['slope']:.2f})",
+    )
+    ax.set_xlabel("Frozen independent-attempt prediction (uniq./msg)")
+    ax.set_ylabel("Observed AT86RF231 delivery (uniq./msg)")
+    ax.set_xlim(0, 10.5)
+    ax.set_ylim(0, 10.5)
+    ax.set_title("b  Physical burst departure from independence", loc="left")
+    ax.legend(frameon=True, facecolor="white", edgecolor="#CBD5E1", framealpha=0.92, loc="upper left", fontsize=6.8)
+
+    # --- Panel c: Exp B3 (live physical 2-hop forwarding) Hop-1 vs Hop-2-only stacked decomposition ---
+    ax = axes[1, 0]
+    pols3 = ["persistent", "uniform_random", "round_robin", "curvature_1hop", "curvature_2hop"]
+    lbls3 = ["Persistent", "Uniform\nrand.", "Round\nrobin", "Curv.\n1-hop", "Curv.\n2-hop"]
+    h1_m = np.array([b3["policies"][p]["hop1_unique_per_msg_mean"] for p in pols3])
+    h2_m = np.array([b3["policies"][p]["hop2_only_unique_per_msg_mean"] for p in pols3])
+    tot_e = np.array([b3["policies"][p]["total_unique_per_msg_ci_half"] for p in pols3])
+    x3 = np.arange(len(pols3))
+    ax.bar(x3, h1_m, width=0.56, color=PALETTE["navy"], edgecolor="white", linewidth=0.5, label="Hop-1 direct", zorder=3)
+    ax.bar(x3, h2_m, width=0.56, bottom=h1_m, yerr=tot_e, capsize=2.5,
+           color=PALETTE["teal"], edgecolor="white", linewidth=0.5, label="Hop-2 relayed only", zorder=3)
+    for xi, t_val, h2_val, e_val in zip(x3, h1_m + h2_m, h2_m, tot_e):
+        ax.text(xi, t_val + e_val + 0.22, f"{t_val:.2f}", ha="center", va="bottom",
+                fontsize=7.2, fontweight="bold", color="#1E293B")
+        ax.text(xi, (t_val - h2_val / 2.0), f"+{h2_val:.2f}", ha="center", va="center",
+                fontsize=6.6, fontweight="bold", color="white")
+    ax.set_xticks(x3)
+    ax.set_xticklabels(lbls3)
+    ax.set_ylabel("Unique nodes reached / message")
+    ax.set_ylim(0, max(h1_m + h2_m + tot_e) * 1.25)
+    ax.set_title("c  Exp B3: live 2-hop corridor spreading (B = 3)", loc="left")
+    ax.legend(frameon=False, loc="upper left", ncol=2, handlelength=1.1, columnspacing=0.8)
+
+    # --- Panel d: Exp B3 real OML 2-hop energy efficiency ---
+    ax = axes[1, 1]
+    cols3 = [PALETTE["brick"], PALETTE["slate"], PALETTE["amber"], PALETTE["blue"], PALETTE["teal"]]
+    eff3 = [b3["policies"][p]["deliveries_per_joule_mean"] for p in pols3]
+    err3 = [b3["policies"][p]["deliveries_per_joule_ci_half"] for p in pols3]
+    bars3 = ax.bar(x3, eff3, width=0.56, yerr=err3, capsize=2.5, color=cols3, edgecolor="white", linewidth=0.6, zorder=3)
+    for bar, val, err in zip(bars3, eff3, err3):
+        ax.text(bar.get_x() + bar.get_width() / 2.0, val + err + 0.24, f"{val:.2f}",
+                ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#1E293B")
+    cal3 = b3["prediction_calibration"]
+    ax.text(
+        0.03, 0.96,
+        f"Frozen 2-hop pred. r = {cal3['r']:.3f}\nSign acc. = {cal3['sign_accuracy']*100:.1f}%\n32,603 live hop-2 RX frames",
+        transform=ax.transAxes, va="top", ha="left", fontsize=6.9,
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E1", alpha=0.92),
+    )
+    ax.set_xticks(x3)
+    ax.set_xticklabels(lbls3)
+    ax.set_ylabel("Unique 2-hop deliveries / J (OML)")
+    ax.set_ylim(0, max(eff3) * 1.40)
+    ax.set_title("d  Exp B3: 2-hop energy efficiency (live)", loc="left")
+
+    output_pdf.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_pdf, bbox_inches="tight")
+    if output_png is not None:
+        output_png.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output_png, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return output_pdf

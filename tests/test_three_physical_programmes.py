@@ -130,9 +130,39 @@ def test_live_fit_iotlab_grenoble_m3_hardware_artifacts():
     assert hw["exp_b_prediction_calibration"]["r"] > 0.999
     assert hw["event_schema_audit"]["retains_failures"] is True
 
-    # Independently re-verify all 4 per-topology SHA-256 frozen prediction locks on disk
+    # Independently re-verify all 4 per-topology SHA-256 frozen prediction locks on disk (Exp B1)
     for t_idx in range(4):
         lock_fp = hw_dir / f"hw_exp_b_topo{t_idx}_frozen_lock.json"
         assert lock_fp.exists(), f"Missing live Exp B SHA-256 lock: {lock_fp}"
+        ok, _ = verify_prediction_artifact(lock_fp)
+        assert ok, f"SHA-256 mismatch on {lock_fp}"
+
+    # Follow-Up 1 (Exp B2: physical co-channel burst interference & transitional links)
+    b2 = hw["exp_b2_burst"]
+    assert b2["total_runs"] == 120
+    assert b2["oml_coverage_all"] is True
+    assert b2["prediction_locks_all_verified"] is True
+    assert b2["link_topology_stats"]["intermediate_fraction"] > 0.70
+    assert b2["contrasts"]["curvature_vs_round_robin_deliv_per_j"]["mean_diff"] > 0.5
+    assert b2["contrasts"]["curvature_vs_strength_round_robin_ack_per_sent"]["wilcoxon_p"] < 1e-5
+    assert b2["event_schema_audit"]["retains_failures"] is True
+    for t_idx in range(3):
+        lock_fp = hw_dir / f"hw_exp_b2_topo{t_idx}_frozen_lock.json"
+        assert lock_fp.exists()
+        ok, _ = verify_prediction_artifact(lock_fp)
+        assert ok, f"SHA-256 mismatch on {lock_fp}"
+
+    # Follow-Up 2 (Exp B3: live physical 2-hop multi-hop forwarding across ~30 m corridors)
+    b3 = hw["exp_b3_twohop"]
+    assert b3["total_runs"] == 90
+    assert b3["oml_coverage_all"] is True
+    assert b3["prediction_locks_all_verified"] is True
+    assert b3["total_hop2_rx_frames"] > 30000
+    assert b3["contrasts"]["curv2_vs_curvature_1hop_hop2_only"]["wilcoxon_p"] < 0.05
+    assert b3["contrasts"]["curv2_vs_round_robin_hop2_only"]["wilcoxon_p"] < 0.05
+    assert b3["prediction_calibration"]["sign_accuracy"] > 0.90
+    for t_idx in range(3):
+        lock_fp = hw_dir / f"hw_exp_b3_topo{t_idx}_frozen_lock.json"
+        assert lock_fp.exists()
         ok, _ = verify_prediction_artifact(lock_fp)
         assert ok, f"SHA-256 mismatch on {lock_fp}"

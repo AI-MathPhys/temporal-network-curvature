@@ -4,11 +4,16 @@
  * Uses RIOT's unmodified GNRC IEEE 802.15.4 MAC (AT86RF231 CSMA-CA, auto-ACK,
  * hardware RSSI/LQI, and L2 netstats). Controlled via serial_aggregator commands:
  *
- *   setradio <node_id> <channel> <tx_dbm> <retrans>
- *   probe    <exp_id> <n_probes> <period_ms>
- *   txsched  <exp_id> <policy_id> <period_ms> <phase_ms> <n_pkts> <target_id>
- *   txlist   <exp_id> <msg_id> <policy_id> <gap_ms> <dst1> [dst2 ... dst20]
- *   stats    [reset]
+ *   setradio   <node_id> <channel> <tx_dbm> <retrans>
+ *   probe      <exp_id> <n_probes> <period_ms>
+ *   syncbeacon <exp_id>
+ *   txsched    <exp_id> <policy_id> <period_ms> <phase_ms> <n_pkts> <target_id>
+ *   waitsched  <exp_id> <policy_id> <period_ms> <phase_ms> <n_pkts> <target_id>
+ *   txlist     <exp_id> <msg_id> <policy_id> <gap_ms> <dst1> [dst2 ... dst20]
+ *   bgstart    <burst_len> <intra_ms> <inter_ms>
+ *   bgstop
+ *   relaymode  <enable> <n_fwd> <gap_ms> <slot_ms>
+ *   stats      [reset]
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,6 +54,57 @@ static volatile int g_sync_armed = 0;
 static volatile uint16_t g_sync_exp_id = 0u;
 static volatile uint32_t g_sync_rx_us = 0u;
 static volatile int g_sync_fired = 0;
+
+/* Physical co-channel burst traffic generator (CSMA-CA enabled, isolated PAN 0xCAFE) */
+static char bg_thread_stack[THREAD_STACKSIZE_SMALL + 256];
+static volatile int g_bg_active = 0;
+static volatile uint32_t g_bg_burst_len = 3u;
+static volatile uint32_t g_bg_intra_ms = 4u;
+static volatile uint32_t g_bg_inter_ms = 25u;
+static volatile uint32_t g_bg_sent = 0u;
+
+/* Physical 2-hop relay forwarding engine (non-blocking worker + 32-entry dedup table) */
+typedef struct {
+    uint16_t exp_id;
+    uint32_t msg_id;
+    uint16_t source_id;
+    uint8_t policy_id;
+} relay_job_t;
+
+#define RELAY_QUEUE_CAP 16u
+#define RELAY_SEEN_CAP  32u
+static char relay_thread_stack[THREAD_STACKSIZE_SMALL + 512];
+static volatile int g_relay_enabled = 0;
+static volatile uint32_t g_relay_nfwd = 2u;
+static volatile uint32_t g_relay_gap_ms = 8u;
+static volatile uint32_t g_relay_slot_ms = 22u;
+static volatile uint32_t g_relay_guard_ms = 80u;
+static volatile uint32_t g_relay_fwd_count = 0u;
+static relay_job_t g_relay_q[RELAY_QUEUE_CAP];
+static volatile uint32_t g_relay_q_head = 0u;
+static volatile uint32_t g_relay_q_tail = 0u;
+static uint32_t g_seen_keys[RELAY_SEEN_CAP];
+static uint32_t g_seen_cursor = 0u;
+
+static void relay_reset_state(void) {
+    memset(g_seen_keys, 0, sizeof(g_seen_keys));
+    g_seen_cursor = 0u;
+    g_relay_q_head = 0u;
+    g_relay_q_tail = 0u;
+    g_relay_fwd_count = 0u;
+}
+
+static int relay_mark_if_novel(uint16_t exp_id, uint32_t msg_id) {
+    uint32_t key = (((uint32_t)exp_id & 0xFFFFu) << 16) | (msg_id & 0xFFFFu) | 0x80000000u;
+    for (uint32_t i = 0; i < RELAY_SEEN_CAP; ++i) {
+        if (g_seen_keys[i] == key) {
+            return 0;
+        }
+    }
+    g_seen_keys[g_seen_cursor % RELAY_SEEN_CAP] = key;
+    g_seen_cursor++;
+    return 1;
+}
 
 static gnrc_netif_t *get_radio_netif(void) {
     if (g_netif == NULL) {
@@ -107,6 +163,88 @@ static int send_l2_frame(const curvature_packet_t *pkt_data, uint16_t target_id,
     return 0;
 }
 
+static void *bg_thread_fn(void *arg) {
+    (void)arg;
+    curvature_packet_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    pkt.magic = CURVATURE_MAGIC;
+    pkt.experiment_id = 777u;
+    pkt.target_id = 0xFFFFu;
+    pkt.hop_count = 1u;
+    pkt.policy_id = 77u; /* silently ignored by RX logger; real physical CSMA-CA traffic */
+    memset(pkt.payload, 0xCC, CURVATURE_PAYLOAD_BYTES);
+
+    while (1) {
+        if (!g_bg_active) {
+            ztimer_sleep(ZTIMER_MSEC, 25);
+            continue;
+        }
+        uint32_t blen = g_bg_burst_len;
+        uint32_t intra = g_bg_intra_ms;
+        uint32_t inter = g_bg_inter_ms;
+        pkt.source_id = g_node_id;
+        pkt.sender_id = g_node_id;
+        for (uint32_t k = 0; k < blen && g_bg_active; ++k) {
+            pkt.message_id = g_bg_sent;
+            pkt.seq_num = g_seq_counter++;
+            if (send_l2_frame(&pkt, 0xFFFFu, 1) == 0) {
+                g_bg_sent++;
+            }
+            if (k + 1u < blen && intra > 0u) {
+                ztimer_sleep(ZTIMER_MSEC, intra);
+            }
+        }
+        if (inter > 0u) {
+            ztimer_sleep(ZTIMER_MSEC, inter);
+        }
+    }
+    return NULL;
+}
+
+static void *relay_thread_fn(void *arg) {
+    (void)arg;
+    curvature_packet_t fwd;
+    while (1) {
+        if (g_relay_q_head == g_relay_q_tail) {
+            ztimer_sleep(ZTIMER_MSEC, 3);
+            continue;
+        }
+        relay_job_t job = g_relay_q[g_relay_q_head % RELAY_QUEUE_CAP];
+        g_relay_q_head++;
+        if (!g_relay_enabled) {
+            continue;
+        }
+        /* Guard delay lets source finish all hop-1 attempts; TDMA slot prevents relay-relay collisions */
+        uint32_t slot_delay = g_relay_guard_ms + ((uint32_t)(g_node_id & 0x0Fu)) * g_relay_slot_ms;
+        if (slot_delay > 0u) {
+            ztimer_sleep(ZTIMER_MSEC, slot_delay);
+        }
+        memset(&fwd, 0, sizeof(fwd));
+        fwd.magic = CURVATURE_MAGIC;
+        fwd.experiment_id = job.exp_id;
+        fwd.message_id = job.msg_id;
+        fwd.source_id = job.source_id;
+        fwd.sender_id = g_node_id;
+        fwd.target_id = 0xFFFFu;
+        fwd.hop_count = 2u;
+        fwd.policy_id = job.policy_id;
+        memset(fwd.payload, 0x6E, CURVATURE_PAYLOAD_BYTES);
+
+        uint32_t nfwd = g_relay_nfwd;
+        uint32_t gap = g_relay_gap_ms;
+        for (uint32_t k = 0; k < nfwd && g_relay_enabled; ++k) {
+            fwd.seq_num = g_seq_counter++;
+            if (send_l2_frame(&fwd, 0xFFFFu, 1) == 0) {
+                g_relay_fwd_count++;
+            }
+            if (k + 1u < nfwd && gap > 0u) {
+                ztimer_sleep(ZTIMER_MSEC, gap);
+            }
+        }
+    }
+    return NULL;
+}
+
 static void *rx_thread_fn(void *arg) {
     (void)arg;
     msg_init_queue(rx_msg_queue, 64);
@@ -135,7 +273,9 @@ static void *rx_thread_fn(void *arg) {
                 curvature_packet_t p;
                 memcpy(&p, u_snip->data, sizeof(p));
                 if (p.magic == CURVATURE_MAGIC) {
-                    if (p.policy_id == 88u) {
+                    if (p.policy_id == 77u) {
+                        /* Background co-channel traffic: real PHY contention, silent in serial log */
+                    } else if (p.policy_id == 88u) {
                         if (g_sync_armed && p.experiment_id == g_sync_exp_id) {
                             g_sync_rx_us = rx_us;
                             g_sync_fired = 1;
@@ -154,6 +294,20 @@ static void *rx_thread_fn(void *arg) {
                                (int)rssi,
                                (unsigned)lqi,
                                (unsigned long)rx_us);
+                        /* Physical 2-hop relay: forward novel hop-1 application messages once */
+                        if (g_relay_enabled && p.hop_count == 1u && p.policy_id != 99u && p.source_id != g_node_id) {
+                            if (relay_mark_if_novel(p.experiment_id, p.message_id)) {
+                                uint32_t next_tail = g_relay_q_tail + 1u;
+                                if ((next_tail - g_relay_q_head) <= RELAY_QUEUE_CAP) {
+                                    relay_job_t *slot = &g_relay_q[g_relay_q_tail % RELAY_QUEUE_CAP];
+                                    slot->exp_id = p.experiment_id;
+                                    slot->msg_id = p.message_id;
+                                    slot->source_id = p.source_id;
+                                    slot->policy_id = p.policy_id;
+                                    g_relay_q_tail = next_tail;
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -439,6 +593,63 @@ static int cmd_stats(int argc, char **argv) {
     return 0;
 }
 
+static int cmd_bgstart(int argc, char **argv) {
+    if (argc < 4) {
+        printf("ERR usage: bgstart <burst_len> <intra_ms> <inter_ms>\n");
+        return 1;
+    }
+    uint32_t blen = (uint32_t)strtoul(argv[1], NULL, 10);
+    uint32_t intra = (uint32_t)strtoul(argv[2], NULL, 10);
+    uint32_t inter = (uint32_t)strtoul(argv[3], NULL, 10);
+    if (blen < 1u) {
+        blen = 1u;
+    }
+    if (inter < 5u) {
+        inter = 5u;
+    }
+    g_bg_burst_len = blen;
+    g_bg_intra_ms = intra;
+    g_bg_inter_ms = inter;
+    g_bg_sent = 0u;
+    g_bg_active = 1;
+    printf("OK bgstart node=%u burst=%lu intra=%lu inter=%lu\n",
+           (unsigned)g_node_id, (unsigned long)blen, (unsigned long)intra, (unsigned long)inter);
+    return 0;
+}
+
+static int cmd_bgstop(int argc, char **argv) {
+    (void)argc;
+    (void)argv;
+    g_bg_active = 0;
+    printf("OK bgstop node=%u sent=%lu\n", (unsigned)g_node_id, (unsigned long)g_bg_sent);
+    return 0;
+}
+
+static int cmd_relaymode(int argc, char **argv) {
+    if (argc < 2) {
+        printf("ERR usage: relaymode <enable> [n_fwd] [gap_ms] [slot_ms]\n");
+        return 1;
+    }
+    int en = atoi(argv[1]);
+    g_relay_enabled = 0;
+    relay_reset_state();
+    if (en) {
+        g_relay_nfwd = (argc >= 3) ? (uint32_t)strtoul(argv[2], NULL, 10) : 2u;
+        g_relay_gap_ms = (argc >= 4) ? (uint32_t)strtoul(argv[3], NULL, 10) : 8u;
+        g_relay_slot_ms = (argc >= 5) ? (uint32_t)strtoul(argv[4], NULL, 10) : 22u;
+        g_relay_guard_ms = (argc >= 6) ? (uint32_t)strtoul(argv[5], NULL, 10) : 80u;
+        if (g_relay_nfwd < 1u) {
+            g_relay_nfwd = 1u;
+        }
+        g_relay_enabled = 1;
+    }
+    printf("OK relaymode node=%u en=%d nfwd=%lu gap=%lu slot=%lu guard=%lu\n",
+           (unsigned)g_node_id, g_relay_enabled,
+           (unsigned long)g_relay_nfwd, (unsigned long)g_relay_gap_ms,
+           (unsigned long)g_relay_slot_ms, (unsigned long)g_relay_guard_ms);
+    return 0;
+}
+
 static const shell_command_t shell_commands[] = {
     { "setradio",   "Configure short addr, channel, TX dBm, retrans", cmd_setradio },
     { "probe",      "Broadcast link-characterization probes", cmd_probe },
@@ -446,6 +657,9 @@ static const shell_command_t shell_commands[] = {
     { "txsched",    "Run Exp A periodic unicast schedule immediately", cmd_txsched },
     { "waitsched",  "Arm Exp A periodic unicast schedule on OTA sync", cmd_waitsched },
     { "txlist",     "Run Exp B frozen recipient attempt list", cmd_txlist },
+    { "bgstart",    "Start physical co-channel burst background traffic", cmd_bgstart },
+    { "bgstop",     "Stop physical co-channel burst background traffic", cmd_bgstop },
+    { "relaymode",  "Configure physical 2-hop relay forwarding", cmd_relaymode },
     { "stats",      "Print (and optionally reset) L2 netstats", cmd_stats },
     { NULL, NULL, NULL }
 };
@@ -456,6 +670,16 @@ int main(void) {
         rx_thread_stack, sizeof(rx_thread_stack),
         THREAD_PRIORITY_MAIN - 1, THREAD_CREATE_STACKTEST,
         rx_thread_fn, NULL, "rx_curvature"
+    );
+    thread_create(
+        relay_thread_stack, sizeof(relay_thread_stack),
+        THREAD_PRIORITY_MAIN - 1, THREAD_CREATE_STACKTEST,
+        relay_thread_fn, NULL, "relay_2hop"
+    );
+    thread_create(
+        bg_thread_stack, sizeof(bg_thread_stack),
+        THREAD_PRIORITY_MAIN + 1, THREAD_CREATE_STACKTEST,
+        bg_thread_fn, NULL, "bg_traffic"
     );
     telemetry_emit_header();
     printf("READY curvature_wireless\n");
