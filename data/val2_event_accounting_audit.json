@@ -1,0 +1,151 @@
+{
+  "counts_verification": {
+    "master_catalogue_records": 1541,
+    "strict_canonical_families": 289,
+    "locally_available_event_families": 176,
+    "without_local_event_arrays": 113,
+    "characterized_event_families": 172,
+    "umap_eligible_families": 169,
+    "waiting_time_fits": 167,
+    "descriptor_stability_families": 157,
+    "propensity_qualified_families": 84,
+    "short_horizon_spreading_families": 77,
+    "long_horizon_spreading_families": 43
+  },
+  "non_local_113_breakdown": {
+    "metadata_only_not_downloaded_or_unavailable": 39,
+    "metadata_only_non_event_signal_or_inference_boundary": 21,
+    "metadata_only_schema_or_aggregation_boundary": 15,
+    "metadata_only_acquired_decoder_pending": 14,
+    "non_event_snapshot_boundary": 11,
+    "external_benchmark_analyzed_separately": 4,
+    "metadata_only_other_exclusion": 4,
+    "restricted_access_credentialed_dua": 3,
+    "non_event_trajectory_boundary": 2
+  },
+  "event_totals": {
+    "raw_catalogue_1537_sum": 7470416255,
+    "composite_sociopatterns_bundle_excluded": 28452583,
+    "mirror_deduplicated_507_total": 4784276270,
+    "strict_non_overlapping_mirror_dedup_total": 4701913086,
+    "strict_non_overlapping_plus_disjoint_multishards": 4846248420,
+    "canonical_primary_representatives_286_total": 3568340372
+  },
+  "reconciliation_7p47B_to_4p78B": {
+    "total_removed_from_raw": 2686139985,
+    "composite_sociopatterns_bundle": 28452583,
+    "bipartite_projection_redundancy_delicious_citeulike_movielens_bibsonomy_twitter": 643743668,
+    "wikimedia_677_editions_collapsed_to_enwiki_max_in_source_family_wiki": 1578250454,
+    "remaining_cross_repo_mirrors_and_multi_year_shards": 435693280
+  },
+  "mirror_dedup_multi_unit_families_audit": [
+    {
+      "canonical_family_id": "canonical:wikimedia",
+      "n_mirror_dedup_units": 173,
+      "sum_md_events": 756629183,
+      "max_md_events": 572591272,
+      "extra_beyond_single_largest": 184037911,
+      "classification": "distinct_language_wiktionary_plus_wikipedia_editions"
+    },
+    {
+      "canonical_family_id": "canonical:amazon-reviews",
+      "n_mirror_dedup_units": 27,
+      "sum_md_events": 88272737,
+      "max_md_events": 22507155,
+      "extra_beyond_single_largest": 65765582,
+      "classification": "overlapping_full_vs_category_review_slices"
+    },
+    {
+      "canonical_family_id": "canonical:stackexchange",
+      "n_mirror_dedup_units": 7,
+      "sum_md_events": 80094652,
+      "max_md_events": 63497050,
+      "extra_beyond_single_largest": 16597602,
+      "classification": "partially_overlapping_qa_views_and_sites"
+    },
+    {
+      "canonical_family_id": "canonical:mersch-ant-colonies",
+      "n_mirror_dedup_units": 6,
+      "sum_md_events": 1015913,
+      "max_md_events": 247214,
+      "extra_beyond_single_largest": 768699,
+      "classification": "disjoint_animal_colonies_or_sites"
+    },
+    {
+      "canonical_family_id": "canonical:davis-voles",
+      "n_mirror_dedup_units": 4,
+      "sum_md_events": 17995,
+      "max_md_events": 5313,
+      "extra_beyond_single_largest": 12682,
+      "classification": "disjoint_animal_colonies_or_sites"
+    },
+    {
+      "canonical_family_id": "canonical:sah-desert-tortoises",
+      "n_mirror_dedup_units": 9,
+      "sum_md_events": 2877,
+      "max_md_events": 1713,
+      "extra_beyond_single_largest": 1164,
+      "classification": "disjoint_animal_colonies_or_sites"
+    },
+    {
+      "canonical_family_id": "canonical:blonder-ant-trophallaxis",
+      "n_mirror_dedup_units": 2,
+      "sum_md_events": 638,
+      "max_md_events": 330,
+      "extra_beyond_single_largest": 308,
+      "classification": "disjoint_animal_colonies_or_sites"
+    }
+  ],
+  "overlap_deduction_within_4p78B_amazon_and_stackexchange": 82363184,
+  "disjoint_multishard_families_undercounted_by_max": {
+    "aneel:emergency-occurrences-2017-2026": {
+      "label": "disjoint_annual_shards_2017_2026",
+      "n_shards": 11,
+      "sum_events": 111142310,
+      "max_shard_events": 13371987
+    },
+    "source-family:oulad": {
+      "label": "disjoint_course_presentations",
+      "n_shards": 22,
+      "sum_events": 10655280,
+      "max_shard_events": 1210359
+    },
+    "noaa:goes-glm": {
+      "label": "disjoint_satellite_time_windows",
+      "n_shards": 10,
+      "sum_events": 417872,
+      "max_shard_events": 100723
+    },
+    "opdi:v002-seasonal-2022": {
+      "label": "disjoint_seasonal_quarters_2022",
+      "n_shards": 5,
+      "sum_events": 1469191,
+      "max_shard_events": 438822
+    },
+    "rescan:global-fishing-watch-events": {
+      "label": "disjoint_event_type_shards",
+      "n_shards": 6,
+      "sum_events": 71357104,
+      "max_shard_events": 35678552
+    },
+    "zenodo:paneth-cell-contact": {
+      "label": "disjoint_organoid_fields",
+      "n_shards": 19,
+      "sum_events": 1802,
+      "max_shard_events": 548
+    },
+    "dryad:local-global-competition": {
+      "label": "disjoint_experimental_cohorts",
+      "n_shards": 27,
+      "sum_events": 7800,
+      "max_shard_events": 300
+    },
+    "figshare:time-limited-collaboration": {
+      "label": "disjoint_match_sessions",
+      "n_shards": 101,
+      "sum_events": 92523,
+      "max_shard_events": 7257
+    }
+  },
+  "external_4_benchmarks_events": 7990818
+}

@@ -44,6 +44,14 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("theory_benchmarks/exp_atlas_reconcile_stage2b_propensity_rg_neural.py", "Stage 2B: Exact degree-k harmonization of group propensity, RG collapse & 20 Neuropixels sessions"),
         ("theory_benchmarks/exp_atlas_reconcile_stage3_dynamics.py", "Stage 3: Canonical-family reconciliation of all dynamical, Exp 1 & LODO benchmarks"),
     ],
+    "final_validation": [
+        ("theory_benchmarks/exp_val1_2_hierarchical_and_catalogue.py", "Tasks 1-2: Hierarchical dedup sensitivity (9 outcomes) & 289-family eligibility/event audit"),
+        ("theory_benchmarks/exp_val3_4_blocks_and_clocks.py", "Tasks 3-4: Representative/block/budget sensitivity & entity-level Weibull clocks (Fig 1b)"),
+        ("theory_benchmarks/exp_val5_6_propensity_and_stability.py", "Tasks 5-6: Group-propensity qualification/cap/selection audit & 3-operator structural controls"),
+        ("theory_benchmarks/exp_val7_8_umap_and_dynamics.py", "Tasks 7-8: Matched-grid UMAP (A-E), 12-model LODO benchmark, exact aggregation & MCMC mixing"),
+        ("theory_benchmarks/exp_val9_coarsening_and_neuropixels.py", "Task 9: Degree-k Atlas coarsening CV & animal-clustered Neuropixels max-t / phase / cap audits"),
+        ("../scripts/generate_supp_consolidation_figures.py", "Generate Supplementary Figs. S17-S18 (Final Atlas consolidation)"),
+    ],
     "theory": [
         ("theory_benchmarks/exp_multiplicity_spectrum_and_phase.py", "Rank-tail spectrum & r=1..4 phase diagram (n=165/138)"),
         ("theory_benchmarks/exp_exact_twohop_and_dmp.py", "Graph-exact two-hop, finite-N closure & Temporal DMP (n=241)"),
@@ -79,6 +87,7 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("../scripts/generate_supp_v2_figures.py", "Regenerate redesigned Nature & SI composite vector figures -> output/figures/"),
         ("../scripts/generate_supp_legacy_figures.py", "Regenerate supplementary atlas, live UDP & prospective wild figures -> output/figures/"),
         ("../scripts/generate_supp_three_programmes_figures.py", "Regenerate Supplementary Figs. S12-S14 (three validation programmes) -> output/figures/"),
+        ("../scripts/generate_supp_consolidation_figures.py", "Regenerate Supplementary Figs. S17-S18 (Final Atlas consolidation) -> figures/"),
     ],
 }
 

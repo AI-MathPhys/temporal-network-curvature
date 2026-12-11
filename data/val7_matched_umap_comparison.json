@@ -1,0 +1,406 @@
+{
+  "common_grid": {
+    "ks": [
+      12,
+      18,
+      25,
+      30
+    ],
+    "resolutions": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "k_range": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "n_seeds": 20,
+    "n_subsamples": 200
+  },
+  "populations_summary": {
+    "A_legacy481_original": {
+      "n_systems": 481,
+      "best_K_by_subsample_ARI": 11,
+      "best_subsample_ARI": 0.8392,
+      "K6_to_K9": {
+        "K=6": {
+          "subsample_ari_mean": 0.591,
+          "per_region_jaccard_median": 0.6042,
+          "per_region_jaccard_min": 0.3414,
+          "feature_silhouette": 0.1198,
+          "umap_silhouette": 0.4337,
+          "graph_modularity": 0.6894,
+          "graph_conductance": 0.0852,
+          "umap_trustworthiness_k15": 0.9712,
+          "frac_uncertain_lt025": 0.3243,
+          "min_region_size": 44,
+          "log10_nodes_eta2": 0.4761
+        },
+        "K=7": {
+          "subsample_ari_mean": 0.6307,
+          "per_region_jaccard_median": 0.6207,
+          "per_region_jaccard_min": 0.4788,
+          "feature_silhouette": 0.1679,
+          "umap_silhouette": 0.4647,
+          "graph_modularity": 0.7354,
+          "graph_conductance": 0.102,
+          "umap_trustworthiness_k15": 0.9712,
+          "frac_uncertain_lt025": 0.1164,
+          "min_region_size": 44,
+          "log10_nodes_eta2": 0.5454
+        },
+        "K=8": {
+          "subsample_ari_mean": 0.6621,
+          "per_region_jaccard_median": 0.7508,
+          "per_region_jaccard_min": 0.4555,
+          "feature_silhouette": 0.191,
+          "umap_silhouette": 0.439,
+          "graph_modularity": 0.7378,
+          "graph_conductance": 0.1055,
+          "umap_trustworthiness_k15": 0.9712,
+          "frac_uncertain_lt025": 0.1164,
+          "min_region_size": 18,
+          "log10_nodes_eta2": 0.5485
+        },
+        "K=9": {
+          "subsample_ari_mean": 0.7476,
+          "per_region_jaccard_median": 0.8045,
+          "per_region_jaccard_min": 0.5289,
+          "feature_silhouette": 0.2346,
+          "umap_silhouette": 0.4432,
+          "graph_modularity": 0.7492,
+          "graph_conductance": 0.1182,
+          "umap_trustworthiness_k15": 0.9712,
+          "frac_uncertain_lt025": 0.0187,
+          "min_region_size": 18,
+          "log10_nodes_eta2": 0.5493
+        }
+      }
+    },
+    "B_legacy481_harmonized": {
+      "n_systems": 468,
+      "best_K_by_subsample_ARI": 11,
+      "best_subsample_ARI": 0.8011,
+      "K6_to_K9": {
+        "K=6": {
+          "subsample_ari_mean": 0.6353,
+          "per_region_jaccard_median": 0.6155,
+          "per_region_jaccard_min": 0.4993,
+          "feature_silhouette": 0.212,
+          "umap_silhouette": 0.2942,
+          "graph_modularity": 0.6778,
+          "graph_conductance": 0.0856,
+          "umap_trustworthiness_k15": 0.9671,
+          "frac_uncertain_lt025": 0.265,
+          "min_region_size": 17,
+          "log10_nodes_eta2": 0.5031
+        },
+        "K=7": {
+          "subsample_ari_mean": 0.7477,
+          "per_region_jaccard_median": 0.6608,
+          "per_region_jaccard_min": 0.5767,
+          "feature_silhouette": 0.2363,
+          "umap_silhouette": 0.4488,
+          "graph_modularity": 0.7288,
+          "graph_conductance": 0.0972,
+          "umap_trustworthiness_k15": 0.9671,
+          "frac_uncertain_lt025": 0.0684,
+          "min_region_size": 17,
+          "log10_nodes_eta2": 0.5482
+        },
+        "K=8": {
+          "subsample_ari_mean": 0.7705,
+          "per_region_jaccard_median": 0.7593,
+          "per_region_jaccard_min": 0.3799,
+          "feature_silhouette": 0.1874,
+          "umap_silhouette": 0.424,
+          "graph_modularity": 0.7349,
+          "graph_conductance": 0.1041,
+          "umap_trustworthiness_k15": 0.9671,
+          "frac_uncertain_lt025": 0.0577,
+          "min_region_size": 17,
+          "log10_nodes_eta2": 0.5482
+        },
+        "K=9": {
+          "subsample_ari_mean": 0.7708,
+          "per_region_jaccard_median": 0.7948,
+          "per_region_jaccard_min": 0.5023,
+          "feature_silhouette": 0.2097,
+          "umap_silhouette": 0.4215,
+          "graph_modularity": 0.7449,
+          "graph_conductance": 0.1125,
+          "umap_trustworthiness_k15": 0.9671,
+          "frac_uncertain_lt025": 0.0534,
+          "min_region_size": 17,
+          "log10_nodes_eta2": 0.5596
+        }
+      }
+    },
+    "C_mirror_dedup_harmonized": {
+      "n_systems": 381,
+      "best_K_by_subsample_ARI": 9,
+      "best_subsample_ARI": 0.8346,
+      "K6_to_K9": {
+        "K=6": {
+          "subsample_ari_mean": 0.7336,
+          "per_region_jaccard_median": 0.7723,
+          "per_region_jaccard_min": 0.2833,
+          "feature_silhouette": 0.2724,
+          "umap_silhouette": 0.4718,
+          "graph_modularity": 0.6861,
+          "graph_conductance": 0.0938,
+          "umap_trustworthiness_k15": 0.9647,
+          "frac_uncertain_lt025": 0.0079,
+          "min_region_size": 15,
+          "log10_nodes_eta2": 0.3862
+        },
+        "K=7": {
+          "subsample_ari_mean": 0.7278,
+          "per_region_jaccard_median": 0.7545,
+          "per_region_jaccard_min": 0.4351,
+          "feature_silhouette": 0.256,
+          "umap_silhouette": 0.4375,
+          "graph_modularity": 0.7028,
+          "graph_conductance": 0.1034,
+          "umap_trustworthiness_k15": 0.9647,
+          "frac_uncertain_lt025": 0.0236,
+          "min_region_size": 15,
+          "log10_nodes_eta2": 0.3952
+        },
+        "K=8": {
+          "subsample_ari_mean": 0.7627,
+          "per_region_jaccard_median": 0.7416,
+          "per_region_jaccard_min": 0.5482,
+          "feature_silhouette": 0.292,
+          "umap_silhouette": 0.5153,
+          "graph_modularity": 0.7188,
+          "graph_conductance": 0.109,
+          "umap_trustworthiness_k15": 0.9647,
+          "frac_uncertain_lt025": 0.0367,
+          "min_region_size": 15,
+          "log10_nodes_eta2": 0.457
+        },
+        "K=9": {
+          "subsample_ari_mean": 0.8346,
+          "per_region_jaccard_median": 0.8382,
+          "per_region_jaccard_min": 0.6777,
+          "feature_silhouette": 0.2782,
+          "umap_silhouette": 0.4681,
+          "graph_modularity": 0.7321,
+          "graph_conductance": 0.1273,
+          "umap_trustworthiness_k15": 0.9647,
+          "frac_uncertain_lt025": 0.0525,
+          "min_region_size": 15,
+          "log10_nodes_eta2": 0.69
+        }
+      }
+    },
+    "D_canonical_harmonized": {
+      "n_systems": 169,
+      "best_K_by_subsample_ARI": 9,
+      "best_subsample_ARI": 0.8873,
+      "K6_to_K9": {
+        "K=6": {
+          "subsample_ari_mean": 0.8047,
+          "per_region_jaccard_median": 0.8199,
+          "per_region_jaccard_min": 0.652,
+          "feature_silhouette": 0.2432,
+          "umap_silhouette": 0.4567,
+          "graph_modularity": 0.6135,
+          "graph_conductance": 0.1721,
+          "umap_trustworthiness_k15": 0.9444,
+          "frac_uncertain_lt025": 0.0,
+          "min_region_size": 9,
+          "log10_nodes_eta2": 0.4986
+        },
+        "K=7": {
+          "subsample_ari_mean": 0.8718,
+          "per_region_jaccard_median": 0.8502,
+          "per_region_jaccard_min": 0.8033,
+          "feature_silhouette": 0.2457,
+          "umap_silhouette": 0.5025,
+          "graph_modularity": 0.6277,
+          "graph_conductance": 0.2024,
+          "umap_trustworthiness_k15": 0.9444,
+          "frac_uncertain_lt025": 0.0,
+          "min_region_size": 9,
+          "log10_nodes_eta2": 0.559
+        },
+        "K=8": {
+          "subsample_ari_mean": 0.8857,
+          "per_region_jaccard_median": 0.8923,
+          "per_region_jaccard_min": 0.6136,
+          "feature_silhouette": 0.2397,
+          "umap_silhouette": 0.4601,
+          "graph_modularity": 0.6286,
+          "graph_conductance": 0.2174,
+          "umap_trustworthiness_k15": 0.9444,
+          "frac_uncertain_lt025": 0.0,
+          "min_region_size": 9,
+          "log10_nodes_eta2": 0.5634
+        },
+        "K=9": {
+          "subsample_ari_mean": 0.8873,
+          "per_region_jaccard_median": 0.9102,
+          "per_region_jaccard_min": 0.0766,
+          "feature_silhouette": 0.1555,
+          "umap_silhouette": 0.4139,
+          "graph_modularity": 0.6244,
+          "graph_conductance": 0.2231,
+          "umap_trustworthiness_k15": 0.9444,
+          "frac_uncertain_lt025": 0.0355,
+          "min_region_size": 1,
+          "log10_nodes_eta2": 0.5655
+        }
+      }
+    },
+    "E_canonical_size_adjusted": {
+      "n_systems": 169,
+      "best_K_by_subsample_ARI": 11,
+      "best_subsample_ARI": 0.7629,
+      "K6_to_K9": {
+        "K=6": {
+          "subsample_ari_mean": 0.5935,
+          "per_region_jaccard_median": 0.6441,
+          "per_region_jaccard_min": 0.5014,
+          "feature_silhouette": 0.1822,
+          "umap_silhouette": 0.3485,
+          "graph_modularity": 0.5424,
+          "graph_conductance": 0.2323,
+          "umap_trustworthiness_k15": 0.9174,
+          "frac_uncertain_lt025": 0.0237,
+          "min_region_size": 14,
+          "log10_nodes_eta2": 0.2306
+        },
+        "K=7": {
+          "subsample_ari_mean": 0.7522,
+          "per_region_jaccard_median": 0.7487,
+          "per_region_jaccard_min": 0.7209,
+          "feature_silhouette": 0.1766,
+          "umap_silhouette": 0.4571,
+          "graph_modularity": 0.5732,
+          "graph_conductance": 0.2647,
+          "umap_trustworthiness_k15": 0.9174,
+          "frac_uncertain_lt025": 0.0355,
+          "min_region_size": 14,
+          "log10_nodes_eta2": 0.2883
+        },
+        "K=8": {
+          "subsample_ari_mean": 0.7485,
+          "per_region_jaccard_median": 0.7495,
+          "per_region_jaccard_min": 0.5023,
+          "feature_silhouette": 0.1924,
+          "umap_silhouette": 0.4702,
+          "graph_modularity": 0.5733,
+          "graph_conductance": 0.2814,
+          "umap_trustworthiness_k15": 0.9174,
+          "frac_uncertain_lt025": 0.0355,
+          "min_region_size": 14,
+          "log10_nodes_eta2": 0.329
+        },
+        "K=9": {
+          "subsample_ari_mean": 0.7549,
+          "per_region_jaccard_median": 0.6905,
+          "per_region_jaccard_min": 0.0933,
+          "feature_silhouette": 0.1771,
+          "umap_silhouette": 0.3983,
+          "graph_modularity": 0.5684,
+          "graph_conductance": 0.2931,
+          "umap_trustworthiness_k15": 0.9174,
+          "frac_uncertain_lt025": 0.0237,
+          "min_region_size": 3,
+          "log10_nodes_eta2": 0.3296
+        }
+      }
+    }
+  },
+  "crosswalk_ari_to_D_canonical": {
+    "A_legacy481_original": {
+      "K=6": {
+        "n_common_canonical_families": 160,
+        "modal_crosswalk_ari_vs_D": 0.19801406617327202
+      },
+      "K=7": {
+        "n_common_canonical_families": 160,
+        "modal_crosswalk_ari_vs_D": 0.37788934505257177
+      },
+      "K=8": {
+        "n_common_canonical_families": 160,
+        "modal_crosswalk_ari_vs_D": 0.3873974603971301
+      },
+      "K=9": {
+        "n_common_canonical_families": 160,
+        "modal_crosswalk_ari_vs_D": 0.4674464346674391
+      }
+    },
+    "B_legacy481_harmonized": {
+      "K=6": {
+        "n_common_canonical_families": 160,
+        "modal_crosswalk_ari_vs_D": 0.41401654195931487
+      },
+      "K=7": {
+        "n_common_canonical_families": 160,
+        "modal_crosswalk_ari_vs_D": 0.4714225733398527
+      },
+      "K=8": {
+        "n_common_canonical_families": 160,
+        "modal_crosswalk_ari_vs_D": 0.484944345294765
+      },
+      "K=9": {
+        "n_common_canonical_families": 160,
+        "modal_crosswalk_ari_vs_D": 0.4850567935655974
+      }
+    },
+    "C_mirror_dedup_harmonized": {
+      "K=6": {
+        "n_common_canonical_families": 169,
+        "modal_crosswalk_ari_vs_D": 0.5242483506955954
+      },
+      "K=7": {
+        "n_common_canonical_families": 169,
+        "modal_crosswalk_ari_vs_D": 0.559912180753489
+      },
+      "K=8": {
+        "n_common_canonical_families": 169,
+        "modal_crosswalk_ari_vs_D": 0.5708306743131075
+      },
+      "K=9": {
+        "n_common_canonical_families": 169,
+        "modal_crosswalk_ari_vs_D": 0.5718112363325807
+      }
+    },
+    "E_canonical_size_adjusted": {
+      "K=6": {
+        "n_common_canonical_families": 169,
+        "modal_crosswalk_ari_vs_D": 0.3064574915102706
+      },
+      "K=7": {
+        "n_common_canonical_families": 169,
+        "modal_crosswalk_ari_vs_D": 0.3816507467364722
+      },
+      "K=8": {
+        "n_common_canonical_families": 169,
+        "modal_crosswalk_ari_vs_D": 0.32796349536501723
+      },
+      "K=9": {
+        "n_common_canonical_families": 169,
+        "modal_crosswalk_ari_vs_D": 0.31958828944964485
+      }
+    }
+  },
+  "legacy_0p714_vs_0p857_reconciliation": {
+    "pre_audit_exploratory_k8_reference": 0.714,
+    "legacy_clustering_sensitivity_RepA_K8_ari": 0.772,
+    "legacy_clustering_sensitivity_RepA_K9_ari": 0.8568,
+    "matched_grid_A_legacy481_K8_ari": 0.6621,
+    "matched_grid_A_legacy481_K9_ari": 0.7476
+  }
+}

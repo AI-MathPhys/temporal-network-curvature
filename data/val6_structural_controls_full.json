@@ -1,0 +1,809 @@
+{
+  "n_canonical_families": 157,
+  "individual_median_verification": {
+    "bin_2mu_raw_timing_sorted": [
+      [
+        "F6_renewal_defect",
+        0.0491
+      ],
+      [
+        "F5_lag1_autocorr",
+        0.2752
+      ],
+      [
+        "F3_weibull_kappa",
+        0.3543
+      ],
+      [
+        "F8_window_union_log_k",
+        0.3839
+      ],
+      [
+        "F1_simultaneity",
+        0.4715
+      ],
+      [
+        "F7_partner_switch",
+        0.783
+      ],
+      [
+        "F2_iet_burstiness",
+        0.7859
+      ],
+      [
+        "F4_iet_cv",
+        0.786
+      ]
+    ],
+    "bin_2mu_raw_struct_all_sorted": [
+      [
+        "I8_native_log_arity",
+        0.7396
+      ],
+      [
+        "I1_macro_modulation",
+        0.8775
+      ],
+      [
+        "I5_tie_recurrence",
+        0.9041
+      ],
+      [
+        "I2_participation_entropy",
+        0.9577
+      ],
+      [
+        "I3_active_core_ratio",
+        0.968
+      ],
+      [
+        "I7_partner_heterogeneity",
+        0.9718
+      ],
+      [
+        "I4_hub_dominance",
+        0.9839
+      ],
+      [
+        "I6_neighborhood_breadth",
+        0.9952
+      ],
+      [
+        "I9_native_order_entropy",
+        0.9984
+      ]
+    ],
+    "bin_2mu_raw_struct_excl_I8I9_sorted": [
+      [
+        "I1_macro_modulation",
+        0.8775
+      ],
+      [
+        "I5_tie_recurrence",
+        0.9041
+      ],
+      [
+        "I2_participation_entropy",
+        0.9577
+      ],
+      [
+        "I3_active_core_ratio",
+        0.968
+      ],
+      [
+        "I7_partner_heterogeneity",
+        0.9718
+      ],
+      [
+        "I4_hub_dominance",
+        0.9839
+      ],
+      [
+        "I6_neighborhood_breadth",
+        0.9952
+      ]
+    ]
+  },
+  "paired_bootstrap_controls": {
+    "bin_0.5mu": {
+      "raw": {
+        "timing_med": 0.5468500701961644,
+        "struct_all_med": 0.9726834078603812,
+        "struct_excl_I8I9_med": 0.9726834078603812,
+        "paired_gap_all": 0.4258333376642168,
+        "paired_gap_all_ci95": [
+          0.33824428825140584,
+          0.515578672758938
+        ],
+        "paired_gap_excl_I8I9": 0.4258333376642168,
+        "paired_gap_excl_I8I9_ci95": [
+          0.33824428825140584,
+          0.515578672758938
+        ]
+      },
+      "lin_postN": {
+        "timing_med": 0.6057216849849705,
+        "struct_all_med": 0.9688505882571834,
+        "struct_excl_I8I9_med": 0.9688505882571834,
+        "paired_gap_all": 0.3631289032722129,
+        "paired_gap_all_ci95": [
+          0.2999193623355183,
+          0.45681995012552895
+        ],
+        "paired_gap_excl_I8I9": 0.3631289032722129,
+        "paired_gap_excl_I8I9_ci95": [
+          0.2999193623355183,
+          0.45681995012552895
+        ]
+      },
+      "spl_postN": {
+        "timing_med": 0.6019229600802201,
+        "struct_all_med": 0.9689033050316611,
+        "struct_excl_I8I9_med": 0.9689033050316611,
+        "paired_gap_all": 0.36698034495144105,
+        "paired_gap_all_ci95": [
+          0.29374808926294793,
+          0.4463209537337085
+        ],
+        "paired_gap_excl_I8I9": 0.36698034495144105,
+        "paired_gap_excl_I8I9_ci95": [
+          0.29374808926294793,
+          0.44799942159568706
+        ]
+      },
+      "lin_fixedNativeN": {
+        "timing_med": 0.5981163390807089,
+        "struct_all_med": 0.9667109074107381,
+        "struct_excl_I8I9_med": 0.9667109074107381,
+        "paired_gap_all": 0.3685945683300291,
+        "paired_gap_all_ci95": [
+          0.30706722670760783,
+          0.4660793792154057
+        ],
+        "paired_gap_excl_I8I9": 0.3685945683300291,
+        "paired_gap_excl_I8I9_ci95": [
+          0.30706722670760783,
+          0.4660793792154057
+        ]
+      },
+      "spl_fixedNativeN": {
+        "timing_med": 0.5971460107617073,
+        "struct_all_med": 0.9653526752212555,
+        "struct_excl_I8I9_med": 0.9653526752212555,
+        "paired_gap_all": 0.3682066644595482,
+        "paired_gap_all_ci95": [
+          0.2968893471641046,
+          0.44974898029210575
+        ],
+        "paired_gap_excl_I8I9": 0.3682066644595482,
+        "paired_gap_excl_I8I9_ci95": [
+          0.2968893471641046,
+          0.44974898029210575
+        ]
+      },
+      "non_human_only": {
+        "n_families": 107,
+        "timing_med": 0.6365766557623024,
+        "struct_excl_I8I9_med": 0.9600305648621642,
+        "paired_gap_excl_I8I9": 0.3234539090998618,
+        "paired_gap_ci95": [
+          0.23403851015498126,
+          0.4195116908167567
+        ]
+      },
+      "equal_domain_weighted_n_ge_5": {
+        "n_domains": 9,
+        "domains": [
+          "Biology & ecology",
+          "Commerce & markets",
+          "Communication",
+          "Computing & cyber",
+          "Human social",
+          "Infrastructure & mobility",
+          "Physical & quantum",
+          "Politics & governance",
+          "Scientific & cultural"
+        ],
+        "mean_domain_timing_med": 0.7033521823561426,
+        "mean_domain_struct_excl_I8I9_med": 0.9630019390081309,
+        "mean_domain_gap": 0.2596497566519884,
+        "mean_domain_gap_ci95": [
+          0.1708515005227454,
+          0.34369010452554005
+        ],
+        "per_domain_timing": {
+          "Biology & ecology": 0.6651,
+          "Commerce & markets": 0.7105,
+          "Communication": 0.528,
+          "Computing & cyber": 0.6586,
+          "Human social": 0.3561,
+          "Infrastructure & mobility": 0.7857,
+          "Physical & quantum": 0.8591,
+          "Politics & governance": 0.9333,
+          "Scientific & cultural": 0.8337
+        },
+        "per_domain_struct_excl_I8I9": {
+          "Biology & ecology": 0.9569,
+          "Commerce & markets": 0.9925,
+          "Communication": 0.958,
+          "Computing & cyber": 0.9604,
+          "Human social": 0.9872,
+          "Infrastructure & mobility": 0.9286,
+          "Physical & quantum": 1.0,
+          "Politics & governance": 0.9,
+          "Scientific & cultural": 0.9833
+        }
+      }
+    },
+    "bin_2mu": {
+      "raw": {
+        "timing_med": 0.4277126307903152,
+        "struct_all_med": 0.9679997421932905,
+        "struct_excl_I8I9_med": 0.9679997421932905,
+        "paired_gap_all": 0.5402871114029754,
+        "paired_gap_all_ci95": [
+          0.41539170637505746,
+          0.6275033109578729
+        ],
+        "paired_gap_excl_I8I9": 0.5402871114029754,
+        "paired_gap_excl_I8I9_ci95": [
+          0.41539170637505746,
+          0.6275033109578729
+        ]
+      },
+      "lin_postN": {
+        "timing_med": 0.5072653876518456,
+        "struct_all_med": 0.9551609680641938,
+        "struct_excl_I8I9_med": 0.9551609680641938,
+        "paired_gap_all": 0.4478955804123482,
+        "paired_gap_all_ci95": [
+          0.3627779792382896,
+          0.546972262029757
+        ],
+        "paired_gap_excl_I8I9": 0.4478955804123482,
+        "paired_gap_excl_I8I9_ci95": [
+          0.3623103890548677,
+          0.546972262029757
+        ]
+      },
+      "spl_postN": {
+        "timing_med": 0.4927604547055202,
+        "struct_all_med": 0.9490412812993458,
+        "struct_excl_I8I9_med": 0.9490412812993458,
+        "paired_gap_all": 0.45628082659382563,
+        "paired_gap_all_ci95": [
+          0.37036339584342676,
+          0.5587827747194775
+        ],
+        "paired_gap_excl_I8I9": 0.45628082659382563,
+        "paired_gap_excl_I8I9_ci95": [
+          0.37036339584342676,
+          0.5587827747194775
+        ]
+      },
+      "lin_fixedNativeN": {
+        "timing_med": 0.4921662570369054,
+        "struct_all_med": 0.9579356127743225,
+        "struct_excl_I8I9_med": 0.9579356127743225,
+        "paired_gap_all": 0.46576935573741707,
+        "paired_gap_all_ci95": [
+          0.37450156425794107,
+          0.5645386639990764
+        ],
+        "paired_gap_excl_I8I9": 0.46576935573741707,
+        "paired_gap_excl_I8I9_ci95": [
+          0.37380765182031533,
+          0.5645386639990764
+        ]
+      },
+      "spl_fixedNativeN": {
+        "timing_med": 0.48021971959691534,
+        "struct_all_med": 0.9519996132899359,
+        "struct_excl_I8I9_med": 0.9519996132899359,
+        "paired_gap_all": 0.47177989369302054,
+        "paired_gap_all_ci95": [
+          0.37371372433009253,
+          0.5758899331021553
+        ],
+        "paired_gap_excl_I8I9": 0.47177989369302054,
+        "paired_gap_excl_I8I9_ci95": [
+          0.37371372433009253,
+          0.5758899331021553
+        ]
+      },
+      "non_human_only": {
+        "n_families": 107,
+        "timing_med": 0.5439187773929386,
+        "struct_excl_I8I9_med": 0.9441011818370308,
+        "paired_gap_excl_I8I9": 0.40018240444409225,
+        "paired_gap_ci95": [
+          0.2818738245970804,
+          0.5095513026100547
+        ]
+      },
+      "equal_domain_weighted_n_ge_5": {
+        "n_domains": 9,
+        "domains": [
+          "Biology & ecology",
+          "Commerce & markets",
+          "Communication",
+          "Computing & cyber",
+          "Human social",
+          "Infrastructure & mobility",
+          "Physical & quantum",
+          "Politics & governance",
+          "Scientific & cultural"
+        ],
+        "mean_domain_timing_med": 0.5638689616919499,
+        "mean_domain_struct_excl_I8I9_med": 0.943186252649617,
+        "mean_domain_gap": 0.3793172909576671,
+        "mean_domain_gap_ci95": [
+          0.21821071329683703,
+          0.49322582327351483
+        ],
+        "per_domain_timing": {
+          "Biology & ecology": 0.5366,
+          "Commerce & markets": 0.5471,
+          "Communication": 0.5797,
+          "Computing & cyber": 0.8198,
+          "Human social": 0.3324,
+          "Infrastructure & mobility": 0.5357,
+          "Physical & quantum": 0.0591,
+          "Politics & governance": 0.8167,
+          "Scientific & cultural": 0.8478
+        },
+        "per_domain_struct_excl_I8I9": {
+          "Biology & ecology": 0.9268,
+          "Commerce & markets": 0.985,
+          "Communication": 0.958,
+          "Computing & cyber": 0.9209,
+          "Human social": 0.9718,
+          "Infrastructure & mobility": 0.8929,
+          "Physical & quantum": 1.0,
+          "Politics & governance": 0.8833,
+          "Scientific & cultural": 0.95
+        }
+      }
+    },
+    "bin_10mu": {
+      "raw": {
+        "timing_med": 0.3113914469803423,
+        "struct_all_med": 0.9531927467198669,
+        "struct_excl_I8I9_med": 0.9531927467198669,
+        "paired_gap_all": 0.6418012997395246,
+        "paired_gap_all_ci95": [
+          0.48349950057068325,
+          0.7382927140702107
+        ],
+        "paired_gap_excl_I8I9": 0.6418012997395246,
+        "paired_gap_excl_I8I9_ci95": [
+          0.48349950057068325,
+          0.7372405201979203
+        ]
+      },
+      "lin_postN": {
+        "timing_med": 0.3702190151310871,
+        "struct_all_med": 0.9345838458814185,
+        "struct_excl_I8I9_med": 0.9345838458814185,
+        "paired_gap_all": 0.5643648307503314,
+        "paired_gap_all_ci95": [
+          0.4652782072989048,
+          0.6798560341857778
+        ],
+        "paired_gap_excl_I8I9": 0.5643648307503314,
+        "paired_gap_excl_I8I9_ci95": [
+          0.46456072182153857,
+          0.6774855337295568
+        ]
+      },
+      "spl_postN": {
+        "timing_med": 0.3696073148766719,
+        "struct_all_med": 0.9257278532076254,
+        "struct_excl_I8I9_med": 0.9257278532076254,
+        "paired_gap_all": 0.5561205383309535,
+        "paired_gap_all_ci95": [
+          0.45754037748903986,
+          0.6845183398542437
+        ],
+        "paired_gap_excl_I8I9": 0.5561205383309535,
+        "paired_gap_excl_I8I9_ci95": [
+          0.45754037748903986,
+          0.6815579160747457
+        ]
+      },
+      "lin_fixedNativeN": {
+        "timing_med": 0.3521270982864937,
+        "struct_all_med": 0.9367506931186883,
+        "struct_excl_I8I9_med": 0.9367506931186883,
+        "paired_gap_all": 0.5846235948321946,
+        "paired_gap_all_ci95": [
+          0.48660128571733957,
+          0.7022230864023205
+        ],
+        "paired_gap_excl_I8I9": 0.5846235948321946,
+        "paired_gap_excl_I8I9_ci95": [
+          0.48154430372607315,
+          0.7005069663374492
+        ]
+      },
+      "spl_fixedNativeN": {
+        "timing_med": 0.3482235905715536,
+        "struct_all_med": 0.9279408035776031,
+        "struct_excl_I8I9_med": 0.9279408035776031,
+        "paired_gap_all": 0.5797172130060495,
+        "paired_gap_all_ci95": [
+          0.4760085664604782,
+          0.7114329053171505
+        ],
+        "paired_gap_excl_I8I9": 0.5797172130060495,
+        "paired_gap_excl_I8I9_ci95": [
+          0.4760085664604782,
+          0.7114329053171505
+        ]
+      },
+      "non_human_only": {
+        "n_families": 107,
+        "timing_med": 0.4445200573113074,
+        "struct_excl_I8I9_med": 0.9244950557542605,
+        "paired_gap_excl_I8I9": 0.4799749984429531,
+        "paired_gap_ci95": [
+          0.32513861001052924,
+          0.5681766141068127
+        ]
+      },
+      "equal_domain_weighted_n_ge_5": {
+        "n_domains": 8,
+        "domains": [
+          "Biology & ecology",
+          "Commerce & markets",
+          "Communication",
+          "Computing & cyber",
+          "Human social",
+          "Infrastructure & mobility",
+          "Politics & governance",
+          "Scientific & cultural"
+        ],
+        "mean_domain_timing_med": 0.5387095529772125,
+        "mean_domain_struct_excl_I8I9_med": 0.9065852918394479,
+        "mean_domain_gap": 0.36787573886223535,
+        "mean_domain_gap_ci95": [
+          0.21887533098723147,
+          0.5205174403542301
+        ],
+        "per_domain_timing": {
+          "Biology & ecology": 0.4656,
+          "Commerce & markets": 0.6167,
+          "Communication": 0.5455,
+          "Computing & cyber": 0.5484,
+          "Human social": 0.3455,
+          "Infrastructure & mobility": 0.5357,
+          "Politics & governance": 0.8,
+          "Scientific & cultural": 0.4524
+        },
+        "per_domain_struct_excl_I8I9": {
+          "Biology & ecology": 0.8755,
+          "Commerce & markets": 0.9877,
+          "Communication": 0.9021,
+          "Computing & cyber": 0.9033,
+          "Human social": 0.9531,
+          "Infrastructure & mobility": 0.8929,
+          "Politics & governance": 0.8333,
+          "Scientific & cultural": 0.9048
+        }
+      }
+    },
+    "thin_p0.2": {
+      "raw": {
+        "timing_med": 0.9529738955236493,
+        "struct_all_med": 0.9860757495490853,
+        "struct_excl_I8I9_med": 0.9853695445890882,
+        "paired_gap_all": 0.03310185402543597,
+        "paired_gap_all_ci95": [
+          0.015817475477783935,
+          0.05773937654582704
+        ],
+        "paired_gap_excl_I8I9": 0.0323956490654389,
+        "paired_gap_excl_I8I9_ci95": [
+          0.014577613375650533,
+          0.056818969354853484
+        ]
+      },
+      "lin_postN": {
+        "timing_med": 0.9456927218705391,
+        "struct_all_med": 0.9903745371777299,
+        "struct_excl_I8I9_med": 0.9733253121143147,
+        "paired_gap_all": 0.04468181530719084,
+        "paired_gap_all_ci95": [
+          0.024344450847259762,
+          0.07555856449316435
+        ],
+        "paired_gap_excl_I8I9": 0.027632590243775623,
+        "paired_gap_excl_I8I9_ci95": [
+          0.006224580371017844,
+          0.0680188896952688
+        ]
+      },
+      "spl_postN": {
+        "timing_med": 0.9333591630361572,
+        "struct_all_med": 0.9513021043295977,
+        "struct_excl_I8I9_med": 0.9742680120814443,
+        "paired_gap_all": 0.01794294129344054,
+        "paired_gap_all_ci95": [
+          -0.016272774346124265,
+          0.05433688882840855
+        ],
+        "paired_gap_excl_I8I9": 0.04090884904528713,
+        "paired_gap_excl_I8I9_ci95": [
+          0.01625063799203372,
+          0.06665143704152149
+        ]
+      },
+      "lin_fixedNativeN": {
+        "timing_med": 0.9482355128601058,
+        "struct_all_med": 0.9849074975657254,
+        "struct_excl_I8I9_med": 0.9748137857466246,
+        "paired_gap_all": 0.03667198470561961,
+        "paired_gap_all_ci95": [
+          0.01798336813850818,
+          0.07143892957662135
+        ],
+        "paired_gap_excl_I8I9": 0.026578272886518817,
+        "paired_gap_excl_I8I9_ci95": [
+          0.007501482220311881,
+          0.0652746092852212
+        ]
+      },
+      "spl_fixedNativeN": {
+        "timing_med": 0.9371138958996668,
+        "struct_all_med": 0.9891775562984142,
+        "struct_excl_I8I9_med": 0.9779302774142732,
+        "paired_gap_all": 0.052063660398747436,
+        "paired_gap_all_ci95": [
+          0.035265360982576356,
+          0.07635766905115443
+        ],
+        "paired_gap_excl_I8I9": 0.040816381514606426,
+        "paired_gap_excl_I8I9_ci95": [
+          0.01564738974280545,
+          0.06839502176617415
+        ]
+      },
+      "non_human_only": {
+        "n_families": 107,
+        "timing_med": 0.957698690230437,
+        "struct_excl_I8I9_med": 0.9834440329943769,
+        "paired_gap_excl_I8I9": 0.025745342763939916,
+        "paired_gap_ci95": [
+          0.006046227223337933,
+          0.057802723137370116
+        ]
+      },
+      "equal_domain_weighted_n_ge_5": {
+        "n_domains": 9,
+        "domains": [
+          "Biology & ecology",
+          "Commerce & markets",
+          "Communication",
+          "Computing & cyber",
+          "Human social",
+          "Infrastructure & mobility",
+          "Physical & quantum",
+          "Politics & governance",
+          "Scientific & cultural"
+        ],
+        "mean_domain_timing_med": 0.9237230307398927,
+        "mean_domain_struct_excl_I8I9_med": 0.9683487490829918,
+        "mean_domain_gap": 0.044625718343099016,
+        "mean_domain_gap_ci95": [
+          0.0066378311965683565,
+          0.11541376889948
+        ],
+        "per_domain_timing": {
+          "Biology & ecology": 0.9332,
+          "Commerce & markets": 0.966,
+          "Communication": 0.9196,
+          "Computing & cyber": 0.9407,
+          "Human social": 0.9329,
+          "Infrastructure & mobility": 0.8893,
+          "Physical & quantum": 0.8,
+          "Politics & governance": 0.9521,
+          "Scientific & cultural": 0.9798
+        },
+        "per_domain_struct_excl_I8I9": {
+          "Biology & ecology": 0.9802,
+          "Commerce & markets": 0.9561,
+          "Communication": 0.951,
+          "Computing & cyber": 0.956,
+          "Human social": 0.9876,
+          "Infrastructure & mobility": 0.9762,
+          "Physical & quantum": 0.9747,
+          "Politics & governance": 0.9833,
+          "Scientific & cultural": 0.95
+        }
+      }
+    },
+    "trunc_0.25T": {
+      "raw": {
+        "timing_med": 0.8895993386491783,
+        "struct_all_med": 0.9081197378983329,
+        "struct_excl_I8I9_med": 0.9071396568783019,
+        "paired_gap_all": 0.018520399249154607,
+        "paired_gap_all_ci95": [
+          -0.022467556839492506,
+          0.08084446178612156
+        ],
+        "paired_gap_excl_I8I9": 0.017540318229123608,
+        "paired_gap_excl_I8I9_ci95": [
+          -0.03759018462400601,
+          0.06708838216962298
+        ]
+      },
+      "lin_postN": {
+        "timing_med": 0.8873380153670336,
+        "struct_all_med": 0.8361677898706293,
+        "struct_excl_I8I9_med": 0.8066113465379805,
+        "paired_gap_all": -0.051170225496404265,
+        "paired_gap_all_ci95": [
+          -0.11719849179354201,
+          0.02775903310368547
+        ],
+        "paired_gap_excl_I8I9": -0.0807266688290531,
+        "paired_gap_excl_I8I9_ci95": [
+          -0.15305973071818854,
+          0.008165603494698337
+        ]
+      },
+      "spl_postN": {
+        "timing_med": 0.8503866241293405,
+        "struct_all_med": 0.7784783542106147,
+        "struct_excl_I8I9_med": 0.7784783542106147,
+        "paired_gap_all": -0.07190826991872579,
+        "paired_gap_all_ci95": [
+          -0.13491403779093153,
+          -0.0006565033346538032
+        ],
+        "paired_gap_excl_I8I9": -0.07190826991872579,
+        "paired_gap_excl_I8I9_ci95": [
+          -0.16413833415647583,
+          0.008133618074392562
+        ]
+      },
+      "lin_fixedNativeN": {
+        "timing_med": 0.8821710672806985,
+        "struct_all_med": 0.8781152575279556,
+        "struct_excl_I8I9_med": 0.8766638042078145,
+        "paired_gap_all": -0.004055809752742889,
+        "paired_gap_all_ci95": [
+          -0.0559409086771291,
+          0.05399294401633608
+        ],
+        "paired_gap_excl_I8I9": -0.005507263072883961,
+        "paired_gap_excl_I8I9_ci95": [
+          -0.08103644923202162,
+          0.03667136106003383
+        ]
+      },
+      "spl_fixedNativeN": {
+        "timing_med": 0.8637067029471478,
+        "struct_all_med": 0.8682164392256426,
+        "struct_excl_I8I9_med": 0.8382026247503127,
+        "paired_gap_all": 0.004509736278494825,
+        "paired_gap_all_ci95": [
+          -0.06987148263485903,
+          0.045419141961731774
+        ],
+        "paired_gap_excl_I8I9": -0.02550407819683509,
+        "paired_gap_excl_I8I9_ci95": [
+          -0.11596620003227279,
+          0.037616639922014534
+        ]
+      },
+      "non_human_only": {
+        "n_families": 107,
+        "timing_med": 0.8963334742106437,
+        "struct_excl_I8I9_med": 0.9102934518664856,
+        "paired_gap_excl_I8I9": 0.013959977655841893,
+        "paired_gap_ci95": [
+          -0.05315601410852049,
+          0.08769717996046725
+        ]
+      },
+      "equal_domain_weighted_n_ge_5": {
+        "n_domains": 8,
+        "domains": [
+          "Biology & ecology",
+          "Commerce & markets",
+          "Communication",
+          "Computing & cyber",
+          "Human social",
+          "Infrastructure & mobility",
+          "Politics & governance",
+          "Scientific & cultural"
+        ],
+        "mean_domain_timing_med": 0.8826526390752495,
+        "mean_domain_struct_excl_I8I9_med": 0.8654375882609366,
+        "mean_domain_gap": -0.01721505081431292,
+        "mean_domain_gap_ci95": [
+          -0.11973130788563113,
+          0.08124601513974972
+        ],
+        "per_domain_timing": {
+          "Biology & ecology": 0.8561,
+          "Commerce & markets": 0.8235,
+          "Communication": 0.8571,
+          "Computing & cyber": 0.9725,
+          "Human social": 0.871,
+          "Infrastructure & mobility": 0.8857,
+          "Politics & governance": 0.881,
+          "Scientific & cultural": 0.9143
+        },
+        "per_domain_struct_excl_I8I9": {
+          "Biology & ecology": 0.9526,
+          "Commerce & markets": 0.807,
+          "Communication": 0.9286,
+          "Computing & cyber": 0.9396,
+          "Human social": 0.8767,
+          "Infrastructure & mobility": 0.9429,
+          "Politics & governance": 0.9333,
+          "Scientific & cultural": 0.5429
+        }
+      }
+    }
+  },
+  "three_observation_operators_summary": {
+    "op1_round_nomerge_0.5mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.556970491236821,
+      "struct_all_I1_I9_med_rho": 1.0,
+      "struct_excl_I8I9_med_rho": 1.0
+    },
+    "op1_round_nomerge_2mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.4578474629225857,
+      "struct_all_I1_I9_med_rho": 1.0,
+      "struct_excl_I8I9_med_rho": 1.0
+    },
+    "op1_round_nomerge_10mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.37727277331925535,
+      "struct_all_I1_I9_med_rho": 1.0,
+      "struct_excl_I8I9_med_rho": 1.0
+    },
+    "op2_round_clip_0.5mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.5468500701961644,
+      "struct_all_I1_I9_med_rho": 0.9726834078603812,
+      "struct_excl_I8I9_med_rho": 0.9726834078603812
+    },
+    "op2_round_clip_2mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.4277126307903152,
+      "struct_all_I1_I9_med_rho": 0.9679997421932905,
+      "struct_excl_I8I9_med_rho": 0.9679997421932905
+    },
+    "op2_round_clip_10mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.3113914469803423,
+      "struct_all_I1_I9_med_rho": 0.9531927467198669,
+      "struct_excl_I8I9_med_rho": 0.9531927467198669
+    },
+    "op3_bin_union_0.5mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.45095546416034965,
+      "struct_all_I1_I9_med_rho": 0.596989270271713,
+      "struct_excl_I8I9_med_rho": 0.6042972294880692
+    },
+    "op3_bin_union_2mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.2998088867654085,
+      "struct_all_I1_I9_med_rho": 0.5520211611502984,
+      "struct_excl_I8I9_med_rho": 0.6414593957594533
+    },
+    "op3_bin_union_10mu": {
+      "n_families": 157,
+      "timing_F1_F8_med_rho": 0.33915619394179697,
+      "struct_all_I1_I9_med_rho": 0.5558768341074779,
+      "struct_excl_I8I9_med_rho": 0.5619059337414255
+    }
+  }
+}

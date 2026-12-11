@@ -99,7 +99,8 @@ python -m experiments.run_suite --group biology   # Ant qPCR holdouts & SocioPat
 python -m experiments.run_suite --group live        # Go UDP loopback & go-libp2p GossipSub testbeds
 python -m experiments.run_suite --group validation  # Alternative references, wild songbirds & GossipSub capacity
 python -m experiments.run_suite --group atlas_wide  # Atlas-wide group propensity (501 fam.) & 17-descriptor stability (411 fam.)
-python -m experiments.run_suite --group reconcile   # Definitive Atlas reconciliation (Stages 1-3, deg-k harmonization & Neuropixels)
+python -m experiments.run_suite --group reconcile        # Definitive Atlas reconciliation (Stages 1-3, deg-k harmonization & Neuropixels)
+python -m experiments.run_suite --group final_validation # Final 9-task Atlas consolidation, hierarchical sensitivity, clocks, matched UMAP & Neuropixels max-t audit
 ```
 
 ---
@@ -114,7 +115,7 @@ temporal-network-curvature/
 ├── scripts/                  # Standalone Atlas toolkit & figure-generation scripts
 ├── configs/                  # Frozen Atlas geometry & validation protocol configurations
 ├── data/                     # Derived Tier-1 source tables & Atlas geometry exports
-├── figures/                  # All 5 main & 16 supplementary vector PDFs (+ Figure 1 PNG)
+├── figures/                  # All 5 main & 18 supplementary vector PDFs (+ Figure 1 PNG)
 ├── manuscript/               # Compiled manuscript & Supplementary Information PDF
 ├── docs/                     # Reproducibility guide, data licenses & anonymization policy
 └── tests/                    # Automated pytest suite

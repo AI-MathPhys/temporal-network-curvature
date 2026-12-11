@@ -1,0 +1,711 @@
+{
+  "min_positive_gaps_per_entity": 20,
+  "max_entities_sampled_per_family": 500,
+  "clock_groups": {
+    "Animals": {
+      "n_canonical_families": 23,
+      "n_fitted_entities": 4525,
+      "total_eligible_entities": 6430,
+      "entity_weighted": {
+        "median": 0.532226169531633,
+        "ci95_lo": 0.4419988977508729,
+        "ci95_hi": 0.6940830267807517,
+        "q25": 0.4228177510576105,
+        "q75": 0.6944520636100043,
+        "frac_lt_1": 0.8534806629834254,
+        "frac_gt_1p2": 0.04220994475138121
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.5561433148992323,
+        "ci95_lo": 0.4798542890067762,
+        "ci95_hi": 0.6987164118069817,
+        "q25": 0.45619086597446423,
+        "q75": 0.8596954625354376,
+        "mean_frac_lt_1": 0.784534144355154,
+        "mean_frac_lt_1_ci95_lo": 0.6199427387171305,
+        "mean_frac_lt_1_ci95_hi": 0.9202814951388842,
+        "mean_frac_gt_1p2": 0.15289682112915237
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.5598540970821867,
+        "ci95_lo": 0.49487721261727974,
+        "ci95_hi": 0.689225978223148,
+        "q25": 0.42873571312808045,
+        "q75": 0.8625305047655537
+      }
+    },
+    "Automated_Wikimedia_single_platform": {
+      "n_canonical_families": 1,
+      "n_fitted_entities": 500,
+      "total_eligible_entities": 1965,
+      "entity_weighted": {
+        "median": 0.18989964558782435,
+        "ci95_lo": 0.18989964558782435,
+        "ci95_hi": 0.18989964558782435,
+        "q25": 0.17943098158092533,
+        "q75": 0.20614093280730747,
+        "frac_lt_1": 1.0,
+        "frac_gt_1p2": 0.0
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.18989964558782435,
+        "ci95_lo": 0.18989964558782435,
+        "ci95_hi": 0.18989964558782435,
+        "q25": 0.18989964558782435,
+        "q75": 0.18989964558782435,
+        "mean_frac_lt_1": 1.0,
+        "mean_frac_lt_1_ci95_lo": 1.0,
+        "mean_frac_lt_1_ci95_hi": 1.0,
+        "mean_frac_gt_1p2": 0.0
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.18975293298514562,
+        "ci95_lo": 0.18975293298514562,
+        "ci95_hi": 0.18975293298514562,
+        "q25": 0.17937151998194145,
+        "q75": 0.20607317559342703
+      }
+    },
+    "Automated_cyber_IoT_robotic": {
+      "n_canonical_families": 27,
+      "n_fitted_entities": 7961,
+      "total_eligible_entities": 14001,
+      "entity_weighted": {
+        "median": 0.627158077570596,
+        "ci95_lo": 0.45753633469670973,
+        "ci95_hi": 0.7748811153216,
+        "q25": 0.38689077869076516,
+        "q75": 0.9098144549621598,
+        "frac_lt_1": 0.7960055269438513,
+        "frac_gt_1p2": 0.15274463007159905
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.5884418995721497,
+        "ci95_lo": 0.4046059513666065,
+        "ci95_hi": 0.6976006317052348,
+        "q25": 0.3956362800268429,
+        "q75": 0.8047709096224658,
+        "mean_frac_lt_1": 0.8041416288833438,
+        "mean_frac_lt_1_ci95_lo": 0.6970025817165476,
+        "mean_frac_lt_1_ci95_hi": 0.8961369087734478,
+        "mean_frac_gt_1p2": 0.13987840730038922
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.5729823077642742,
+        "ci95_lo": 0.4398186514379485,
+        "ci95_hi": 0.6925301974520323,
+        "q25": 0.38233832952259555,
+        "q75": 0.878821988563577
+      }
+    },
+    "Humans": {
+      "n_canonical_families": 86,
+      "n_fitted_entities": 29773,
+      "total_eligible_entities": 87652,
+      "entity_weighted": {
+        "median": 0.6412932407785723,
+        "ci95_lo": 0.5548354907948189,
+        "ci95_hi": 0.7591266168672841,
+        "q25": 0.42770139248974814,
+        "q75": 0.942153040570784,
+        "frac_lt_1": 0.7906492459611058,
+        "frac_gt_1p2": 0.12168743492426023
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.6753367639596772,
+        "ci95_lo": 0.6032531520191731,
+        "ci95_hi": 0.8084205948327137,
+        "q25": 0.4755036579217514,
+        "q75": 0.9632725655251064,
+        "mean_frac_lt_1": 0.7294549487760486,
+        "mean_frac_lt_1_ci95_lo": 0.6470106047917772,
+        "mean_frac_lt_1_ci95_hi": 0.7965357971404778,
+        "mean_frac_gt_1p2": 0.18018436147306963
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.681632354611277,
+        "ci95_lo": 0.6090956846678747,
+        "ci95_hi": 0.8051739198340674,
+        "q25": 0.4714340501033862,
+        "q75": 1.0391746142806655
+      }
+    },
+    "Infrastructure_and_mobility": {
+      "n_canonical_families": 7,
+      "n_fitted_entities": 2108,
+      "total_eligible_entities": 8962,
+      "entity_weighted": {
+        "median": 0.7749301350786486,
+        "ci95_lo": 0.6703661368122714,
+        "ci95_hi": 0.9636381702886179,
+        "q25": 0.6845154926206206,
+        "q75": 0.9097310201979861,
+        "frac_lt_1": 0.8206831119544592,
+        "frac_gt_1p2": 0.0896584440227704
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.7351203925676257,
+        "ci95_lo": 0.5122176308973407,
+        "ci95_hi": 0.8541763230909056,
+        "q25": 0.5468131466096433,
+        "q75": 0.8107058659933972,
+        "mean_frac_lt_1": 0.8852941929370501,
+        "mean_frac_lt_1_ci95_lo": 0.7007152629866915,
+        "mean_frac_lt_1_ci95_hi": 0.9844405037690752,
+        "mean_frac_gt_1p2": 0.057368372296943734
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.7089535823759904,
+        "ci95_lo": 0.5122061857668637,
+        "ci95_hi": 0.8309143526957946,
+        "q25": 0.5121995483807366,
+        "q75": 0.8486266110450325
+      }
+    },
+    "Physical_seismic_and_quantum": {
+      "n_canonical_families": 9,
+      "n_fitted_entities": 2039,
+      "total_eligible_entities": 28663,
+      "entity_weighted": {
+        "median": 0.7993565937954705,
+        "ci95_lo": 0.5811483733640467,
+        "ci95_hi": 0.984130930746402,
+        "q25": 0.5909463263525963,
+        "q75": 0.9742310701303198,
+        "frac_lt_1": 0.7876410004904365,
+        "frac_gt_1p2": 0.08239333006375674
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.8301643618266255,
+        "ci95_lo": 0.5100115965987325,
+        "ci95_hi": 0.9963830067536961,
+        "q25": 0.5569425013997575,
+        "q75": 0.9855280816056546,
+        "mean_frac_lt_1": 0.7834074074074073,
+        "mean_frac_lt_1_ci95_lo": 0.606074074074074,
+        "mean_frac_lt_1_ci95_hi": 0.9417777777777777,
+        "mean_frac_gt_1p2": 0.11392592592592592
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.830076319751933,
+        "ci95_lo": 0.5308973059466445,
+        "ci95_hi": 0.9736061506858212,
+        "q25": 0.5260386851581382,
+        "q75": 0.9854044779036979
+      }
+    },
+    "Neural_IBL_Neuropixels_by_animal": {
+      "n_canonical_families": 20,
+      "n_fitted_entities": 1534,
+      "total_eligible_entities": 1534,
+      "entity_weighted": {
+        "median": 0.7897188220288189,
+        "ci95_lo": 0.7493661118261435,
+        "ci95_hi": 0.8401740893582695,
+        "q25": 0.6499229483491236,
+        "q75": 0.9663042185593532,
+        "frac_lt_1": 0.7783572359843546,
+        "frac_gt_1p2": 0.11538461538461539
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.7918798665096161,
+        "ci95_lo": 0.7176991439883844,
+        "ci95_hi": 0.8541674164825505,
+        "q25": 0.7148386680109332,
+        "q75": 0.8797535066327458,
+        "mean_frac_lt_1": 0.7795639877657891,
+        "mean_frac_lt_1_ci95_lo": 0.7187185364689619,
+        "mean_frac_lt_1_ci95_hi": 0.836132597661811,
+        "mean_frac_gt_1p2": 0.1113198344544446
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.7874988647803172,
+        "ci95_lo": 0.7475494362267184,
+        "ci95_hi": 0.8419229955864,
+        "q25": 0.6490684993503172,
+        "q75": 0.9717581799525096
+      }
+    },
+    "Automated_agents_all_canonical_platforms": {
+      "n_canonical_families": 28,
+      "n_fitted_entities": 8461,
+      "total_eligible_entities": 15966,
+      "entity_weighted": {
+        "median": 0.591748171126219,
+        "ci95_lo": 0.4278859335621413,
+        "ci95_hi": 0.7633164189922387,
+        "q25": 0.3550863237290457,
+        "q75": 0.8869180960997552,
+        "frac_lt_1": 0.8080605129417326,
+        "frac_gt_1p2": 0.1437182366150573
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.5780360690827899,
+        "ci95_lo": 0.4011945711822728,
+        "ci95_hi": 0.6976006317052348,
+        "q25": 0.3903945671395762,
+        "q75": 0.7901616312660349,
+        "mean_frac_lt_1": 0.8111365707089387,
+        "mean_frac_lt_1_ci95_lo": 0.7118720744168175,
+        "mean_frac_lt_1_ci95_hi": 0.9032713950149862,
+        "mean_frac_gt_1p2": 0.1348827498968039
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.5565805788942906,
+        "ci95_lo": 0.42568420508122634,
+        "ci95_hi": 0.6892279877984231,
+        "q25": 0.36753001548875613,
+        "q75": 0.8642624272069427
+      }
+    }
+  },
+  "canonical_domains_10": {
+    "Biology & ecology": {
+      "n_canonical_families": 24,
+      "n_fitted_entities": 4835,
+      "total_eligible_entities": 6740,
+      "entity_weighted": {
+        "median": 0.5312419065749201,
+        "ci95_lo": 0.4490854826532765,
+        "ci95_hi": 0.6760190498030093,
+        "q25": 0.4119621892177715,
+        "q75": 0.7111224140367801,
+        "frac_lt_1": 0.8388831437435367,
+        "frac_gt_1p2": 0.05025853154084799
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.5404345620805682,
+        "ci95_lo": 0.4798542890067762,
+        "ci95_hi": 0.6915543065090028,
+        "q25": 0.4293699822604817,
+        "q75": 0.7792059371712097,
+        "mean_frac_lt_1": 0.7779204904908935,
+        "mean_frac_lt_1_ci95_lo": 0.6280227979581748,
+        "mean_frac_lt_1_ci95_hi": 0.9057713812014736,
+        "mean_frac_gt_1p2": 0.153515367560599
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.5594926380488717,
+        "ci95_lo": 0.4887124668091265,
+        "ci95_hi": 0.6910559340808046,
+        "q25": 0.42035606843588047,
+        "q75": 0.9114257923776671
+      }
+    },
+    "Clinical & health": {
+      "n_canonical_families": 3,
+      "n_fitted_entities": 1079,
+      "total_eligible_entities": 1551,
+      "entity_weighted": {
+        "median": 0.543432731000761,
+        "ci95_lo": 0.4371092765780199,
+        "ci95_hi": 0.7787810860885456,
+        "q25": 0.4406650043527463,
+        "q75": 0.6409064963811042,
+        "frac_lt_1": 0.9833178869323448,
+        "frac_gt_1p2": 0.0027803521779425394
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.5980081302851831,
+        "ci95_lo": 0.4371092765780199,
+        "ci95_hi": 0.7787810860885456,
+        "q25": 0.5175587034316015,
+        "q75": 0.6883946081868644,
+        "mean_frac_lt_1": 0.9595780590717299,
+        "mean_frac_lt_1_ci95_lo": 0.8987341772151899,
+        "mean_frac_lt_1_ci95_hi": 0.9979999999999999,
+        "mean_frac_gt_1p2": 0.0055527426160337555
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.5606047097863871,
+        "ci95_lo": 0.4370974154471218,
+        "ci95_hi": 0.7787810860885456,
+        "q25": 0.46974399723128923,
+        "q75": 0.704786800483545
+      }
+    },
+    "Commerce & markets": {
+      "n_canonical_families": 17,
+      "n_fitted_entities": 6961,
+      "total_eligible_entities": 20147,
+      "entity_weighted": {
+        "median": 0.7261679714891702,
+        "ci95_lo": 0.5861165082099384,
+        "ci95_hi": 0.8422692247267729,
+        "q25": 0.5002953955740969,
+        "q75": 0.9457796636318669,
+        "frac_lt_1": 0.7952880333285447,
+        "frac_gt_1p2": 0.1032897572187904
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.6976006317052348,
+        "ci95_lo": 0.5884418995721497,
+        "ci95_hi": 0.8603121150520179,
+        "q25": 0.5884418995721497,
+        "q75": 0.8603121150520179,
+        "mean_frac_lt_1": 0.785957235501877,
+        "mean_frac_lt_1_ci95_lo": 0.6419662456243772,
+        "mean_frac_lt_1_ci95_hi": 0.8976413736410802,
+        "mean_frac_gt_1p2": 0.12046250067914516
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.7223029108465255,
+        "ci95_lo": 0.5861540990956944,
+        "ci95_hi": 0.8513942255208362,
+        "q25": 0.49972529202709104,
+        "q75": 0.952101254758819
+      }
+    },
+    "Communication": {
+      "n_canonical_families": 12,
+      "n_fitted_entities": 5370,
+      "total_eligible_entities": 16193,
+      "entity_weighted": {
+        "median": 0.43902802804754393,
+        "ci95_lo": 0.37382034098468064,
+        "ci95_hi": 0.5648626571575116,
+        "q25": 0.34990154756561415,
+        "q75": 0.5851639776486215,
+        "frac_lt_1": 0.9649906890130354,
+        "frac_gt_1p2": 0.01080074487895717
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.43654541004364145,
+        "ci95_lo": 0.3758789983237847,
+        "ci95_hi": 0.4856924678935416,
+        "q25": 0.3881477949792519,
+        "q75": 0.4799091376688436,
+        "mean_frac_lt_1": 0.964119658119658,
+        "mean_frac_lt_1_ci95_lo": 0.9276154914529915,
+        "mean_frac_lt_1_ci95_hi": 0.9978333333333332,
+        "mean_frac_gt_1p2": 0.013645299145299146
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.4327179461772896,
+        "ci95_lo": 0.37865500710274536,
+        "ci95_hi": 0.535860677898869,
+        "q25": 0.35275916830304505,
+        "q75": 0.5666655972817491
+      }
+    },
+    "Computing & cyber": {
+      "n_canonical_families": 17,
+      "n_fitted_entities": 4589,
+      "total_eligible_entities": 10018,
+      "entity_weighted": {
+        "median": 0.716913746512433,
+        "ci95_lo": 0.5123952098972341,
+        "ci95_hi": 0.8775705363657231,
+        "q25": 0.48211343951100116,
+        "q75": 0.954339052486374,
+        "frac_lt_1": 0.772499455219002,
+        "frac_gt_1p2": 0.1871867509261277
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.6207265031125611,
+        "ci95_lo": 0.39778319099793913,
+        "ci95_hi": 0.8339894663353278,
+        "q25": 0.39778319099793913,
+        "q75": 0.8339894663353278,
+        "mean_frac_lt_1": 0.8078855221896151,
+        "mean_frac_lt_1_ci95_lo": 0.6766861516513127,
+        "mean_frac_lt_1_ci95_hi": 0.913169357529902,
+        "mean_frac_gt_1p2": 0.1415229134410845
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.5993691362146184,
+        "ci95_lo": 0.4246629142154855,
+        "ci95_hi": 0.7520189731456098,
+        "q25": 0.39258808206601875,
+        "q75": 0.8785298831255095
+      }
+    },
+    "Human social": {
+      "n_canonical_families": 48,
+      "n_fitted_entities": 15928,
+      "total_eligible_entities": 48382,
+      "entity_weighted": {
+        "median": 0.614917828785587,
+        "ci95_lo": 0.5148783136625688,
+        "ci95_hi": 0.7483486305052477,
+        "q25": 0.41252762155511696,
+        "q75": 0.949178917552649,
+        "frac_lt_1": 0.7791310899045706,
+        "frac_gt_1p2": 0.14389753892516324
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.6366631611246025,
+        "ci95_lo": 0.5329499959913316,
+        "ci95_hi": 0.8182802195471547,
+        "q25": 0.4779622831151168,
+        "q75": 0.9808374856579731,
+        "mean_frac_lt_1": 0.726804560710976,
+        "mean_frac_lt_1_ci95_lo": 0.6243880990706542,
+        "mean_frac_lt_1_ci95_hi": 0.8211525507452316,
+        "mean_frac_gt_1p2": 0.1816866258701868
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.6522698248180024,
+        "ci95_lo": 0.5715704953190253,
+        "ci95_hi": 0.8009252078992022,
+        "q25": 0.4727007710302731,
+        "q75": 1.0492201138840598
+      }
+    },
+    "Infrastructure & mobility": {
+      "n_canonical_families": 8,
+      "n_fitted_entities": 2126,
+      "total_eligible_entities": 8980,
+      "entity_weighted": {
+        "median": 0.7725362633376156,
+        "ci95_lo": 0.6577688216474545,
+        "ci95_hi": 0.9370051748922243,
+        "q25": 0.6818960449257137,
+        "q75": 0.9081154535402005,
+        "frac_lt_1": 0.8222013170272813,
+        "frac_gt_1p2": 0.08889934148635936
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.6582645274447858,
+        "ci95_lo": 0.4128643171246388,
+        "ci95_hi": 0.8107058659933972,
+        "q25": 0.4873793024541653,
+        "q75": 0.7889706374446429,
+        "mean_frac_lt_1": 0.8996324188199187,
+        "mean_frac_lt_1_ci95_lo": 0.7368791907979408,
+        "mean_frac_lt_1_ci95_hi": 0.98815008244852,
+        "mean_frac_gt_1p2": 0.05019732575982576
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.6692093024729079,
+        "ci95_lo": 0.48157581914848613,
+        "ci95_hi": 0.8093055226846068,
+        "q25": 0.5121727568822495,
+        "q75": 0.8247226961403646
+      }
+    },
+    "Physical & quantum": {
+      "n_canonical_families": 9,
+      "n_fitted_entities": 2039,
+      "total_eligible_entities": 28663,
+      "entity_weighted": {
+        "median": 0.7993565937954705,
+        "ci95_lo": 0.5856156911249661,
+        "ci95_hi": 0.9830797292527023,
+        "q25": 0.5909463263525963,
+        "q75": 0.9742310701303198,
+        "frac_lt_1": 0.7876410004904365,
+        "frac_gt_1p2": 0.08239333006375674
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.8301643618266255,
+        "ci95_lo": 0.5569425013997575,
+        "ci95_hi": 0.9963830067536961,
+        "q25": 0.5569425013997575,
+        "q75": 0.9855280816056546,
+        "mean_frac_lt_1": 0.7834074074074073,
+        "mean_frac_lt_1_ci95_lo": 0.6057759259259259,
+        "mean_frac_lt_1_ci95_hi": 0.9598518518518517,
+        "mean_frac_gt_1p2": 0.11392592592592592
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.830076319751933,
+        "ci95_lo": 0.530755256034679,
+        "ci95_hi": 0.9736061506858212,
+        "q25": 0.5260386851581382,
+        "q75": 0.9854044779036979
+      }
+    },
+    "Politics & governance": {
+      "n_canonical_families": 7,
+      "n_fitted_entities": 2390,
+      "total_eligible_entities": 4338,
+      "entity_weighted": {
+        "median": 0.9776256502217346,
+        "ci95_lo": 0.8426294608959972,
+        "ci95_hi": 1.1439036444396338,
+        "q25": 0.8484642999809804,
+        "q75": 1.1849335698911854,
+        "frac_lt_1": 0.5376569037656904,
+        "frac_gt_1p2": 0.23682008368200838
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 0.9415645836378677,
+        "ci95_lo": 0.6892580410916531,
+        "ci95_hi": 1.212524198074205,
+        "q25": 0.7951093763147956,
+        "q75": 1.19702341450275,
+        "mean_frac_lt_1": 0.5381182583777003,
+        "mean_frac_lt_1_ci95_lo": 0.26083815261044174,
+        "mean_frac_lt_1_ci95_hi": 0.7995222797927461,
+        "mean_frac_gt_1p2": 0.30610522028900206
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 0.9679092801743922,
+        "ci95_lo": 0.7466073558843244,
+        "ci95_hi": 1.4348755570622254,
+        "q25": 0.7888294433094027,
+        "q75": 1.318779870347695
+      }
+    },
+    "Scientific & cultural": {
+      "n_canonical_families": 8,
+      "n_fitted_entities": 1589,
+      "total_eligible_entities": 2661,
+      "entity_weighted": {
+        "median": 0.446907918681165,
+        "ci95_lo": 0.2750028871134835,
+        "ci95_hi": 1.4233319203748371,
+        "q25": 0.27414944032835425,
+        "q75": 1.0445668325353137,
+        "frac_lt_1": 0.7212083071113908,
+        "frac_gt_1p2": 0.18250471994965387
+      },
+      "equal_family_weighted_median_of_medians": {
+        "median": 1.1205322754523181,
+        "ci95_lo": 0.36578909808204785,
+        "ci95_hi": 2.4407516539154077,
+        "q25": 0.5843068336403331,
+        "q75": 1.8196507297198452,
+        "mean_frac_lt_1": 0.4527749306000427,
+        "mean_frac_lt_1_ci95_lo": 0.1446796925048046,
+        "mean_frac_lt_1_ci95_hi": 0.7506666666666666,
+        "mean_frac_gt_1p2": 0.4508727133603815
+      },
+      "equal_family_weighted_pooled_entities": {
+        "median": 1.0969710749110524,
+        "ci95_lo": 0.45795818358883855,
+        "ci95_hi": 1.988808161267388,
+        "q25": 0.5866979057547157,
+        "q75": 1.9812284771615687
+      }
+    }
+  },
+  "wikimedia_shared_platform_audit": {
+    "n_local_wikimedia_editions_total": 201,
+    "n_audited_editions": 30,
+    "single_canonical_family": "canonical:wikimedia",
+    "edition_median_kappa_median": 0.378428805016211,
+    "edition_median_kappa_q25": 0.3323247072005444,
+    "edition_median_kappa_q75": 0.5079040167721417,
+    "n_editions_with_median_gt_1": 6,
+    "largest_edition_primary": {
+      "dataset_id": "konect:link-dynamic-dewiki",
+      "kappa_median": 0.18989964558782435
+    },
+    "top_most_regular_editions": [
+      {
+        "dataset_id": "tgb-temporal-knowledge-graph:tkgl-wikidata",
+        "n_entities": 500,
+        "kappa_median": 10.0
+      },
+      {
+        "dataset_id": "konect:edit-rmwiktionary",
+        "n_entities": 1,
+        "kappa_median": 4.066
+      },
+      {
+        "dataset_id": "konect:edit-yowiktionary",
+        "n_entities": 1,
+        "kappa_median": 4.003
+      },
+      {
+        "dataset_id": "konect:edit-towiktionary",
+        "n_entities": 1,
+        "kappa_median": 3.969
+      },
+      {
+        "dataset_id": "konect:edit-twwiktionary",
+        "n_entities": 1,
+        "kappa_median": 2.501
+      },
+      {
+        "dataset_id": "konect:edit-snwiktionary",
+        "n_entities": 1,
+        "kappa_median": 2.497
+      }
+    ]
+  },
+  "github_bots_audit": {
+    "github_verified_bots": {
+      "n_entities_ge20_gaps": 455,
+      "median": 0.3973942748504811,
+      "q25": 0.29812993035709395,
+      "q75": 0.5824269578473267,
+      "frac_lt_1": 0.8769230769230769,
+      "frac_gt_1p2": 0.11208791208791209,
+      "platform_count": 1
+    },
+    "github_human_actors": {
+      "n_entities_ge20_gaps": 31500,
+      "median": 0.40597367215772906,
+      "q25": 0.34263611001952426,
+      "q75": 0.5089503849420149,
+      "frac_lt_1": 0.942031746031746,
+      "frac_gt_1p2": 0.04565079365079365,
+      "platform_count": 1
+    }
+  },
+  "kappa_0p379_vs_0p884_reconciliation": {
+    "legacy_91_signal_RG_families_stored_kap_median": 0.3788584607393978,
+    "reconciled_RG_81_families_stored_logstd_median": 0.9450156221106614,
+    "all_canonical_families_with_clocks": {
+      "n_families": 153,
+      "E1_pooled_norm_IET_weibull_mle_median": 0.6270699392442945,
+      "E1_pooled_norm_IET_weibull_mle_iqr": [
+        0.4626176280747731,
+        0.9059126478656295
+      ],
+      "E1b_pooled_raw_IET_weibull_mle_median": 0.5122176308973407,
+      "E2_median_within_node_weibull_mle_median": 0.6389858340331958,
+      "E2_median_within_node_weibull_mle_iqr": [
+        0.47101989545570633,
+        0.9163175377828163
+      ],
+      "E3_median_within_node_logstd_median": 0.8324798462577129,
+      "E3_median_within_node_logstd_iqr": [
+        0.582261777363364,
+        1.162390901526585
+      ]
+    },
+    "multiscale_RG_81_canonical_families": {
+      "n_families": 87,
+      "E1_pooled_norm_IET_weibull_mle_median": 0.6305587115930891,
+      "E1_pooled_norm_IET_weibull_mle_iqr": [
+        0.482740214288274,
+        0.8799559276079537
+      ],
+      "E1b_pooled_raw_IET_weibull_mle_median": 0.5235299162897966,
+      "E2_median_within_node_weibull_mle_median": 0.6449928361972357,
+      "E2_median_within_node_weibull_mle_iqr": [
+        0.4684471897448256,
+        0.8958248331009037
+      ],
+      "E3_median_within_node_logstd_median": 0.8792553583214198,
+      "E3_median_within_node_logstd_iqr": [
+        0.5734695177643379,
+        1.1435171941378335
+      ]
+    },
+    "strong_signal_RG_S0_gt_0p05_families": {
+      "n_families": 51,
+      "E1_pooled_norm_IET_weibull_mle_median": 0.5617626978173598,
+      "E1_pooled_norm_IET_weibull_mle_iqr": [
+        0.4612562410639187,
+        0.8114858384998439
+      ],
+      "E1b_pooled_raw_IET_weibull_mle_median": 0.5099968244390441,
+      "E2_median_within_node_weibull_mle_median": 0.5624251765850993,
+      "E2_median_within_node_weibull_mle_iqr": [
+        0.4285034383967449,
+        0.7787566601623992
+      ],
+      "E3_median_within_node_logstd_median": 0.8061771056030136,
+      "E3_median_within_node_logstd_iqr": [
+        0.51312787259883,
+        1.1435171941378335
+      ]
+    },
+    "explanation": "The legacy 0.379 value was the median pooled-IET Weibull shape on the 91 signal-bearing RG families (dominated by heavy-tailed pooled mixtures across heterogeneous-rate nodes, which depresses pooled kappa below individual-node kappa by Jensen's inequality), whereas 0.884 is the median within-node log-IET-std clock shape across the broader 81-family canonical RG cohort. Within-node Weibull MLE (E2) is the theoretically appropriate estimand for homogeneous single-node Weibull clocks in the RG microscopic simulation, while pooled-IET Weibull MLE (E1) mixes static inter-node rate heterogeneity with intrinsic burstiness."
+  }
+}
