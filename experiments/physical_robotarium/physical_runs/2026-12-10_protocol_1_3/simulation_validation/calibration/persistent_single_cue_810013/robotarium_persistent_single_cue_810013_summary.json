@@ -1,0 +1,1117 @@
+{
+  "protocol_version": "1.3-pilot",
+  "run_id": "robotarium_persistent_single_cue_810013",
+  "seed": 810013,
+  "organization": "persistent",
+  "mechanism": "single_cue",
+  "n_robots": 8,
+  "information_duration_s": 300.003,
+  "navigation_duration_s": 59.994,
+  "parameters": {
+    "dt_s": 0.033,
+    "safety_radius_m": 0.2,
+    "command_speed_m_s": 0.16,
+    "wheel_rim_limit_m_s": 0.19,
+    "encounter_radius_m": 0.46,
+    "separation_radius_m": 0.54,
+    "encounter_min_duration_s": 0.3,
+    "single_cue_p": 0.8,
+    "gaussian_sigma_m": 0.32,
+    "minimum_observations": 3,
+    "arrival_tolerance_m": 0.28,
+    "slot_radius_m": 0.34,
+    "n_epochs": 6,
+    "tour_waypoint_acceptance_m": 0.025,
+    "waypoint_tolerance_m": 0.01,
+    "heading_alignment_threshold_rad": 0.25,
+    "target_center_m": [
+      0.95,
+      0.0
+    ]
+  },
+  "uninformed_arrival_fraction": 0.16666666666666666,
+  "uninformed_confident_fraction": 0.3333333333333333,
+  "n_beacon_encounters": 12,
+  "n_proximity_episodes": 38,
+  "schedule_complete": true,
+  "tour_completion_s": 148.764,
+  "tour_waypoint_completions": [
+    {
+      "stage": 0,
+      "time_s": 0.33
+    },
+    {
+      "stage": 1,
+      "time_s": 5.28
+    },
+    {
+      "stage": 2,
+      "time_s": 9.735000000000001
+    },
+    {
+      "stage": 3,
+      "time_s": 12.639000000000001
+    },
+    {
+      "stage": 4,
+      "time_s": 21.648
+    },
+    {
+      "stage": 5,
+      "time_s": 24.519000000000002
+    },
+    {
+      "stage": 6,
+      "time_s": 24.882
+    },
+    {
+      "stage": 7,
+      "time_s": 30.129
+    },
+    {
+      "stage": 8,
+      "time_s": 34.584
+    },
+    {
+      "stage": 9,
+      "time_s": 37.488
+    },
+    {
+      "stage": 10,
+      "time_s": 46.497
+    },
+    {
+      "stage": 11,
+      "time_s": 49.368
+    },
+    {
+      "stage": 12,
+      "time_s": 49.731
+    },
+    {
+      "stage": 13,
+      "time_s": 54.978
+    },
+    {
+      "stage": 14,
+      "time_s": 59.433
+    },
+    {
+      "stage": 15,
+      "time_s": 62.337
+    },
+    {
+      "stage": 16,
+      "time_s": 71.346
+    },
+    {
+      "stage": 17,
+      "time_s": 74.217
+    },
+    {
+      "stage": 18,
+      "time_s": 74.58
+    },
+    {
+      "stage": 19,
+      "time_s": 79.827
+    },
+    {
+      "stage": 20,
+      "time_s": 84.28200000000001
+    },
+    {
+      "stage": 21,
+      "time_s": 87.186
+    },
+    {
+      "stage": 22,
+      "time_s": 96.19500000000001
+    },
+    {
+      "stage": 23,
+      "time_s": 99.066
+    },
+    {
+      "stage": 24,
+      "time_s": 99.429
+    },
+    {
+      "stage": 25,
+      "time_s": 104.676
+    },
+    {
+      "stage": 26,
+      "time_s": 109.131
+    },
+    {
+      "stage": 27,
+      "time_s": 112.03500000000001
+    },
+    {
+      "stage": 28,
+      "time_s": 121.04400000000001
+    },
+    {
+      "stage": 29,
+      "time_s": 123.915
+    },
+    {
+      "stage": 30,
+      "time_s": 124.278
+    },
+    {
+      "stage": 31,
+      "time_s": 129.525
+    },
+    {
+      "stage": 32,
+      "time_s": 133.98000000000002
+    },
+    {
+      "stage": 33,
+      "time_s": 136.88400000000001
+    },
+    {
+      "stage": 34,
+      "time_s": 145.893
+    },
+    {
+      "stage": 35,
+      "time_s": 148.764
+    }
+  ],
+  "tour_contacts": [
+    {
+      "i": 0,
+      "j": 6,
+      "epoch": 0,
+      "stage": 0,
+      "start_s": 0.0,
+      "time_s": 0.33,
+      "distance_m": 0.4001127766531651
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "epoch": 0,
+      "stage": 0,
+      "start_s": 0.0,
+      "time_s": 0.33,
+      "distance_m": 0.39016711761701056
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "epoch": 0,
+      "stage": 1,
+      "start_s": 4.95,
+      "time_s": 5.28,
+      "distance_m": 0.39095547522471913
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "epoch": 0,
+      "stage": 1,
+      "start_s": 4.95,
+      "time_s": 5.28,
+      "distance_m": 0.3906564997935217
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "epoch": 0,
+      "stage": 2,
+      "start_s": 9.405000000000001,
+      "time_s": 9.735000000000001,
+      "distance_m": 0.3905898237522882
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "epoch": 0,
+      "stage": 2,
+      "start_s": 9.405000000000001,
+      "time_s": 9.735000000000001,
+      "distance_m": 0.3907998224942071
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "epoch": 1,
+      "stage": 6,
+      "start_s": 24.552,
+      "time_s": 24.882,
+      "distance_m": 0.4001580661702182
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "epoch": 1,
+      "stage": 6,
+      "start_s": 24.552,
+      "time_s": 24.882,
+      "distance_m": 0.4144457213141948
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "epoch": 1,
+      "stage": 7,
+      "start_s": 29.799000000000003,
+      "time_s": 30.129,
+      "distance_m": 0.39127654009224055
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "epoch": 1,
+      "stage": 7,
+      "start_s": 29.799000000000003,
+      "time_s": 30.129,
+      "distance_m": 0.390811369620758
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "epoch": 1,
+      "stage": 8,
+      "start_s": 34.254000000000005,
+      "time_s": 34.584,
+      "distance_m": 0.39059768233172454
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "epoch": 1,
+      "stage": 8,
+      "start_s": 34.254000000000005,
+      "time_s": 34.584,
+      "distance_m": 0.3908217990441306
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "epoch": 2,
+      "stage": 12,
+      "start_s": 49.401,
+      "time_s": 49.731,
+      "distance_m": 0.4001847668561314
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "epoch": 2,
+      "stage": 12,
+      "start_s": 49.401,
+      "time_s": 49.731,
+      "distance_m": 0.4144647568369505
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "epoch": 2,
+      "stage": 13,
+      "start_s": 54.648,
+      "time_s": 54.978,
+      "distance_m": 0.3914421001907766
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "epoch": 2,
+      "stage": 13,
+      "start_s": 54.648,
+      "time_s": 54.978,
+      "distance_m": 0.3908383601542654
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "epoch": 2,
+      "stage": 14,
+      "start_s": 59.103,
+      "time_s": 59.433,
+      "distance_m": 0.3906054340954293
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "epoch": 2,
+      "stage": 14,
+      "start_s": 59.103,
+      "time_s": 59.433,
+      "distance_m": 0.39086214039841255
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "epoch": 3,
+      "stage": 18,
+      "start_s": 74.25,
+      "time_s": 74.58,
+      "distance_m": 0.40022950782082467
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "epoch": 3,
+      "stage": 18,
+      "start_s": 74.25,
+      "time_s": 74.58,
+      "distance_m": 0.4145030179910449
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "epoch": 3,
+      "stage": 19,
+      "start_s": 79.497,
+      "time_s": 79.827,
+      "distance_m": 0.3916041023335056
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "epoch": 3,
+      "stage": 19,
+      "start_s": 79.497,
+      "time_s": 79.827,
+      "distance_m": 0.3908651931700873
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "epoch": 3,
+      "stage": 20,
+      "start_s": 83.952,
+      "time_s": 84.28200000000001,
+      "distance_m": 0.39061334523638147
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "epoch": 3,
+      "stage": 20,
+      "start_s": 83.952,
+      "time_s": 84.28200000000001,
+      "distance_m": 0.39090306442457845
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "epoch": 4,
+      "stage": 24,
+      "start_s": 99.099,
+      "time_s": 99.429,
+      "distance_m": 0.40025650528179224
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "epoch": 4,
+      "stage": 24,
+      "start_s": 99.099,
+      "time_s": 99.429,
+      "distance_m": 0.4145223288181843
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "epoch": 4,
+      "stage": 25,
+      "start_s": 104.346,
+      "time_s": 104.676,
+      "distance_m": 0.3917628528103583
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "epoch": 4,
+      "stage": 25,
+      "start_s": 104.346,
+      "time_s": 104.676,
+      "distance_m": 0.3908921765456117
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "epoch": 4,
+      "stage": 26,
+      "start_s": 108.801,
+      "time_s": 109.131,
+      "distance_m": 0.39062132684384865
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "epoch": 4,
+      "stage": 26,
+      "start_s": 108.801,
+      "time_s": 109.131,
+      "distance_m": 0.3909438738061287
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "epoch": 5,
+      "stage": 30,
+      "start_s": 123.94800000000001,
+      "time_s": 124.278,
+      "distance_m": 0.40028519356499653
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "epoch": 5,
+      "stage": 30,
+      "start_s": 123.94800000000001,
+      "time_s": 124.278,
+      "distance_m": 0.41454180841442073
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "epoch": 5,
+      "stage": 31,
+      "start_s": 129.195,
+      "time_s": 129.525,
+      "distance_m": 0.39191811893146583
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "epoch": 5,
+      "stage": 31,
+      "start_s": 129.195,
+      "time_s": 129.525,
+      "distance_m": 0.39091858138595775
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "epoch": 5,
+      "stage": 32,
+      "start_s": 133.65,
+      "time_s": 133.98000000000002,
+      "distance_m": 0.3906293496441726
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "epoch": 5,
+      "stage": 32,
+      "start_s": 133.65,
+      "time_s": 133.98000000000002,
+      "distance_m": 0.39098486200180727
+    }
+  ],
+  "cue_policy": "one scheduled proximity-gated virtual cue per beacon per epoch; identical motion across organizations",
+  "per_robot_encounters": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    6,
+    0
+  ],
+  "per_robot_arrived": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+  ],
+  "per_robot_error_m": [
+    0.8684526442991903,
+    0.009707882856713127,
+    2.029868307456725,
+    0.6307310598793273,
+    0.513262759031483,
+    0.009989400525866407,
+    0.5900220359216767,
+    2.2677172890572597
+  ],
+  "first_arrival_times_s": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    3.8940000000000055,
+    null,
+    null
+  ],
+  "travel_information_m": [
+    17.93942422798957,
+    17.95012492255424,
+    0.010639363000533926,
+    0.010903892165957416,
+    0.010896064177231426,
+    0.011040438955991437,
+    0.010765960811087046,
+    0.01146868959637591
+  ],
+  "travel_navigation_m": [
+    1.570705249657083,
+    1.1785184040098837,
+    0.3205338670432001,
+    1.6681923830024283,
+    1.6314178052777981,
+    0.8876426887332707,
+    2.622165240023705,
+    0.25529279400287924
+  ],
+  "final_poses": [
+    [
+      0.4426015432164326,
+      1.1839779897414973,
+      -1.079322873032686,
+      0.08842849680940694,
+      0.1069593662760125,
+      0.7194791598819708,
+      0.368792637132413,
+      -1.0545169528510652
+    ],
+    [
+      -0.19006801632858789,
+      0.23315055867542908,
+      0.2929465983844361,
+      0.34990553067579244,
+      0.10192536794723536,
+      -0.23904959945596932,
+      -0.44160710714150714,
+      0.0802336096844239
+    ],
+    [
+      3.0347576171365094,
+      0.7751722354009284,
+      1.6470750488928185,
+      0.5029372627732427,
+      -0.35510984974545656,
+      -2.760561047794615,
+      -2.7182875359591407,
+      -1.447822722029165
+    ]
+  ],
+  "pairings": [
+    [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ]
+    ]
+  ],
+  "encounters": [
+    {
+      "i": 0,
+      "j": 6,
+      "start_s": 0.0,
+      "time_s": 0.33,
+      "distance_m": 0.4001127766531651
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "start_s": 0.0,
+      "time_s": 0.33,
+      "distance_m": 0.39016711761701056
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "start_s": 3.234,
+      "time_s": 3.564,
+      "distance_m": 0.4353672248810655
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "start_s": 3.3000000000000003,
+      "time_s": 3.6300000000000003,
+      "distance_m": 0.4354905426193419
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "start_s": 7.788,
+      "time_s": 8.118,
+      "distance_m": 0.4356210069135303
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "start_s": 7.821000000000001,
+      "time_s": 8.151,
+      "distance_m": 0.4344310874633463
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "start_s": 24.123,
+      "time_s": 24.453,
+      "distance_m": 0.4200033865358525
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "start_s": 24.222,
+      "time_s": 24.552,
+      "distance_m": 0.42759096089418647
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "start_s": 28.116,
+      "time_s": 28.446,
+      "distance_m": 0.4354360498940414
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "start_s": 28.116,
+      "time_s": 28.446,
+      "distance_m": 0.43591568847653833
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "start_s": 32.637,
+      "time_s": 32.967,
+      "distance_m": 0.4356283040896017
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "start_s": 32.67,
+      "time_s": 33.0,
+      "distance_m": 0.4355087178776408
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "start_s": 48.972,
+      "time_s": 49.302,
+      "distance_m": 0.42003129013994184
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "start_s": 49.071000000000005,
+      "time_s": 49.401,
+      "distance_m": 0.4276106525237009
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "start_s": 52.965,
+      "time_s": 53.295,
+      "distance_m": 0.43556583565246254
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "start_s": 52.965,
+      "time_s": 53.295,
+      "distance_m": 0.4359404427187937
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "start_s": 57.486000000000004,
+      "time_s": 57.816,
+      "distance_m": 0.4356441129783779
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "start_s": 57.519000000000005,
+      "time_s": 57.849000000000004,
+      "distance_m": 0.43554635698849387
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "start_s": 73.821,
+      "time_s": 74.15100000000001,
+      "distance_m": 0.42011228298396197
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "start_s": 73.92,
+      "time_s": 74.25,
+      "distance_m": 0.4276744441180197
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "start_s": 77.81400000000001,
+      "time_s": 78.144,
+      "distance_m": 0.4356927211212099
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "start_s": 77.81400000000001,
+      "time_s": 78.144,
+      "distance_m": 0.4359656735073841
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "start_s": 82.33500000000001,
+      "time_s": 82.665,
+      "distance_m": 0.43566026309821854
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "start_s": 82.36800000000001,
+      "time_s": 82.69800000000001,
+      "distance_m": 0.43558494514910767
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "start_s": 98.67,
+      "time_s": 99.0,
+      "distance_m": 0.42013987654024104
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "start_s": 98.769,
+      "time_s": 99.099,
+      "distance_m": 0.4276943695565092
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "start_s": 102.66300000000001,
+      "time_s": 102.99300000000001,
+      "distance_m": 0.43581614332095925
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "start_s": 102.66300000000001,
+      "time_s": 102.99300000000001,
+      "distance_m": 0.4359903578496255
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "start_s": 107.18400000000001,
+      "time_s": 107.51400000000001,
+      "distance_m": 0.4356763960997138
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "start_s": 107.217,
+      "time_s": 107.54700000000001,
+      "distance_m": 0.4356236442777386
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "start_s": 123.519,
+      "time_s": 123.849,
+      "distance_m": 0.4201685821344134
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "start_s": 123.61800000000001,
+      "time_s": 123.94800000000001,
+      "distance_m": 0.4277136360740595
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "start_s": 127.512,
+      "time_s": 127.84200000000001,
+      "distance_m": 0.4359358203348232
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "start_s": 127.512,
+      "time_s": 127.84200000000001,
+      "distance_m": 0.43601387399440605
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "start_s": 132.03300000000002,
+      "time_s": 132.363,
+      "distance_m": 0.4356925934029871
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "start_s": 132.066,
+      "time_s": 132.39600000000002,
+      "distance_m": 0.43566273720458176
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "start_s": 148.368,
+      "time_s": 148.698,
+      "distance_m": 0.42019745092500765
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "start_s": 148.467,
+      "time_s": 148.797,
+      "distance_m": 0.4346387081320991
+    }
+  ],
+  "exchanges": [
+    {
+      "time_s": 0.33,
+      "sender": 0,
+      "receiver": 6,
+      "epoch": 0,
+      "start_s": 0.0,
+      "distance_m": 0.4001127766531651,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 0.33,
+      "sender": 1,
+      "receiver": 5,
+      "epoch": 0,
+      "start_s": 0.0,
+      "distance_m": 0.39016711761701056,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 24.882,
+      "sender": 0,
+      "receiver": 6,
+      "epoch": 1,
+      "start_s": 24.552,
+      "distance_m": 0.4001580661702182,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 24.882,
+      "sender": 1,
+      "receiver": 5,
+      "epoch": 1,
+      "start_s": 24.552,
+      "distance_m": 0.4144457213141948,
+      "success": false,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 49.731,
+      "sender": 0,
+      "receiver": 6,
+      "epoch": 2,
+      "start_s": 49.401,
+      "distance_m": 0.4001847668561314,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 49.731,
+      "sender": 1,
+      "receiver": 5,
+      "epoch": 2,
+      "start_s": 49.401,
+      "distance_m": 0.4144647568369505,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 74.58,
+      "sender": 0,
+      "receiver": 6,
+      "epoch": 3,
+      "start_s": 74.25,
+      "distance_m": 0.40022950782082467,
+      "success": false,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 74.58,
+      "sender": 1,
+      "receiver": 5,
+      "epoch": 3,
+      "start_s": 74.25,
+      "distance_m": 0.4145030179910449,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 99.429,
+      "sender": 0,
+      "receiver": 6,
+      "epoch": 4,
+      "start_s": 99.099,
+      "distance_m": 0.40025650528179224,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 99.429,
+      "sender": 1,
+      "receiver": 5,
+      "epoch": 4,
+      "start_s": 99.099,
+      "distance_m": 0.4145223288181843,
+      "success": false,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 124.278,
+      "sender": 0,
+      "receiver": 6,
+      "epoch": 5,
+      "start_s": 123.94800000000001,
+      "distance_m": 0.40028519356499653,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    },
+    {
+      "time_s": 124.278,
+      "sender": 1,
+      "receiver": 5,
+      "epoch": 5,
+      "start_s": 123.94800000000001,
+      "distance_m": 0.41454180841442073,
+      "success": true,
+      "confident": true,
+      "observation_count": 0,
+      "estimate": [
+        0.95,
+        0.0
+      ]
+    }
+  ],
+  "trajectory_file": "robotarium_persistent_single_cue_810013_trace.npz",
+  "interpretation": "Controlled virtual cue allocation with identical information-phase motion; version-specific simulator predictions only."
+}

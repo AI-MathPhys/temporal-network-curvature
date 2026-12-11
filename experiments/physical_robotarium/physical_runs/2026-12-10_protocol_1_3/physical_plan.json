@@ -1,0 +1,1139 @@
+{
+  "payload_sha256": "b31812b9bd52a8919741c1d62910e4bfa09063b2982a967bdffb4ab844512334",
+  "payload": {
+    "created_utc": "2026-12-11T05:34:20.702383+00:00",
+    "protocol": "1.3-pilot",
+    "template_sha256": "a17b1bc5e7e48d164f7cdb104ea0ca06359dcf59c44767d170b0c59d2a9a0524",
+    "number_of_trials": 40,
+    "paired_seed_blocks": 10,
+    "source_simulator_commit": "2b1b6136a242c164e53081b794ebf10d904cbaae",
+    "authorization": "User explicitly requested submission of relevant experiments and publication of results to AI-MathPhys/temporal-network-curvature.",
+    "scope": "The four validated Robotarium conditions, ten seeds each; a paired simulator-to-hardware transfer benchmark.",
+    "seed_selection": "All ten locally validated holdout seeds 910001-910010, without outcome-based selection.",
+    "order": "Ascending seed blocks; within-block order shuffled with Python Random seed 20261210 before submission.",
+    "batch_gate": "First seed block checks execution and file retrieval before the remaining nine blocks; retain rejected and failed attempts, and stop for protocol changes if needed.",
+    "primary_endpoint": "Fraction of the six initially uninformed robots arriving by the navigation deadline.",
+    "analysis": "Paired seed-block contrasts and 10,000 bootstrap resamples; keep zeros and failures visible; do not pool simulation with physical data.",
+    "frozen_calibration_predictions": {
+      "attempted_trials": 80,
+      "invalid_trials": 0,
+      "complete_paired_seeds": [
+        810001,
+        810002,
+        810003,
+        810004,
+        810005,
+        810006,
+        810007,
+        810008,
+        810009,
+        810010,
+        810011,
+        810012,
+        810013,
+        810014,
+        810015,
+        810016,
+        810017,
+        810018,
+        810019,
+        810020
+      ],
+      "excluded_seeds": [],
+      "arms": {
+        "persistent__single_cue": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.23333333333333334,
+            "sd": 0.11342617456312008,
+            "bootstrap_95_ci": [
+              0.18333333333333332,
+              0.28333333333333327
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.33333333333333326,
+            "sd": 5.695323946259567e-17,
+            "bootstrap_95_ci": [
+              0.33333333333333326,
+              0.33333333333333326
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 12.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              12.0,
+              12.0
+            ]
+          },
+          "raw_beacon_proximity_episodes": {
+            "n_independent_seeds": 20,
+            "mean": 38.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              38.0,
+              38.0
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 2.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              2.0,
+              2.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 4.493680990957452,
+            "sd": 0.0022827249814248,
+            "bootstrap_95_ci": [
+              4.4927241354512795,
+              4.494682597364853
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.6729153392710951,
+            "sd": 0.2282769244161085,
+            "bootstrap_95_ci": [
+              1.5747380167638094,
+              1.7687472175396408
+            ]
+          }
+        },
+        "persistent__uncertain_evidence": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.2333333333333333,
+            "sd": 0.09970717360268647,
+            "bootstrap_95_ci": [
+              0.19166666666666665,
+              0.275
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.33333333333333326,
+            "sd": 5.695323946259567e-17,
+            "bootstrap_95_ci": [
+              0.33333333333333326,
+              0.33333333333333326
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 12.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              12.0,
+              12.0
+            ]
+          },
+          "raw_beacon_proximity_episodes": {
+            "n_independent_seeds": 20,
+            "mean": 38.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              38.0,
+              38.0
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 2.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              2.0,
+              2.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 4.493680990957452,
+            "sd": 0.0022827249814248,
+            "bootstrap_95_ci": [
+              4.4927241354512795,
+              4.494682597364853
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.6149893762961718,
+            "sd": 0.20501219077003463,
+            "bootstrap_95_ci": [
+              1.5281076368697615,
+              1.701571544490901
+            ]
+          }
+        },
+        "rotating__single_cue": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.4833333333333333,
+            "sd": 0.1613176735911645,
+            "bootstrap_95_ci": [
+              0.4083333333333333,
+              0.5499999999999999
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.9666666666666666,
+            "sd": 0.06839855680567693,
+            "bootstrap_95_ci": [
+              0.9333333333333333,
+              0.9916666666666668
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 12.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              12.0,
+              12.0
+            ]
+          },
+          "raw_beacon_proximity_episodes": {
+            "n_independent_seeds": 20,
+            "mean": 38.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              38.0,
+              38.0
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 6.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              6.0,
+              6.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 4.493680990957452,
+            "sd": 0.0022827249814248,
+            "bootstrap_95_ci": [
+              4.4927241354512795,
+              4.494682597364853
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.7829011037905627,
+            "sd": 0.2442077507835758,
+            "bootstrap_95_ci": [
+              1.6807233593579873,
+              1.884323537664344
+            ]
+          }
+        },
+        "rotating__uncertain_evidence": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 12.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              12.0,
+              12.0
+            ]
+          },
+          "raw_beacon_proximity_episodes": {
+            "n_independent_seeds": 20,
+            "mean": 38.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              38.0,
+              38.0
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 6.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              6.0,
+              6.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 4.493680990957452,
+            "sd": 0.0022827249814248,
+            "bootstrap_95_ci": [
+              4.4927241354512795,
+              4.494682597364853
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.5711788696560984,
+            "sd": 0.2217021456610366,
+            "bootstrap_95_ci": [
+              1.4785020790124719,
+              1.6656114691823944
+            ]
+          }
+        }
+      },
+      "paired_contrasts": {
+        "rotating_minus_persistent__single_cue": {
+          "n_independent_seeds": 20,
+          "mean": 0.24999999999999994,
+          "sd": 0.20590692270711408,
+          "bootstrap_95_ci": [
+            0.16666666666666666,
+            0.33333333333333337
+          ]
+        },
+        "rotating_minus_persistent__uncertain_evidence": {
+          "n_independent_seeds": 20,
+          "mean": -0.2333333333333333,
+          "sd": 0.09970717360268647,
+          "bootstrap_95_ci": [
+            -0.275,
+            -0.19166666666666665
+          ]
+        },
+        "interaction_single_cue_minus_uncertain_evidence": {
+          "n_independent_seeds": 20,
+          "mean": 0.4833333333333333,
+          "sd": 0.1785254744545992,
+          "bootstrap_95_ci": [
+            0.4083333333333333,
+            0.5583333333333333
+          ]
+        }
+      }
+    },
+    "result_policy": "Archive returned measurement files and logs unmodified; checksum every file; retain provenance and all failures. No credentials or authenticated download URLs in the public folder.",
+    "trials": [
+      {
+        "submission_order": 1,
+        "paired_block": 1,
+        "seed": 910001,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910001",
+        "title": "TNC v1.3 PS seed 910001",
+        "script": "scripts/tnc_v13_ps_910001.py",
+        "script_sha256": "e51c23da21ffd62d07e6cf9381506dea2fbfd5f692a3620cff00cfd7c593b80e",
+        "validated_simulator_report_sha256": "ffa3c48484daf1a63c8440e024fd826c064d0a2f97dd2cb7d246ede6a89be4e8",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 2,
+        "paired_block": 1,
+        "seed": 910001,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910001",
+        "title": "TNC v1.3 RU seed 910001",
+        "script": "scripts/tnc_v13_ru_910001.py",
+        "script_sha256": "93161732f7572c0022d60766db568bdf417c316dd310c220898aa6df1b024cfd",
+        "validated_simulator_report_sha256": "8517ab5c3ce7ae94c47b2619be5969750dd059093d24562e93c5885fff5c44b9",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 3,
+        "paired_block": 1,
+        "seed": 910001,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910001",
+        "title": "TNC v1.3 PU seed 910001",
+        "script": "scripts/tnc_v13_pu_910001.py",
+        "script_sha256": "0dfdcfd8a2fff9e79b29a0ef111bff1aa7e3156e3a52fbddfc24a9cc2ca8fed3",
+        "validated_simulator_report_sha256": "2c218780e188d2f80528c5ee4dd7807b509a79df07965918a2929e301ced0a50",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 4,
+        "paired_block": 1,
+        "seed": 910001,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910001",
+        "title": "TNC v1.3 RS seed 910001",
+        "script": "scripts/tnc_v13_rs_910001.py",
+        "script_sha256": "3edb848b59c6e1d906e9b32f30744ac5125bd2c18850e63cd8e70c53b320176c",
+        "validated_simulator_report_sha256": "432011e5ae8026cab4722ad3bda44491c091288b15ba198c51a08a65a7942c7f",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 5,
+        "paired_block": 2,
+        "seed": 910002,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910002",
+        "title": "TNC v1.3 RU seed 910002",
+        "script": "scripts/tnc_v13_ru_910002.py",
+        "script_sha256": "1e1948624c9ef05f12f18404c65997fc72e657a2aab62d998117d824770d4a11",
+        "validated_simulator_report_sha256": "d65bc7eac0a1ce1beb7e47721c260f1b2ddf5eed827028b7d5f39d2e181b98d1",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 6,
+        "paired_block": 2,
+        "seed": 910002,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910002",
+        "title": "TNC v1.3 PS seed 910002",
+        "script": "scripts/tnc_v13_ps_910002.py",
+        "script_sha256": "1be37271fc2321a8327aaa1d8436d0e9627cd21828a7dbee4b34228a11e15935",
+        "validated_simulator_report_sha256": "7ba259fc7e2c4d0a89b887ccc88bfc7ab19e660feef0b7e42ceaa41919ce720d",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 7,
+        "paired_block": 2,
+        "seed": 910002,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910002",
+        "title": "TNC v1.3 RS seed 910002",
+        "script": "scripts/tnc_v13_rs_910002.py",
+        "script_sha256": "00d4b19264da7dec37f7171d57fc45c7509849f1646fbb46b5d12ba32f22e57f",
+        "validated_simulator_report_sha256": "59ffc067c6806fa3b11070b4e2a7f71dd946d869e59ba497c1f6927ae759fe15",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 8,
+        "paired_block": 2,
+        "seed": 910002,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910002",
+        "title": "TNC v1.3 PU seed 910002",
+        "script": "scripts/tnc_v13_pu_910002.py",
+        "script_sha256": "2c7f0f81d78ec3c2f5a53d920d7b36514784d5f57ce01b2b6ffab991db36e6da",
+        "validated_simulator_report_sha256": "97be3c24d945ec4375442f99160d1f631e8e034516c017896a569b6c805a19ff",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 9,
+        "paired_block": 3,
+        "seed": 910003,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910003",
+        "title": "TNC v1.3 PS seed 910003",
+        "script": "scripts/tnc_v13_ps_910003.py",
+        "script_sha256": "b201851ae9ddd0f53b5cb488bb6d51532066c8a81f1bd82331abafe03ee5ee7a",
+        "validated_simulator_report_sha256": "094763d32335382839262ce59372a365e22ea4f23ff0434a06a294f8cb256a9d",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 10,
+        "paired_block": 3,
+        "seed": 910003,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910003",
+        "title": "TNC v1.3 RS seed 910003",
+        "script": "scripts/tnc_v13_rs_910003.py",
+        "script_sha256": "c0cb743e9c1d19c79d64fddabcaede9ca83e5e69ff1bae2d2991e0ef4df46f81",
+        "validated_simulator_report_sha256": "85bed45ca8c4a43a20d9f73745a9888dbad6c043732b15e3c6de6f9f47c5f64f",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 11,
+        "paired_block": 3,
+        "seed": 910003,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910003",
+        "title": "TNC v1.3 PU seed 910003",
+        "script": "scripts/tnc_v13_pu_910003.py",
+        "script_sha256": "d728792b9b79a2826d220e38e6aabb98a12a47cdd1ecb519f39b000cbaf1c33f",
+        "validated_simulator_report_sha256": "9a7d093162630cd33132614243261c0b312d36c7dae7f37e3e207f0657943b17",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 12,
+        "paired_block": 3,
+        "seed": 910003,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910003",
+        "title": "TNC v1.3 RU seed 910003",
+        "script": "scripts/tnc_v13_ru_910003.py",
+        "script_sha256": "f8f7130bcc01b957ce9178f4e463c9d4c614f2375e51ca962daa3712b16554fa",
+        "validated_simulator_report_sha256": "4eca7e79ffddd1e279a6278b351e7d9ba746e9e759657334a5c3a2adb6220baf",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 13,
+        "paired_block": 4,
+        "seed": 910004,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910004",
+        "title": "TNC v1.3 RS seed 910004",
+        "script": "scripts/tnc_v13_rs_910004.py",
+        "script_sha256": "c50324592cece86992f84666f22fcea772746eb46dd4164a9d50964a008a1387",
+        "validated_simulator_report_sha256": "a039691c869ec9b73c658d1ce5245ec01e89de4eddbe2f89b3d43194078d2638",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 14,
+        "paired_block": 4,
+        "seed": 910004,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910004",
+        "title": "TNC v1.3 RU seed 910004",
+        "script": "scripts/tnc_v13_ru_910004.py",
+        "script_sha256": "954473774bb33484709f1c8621df023bdb95897358d85cb81a676d157dbe25c7",
+        "validated_simulator_report_sha256": "5afb485e6d0286198819c9ca2df800074b855bad248bd7ad748ff8c742bada9c",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 15,
+        "paired_block": 4,
+        "seed": 910004,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910004",
+        "title": "TNC v1.3 PU seed 910004",
+        "script": "scripts/tnc_v13_pu_910004.py",
+        "script_sha256": "0a7c44622d6640d8826e62d7c49d7dd594d28dc8be75a2b67ffcaed751e24ed8",
+        "validated_simulator_report_sha256": "353aee7d5ed8bd6472144ff0a969590fc8bdfd7341c7ee3b0bcfab0b3b1b3176",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 16,
+        "paired_block": 4,
+        "seed": 910004,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910004",
+        "title": "TNC v1.3 PS seed 910004",
+        "script": "scripts/tnc_v13_ps_910004.py",
+        "script_sha256": "310f0e1672e62cfae022d0a3c658e27a9a217498dab61c9a6bb9c9a8e344be51",
+        "validated_simulator_report_sha256": "172d75658a7468bb04ed5c5b80bcc4a1b5c1174863a9fe4da91d71c8894c841c",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 17,
+        "paired_block": 5,
+        "seed": 910005,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910005",
+        "title": "TNC v1.3 RS seed 910005",
+        "script": "scripts/tnc_v13_rs_910005.py",
+        "script_sha256": "45f4e2ea2a1d02b85b604cf7b462781cd87fc42f0e1ab153d9cee71a0a13de39",
+        "validated_simulator_report_sha256": "8d93a2226f5ff2cfa5789af8eebd97e5c241abdace76842bbcb0e2743b1634da",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 18,
+        "paired_block": 5,
+        "seed": 910005,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910005",
+        "title": "TNC v1.3 PS seed 910005",
+        "script": "scripts/tnc_v13_ps_910005.py",
+        "script_sha256": "e063d4fb044722a4c328b51ab54754127ef8ace22fa22b6c53e5fd3c342717ff",
+        "validated_simulator_report_sha256": "82450dcde679244b9ad0e3561026f280b9df3d31a29ef3ccc57f8009793fb74a",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 19,
+        "paired_block": 5,
+        "seed": 910005,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910005",
+        "title": "TNC v1.3 RU seed 910005",
+        "script": "scripts/tnc_v13_ru_910005.py",
+        "script_sha256": "121ad34ce61ca9b14a6c728d0dd2447459065611e46108d053c409bfebf4c10e",
+        "validated_simulator_report_sha256": "4d61e926b6b63e4aa1056edeb77dc10b1da310d873e7b83f84b5a79c535ab60d",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 20,
+        "paired_block": 5,
+        "seed": 910005,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910005",
+        "title": "TNC v1.3 PU seed 910005",
+        "script": "scripts/tnc_v13_pu_910005.py",
+        "script_sha256": "243dbc0fe11b3059e8a228436f50f15cf47860884a8ef7a310b2ac49f8675a71",
+        "validated_simulator_report_sha256": "0d4ff8427abe3925ba2311482ec49bbe6b5ead2abf37cdc6f994229694c095a6",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 21,
+        "paired_block": 6,
+        "seed": 910006,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910006",
+        "title": "TNC v1.3 RS seed 910006",
+        "script": "scripts/tnc_v13_rs_910006.py",
+        "script_sha256": "98c7668d8581792e70e90e9dc1318f9b0a1fc22402972f0278a5f36d9aaf00be",
+        "validated_simulator_report_sha256": "fc3e207fd2aaac7fc9db5ff5e8a6deb1df691d8112a10c321941734ef509f247",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 22,
+        "paired_block": 6,
+        "seed": 910006,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910006",
+        "title": "TNC v1.3 PU seed 910006",
+        "script": "scripts/tnc_v13_pu_910006.py",
+        "script_sha256": "35ec42ec4d0c05b73c499de9d370d2557b520b4a4260090d55e8c544c59961a1",
+        "validated_simulator_report_sha256": "3c169fa6947df35724cca6adfe7c8ddc1764dbfa2927038fbaa6750b2850c896",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 23,
+        "paired_block": 6,
+        "seed": 910006,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910006",
+        "title": "TNC v1.3 RU seed 910006",
+        "script": "scripts/tnc_v13_ru_910006.py",
+        "script_sha256": "b36ee5e0b33c1f18229dd7192f2cf7f346165225899e97125cf8fa5567cb4c40",
+        "validated_simulator_report_sha256": "c39a1f2e96c281cc339a65d3c189312304c5e1a3561f17eb7f0b9582a982654a",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 24,
+        "paired_block": 6,
+        "seed": 910006,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910006",
+        "title": "TNC v1.3 PS seed 910006",
+        "script": "scripts/tnc_v13_ps_910006.py",
+        "script_sha256": "20585db4a8d67008a55857b0c851b8a55785ab720e24b8d08ad81d43ccd1a029",
+        "validated_simulator_report_sha256": "5f82fcee9baac4c1e52a66275971c0f621a94d19b4468eb16834aa644c7d74a9",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 25,
+        "paired_block": 7,
+        "seed": 910007,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910007",
+        "title": "TNC v1.3 RU seed 910007",
+        "script": "scripts/tnc_v13_ru_910007.py",
+        "script_sha256": "a2af953ad0f3c3efe9b31d1aff68010fc85242bab88c1fe08b25497dd3c3cd55",
+        "validated_simulator_report_sha256": "c0451106ec65480198320c795051fd64890b5e38d46509c1a9bf05c88b6621f9",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 26,
+        "paired_block": 7,
+        "seed": 910007,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910007",
+        "title": "TNC v1.3 RS seed 910007",
+        "script": "scripts/tnc_v13_rs_910007.py",
+        "script_sha256": "b83ce9c67bc0bd371f3b7b62b22f573e772fdcbaf6a122ac631982b7ee146a01",
+        "validated_simulator_report_sha256": "a4f0832cbb1ac21eaea1ded7fb858f6298ce7b6230b607979f67ee659a6f1b14",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 27,
+        "paired_block": 7,
+        "seed": 910007,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910007",
+        "title": "TNC v1.3 PU seed 910007",
+        "script": "scripts/tnc_v13_pu_910007.py",
+        "script_sha256": "1e7e05052f0938cd4352a6a93d24d563dcb81b569059ee70667b93154fa57778",
+        "validated_simulator_report_sha256": "fe08f37d5bd1debc8981c1c8a252670750f39cf74b944ce7d58d2e7df357da88",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 28,
+        "paired_block": 7,
+        "seed": 910007,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910007",
+        "title": "TNC v1.3 PS seed 910007",
+        "script": "scripts/tnc_v13_ps_910007.py",
+        "script_sha256": "fa0f966e1bda201e30e4ea74537c0558413d4164ade7c7746db02f13a36ee887",
+        "validated_simulator_report_sha256": "b9cf80aeb70670db679b147df7dc7af301e04b892290260639e49fa3bc40bc1c",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 29,
+        "paired_block": 8,
+        "seed": 910008,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910008",
+        "title": "TNC v1.3 RS seed 910008",
+        "script": "scripts/tnc_v13_rs_910008.py",
+        "script_sha256": "1c0bd2ede86281cc0629d79e075e59b44cbb59ef9f35c8d99b5c184188133a8d",
+        "validated_simulator_report_sha256": "062809acd3d7fb1ef8310d9b916f2c30114a48c5731ee17b4ca22d754e11beb7",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 30,
+        "paired_block": 8,
+        "seed": 910008,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910008",
+        "title": "TNC v1.3 PU seed 910008",
+        "script": "scripts/tnc_v13_pu_910008.py",
+        "script_sha256": "dd53b8d46dd8fd543ba640054066d2e9441cdb74d2d45a5640779d14e43d2194",
+        "validated_simulator_report_sha256": "eff0385036c7fadc7be8a04766442c26f279e5f9e005de6894980704af5b3e14",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 31,
+        "paired_block": 8,
+        "seed": 910008,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910008",
+        "title": "TNC v1.3 PS seed 910008",
+        "script": "scripts/tnc_v13_ps_910008.py",
+        "script_sha256": "008f7239d6039bf67faba4f1b45a5d6476287ac0f187ae638e1429c1f469c882",
+        "validated_simulator_report_sha256": "f1e5da29eb07de409c59e39c2a24c2034c3d9efbe01fbffd5e525a293ac18bdd",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 32,
+        "paired_block": 8,
+        "seed": 910008,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910008",
+        "title": "TNC v1.3 RU seed 910008",
+        "script": "scripts/tnc_v13_ru_910008.py",
+        "script_sha256": "60090875c65d9758647182c732309c009900453462a38bb7347e7721067ec931",
+        "validated_simulator_report_sha256": "a88885205da207ab8f14acd7b499944bb42ee1a4d55f3974a23e7ba95d83f323",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 33,
+        "paired_block": 9,
+        "seed": 910009,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910009",
+        "title": "TNC v1.3 PS seed 910009",
+        "script": "scripts/tnc_v13_ps_910009.py",
+        "script_sha256": "88b04bdc0e29235fb59abe2475882e1b593b9d828c4e4efacdf3b37375b4eb09",
+        "validated_simulator_report_sha256": "39f3d7329dedf362bc30f6cf86a6f62a1653be97184c8a2067643421da23d147",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 34,
+        "paired_block": 9,
+        "seed": 910009,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910009",
+        "title": "TNC v1.3 RS seed 910009",
+        "script": "scripts/tnc_v13_rs_910009.py",
+        "script_sha256": "e9ac0c767ed7c3af5810054451c42ab99d53074ffda9d7ee55c312c5d4f736b5",
+        "validated_simulator_report_sha256": "1ab06723b7878f1c72b532c6d07fae4df5a43dc0fbb70c623e08c00d633e8502",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 35,
+        "paired_block": 9,
+        "seed": 910009,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910009",
+        "title": "TNC v1.3 PU seed 910009",
+        "script": "scripts/tnc_v13_pu_910009.py",
+        "script_sha256": "40748e0eed7750f0a9f4ec86cdaf696000c08b3868fb11a5579e59882049584d",
+        "validated_simulator_report_sha256": "07954fc8b66a6670c6efb2adc0db92339ffefeedddd152e5c28e10cf36ebea38",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 36,
+        "paired_block": 9,
+        "seed": 910009,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910009",
+        "title": "TNC v1.3 RU seed 910009",
+        "script": "scripts/tnc_v13_ru_910009.py",
+        "script_sha256": "4a84ea1d2cc77f12ec852a73be075d2bae8a474b73f9d44209577dbe59d25829",
+        "validated_simulator_report_sha256": "5f560d58080e1f4383907ca57ba49121e548aaa977ba6a1f0ae575351cf5cd40",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 37,
+        "paired_block": 10,
+        "seed": 910010,
+        "organization": "persistent",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_ps_910010",
+        "title": "TNC v1.3 PS seed 910010",
+        "script": "scripts/tnc_v13_ps_910010.py",
+        "script_sha256": "ea30f5c370013999ffc117b9b8c0dedb9918dcff605cf8dbc36799421c928981",
+        "validated_simulator_report_sha256": "0da42c34c08150e04b7bc4fe5105522bb7e5f1bfd03442e79cf5aaae81072cb9",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 38,
+        "paired_block": 10,
+        "seed": 910010,
+        "organization": "rotating",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_ru_910010",
+        "title": "TNC v1.3 RU seed 910010",
+        "script": "scripts/tnc_v13_ru_910010.py",
+        "script_sha256": "5cc7759c26162091c7a73785deaddb2f1ff922ae940058f80c1c05e368444bd3",
+        "validated_simulator_report_sha256": "05853d84c2ff6afcf99582d188c1c881cc469a0a57fcb7c1f827466764d3b59c",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 39,
+        "paired_block": 10,
+        "seed": 910010,
+        "organization": "persistent",
+        "mechanism": "uncertain_evidence",
+        "run_id": "tnc_v13_pu_910010",
+        "title": "TNC v1.3 PU seed 910010",
+        "script": "scripts/tnc_v13_pu_910010.py",
+        "script_sha256": "49feb4c596848f6106bbd8cc5d8915ce654d301f57103a4cf65760bae9c9bd60",
+        "validated_simulator_report_sha256": "fbbde9d062a07c6a265239f4178df7385b71a29e0952dabaad032c8b9fe94707",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      },
+      {
+        "submission_order": 40,
+        "paired_block": 10,
+        "seed": 910010,
+        "organization": "rotating",
+        "mechanism": "single_cue",
+        "run_id": "tnc_v13_rs_910010",
+        "title": "TNC v1.3 RS seed 910010",
+        "script": "scripts/tnc_v13_rs_910010.py",
+        "script_sha256": "e58887dbcd92f75df871107c9763c46f907f115a7796baa0b12a6c4ff9fb004b",
+        "validated_simulator_report_sha256": "ccc25c31009d6b7879e825cd145dba5e8c7c8e272fa24f9e1fd77b36264f8bed",
+        "number_of_robots": 8,
+        "estimated_duration_seconds": 600,
+        "status": "prepared",
+        "portal_experiment_id": null,
+        "portal_url": null,
+        "submitted_utc": null,
+        "completed_utc": null,
+        "returned_files": []
+      }
+    ]
+  }
+}

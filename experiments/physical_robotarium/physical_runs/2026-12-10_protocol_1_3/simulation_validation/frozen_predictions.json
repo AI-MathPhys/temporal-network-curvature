@@ -1,0 +1,340 @@
+{
+  "frozen_utc": "2026-12-11T05:19:48.709604+00:00",
+  "payload_sha256": "18ac7f162debb69e45b7d6f726ea56b5ceedf2935f0510e99b1e58467d178629",
+  "payload": {
+    "plan_sha256": "32fc06f69be8fc2e6b517b5a2786f461698f87513d7ac586abdc696b26867bc2",
+    "script_sha256": "a17b1bc5e7e48d164f7cdb104ea0ca06359dcf59c44767d170b0c59d2a9a0524",
+    "calibration_data_sha256": "32666c8f11d1fe559fe343eb53c755671bdc154989d1a2e8ad0fad7d2f537f79",
+    "calibration": {
+      "attempted_trials": 80,
+      "invalid_trials": 0,
+      "complete_paired_seeds": [
+        810001,
+        810002,
+        810003,
+        810004,
+        810005,
+        810006,
+        810007,
+        810008,
+        810009,
+        810010,
+        810011,
+        810012,
+        810013,
+        810014,
+        810015,
+        810016,
+        810017,
+        810018,
+        810019,
+        810020
+      ],
+      "excluded_seeds": [],
+      "arms": {
+        "persistent__single_cue": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.23333333333333334,
+            "sd": 0.11342617456312008,
+            "bootstrap_95_ci": [
+              0.18333333333333332,
+              0.28333333333333327
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.33333333333333326,
+            "sd": 5.695323946259567e-17,
+            "bootstrap_95_ci": [
+              0.33333333333333326,
+              0.33333333333333326
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 12.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              12.0,
+              12.0
+            ]
+          },
+          "raw_beacon_proximity_episodes": {
+            "n_independent_seeds": 20,
+            "mean": 38.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              38.0,
+              38.0
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 2.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              2.0,
+              2.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 4.493680990957452,
+            "sd": 0.0022827249814248,
+            "bootstrap_95_ci": [
+              4.4927241354512795,
+              4.494682597364853
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.6729153392710951,
+            "sd": 0.2282769244161085,
+            "bootstrap_95_ci": [
+              1.5747380167638094,
+              1.7687472175396408
+            ]
+          }
+        },
+        "persistent__uncertain_evidence": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.2333333333333333,
+            "sd": 0.09970717360268647,
+            "bootstrap_95_ci": [
+              0.19166666666666665,
+              0.275
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.33333333333333326,
+            "sd": 5.695323946259567e-17,
+            "bootstrap_95_ci": [
+              0.33333333333333326,
+              0.33333333333333326
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 12.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              12.0,
+              12.0
+            ]
+          },
+          "raw_beacon_proximity_episodes": {
+            "n_independent_seeds": 20,
+            "mean": 38.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              38.0,
+              38.0
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 2.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              2.0,
+              2.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 4.493680990957452,
+            "sd": 0.0022827249814248,
+            "bootstrap_95_ci": [
+              4.4927241354512795,
+              4.494682597364853
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.6149893762961718,
+            "sd": 0.20501219077003463,
+            "bootstrap_95_ci": [
+              1.5281076368697615,
+              1.701571544490901
+            ]
+          }
+        },
+        "rotating__single_cue": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.4833333333333333,
+            "sd": 0.1613176735911645,
+            "bootstrap_95_ci": [
+              0.4083333333333333,
+              0.5499999999999999
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.9666666666666666,
+            "sd": 0.06839855680567693,
+            "bootstrap_95_ci": [
+              0.9333333333333333,
+              0.9916666666666668
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 12.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              12.0,
+              12.0
+            ]
+          },
+          "raw_beacon_proximity_episodes": {
+            "n_independent_seeds": 20,
+            "mean": 38.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              38.0,
+              38.0
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 6.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              6.0,
+              6.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 4.493680990957452,
+            "sd": 0.0022827249814248,
+            "bootstrap_95_ci": [
+              4.4927241354512795,
+              4.494682597364853
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.7829011037905627,
+            "sd": 0.2442077507835758,
+            "bootstrap_95_ci": [
+              1.6807233593579873,
+              1.884323537664344
+            ]
+          }
+        },
+        "rotating__uncertain_evidence": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 12.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              12.0,
+              12.0
+            ]
+          },
+          "raw_beacon_proximity_episodes": {
+            "n_independent_seeds": 20,
+            "mean": 38.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              38.0,
+              38.0
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 6.0,
+            "sd": 0.0,
+            "bootstrap_95_ci": [
+              6.0,
+              6.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 4.493680990957452,
+            "sd": 0.0022827249814248,
+            "bootstrap_95_ci": [
+              4.4927241354512795,
+              4.494682597364853
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.5711788696560984,
+            "sd": 0.2217021456610366,
+            "bootstrap_95_ci": [
+              1.4785020790124719,
+              1.6656114691823944
+            ]
+          }
+        }
+      },
+      "paired_contrasts": {
+        "rotating_minus_persistent__single_cue": {
+          "n_independent_seeds": 20,
+          "mean": 0.24999999999999994,
+          "sd": 0.20590692270711408,
+          "bootstrap_95_ci": [
+            0.16666666666666666,
+            0.33333333333333337
+          ]
+        },
+        "rotating_minus_persistent__uncertain_evidence": {
+          "n_independent_seeds": 20,
+          "mean": -0.2333333333333333,
+          "sd": 0.09970717360268647,
+          "bootstrap_95_ci": [
+            -0.275,
+            -0.19166666666666665
+          ]
+        },
+        "interaction_single_cue_minus_uncertain_evidence": {
+          "n_independent_seeds": 20,
+          "mean": 0.4833333333333333,
+          "sd": 0.1785254744545992,
+          "bootstrap_95_ci": [
+            0.4083333333333333,
+            0.5583333333333333
+          ]
+        }
+      }
+    },
+    "interpretation": "Empirical simulation means and uncertainty; physical transfer remains unvalidated.",
+    "holdout_seeds": [
+      910001,
+      910002,
+      910003,
+      910004,
+      910005,
+      910006,
+      910007,
+      910008,
+      910009,
+      910010
+    ]
+  }
+}
