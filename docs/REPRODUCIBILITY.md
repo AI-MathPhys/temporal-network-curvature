@@ -1,6 +1,6 @@
 # Reproducibility Guide &amp; Artifact-to-Paper Map
 
-This document maps every main claim, theorem, publication figure (**5 main + 9 supplementary vector PDFs**), supplementary table, live experiment, and Lean 4 module in *"A curvature principle governs spreading in temporal networks"* to its executable script under `experiments/` and its versioned source data under `data/`.
+This document maps every main claim, theorem, publication figure (**5 main + 14 supplementary vector PDFs**), supplementary table, live experiment, and Lean 4 module in *"A curvature principle governs spreading in temporal networks"* to its executable script under `experiments/` and its versioned source data under `data/`.
 
 ---
 
@@ -45,6 +45,9 @@ pytest -q
 | **SI Fig. S9** (Prospective validation) | `figS9_prospective_validation.pdf` | `wild_mainnet_token_shifts.csv`, `wild_bluesky_burst_strata.csv`, `wild_eth_mempool_blocks.csv`, `prospective_multiday_replication.csv` | `experiments/prospective_wild/pillar{1,2,3}_*.py` |
 | **SI Fig. S10** (Observation &amp; neural null) | `figS10_observation_effects.pdf` | `contact_matrix_ground_truth.csv`, `epi_realistic_beta_and_duration.csv`, `rg_microscopic_weibull_theory.csv`, `neural_coarsening_curves.csv` | `exp_rg_exponent_derivation.py`, `exp_epi_cluster_prospective_audit.py` |
 | **SI Fig. S11** (Domain extensions &amp; compression) | `figS11_domain_extensions.pdf` | `defi_wave_theory_curve.csv`, `decision_hardware_curves.csv`, `blinded_recovery.csv` | `scripts/generate_supp_v2_figures.py` |
+| **SI Fig. S12** (Alternative reference models &amp; partner redistribution) | `figS12_alt_reference_models.pdf` | `exp1_alt_reference_models.csv`, `exp1_alt_reference_benchmarks.csv`, `exp1_alt_reference_dominance.csv`, `exp1_alt_reference_manifest.json` | `exp_alt_reference_models.py`, `scripts/generate_supp_three_programmes_figures.py` |
+| **SI Fig. S13** (Wild songbird information diffusion) | `figS13_songbird_information_diffusion.pdf` | `exp2_songbird_nbda_summary.csv`, `exp2_songbird_nbda_patches.csv`, `exp2_songbird_nbda_paired_tests.csv`, `exp2_songbird_manifest.json` | `exp_songbird_information_diffusion.py`, `scripts/generate_supp_three_programmes_figures.py` |
+| **SI Fig. S14** (Capacity-limited GossipSub v1.1 &amp; `tc netem`) | `figS14_gossipsub_capacity_scaling.pdf` | `exp3_gossipsub_capacity_runs.csv`, `exp3_gossipsub_capacity_summary.csv`, `exp3_gossipsub_stage_b_benchmarks.csv`, `exp3_gossipsub_manifest.json` | `exp_gossipsub_capacity_sweep.py`, `scripts/generate_supp_three_programmes_figures.py` |
 
 ---
 
@@ -68,6 +71,9 @@ pytest -q
 | `biology` | `experiments/theory_benchmarks/exp_epi_cluster_prospective_audit.py` | `epi_realistic_beta_and_duration.csv`, `archetype_cluster_stability.csv`, `prospective_autocorr_lag1_audit.csv`, `prospective_multiday_replication.csv` | SocioPatterns shards (`atlas_v1_shards_cc_by_nc_sa_3_noncommercial.zip`) + `data/` |
 | `live` | `experiments/live_testnet/run_and_analyze_live_testnet.py` | `live_testnet_runs.csv`, `live_testnet_grid_summary.csv`, `live_testnet_perturbation_summary.csv` | Go 1.22+ (local loopback `127.0.0.1`) |
 | `live` | `experiments/prospective_wild/pillar3_libp2p_sweep.py` | `wild_libp2p_gossipsub_runs.csv`, `wild_libp2p_gossipsub_summary.csv` | Go 1.22+ (`go-libp2p v0.41.1`, local TCP/Noise) |
+| `validation` | `experiments/theory_benchmarks/exp_alt_reference_models.py` | `exp1_alt_reference_models.csv`, `exp1_alt_reference_benchmarks.csv`, `exp1_alt_reference_dominance.csv`, `exp1_alt_reference_manifest.json` | Atlas shards (`$TNC_ATLAS_DIR`) + `configs/exp_three_programmes_protocol.json` |
+| `validation` | `experiments/theory_benchmarks/exp_songbird_information_diffusion.py` | `exp2_songbird_nbda_summary.csv`, `exp2_songbird_nbda_patches.csv`, `exp2_songbird_nbda_paired_tests.csv`, `exp2_songbird_manifest.json` | Firth *et al.* (2016) CC0 archive (`doi:10.5061/dryad.6h4t2` / Zenodo mirror `10.5281/zenodo.5018602`) |
+| `validation` | `experiments/prospective_wild/exp_gossipsub_capacity_sweep.py` | `exp3_gossipsub_capacity_runs.csv`, `exp3_gossipsub_capacity_summary.csv`, `exp3_gossipsub_stage_b_benchmarks.csv`, `exp3_gossipsub_manifest.json` | Go 1.22+ (`go-libp2p v0.41.1`) + Linux `unshare -rn` / `tc netem` |
 | `wild` | `experiments/prospective_wild/pillar1_mainnet_capture_and_analyze.py` &amp; `pillar2_*.py` &amp; `run_24h_diurnal_daemon.py` | `wild_*.csv`, `diurnal_24h/*.csv` | Public HTTPS/WSS RPCs (Ethereum/Polygon/Base, RIPE RIS, Bluesky, Wikimedia) |
 
 ---

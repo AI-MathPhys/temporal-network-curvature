@@ -1,0 +1,22 @@
+{
+  "mode": "full",
+  "elapsed_sec": 958.83,
+  "total_runs": 1025,
+  "total_wire_rpcs": 38424289,
+  "total_offered_validations": 13014228,
+  "stage_a_max_abs_err": 1.1102230246251565e-16,
+  "stage_a_mean_abs_err": 1.0398186376977074e-17,
+  "sync_vs_staggered_pub_cv": {
+    "synchronized_mean_cv": 0.0,
+    "staggered_mean_cv": 0.0
+  },
+  "suites_counts": {
+    "localhost_bridge_n64_n64_D4": 125,
+    "localhost_primary_n32_D4": 250,
+    "localhost_primary_n128_D4": 200,
+    "netem_delayed_n32_D4": 125,
+    "netem_delayed_n32_D6": 125,
+    "netem_delayed_n64_D4": 100,
+    "netem_delayed_n128_D4": 100
+  }
+}

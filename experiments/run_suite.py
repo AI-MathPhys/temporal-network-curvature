@@ -39,15 +39,24 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("theory_benchmarks/exp_horizon_ladder_dstar.py", "8-point horizon ladder & crossover D* prediction (n=113/59)"),
         ("theory_benchmarks/exp_rg_exponent_derivation.py", "Microscopic Weibull log-hazard coarsening scaling"),
         ("theory_benchmarks/exp_final_precision_audits.py", "Bootstrap dominance bands, causal forecast baselines & 47/47 bounds"),
+        ("theory_benchmarks/exp_alt_reference_models.py", "Exp 1: Five reference models & activity-preserving redistribution (n=165)"),
     ],
     "biology": [
         ("theory_benchmarks/exp_stroeymeyt_bio_pathogen.py", "Stroeymeyt 2018 ant qPCR pathogen transfer (22 colonies, 2,061 workers)"),
         ("theory_benchmarks/exp_stroeymeyt_baselines_holdout.py", "Strong biological baselines & bidirectional cohort holdouts"),
         ("theory_benchmarks/exp_epi_cluster_prospective_audit.py", "Epidemiological realistic beta/duration sweep & cluster stability"),
+        ("theory_benchmarks/exp_songbird_information_diffusion.py", "Exp 2: Wild songbird information diffusion (Firth et al. 2016, LOTO-5)"),
     ],
     "live": [
         ("live_testnet/run_and_analyze_live_testnet.py", "64-process local UDP loopback 5x5 grid & steering arms (Go + Python)"),
         ("prospective_wild/pillar3_libp2p_sweep.py", "32-host unmodified go-libp2p GossipSub v1.1 rate-locked sweep (Go + Python)"),
+        ("prospective_wild/exp_gossipsub_capacity_sweep.py", "Exp 3: Distributed GossipSub v1.1 capacity sweep, phase control & tc netem"),
+    ],
+    "validation": [
+        ("theory_benchmarks/exp_alt_reference_models.py", "Exp 1: Alternative reference models & controlled partner redistribution"),
+        ("theory_benchmarks/exp_songbird_information_diffusion.py", "Exp 2: Wild songbird information diffusion (Firth et al. 2016)"),
+        ("prospective_wild/exp_gossipsub_capacity_sweep.py", "Exp 3: Distributed GossipSub v1.1 capacity sweep & tc netem"),
+        ("../scripts/generate_supp_three_programmes_figures.py", "Generate Supplementary Figs. S12-S14 for the three validation programmes"),
     ],
     "wild": [
         ("prospective_wild/lock_preregistration.py", "Cryptographic protocol anchor check (Git + chain headers)"),
@@ -57,6 +66,7 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
     "figures": [
         ("../scripts/generate_supp_v2_figures.py", "Regenerate redesigned Nature & SI composite vector figures -> output/figures/"),
         ("../scripts/generate_supp_legacy_figures.py", "Regenerate supplementary atlas, live UDP & prospective wild figures -> output/figures/"),
+        ("../scripts/generate_supp_three_programmes_figures.py", "Regenerate Supplementary Figs. S12-S14 (three validation programmes) -> output/figures/"),
     ],
 }
 

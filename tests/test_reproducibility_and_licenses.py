@@ -27,6 +27,9 @@ EXPECTED_FIGURES = [
     "figS9_prospective_validation.pdf",
     "figS10_observation_effects.pdf",
     "figS11_domain_extensions.pdf",
+    "figS12_alt_reference_models.pdf",
+    "figS13_songbird_information_diffusion.pdf",
+    "figS14_gossipsub_capacity_scaling.pdf",
     "atlas_geometry_diagnostics.pdf",
 ]
 

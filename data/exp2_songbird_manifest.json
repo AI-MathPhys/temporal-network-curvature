@@ -1,0 +1,290 @@
+{
+  "dataset": "Firth, Sheldon & Farine (2016), Biology Letters 12:20160144",
+  "doi": "10.5061/dryad.6h4t2",
+  "zenodo_mirror": "10.5281/zenodo.5018602",
+  "elapsed_sec": 281.35,
+  "overlap_report": {
+    "contemporaneous_post": {
+      "1": {
+        "phase": "pre",
+        "n_patches": 2,
+        "n_total_disc": 56,
+        "n_in_pretrial_risk": 51,
+        "n_nonfirst_eval": 49,
+        "n_target_pos_exposure": 20,
+        "frac_target_pos_exposure": 0.40816326530612246
+      },
+      "2": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 81,
+        "n_in_pretrial_risk": 72,
+        "n_nonfirst_eval": 68,
+        "n_target_pos_exposure": 15,
+        "frac_target_pos_exposure": 0.22058823529411764
+      },
+      "3": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 58,
+        "n_in_pretrial_risk": 52,
+        "n_nonfirst_eval": 48,
+        "n_target_pos_exposure": 26,
+        "frac_target_pos_exposure": 0.5416666666666666
+      },
+      "4": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 69,
+        "n_in_pretrial_risk": 67,
+        "n_nonfirst_eval": 63,
+        "n_target_pos_exposure": 15,
+        "frac_target_pos_exposure": 0.23809523809523808
+      },
+      "5": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 67,
+        "n_in_pretrial_risk": 64,
+        "n_nonfirst_eval": 60,
+        "n_target_pos_exposure": 30,
+        "frac_target_pos_exposure": 0.5
+      }
+    },
+    "pretrial_14d": {
+      "1": {
+        "phase": "pre",
+        "n_patches": 2,
+        "n_total_disc": 56,
+        "n_in_pretrial_risk": 51,
+        "n_nonfirst_eval": 49,
+        "n_target_pos_exposure": 42,
+        "frac_target_pos_exposure": 0.8571428571428571
+      },
+      "2": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 81,
+        "n_in_pretrial_risk": 72,
+        "n_nonfirst_eval": 68,
+        "n_target_pos_exposure": 60,
+        "frac_target_pos_exposure": 0.8823529411764706
+      },
+      "3": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 58,
+        "n_in_pretrial_risk": 52,
+        "n_nonfirst_eval": 48,
+        "n_target_pos_exposure": 45,
+        "frac_target_pos_exposure": 0.9375
+      },
+      "4": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 69,
+        "n_in_pretrial_risk": 67,
+        "n_nonfirst_eval": 63,
+        "n_target_pos_exposure": 53,
+        "frac_target_pos_exposure": 0.8412698412698413
+      },
+      "5": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 67,
+        "n_in_pretrial_risk": 64,
+        "n_nonfirst_eval": 60,
+        "n_target_pos_exposure": 58,
+        "frac_target_pos_exposure": 0.9666666666666667
+      }
+    },
+    "causal_rolling_24h": {
+      "1": {
+        "phase": "pre",
+        "n_patches": 2,
+        "n_total_disc": 56,
+        "n_in_pretrial_risk": 51,
+        "n_nonfirst_eval": 49,
+        "n_target_pos_exposure": 28,
+        "frac_target_pos_exposure": 0.5714285714285714
+      },
+      "2": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 81,
+        "n_in_pretrial_risk": 72,
+        "n_nonfirst_eval": 68,
+        "n_target_pos_exposure": 41,
+        "frac_target_pos_exposure": 0.6029411764705882
+      },
+      "3": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 58,
+        "n_in_pretrial_risk": 52,
+        "n_nonfirst_eval": 48,
+        "n_target_pos_exposure": 36,
+        "frac_target_pos_exposure": 0.75
+      },
+      "4": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 69,
+        "n_in_pretrial_risk": 67,
+        "n_nonfirst_eval": 63,
+        "n_target_pos_exposure": 33,
+        "frac_target_pos_exposure": 0.5238095238095238
+      },
+      "5": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 67,
+        "n_in_pretrial_risk": 64,
+        "n_nonfirst_eval": 60,
+        "n_target_pos_exposure": 47,
+        "frac_target_pos_exposure": 0.7833333333333333
+      }
+    },
+    "causal_rolling_72h": {
+      "1": {
+        "phase": "pre",
+        "n_patches": 2,
+        "n_total_disc": 56,
+        "n_in_pretrial_risk": 51,
+        "n_nonfirst_eval": 49,
+        "n_target_pos_exposure": 33,
+        "frac_target_pos_exposure": 0.673469387755102
+      },
+      "2": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 81,
+        "n_in_pretrial_risk": 72,
+        "n_nonfirst_eval": 68,
+        "n_target_pos_exposure": 49,
+        "frac_target_pos_exposure": 0.7205882352941176
+      },
+      "3": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 58,
+        "n_in_pretrial_risk": 52,
+        "n_nonfirst_eval": 48,
+        "n_target_pos_exposure": 41,
+        "frac_target_pos_exposure": 0.8541666666666666
+      },
+      "4": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 69,
+        "n_in_pretrial_risk": 67,
+        "n_nonfirst_eval": 63,
+        "n_target_pos_exposure": 40,
+        "frac_target_pos_exposure": 0.6349206349206349
+      },
+      "5": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 67,
+        "n_in_pretrial_risk": 64,
+        "n_nonfirst_eval": 60,
+        "n_target_pos_exposure": 52,
+        "frac_target_pos_exposure": 0.8666666666666667
+      }
+    },
+    "causal_rolling_168h": {
+      "1": {
+        "phase": "pre",
+        "n_patches": 2,
+        "n_total_disc": 56,
+        "n_in_pretrial_risk": 51,
+        "n_nonfirst_eval": 49,
+        "n_target_pos_exposure": 41,
+        "frac_target_pos_exposure": 0.8367346938775511
+      },
+      "2": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 81,
+        "n_in_pretrial_risk": 72,
+        "n_nonfirst_eval": 68,
+        "n_target_pos_exposure": 54,
+        "frac_target_pos_exposure": 0.7941176470588235
+      },
+      "3": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 58,
+        "n_in_pretrial_risk": 52,
+        "n_nonfirst_eval": 48,
+        "n_target_pos_exposure": 43,
+        "frac_target_pos_exposure": 0.8958333333333334
+      },
+      "4": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 69,
+        "n_in_pretrial_risk": 67,
+        "n_nonfirst_eval": 63,
+        "n_target_pos_exposure": 49,
+        "frac_target_pos_exposure": 0.7777777777777778
+      },
+      "5": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 67,
+        "n_in_pretrial_risk": 64,
+        "n_nonfirst_eval": 60,
+        "n_target_pos_exposure": 56,
+        "frac_target_pos_exposure": 0.9333333333333333
+      }
+    },
+    "causal_rolling_full_phase": {
+      "1": {
+        "phase": "pre",
+        "n_patches": 2,
+        "n_total_disc": 56,
+        "n_in_pretrial_risk": 51,
+        "n_nonfirst_eval": 49,
+        "n_target_pos_exposure": 45,
+        "frac_target_pos_exposure": 0.9183673469387755
+      },
+      "2": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 81,
+        "n_in_pretrial_risk": 72,
+        "n_nonfirst_eval": 68,
+        "n_target_pos_exposure": 64,
+        "frac_target_pos_exposure": 0.9411764705882353
+      },
+      "3": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 58,
+        "n_in_pretrial_risk": 52,
+        "n_nonfirst_eval": 48,
+        "n_target_pos_exposure": 48,
+        "frac_target_pos_exposure": 1.0
+      },
+      "4": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 69,
+        "n_in_pretrial_risk": 67,
+        "n_nonfirst_eval": 63,
+        "n_target_pos_exposure": 59,
+        "frac_target_pos_exposure": 0.9365079365079365
+      },
+      "5": {
+        "phase": "during",
+        "n_patches": 4,
+        "n_total_disc": 67,
+        "n_in_pretrial_risk": 64,
+        "n_nonfirst_eval": 60,
+        "n_target_pos_exposure": 59,
+        "frac_target_pos_exposure": 0.9833333333333333
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ Interactions in biological, social, neural, and technological networks unfold in
   <img src="https://raw.githubusercontent.com/AI-MathPhys/temporal-network-curvature/main/figures/fig1_temporal_atlas.png" width="94%" alt="Figure 1: The Temporal Network Atlas and the shift from interaction concentration to response curvature"/>
 </p>
 
-*Figure 1 — The Temporal Network Atlas spans 7.4 billion timestamped events across 477 source families and 12 domains (**a**), revealing heterogeneous temporal clocks (**b, c**) and nine recurring cross-domain structural regions (**d**) that motivate shifting from timing summaries to response curvature (**e**). All 5 main figures and 11 supplementary figures are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/figures).*
+*Figure 1 — The Temporal Network Atlas spans 7.4 billion timestamped events across 477 source families and 12 domains (**a**), revealing heterogeneous temporal clocks (**b, c**) and nine recurring cross-domain structural regions (**d**) that motivate shifting from timing summaries to response curvature (**e**). All 5 main figures and 14 supplementary figures are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/figures).*
 
 > **Accompanying Paper & Archival Data**  
 > **A curvature principle governs spreading in temporal networks** — Aurélien Pélissier (2026)  
@@ -27,8 +27,8 @@ Interactions in biological, social, neural, and technological networks unfold in
 - **Curvature Principle & Multiplicity Ordering (`src/temporal_curvature/multiplicity.py`):** Exact discrete summation-by-parts decomposition separating pooled interaction concentration (`L_X - L_Y`) from dynamical response curvature (`Δ²Ψ`), establishing first-order stochastic dominance on pooled interaction ranks as necessary and sufficient for universal concave ordering.
 - **Exact Two-Hop Reachability & Certified Bounds (`src/temporal_curvature/twohop.py`):** Numba-accelerated streaming kernels for graph-exact two-hop reachability (including cycles), Boole-monotone certified upper and lower bounds on expected cascade size, Temporal Dynamic Message Passing, and multi-hit threshold simulators.
 - **Lean 4 Formalization (`lean/`):** Self-contained Lean 4 / Mathlib library mechanically verifying all manuscript theorems and supplementary derivations, layered into reusable finite-calculus foundations (`lean/Curvature/MathlibExt/`) and paper modules (`lean/Curvature/`).
-- **Temporal Network Atlas & Cross-Domain Validation (`experiments/theory_benchmarks/`, `scripts/atlas_toolkit/`):** Reproducible 481-system Atlas structural geometry (fuzzy-graph Leiden consensus and out-of-sample dynamical prediction), independent biological pathogen-transfer validation (Stroeymeyt *et al.* ant colonies), wearable-sensor epidemiology, coarse-graining contraction, and a standalone Atlas analysis toolkit.
-- **Live Communication Testbeds & Public Streams (`experiments/live_testnet/`, `experiments/prospective_wild/`):** Controlled 64-node UDP loopback and 32-host unmodified `go-libp2p` GossipSub v1.1 rate-locked testbeds demonstrating opposite-sign steering, plus protocol-anchored prospective public stream captures (Ethereum, Polygon, Base, BGP, Bluesky, Wikimedia).
+- **Temporal Network Atlas & Cross-Domain Validation (`experiments/theory_benchmarks/`, `scripts/atlas_toolkit/`):** Reproducible 481-system Atlas structural geometry (fuzzy-graph Leiden consensus and out-of-sample dynamical prediction), robustness across five constrained reference models including activity-preserving partner redistribution, independent biological validations in ant-colony pathogen transfer (Stroeymeyt *et al.*) and wild-songbird information diffusion (Firth *et al.*), wearable-sensor epidemiology, coarse-graining contraction, and a standalone Atlas analysis toolkit.
+- **Live Communication Testbeds & Public Streams (`experiments/live_testnet/`, `experiments/prospective_wild/`):** Controlled 64-node UDP loopback and 32–128 host unmodified `go-libp2p` GossipSub v1.1 capacity-sweep testbeds (including phase-controlled matched clocks and isolated Linux network-namespace `tc netem` emulation), plus protocol-anchored prospective public stream captures (Ethereum, Polygon, Base, BGP, Bluesky, Wikimedia).
 
 ---
 
@@ -95,7 +95,8 @@ python -m experiments.run_suite --list
 python -m experiments.run_suite --group geometry  # Atlas geometry, stability & OOS dynamics
 python -m experiments.run_suite --group theory    # Multiplicity spectra, exact 2-hop/DMP, D*, RG
 python -m experiments.run_suite --group biology   # Ant qPCR holdouts & SocioPatterns epidemiology
-python -m experiments.run_suite --group live      # Go UDP loopback & go-libp2p GossipSub testbeds
+python -m experiments.run_suite --group live        # Go UDP loopback & go-libp2p GossipSub testbeds
+python -m experiments.run_suite --group validation  # Alternative references, wild songbirds & GossipSub capacity
 ```
 
 ---
@@ -108,9 +109,9 @@ temporal-network-curvature/
 ├── lean/                     # Self-contained Lean 4 / Mathlib formalization
 ├── experiments/              # Unified runner, Zenodo fetcher, benchmarks & Go testbeds
 ├── scripts/                  # Standalone Atlas toolkit & figure-generation scripts
-├── configs/                  # Atlas geometry reconstruction configuration
+├── configs/                  # Frozen Atlas geometry & validation protocol configurations
 ├── data/                     # Derived Tier-1 source tables & Atlas geometry exports
-├── figures/                  # All 5 main & 11 supplementary vector PDFs (+ Figure 1 PNG)
+├── figures/                  # All 5 main & 14 supplementary vector PDFs (+ Figure 1 PNG)
 ├── manuscript/               # Compiled manuscript & Supplementary Information PDF
 ├── docs/                     # Reproducibility guide, data licenses & anonymization policy
 └── tests/                    # Automated pytest suite

@@ -1,0 +1,108 @@
+{
+  "protocol_version": "1.0.0",
+  "frozen_utc": "2026-12-11T00:55:00Z",
+  "experiment_1_alternative_reference_models": {
+    "description": "Robustness of the curvature principle and two-hop/DMP cascade predictors across five reference conditions (native, global timestamp shuffle, node-lifetime permutation, edge-lifetime permutation, activity-preserving partner redistribution).",
+    "cohort_source": "data/atlas_contagion_165_short.csv",
+    "pilot_n_networks": 36,
+    "full_n_networks_max": 165,
+    "independent_unit": "family",
+    "reference_models": [
+      "global_shuffle",
+      "node_lifetime",
+      "edge_lifetime",
+      "activity_redistribution"
+    ],
+    "n_realizations": 10,
+    "horizons_d_over_mu": [1.0, 10.0, 100.0],
+    "transmission_probs": [0.02, 0.20, 0.50],
+    "response_classes": ["single_hit_r1", "same_partner_r2", "distinct_partner_r2"],
+    "windows_per_network": 16,
+    "sources_per_window": 4,
+    "paired_source_windows": true,
+    "low_freedom_threshold": 0.10,
+    "redistribution_bin_ladder_over_mu": [0.0, 0.05, 0.10, 0.25, 0.50, 1.0],
+    "redistribution_min_swappable_frac": 0.25,
+    "rng_seed": 20261211,
+    "predictors": [
+      "contact_volume_only",
+      "timing_descriptors_plus_volume_cv",
+      "scalar_mean_multiplicity",
+      "rank_spectrum_local_efficiency",
+      "exact_twohop_balance_and_closure",
+      "temporal_dmp_si"
+    ]
+  },
+  "experiment_2_songbird_information_diffusion": {
+    "description": "Independent biological validation of information spreading in wild songbirds (Firth, Sheldon & Farine 2016, Biology Letters, Dryad doi:10.5061/dryad.6h4t2 / Zenodo mirror 5018602).",
+    "dataset_doi": "10.5061/dryad.6h4t2",
+    "zenodo_mirror_record": 5018602,
+    "trials": [1, 2, 3, 4, 5],
+    "pre_manipulation_trial": 1,
+    "manipulation_trials": [2, 3, 4, 5],
+    "validation_protocol": [
+      "leave_one_trial_out_all5",
+      "leave_one_trial_out_manip4",
+      "pre_to_manipulation_transfer"
+    ],
+    "exposure_modes": [
+      "strictly_causal_contemporaneous_flocks",
+      "pre_trial_association_network",
+      "recent_7d_plus_contemporaneous_flocks"
+    ],
+    "models": [
+      "asocial_null",
+      "linear_nbda_sri",
+      "linear_exposure",
+      "distinct_informed_partners",
+      "tie_level_saturation",
+      "recipient_level_saturation",
+      "reinforcement_same_partner_r2",
+      "reinforcement_distinct_tutors_r2"
+    ],
+    "covariates_sensitivity": [
+      "species",
+      "feeder_attendance_rate",
+      "spatial_feeder_proximity",
+      "pit_parity_treatment"
+    ],
+    "observation_window_hours_sensitivity": [24.0, 72.0, 168.0, -1.0],
+    "rng_seed": 20261212
+  },
+  "experiment_3_distributed_gossipsub_capacity": {
+    "description": "Unmodified go-libp2p GossipSub v1.1 capacity-sweep, synchronized-vs-staggered phase control, network scaling (32, 64, 128 peers), and Linux netns + tc netem link latency/jitter validation.",
+    "capacity_window_ms": 50,
+    "capacities_K": [1, 2, 4, 8, 0],
+    "peer_counts": [32, 64, 128],
+    "schedules": ["bursty", "poisson", "regular", "synchronized", "staggered"],
+    "primary_factorial": {
+      "peers": [32, 128],
+      "capacities_K": [1, 2, 4, 8, 0],
+      "schedules": ["bursty", "regular", "synchronized", "staggered"],
+      "repetitions": 10
+    },
+    "calibration_vs_holdout_split": {
+      "calibration_K": [2, 8],
+      "holdout_K": [1, 4, 0],
+      "calibration_peers": 32,
+      "holdout_peers": [64, 128]
+    },
+    "netem_delayed_suite": {
+      "peers": [32, 64, 128],
+      "capacities_K": [1, 2, 4, 8, 0],
+      "schedules": ["bursty", "poisson", "regular", "synchronized", "staggered"],
+      "delay_ms": 15,
+      "jitter_ms": 5,
+      "deadline_ms": 150,
+      "mesh_degrees": [4, 6],
+      "repetitions": 5
+    },
+    "engineering_baselines": [
+      "rate_only_predictor",
+      "poisson_gd1_queue_model",
+      "standard_pacing_heuristic",
+      "capacity_aware_curvature_shaping"
+    ],
+    "rng_seed": 20261213
+  }
+}

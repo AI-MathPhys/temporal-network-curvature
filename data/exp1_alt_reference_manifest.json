@@ -1,0 +1,63 @@
+{
+  "mode": "full",
+  "elapsed_sec": 1361.68,
+  "n_streams_evaluated": 165,
+  "n_families_evaluated": 107,
+  "n_realizations": 10,
+  "max_abel_identity_err": 6.661338147750939e-16,
+  "max_cor2_bound_ratio": 0.9842104254933364,
+  "constraint_audit": {
+    "activity_redistribution": {
+      "n_rows": 1230,
+      "n_streams": 165,
+      "n_families": 107,
+      "preserves_global_timestamps_all": true,
+      "preserves_node_activity_counts_all": true,
+      "preserves_edge_multiset_all": false,
+      "max_node_lifetime_rel_err": 0.002022067634152395,
+      "max_edge_lifetime_rel_err": 0.0,
+      "mean_frac_events_randomized": 0.7871288317432148,
+      "median_frac_events_randomized": 0.9404985,
+      "n_low_freedom_streams_d10": 3
+    },
+    "edge_lifetime": {
+      "n_rows": 1230,
+      "n_streams": 165,
+      "n_families": 107,
+      "preserves_global_timestamps_all": true,
+      "preserves_node_activity_counts_all": true,
+      "preserves_edge_multiset_all": true,
+      "max_node_lifetime_rel_err": 0.0,
+      "max_edge_lifetime_rel_err": 0.0,
+      "mean_frac_events_randomized": 0.4599050183838625,
+      "median_frac_events_randomized": 0.45761743502162944,
+      "n_low_freedom_streams_d10": 42
+    },
+    "global_shuffle": {
+      "n_rows": 1230,
+      "n_streams": 165,
+      "n_families": 107,
+      "preserves_global_timestamps_all": true,
+      "preserves_node_activity_counts_all": true,
+      "preserves_edge_multiset_all": true,
+      "max_node_lifetime_rel_err": 1.0,
+      "max_edge_lifetime_rel_err": 1.0,
+      "mean_frac_events_randomized": 0.9968022272850986,
+      "median_frac_events_randomized": 0.9999522856621363,
+      "n_low_freedom_streams_d10": 0
+    },
+    "node_lifetime": {
+      "n_rows": 1230,
+      "n_streams": 165,
+      "n_families": 107,
+      "preserves_global_timestamps_all": true,
+      "preserves_node_activity_counts_all": true,
+      "preserves_edge_multiset_all": true,
+      "max_node_lifetime_rel_err": 0.0,
+      "max_edge_lifetime_rel_err": 1.0,
+      "mean_frac_events_randomized": 0.7083563724846638,
+      "median_frac_events_randomized": 0.774829875,
+      "n_low_freedom_streams_d10": 5
+    }
+  }
+}
