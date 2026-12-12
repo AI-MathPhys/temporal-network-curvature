@@ -52,6 +52,16 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("theory_benchmarks/exp_val9_coarsening_and_neuropixels.py", "Task 9: Degree-k Atlas coarsening CV & animal-clustered Neuropixels max-t / phase / cap audits"),
         ("../scripts/generate_supp_consolidation_figures.py", "Generate Supplementary Figs. S17-S18 (Final Atlas consolidation)"),
     ],
+    "atlas381": [
+        ("theory_benchmarks/exp_atlas381_stage1_eligibility.py", "Stage 1: Freeze 381-network UMAP cohort (169 families) & full raw-shard eligibility audit"),
+        ("theory_benchmarks/exp_atlas381_stage2_spreading.py", "Stage 2: Full-cohort strict-time spreading (8 methods), certified bounds & scaling/convergence"),
+        ("theory_benchmarks/exp_atlas381_stage3_multiplicity.py", "Stage 3: 8-horizon multiplicity spectra, joint bootstrap dominance & 42-kernel curvature"),
+        ("theory_benchmarks/exp_atlas381_stage4_propensity.py", "Stage 4: Expanded Atlas-wide degree-k group propensity (40k..1M budgets, block & cap sweeps)"),
+        ("theory_benchmarks/exp_atlas381_stage5_crossovers.py", "Stage 5: Full 8-horizon spreading ladder, 6-regime crossover classification & D* prediction"),
+        ("theory_benchmarks/exp_atlas381_stage6_residuals.py", "Stage 6: Mechanistic residual analysis, leakage-free CV/LODO (M1-M7) & validity regime"),
+        ("theory_benchmarks/exp_atlas381_stage7_robustness_and_summary.py", "Stage 7: 5-family observation robustness (descriptors+dynamics), Sec 8 audit & master JSON"),
+        ("../scripts/generate_supp_atlas381_figures.py", "Generate Supplementary Figs. S19-S20 (Atlas-381 full-cohort dynamical programme)"),
+    ],
     "theory": [
         ("theory_benchmarks/exp_multiplicity_spectrum_and_phase.py", "Rank-tail spectrum & r=1..4 phase diagram (n=165/138)"),
         ("theory_benchmarks/exp_exact_twohop_and_dmp.py", "Graph-exact two-hop, finite-N closure & Temporal DMP (n=241)"),
@@ -88,6 +98,7 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("../scripts/generate_supp_legacy_figures.py", "Regenerate supplementary atlas, live UDP & prospective wild figures -> output/figures/"),
         ("../scripts/generate_supp_three_programmes_figures.py", "Regenerate Supplementary Figs. S12-S14 (three validation programmes) -> output/figures/"),
         ("../scripts/generate_supp_consolidation_figures.py", "Regenerate Supplementary Figs. S17-S18 (Final Atlas consolidation) -> figures/"),
+        ("../scripts/generate_supp_atlas381_figures.py", "Regenerate Supplementary Figs. S19-S20 (Atlas-381 full-cohort programme) -> figures/"),
     ],
 }
 

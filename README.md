@@ -25,7 +25,7 @@ Interactions in biological, social, neural, and technological networks unfold in
 ## What This Repository Provides
 
 - **Curvature Principle & Multiplicity Ordering (`src/temporal_curvature/multiplicity.py`):** Exact discrete summation-by-parts decomposition separating pooled interaction concentration (`L_X - L_Y`) from dynamical response curvature (`Δ²Ψ`), establishing first-order stochastic dominance on pooled interaction ranks as necessary and sufficient for universal concave ordering.
-- **Exact Two-Hop Reachability & Certified Bounds (`src/temporal_curvature/twohop.py`):** Numba-accelerated streaming kernels for graph-exact two-hop reachability (including cycles), Boole-monotone certified upper and lower bounds on expected cascade size, Temporal Dynamic Message Passing, and multi-hit threshold simulators.
+- **Exact Two-Hop Reachability & Certified Bounds (`src/temporal_curvature/twohop.py`, `src/temporal_curvature/strict_time.py`):** Numba-accelerated streaming kernels for graph-exact two-hop reachability (including cycles), strict-time constant-timestamp-batch causality (zero tie-chaining, zero hyperedge cardinality truncation), Boole-monotone certified upper and lower bounds (plus the zero-parameter Certified Sandwich Midpoint), Temporal Dynamic Message Passing, and separated pairwise-clique vs. non-pairwise higher-order group-event cascade simulators.
 - **Lean 4 Formalization (`lean/`):** Self-contained Lean 4 / Mathlib library mechanically verifying all manuscript theorems and supplementary derivations, layered into reusable finite-calculus foundations (`lean/Curvature/MathlibExt/`) and paper modules (`lean/Curvature/`).
 - **Temporal Network Atlas & Cross-Domain Validation (`experiments/theory_benchmarks/`, `scripts/atlas_toolkit/`):** Reproducible 481-system Atlas structural geometry (fuzzy-graph Leiden consensus and out-of-sample dynamical prediction), robustness across five constrained reference models including activity-preserving partner redistribution, independent biological validations in ant-colony pathogen transfer (Stroeymeyt *et al.*) and wild-songbird information diffusion (Firth *et al.*), wearable-sensor epidemiology, coarse-graining contraction, and a standalone Atlas analysis toolkit.
 - **Live Communication Testbeds & Public Streams (`experiments/live_testnet/`, `experiments/prospective_wild/`):** Controlled 64-node UDP loopback and 32–128 host unmodified `go-libp2p` GossipSub v1.1 capacity-sweep testbeds (including phase-controlled matched clocks and isolated Linux network-namespace `tc netem` emulation), plus protocol-anchored prospective public stream captures (Ethereum, Polygon, Base, BGP, Bluesky, Wikimedia).
@@ -101,6 +101,7 @@ python -m experiments.run_suite --group validation  # Alternative references, wi
 python -m experiments.run_suite --group atlas_wide  # Atlas-wide group propensity (501 fam.) & 17-descriptor stability (411 fam.)
 python -m experiments.run_suite --group reconcile        # Definitive Atlas reconciliation (Stages 1-3, deg-k harmonization & Neuropixels)
 python -m experiments.run_suite --group final_validation # Final 9-task Atlas consolidation, hierarchical sensitivity, clocks, matched UMAP & Neuropixels max-t audit
+python -m experiments.run_suite --group atlas381         # Full 381-network Atlas dynamical programme (strict-time spreading, 8-horizon crossovers, residuals, validity regime & 5-family robustness)
 ```
 
 ---
@@ -115,7 +116,7 @@ temporal-network-curvature/
 ├── scripts/                  # Standalone Atlas toolkit & figure-generation scripts
 ├── configs/                  # Frozen Atlas geometry & validation protocol configurations
 ├── data/                     # Derived Tier-1 source tables & Atlas geometry exports
-├── figures/                  # All 5 main & 18 supplementary vector PDFs (+ Figure 1 PNG)
+├── figures/                  # All 5 main & 20 supplementary vector PDFs (+ Figure 1 PNG)
 ├── manuscript/               # Compiled manuscript & Supplementary Information PDF
 ├── docs/                     # Reproducibility guide, data licenses & anonymization policy
 └── tests/                    # Automated pytest suite
