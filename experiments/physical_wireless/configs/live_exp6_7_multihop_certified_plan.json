@@ -1,5 +1,5 @@
 {
-  "status": "READY_FOR_USER_APPROVAL_NOT_SUBMITTED",
+  "status": "EXECUTED_ON_FIT_IOTLAB_GRENOBLE_EXP_463692",
   "site": "grenoble",
   "board_architecture": "m3:at86rf231",
   "rf_channel": 26,
@@ -19,20 +19,29 @@
       "stage": 2,
       "name": "offline_preregistration_sha256_lock",
       "duration_min": 1,
-      "output": "Freeze heterogeneous-p_e Exact 2-hop, Sandwich Midpoint, Certified Bounds, DMP predictions and select matched-budget schedules for all 7 control strategies before execution"
+      "output": "Freeze heterogeneous-p_e Exact 2-hop, Sandwich Midpoint, Certified Bounds, DMP predictions and select matched-budget schedules for all 8 control strategies before execution"
     },
     {
       "stage": 3,
       "name": "live_multihop_quiet_corridor_exp6_exp7",
       "duration_min": 20,
-      "protocol": "Randomized block design (10 blocks x 7 strategies, matched RF budget, 3-4 hop forwarding enabled, OML voltage/current power logging)"
+      "protocol": "Randomized block design (4 blocks 2-hop + 8 blocks 4-hop x 8 strategies, matched RF budget B=6, OML voltage/current power logging)"
     },
     {
       "stage": 4,
       "name": "live_cochannel_burst_interference_stress_test",
       "duration_min": 14,
-      "protocol": "Repeat matched schedules with 8 co-channel burst jammer M3 nodes active to directly contrast independent-link bounds vs. correlated channel failures on real RF hardware"
+      "protocol": "Repeat matched schedules (6 blocks x 8 strategies) with 8 co-channel burst jammer M3 nodes active at +3 dBm to directly contrast independent-link bounds vs. correlated channel failures on real RF hardware"
     }
   ],
-  "protocol_sha256": "80df03787ee19304aadedc2905e022ffaf95447d4f448516a1a74c2eb284314e"
+  "execution_record": {
+    "iotlab_exp_id": 463692,
+    "prediction_lock_sha256": "122fb16df4b0824873c03832560ad769f3b60a27008a315a7b1a3e50a83b3a53",
+    "prediction_lock_verified": true,
+    "n_trials_total": 144,
+    "n_messages_total": 1440,
+    "oml_idle_power_w_total": 3.29573168964882,
+    "results_dir": "experiments/physical_wireless/results_hardware/exp6_7_463692"
+  },
+  "protocol_sha256": "5a4f10c834bf18db4d0bb21ae1db43af1b96697a8da07c70c9e49d2b68e0834a"
 }

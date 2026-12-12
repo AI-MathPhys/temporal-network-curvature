@@ -391,37 +391,54 @@ def make_fig_s23(out_path: Path) -> None:
     fig = plt.figure(figsize=(TEXTWIDTH_IN, 5.55))
     gs = gridspec.GridSpec(2, 2, figure=fig, wspace=0.33, hspace=0.40, left=0.085, right=0.985, top=0.94, bottom=0.09)
 
-    # --- Panel a: Exp 6 — Heterogeneous-p_e Multi-Hop Bounds (2-Hop Indep vs Burst Correlated vs 3+-Hop) ---
+    # --- Panel a: Exp 6 — Heterogeneous-p_e Multi-Hop Bounds + Live 40-Node Grenoble M3 (EXP 463692) ---
     ax = fig.add_subplot(gs[0, 0])
     clean_ax(ax, grid_axis="both")
     panel_lbl(ax, "a")
     s2 = e6_df[e6_df["topology_regime"] == "two_hop_sufficient"]
     s3 = e6_df[e6_df["topology_regime"] == "three_plus_hop"]
-    ax.plot([2, 24], [2, 24], color=PAL["grey"], ls="--", lw=0.9, zorder=1)
+    live_csv = DATA_DIR / "fig45_exp6_7_live_iotlab_463692.csv"
+    live_df = pd.read_csv(live_csv) if live_csv.exists() else None
+
+    ax.plot([0.5, 24.5], [0.5, 24.5], color=PAL["grey"], ls="--", lw=0.9, zorder=1)
     # 2-hop independent (tight intervals!)
     ax.errorbar(
         s2["N_mid"], s2["N_mc_indep"], xerr=0.5 * s2["interval_width"],
-        fmt="o", ms=3.0, color=PAL["blue"], alpha=0.75, elinewidth=0.6,
-        label="2-hop indep. (100% in bounds, 58/58 cert.)", zorder=4,
+        fmt="o", ms=2.6, color=PAL["blue"], alpha=0.60, elinewidth=0.55,
+        label="2-hop indep. (100% in bounds, 58/58 cert.)", zorder=3,
     )
     # 2-hop correlated burst (falls below indep lower bound!)
     ax.scatter(
-        s2["N_mid"], s2["N_mc_corr_burst"], marker="x", s=16, color=PAL["red"], alpha=0.80,
-        label="2-hop burst-corr. (1.4% in indep. bounds)", zorder=5,
+        s2["N_mid"], s2["N_mc_corr_burst"], marker="x", s=13, color=PAL["red"], alpha=0.65,
+        label="2-hop burst-corr. (1.4% in indep. bounds)", zorder=4,
     )
     # 3+-hop independent (bounds widen 8x; DMP tracks closely!)
     ax.scatter(
-        s3["N_dmp"], s3["N_mc_indep"], marker="^", s=16, color=PAL["green"], alpha=0.80,
-        label="3+-hop Hetero-DMP ($r=0.988$, MAE 0.44)", zorder=3,
+        s3["N_dmp"], s3["N_mc_indep"], marker="^", s=14, color=PAL["green"], alpha=0.65,
+        label="3+-hop Hetero-DMP ($r=0.988$, MAE 0.44)", zorder=2,
     )
-    ax.set_xlim(2, 24.5)
-    ax.set_ylim(2, 24.5)
+    if live_df is not None:
+        l4q = live_df[live_df["phase"] == "quiet_4hop"]
+        l4j = live_df[live_df["phase"] == "jammer_4hop"]
+        ax.errorbar(
+            l4q["pred_mid_hat"], l4q["obs_per_sent_msg"], yerr=l4q["obs_per_sent_msg_se"],
+            fmt="D", ms=4.2, color=PAL["orange"], markeredgecolor=PAL["dark"], markeredgewidth=0.5,
+            elinewidth=0.75, capsize=1.5,
+            label="Live 40-M3 4-hop quiet (8/8 in box, $r=0.98$)", zorder=6,
+        )
+        ax.scatter(
+            l4j["pred_mid_hat"], l4j["obs_per_sent_msg"], marker="s", s=22,
+            facecolors="white", edgecolors=PAL["red"], linewidths=0.9,
+            label="Live 40-M3 4-hop + 8 jammers (0/8 quiet box)", zorder=6,
+        )
+    ax.set_xlim(0.5, 24.5)
+    ax.set_ylim(0.5, 24.5)
     ax.set_xlabel("Predicted multi-hop reach (nodes)")
     ax.set_ylabel("Realized physical reach (nodes)")
-    ax.set_title("Heterogeneous-$p_e$ bounds & interference (Exp. 6)")
-    ax.legend(loc="upper left", fontsize=4.8)
+    ax.set_title("Heterogeneous-$p_e$ bounds & live M3 (Exp. 6)")
+    ax.legend(loc="upper left", fontsize=4.4, handletextpad=0.35, borderpad=0.3)
 
-    # --- Panel b: Exp 7 — Certified Experimental Control (7 Strategies, Matched Energy) ---
+    # --- Panel b: Exp 7 — Certified Experimental Control (Calibrated + Live 40-Node M3 EXP 463692) ---
     ax = fig.add_subplot(gs[0, 1])
     clean_ax(ax, grid_axis="x")
     panel_lbl(ax, "b")
@@ -444,13 +461,26 @@ def make_fig_s23(out_path: Path) -> None:
         ms_c = st_d[k]["mean_compute_ms"]
         ax.text(r_pct + 0.18, idx_b, f"{r_pct:.2f}% ({ms_c:.2f} ms)", va="center", ha="left", fontsize=5.3, color=PAL["dark"])
     ca = e7_j["robust_certificate_audit"]
+    live_txt = ""
+    if "live_hardware_exp463692" in e7_j:
+        lh = e7_j["live_hardware_exp463692"]
+        p2 = lh["phases"]["quiet_2hop"]
+        p4 = lh["phases"]["quiet_4hop"]
+        cm4 = p4["strategies"]["certified_maximin"]["obs_per_sent_msg"]
+        ps4 = p4["strategies"]["persistent"]["obs_per_sent_msg"]
+        live_txt = (
+            f"\nLive 40-M3 (EXP {lh['iotlab_exp_id']}):\n"
+            f"2-hop certs: {p2['frozen_robust_pairwise_certs_agreed_raw']}/{p2['frozen_robust_pairwise_certs_total']} (100%)\n"
+            f"4-hop Maximin/Pers: {cm4/ps4:.2f}x (CV {p4['oml_energy_strategy_cv_pct']:.2f}%)"
+        )
     ax.text(
         0.97, 0.96,
         f"30 Grenoble M3 instances\n"
         f"95% Clopper-Pearson box\n"
         f"Robust cert. acc.: {100*ca['mean_pool_cert_robust_accuracy']:.1f}%\n"
-        f"Cert. upgrades: {ca['certified_upgrade_over_persistent_true_wins']}/{ca['certified_upgrade_over_persistent_count']} wins",
-        transform=ax.transAxes, ha="right", va="top", fontsize=5.1,
+        f"Cert. upgrades: {ca['certified_upgrade_over_persistent_true_wins']}/{ca['certified_upgrade_over_persistent_count']} wins"
+        + live_txt,
+        transform=ax.transAxes, ha="right", va="top", fontsize=4.8,
         bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="#CBD5E1", lw=0.6),
     )
     ax.set_yticks(yp)

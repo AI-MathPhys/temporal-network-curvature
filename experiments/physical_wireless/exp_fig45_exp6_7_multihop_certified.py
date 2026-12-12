@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
 """Experiments 6 & 7 (Figure 5): Heterogeneous-Link Multi-Hop Bounds & Certified Experimental Control.
 
-IMPORTANT: Does NOT submit any live FIT IoT-LAB reservation. Validates the exact strict-time
-heterogeneous-link (p_e) theorem on:
-  (Exp 6A) Existing LIVE FIT IoT-LAB Grenoble M3 hardware traces (B1 quiet corridors,
-           B2 co-channel burst interference deliberately violating link independence, and
-           B3 2-hop forwarding; 10 hardware topologies, 330 live trials) in results_hardware/.
+Validates the exact strict-time heterogeneous-link (p_e) theorem on:
+  (Exp 6A) Previously recorded live FIT IoT-LAB Grenoble M3 hardware traces (B1 quiet,
+           B2 burst interference, B3 2-hop; 10 hardware topologies, 330 live trials).
   (Exp 6B) Calibrated multi-hop physical wireless topologies (12 two-hop-sufficient vs.
-           12 three-plus-hop-dominated topologies derived from Grenoble M3 PRR distributions)
-           under BOTH independent-link and correlated Gilbert-Elliott burst-interference
-           regimes, comparing 1-hop, Exact 2-hop, Frozen Cap-4, Zero-parameter Sandwich
-           Midpoint, Heterogeneous Temporal DMP, and Monte Carlo ground truth.
+           12 three-plus-hop-dominated topologies) under independent-link and correlated
+           Gilbert-Elliott burst-interference regimes.
+  (Exp 6C) Live prospective 40-node FIT IoT-LAB Grenoble M3 multi-hop hardware execution
+           (EXP_ID=463692: 32 protocol + 8 co-channel burst-jammer M3 boards spanning a
+           62 m corridor at -17 dBm ch. 26, OML power monitoring, 144 live randomized-block
+           trials / 1,440 message evaluations across quiet 2-hop, quiet 4-hop, and live
+           8-jammer 4-hop stress test, SHA-256 frozen pre-execution lock).
   (Exp 7)  Certified Experimental Control under matched transmission/energy budget and
-           finite-sample Clopper-Pearson link-reliability uncertainty [p_lo, p_hi]:
-           compares 7 selection strategies (Random, Round Robin, Rate/Link-Strength,
-           Exact 2-hop, Heterogeneous DMP, Sandwich Midpoint, and Certified Maximin
-           Optimization) across 30 calibrated Grenoble M3 wireless control instances
-           (10 empirical hardware P_hat matrices + 20 multi-hop corridor instances).
-  (Plan)   Writes a ready-to-submit live FIT IoT-LAB Grenoble M3 protocol specification
-           to experiments/physical_wireless/configs/live_exp6_7_multihop_certified_plan.json
-           for explicit user confirmation before any live hardware submission.
+           finite-sample 95% Clopper-Pearson link-reliability uncertainty [p_lo, p_hi]
+           across both 30 calibrated instances and live 40-node Grenoble M3 hardware.
 
 Outputs
 -------
@@ -27,6 +22,7 @@ Outputs
   data/fig45_exp6_wireless_multihop.json
   data/fig45_exp7_certified_control.csv
   data/fig45_exp7_certified_control.json
+  data/fig45_exp6_7_live_iotlab_463692.csv
   experiments/physical_wireless/configs/live_exp6_7_multihop_certified_plan.json
 """
 from __future__ import annotations
@@ -738,11 +734,197 @@ def run_exp7_certified_control() -> tuple[pd.DataFrame, dict[str, Any]]:
     return df, summary
 
 
-def write_live_iotlab_proposal() -> dict[str, Any]:
-    """Generate a ready-to-submit live FIT IoT-LAB Grenoble M3 experiment specification
-    (NOT submitted automatically — requires explicit user confirmation!)."""
-    plan = {
-        "status": "READY_FOR_USER_APPROVAL_NOT_SUBMITTED",
+def analyze_live_exp6_7_hardware() -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Analyze the executed live 40-node FIT IoT-LAB Grenoble M3 experiment (EXP_ID=463692)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import run_live_iotlab_exp6_7 as live_mod
+
+    live_dir = HW_DIR / "exp6_7_463692"
+    tr = pd.read_csv(live_dir / "hw_exp6_7_trials.csv")
+    ms = pd.read_csv(live_dir / "hw_exp6_7_messages.csv")
+    meta = json.loads((live_dir / "hw_exp6_7_meta.json").read_text(encoding="utf-8"))
+    lock = json.loads((live_dir / "hw_exp6_7_frozen_lock.json").read_text(encoding="utf-8"))
+
+    # Cryptographically verify SHA-256 pre-registration lock integrity
+    recomputed_sha = live_mod.canonical_sha256(lock["payload"])
+    lock_valid = bool(recomputed_sha == lock["payload_sha256"] == meta["prediction_lock_sha256"])
+
+    order = [
+        "persistent",
+        "rate_link_strength",
+        "random",
+        "round_robin",
+        "certified_maximin",
+        "exact_2hop",
+        "sandwich_midpoint",
+        "hetero_dmp",
+    ]
+    P_hat = np.asarray(meta["P_hat"], dtype=np.float64)
+    P_jam = np.asarray(meta["P_jam"], dtype=np.float64)
+    sources = lock["payload"]["sources"]
+    scheds_4h = lock["payload"]["regimes"]["multihop_4hop"]["schedules"]
+
+    summary_rows: list[dict[str, Any]] = []
+    phase_summaries: dict[str, Any] = {}
+
+    for ph in ("quiet_2hop", "quiet_4hop", "jammer_4hop"):
+        sub_tr = tr[tr["phase"] == ph].copy()
+        sub_ms = ms[ms["phase"] == ph].copy()
+        sub_tr["n_msgs_sent"] = np.maximum(sub_tr["sent_hop1_confirmed"] / 6.0, 1.0)
+        sub_tr["reach_per_sent_msg"] = sub_tr["total_unique_deliveries"] / sub_tr["n_msgs_sent"]
+
+        # Strategy-neutrality of UART command confirmations & OML energy matching
+        sent_groups = [g["sent_hop1_confirmed"].values for _, g in sub_tr.groupby("strategy")]
+        _, anova_p = stats.f_oneway(*sent_groups)
+        _, kw_p = stats.kruskal(*sent_groups)
+        e_mean = float(sub_tr["energy_total_j"].mean())
+        e_cv_pct = float(100.0 * sub_tr.groupby("strategy")["energy_total_j"].mean().std() / max(e_mean, 1e-9))
+
+        piv_raw = sub_tr.pivot(index="block_idx", columns="strategy", values="mean_total_unique")
+        piv_sent = sub_tr.pivot(index="block_idx", columns="strategy", values="reach_per_sent_msg")
+
+        strat_dict: dict[str, Any] = {}
+        for s in order:
+            s_tr = sub_tr[sub_tr["strategy"] == s]
+            s_ms = sub_ms[sub_ms["strategy"] == s]
+            s_ms_fired = s_ms[s_ms["obs_total_unique"] > 0]
+
+            # Recalibrated P_jam predictions for jammer_4hop
+            pjam_n2, pjam_dmp, pjam_ub = np.nan, np.nan, np.nan
+            if ph == "jammer_4hop":
+                pn2s, pdmps, pubs = [], [], []
+                for src, sc in zip(sources, scheds_4h[s]):
+                    cm: dict[int, int] = {}
+                    for dst in sc:
+                        cm[dst] = cm.get(dst, 0) + 1
+                    _, n2j, ubj = live_mod.exact_twohop_and_ub_multihop(src, cm, P_jam, max_hops=4, k_fwd=1)
+                    dmpj = live_mod.relay_hetero_dmp(src, cm, P_jam, max_hops=4, k_fwd=1)
+                    pn2s.append(n2j)
+                    pdmps.append(dmpj)
+                    pubs.append(ubj)
+                pjam_n2 = float(np.mean(pn2s))
+                pjam_dmp = float(np.mean(pdmps))
+                pjam_ub = float(np.mean(pubs))
+
+            obs_raw = float(s_tr["mean_total_unique"].mean())
+            obs_raw_se = float(s_tr["mean_total_unique"].std(ddof=1) / math.sqrt(len(s_tr)))
+            obs_sent = float(s_tr["reach_per_sent_msg"].mean())
+            obs_sent_se = float(s_tr["reach_per_sent_msg"].std(ddof=1) / math.sqrt(len(s_tr)))
+            obs_fired = float(s_ms_fired["obs_total_unique"].mean()) if len(s_ms_fired) else 0.0
+            pred_n1 = float(s_tr["pred_n1_hat"].iloc[0])
+            pred_n2 = float(s_tr["pred_n2_hat"].iloc[0])
+            pred_mid = float(s_tr["pred_mid_hat"].iloc[0])
+            pred_dmp = float(s_tr["pred_dmp_hat"].iloc[0])
+            lo_box = float(s_tr["cert_lo_box"].iloc[0])
+            hi_box = float(s_tr["cert_hi_box"].iloc[0])
+
+            p_vs_pers_raw = float(stats.ttest_rel(piv_raw[s], piv_raw["persistent"]).pvalue) if s != "persistent" else 1.0
+            p_vs_pers_sent = float(stats.ttest_rel(piv_sent[s], piv_sent["persistent"]).pvalue) if s != "persistent" else 1.0
+
+            rec = {
+                "phase": ph,
+                "strategy": s,
+                "n_blocks": int(len(s_tr)),
+                "sent_frac": float(s_tr["sent_hop1_confirmed"].mean() / 60.0),
+                "obs_hop1_raw": float(s_tr["mean_hop1_unique"].mean()),
+                "obs_hop1_fired": float(s_ms_fired["obs_hop1_unique"].mean()) if len(s_ms_fired) else 0.0,
+                "obs_hop3plus_raw": float(s_tr["mean_hop3plus_only_unique"].mean()),
+                "obs_raw": obs_raw,
+                "obs_raw_se": obs_raw_se,
+                "obs_per_sent_msg": obs_sent,
+                "obs_per_sent_msg_se": obs_sent_se,
+                "obs_fired": obs_fired,
+                "pred_n1_hat": pred_n1,
+                "pred_n2_hat": pred_n2,
+                "pred_mid_hat": pred_mid,
+                "pred_dmp_hat": pred_dmp,
+                "cert_lo_box": lo_box,
+                "cert_hi_box": hi_box,
+                "in_cert_box_per_sent": bool(lo_box <= obs_sent <= hi_box),
+                "pjam_indep_n2": pjam_n2,
+                "pjam_indep_dmp": pjam_dmp,
+                "pjam_indep_ub": pjam_ub,
+                "in_pjam_box_per_sent": bool(pjam_n2 <= obs_sent <= pjam_ub) if ph == "jammer_4hop" else False,
+                "oml_energy_j": float(s_tr["energy_total_j"].mean()),
+                "deliveries_per_joule": float(s_tr["deliveries_per_joule"].mean()),
+                "compute_ms": float(s_tr["compute_ms"].iloc[0]),
+                "p_vs_persistent_raw": p_vs_pers_raw,
+                "p_vs_persistent_sent": p_vs_pers_sent,
+            }
+            summary_rows.append(rec)
+            strat_dict[s] = rec
+
+        df_p = pd.DataFrame([strat_dict[s] for s in order])
+        reg_key = "quiet_2hop" if ph == "quiet_2hop" else "multihop_4hop"
+        certs = lock["payload"]["regimes"][reg_key]["robust_pairwise_certificates"]
+        cert_agree_raw = sum(1 for c in certs if strat_dict[c["winner"]]["obs_raw"] > strat_dict[c["loser"]]["obs_raw"])
+        cert_agree_sent = sum(1 for c in certs if strat_dict[c["winner"]]["obs_per_sent_msg"] > strat_dict[c["loser"]]["obs_per_sent_msg"])
+
+        phase_info: dict[str, Any] = {
+            "n_trials": int(len(sub_tr)),
+            "n_messages": int(len(sub_ms)),
+            "max_hop_observed": int(sub_tr["max_hop_observed"].max()),
+            "mean_sent_frac": float(sub_tr["sent_hop1_confirmed"].mean() / 60.0),
+            "sent_balance_anova_p": float(anova_p),
+            "sent_balance_kruskal_p": float(kw_p),
+            "oml_energy_mean_j": e_mean,
+            "oml_energy_strategy_cv_pct": e_cv_pct,
+            "strategy_r_pred_dmp_vs_raw": float(stats.pearsonr(df_p["pred_dmp_hat"], df_p["obs_raw"])[0]),
+            "strategy_r_pred_dmp_vs_per_sent": float(stats.pearsonr(df_p["pred_dmp_hat"], df_p["obs_per_sent_msg"])[0]),
+            "strategy_r_pred_dmp_vs_fired": float(stats.pearsonr(df_p["pred_dmp_hat"], df_p["obs_fired"])[0]),
+            "strategy_r_pred_mid_vs_per_sent": float(stats.pearsonr(df_p["pred_mid_hat"], df_p["obs_per_sent_msg"])[0]),
+            "n_strategies_inside_cert_box_per_sent": int(df_p["in_cert_box_per_sent"].sum()),
+            "frozen_robust_pairwise_certs_total": int(len(certs)),
+            "frozen_robust_pairwise_certs_agreed_raw": int(cert_agree_raw),
+            "frozen_robust_pairwise_certs_agreed_per_sent": int(cert_agree_sent),
+            "strategies": strat_dict,
+        }
+        if ph == "jammer_4hop":
+            phase_info["recalibrated_pjam_r_dmp_vs_per_sent"] = float(
+                stats.pearsonr(df_p["pjam_indep_dmp"], df_p["obs_per_sent_msg"])[0]
+            )
+            phase_info["recalibrated_pjam_in_sandwich_count"] = int(df_p["in_pjam_box_per_sent"].sum())
+            phase_info["recalibrated_pjam_mean_bias_dmp_minus_obs"] = float(
+                np.mean(df_p["pjam_indep_dmp"] - df_p["obs_per_sent_msg"])
+            )
+        phase_summaries[ph] = phase_info
+
+    df_out = pd.DataFrame(summary_rows)
+    df_out.to_csv(DATA_DIR / "fig45_exp6_7_live_iotlab_463692.csv", index=False)
+
+    summary = {
+        "iotlab_exp_id": int(meta["iotlab_exp_id"]),
+        "site": meta["site"],
+        "rf_channel": int(meta["rf_channel"]),
+        "tx_power_dbm": int(meta["tx_power_dbm"]),
+        "n_nodes_protocol": int(meta["n_nodes_protocol"]),
+        "n_nodes_jammer": int(meta["n_nodes_jammer"]),
+        "n_probes_per_node": int(meta["n_probes_per_node"]),
+        "mean_active_prr_quiet": float(P_hat[P_hat > 0.05].mean()),
+        "mean_active_prr_jammed": float(P_jam[P_hat > 0.05].mean()),
+        "mean_degree_quiet_gt005": float(np.mean(np.sum(P_hat > 0.05, axis=1))),
+        "oml_nodes_monitored_idle": int(meta["oml_nodes_monitored_idle"]),
+        "oml_idle_power_w_total": float(meta["idle_power_w_total"]),
+        "oml_idle_power_mw_per_node": float(meta["idle_power_mw_per_node"]),
+        "prediction_lock_sha256": meta["prediction_lock_sha256"],
+        "prediction_lock_verified": lock_valid,
+        "n_trials_total": int(len(tr)),
+        "n_messages_total": int(len(ms)),
+        "uart_note": (
+            "Under 32-node concurrent serial_aggregator RX logging, ~32% of txlist UART shell commands "
+            "dropped before transmission uniformly across strategies (ANOVA p>=0.447 across all 3 phases); "
+            "we report both raw per-offered-message reach and TXLIST_DONE-confirmed per-sent-message reach."
+        ),
+        "phases": phase_summaries,
+    }
+    return df_out, summary
+
+
+def write_live_iotlab_proposal(live_summary: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Write the live FIT IoT-LAB Grenoble M3 experiment specification and execution record."""
+    plan: dict[str, Any] = {
+        "status": "EXECUTED_ON_FIT_IOTLAB_GRENOBLE_EXP_463692" if live_summary else "READY_FOR_USER_APPROVAL_NOT_SUBMITTED",
         "site": "grenoble",
         "board_architecture": "m3:at86rf231",
         "rf_channel": 26,
@@ -762,31 +944,41 @@ def write_live_iotlab_proposal() -> dict[str, Any]:
                 "stage": 2,
                 "name": "offline_preregistration_sha256_lock",
                 "duration_min": 1,
-                "output": "Freeze heterogeneous-p_e Exact 2-hop, Sandwich Midpoint, Certified Bounds, DMP predictions and select matched-budget schedules for all 7 control strategies before execution",
+                "output": "Freeze heterogeneous-p_e Exact 2-hop, Sandwich Midpoint, Certified Bounds, DMP predictions and select matched-budget schedules for all 8 control strategies before execution",
             },
             {
                 "stage": 3,
                 "name": "live_multihop_quiet_corridor_exp6_exp7",
                 "duration_min": 20,
-                "protocol": "Randomized block design (10 blocks x 7 strategies, matched RF budget, 3-4 hop forwarding enabled, OML voltage/current power logging)",
+                "protocol": "Randomized block design (4 blocks 2-hop + 8 blocks 4-hop x 8 strategies, matched RF budget B=6, OML voltage/current power logging)",
             },
             {
                 "stage": 4,
                 "name": "live_cochannel_burst_interference_stress_test",
                 "duration_min": 14,
-                "protocol": "Repeat matched schedules with 8 co-channel burst jammer M3 nodes active to directly contrast independent-link bounds vs. correlated channel failures on real RF hardware",
+                "protocol": "Repeat matched schedules (6 blocks x 8 strategies) with 8 co-channel burst jammer M3 nodes active at +3 dBm to directly contrast independent-link bounds vs. correlated channel failures on real RF hardware",
             },
         ],
     }
+    if live_summary is not None:
+        plan["execution_record"] = {
+            "iotlab_exp_id": live_summary["iotlab_exp_id"],
+            "prediction_lock_sha256": live_summary["prediction_lock_sha256"],
+            "prediction_lock_verified": live_summary["prediction_lock_verified"],
+            "n_trials_total": live_summary["n_trials_total"],
+            "n_messages_total": live_summary["n_messages_total"],
+            "oml_idle_power_w_total": live_summary["oml_idle_power_w_total"],
+            "results_dir": "experiments/physical_wireless/results_hardware/exp6_7_463692",
+        }
     payload = json.dumps(plan, sort_keys=True).encode("utf-8")
     plan["protocol_sha256"] = hashlib.sha256(payload).hexdigest()
     out_p = CFG_DIR / "live_exp6_7_multihop_certified_plan.json"
-    out_p.write_text(json.dumps(plan, indent=2), encoding="utf-8")
+    out_p.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
     return plan
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Exps 6 & 7: Heterogeneous-link multi-hop bounds & certified control (offline/existing traces).")
+    parser = argparse.ArgumentParser(description="Exps 6 & 7: Heterogeneous-link multi-hop bounds & certified control (recorded + live Grenoble M3 EXP_ID=463692).")
     parser.parse_args()
 
     # Warm up Numba heterogeneous kernels
@@ -804,20 +996,29 @@ def main() -> None:
     print("[Exp6B] Running calibrated multi-hop heterogeneous-p_e benchmark (2-hop vs 3+-hop, Indep vs Correlated)...", flush=True)
     _, exp6b = run_exp6b_multihop_benchmark()
 
+    print("[Exp6C] Auditing live prospective 40-node Grenoble M3 multi-hop hardware run (EXP_ID=463692)...", flush=True)
+    _, live_hw = analyze_live_exp6_7_hardware()
+
     exp6_summary = {
-        "hardware_execution_note": "Evaluated on previously recorded live FIT IoT-LAB Grenoble M3 traces (330 live trials) plus calibrated Grenoble M3 multi-hop topologies; NO new live FIT IoT-LAB job was submitted.",
+        "hardware_execution_note": (
+            "Combines previously recorded live FIT IoT-LAB Grenoble M3 traces (330 live trials), "
+            "calibrated multi-hop topologies, and the prospective 40-node live Grenoble M3 multi-hop "
+            "hardware execution (EXP_ID=463692: 32 protocol + 8 jammer M3 boards, 144 trials, 1,440 messages, OML energy)."
+        ),
         "exp6a_recorded_hardware_traces": exp6a,
         "exp6b_calibrated_multihop_regimes": exp6b,
+        "exp6c_live_hardware_exp463692": live_hw,
     }
     with open(DATA_DIR / "fig45_exp6_wireless_multihop.json", "w", encoding="utf-8") as f:
         json.dump(exp6_summary, f, indent=2)
 
     print("[Exp7] Running 7-strategy Certified Experimental Control benchmark (30 Grenoble M3 instances)...", flush=True)
     _, exp7_summary = run_exp7_certified_control()
+    exp7_summary["live_hardware_exp463692"] = live_hw
     with open(DATA_DIR / "fig45_exp7_certified_control.json", "w", encoding="utf-8") as f:
         json.dump(exp7_summary, f, indent=2)
 
-    plan = write_live_iotlab_proposal()
+    plan = write_live_iotlab_proposal(live_hw)
 
     print("\n=== EXP 6A: RECORDED LIVE GRENOBLE M3 HARDWARE AUDIT (B1 quiet vs B2 burst vs B3 2-hop) ===")
     for k, v in exp6a.items():
@@ -835,6 +1036,17 @@ def main() -> None:
                   f"DMP r={cd['hetero_dmp']['pearson_r']:+.4f} MAE={cd['hetero_dmp']['mae']:.3f} | "
                   f"Cap4 MAE={cd['frozen_cap4']['mae']:.3f} | Cert={cp['n_certified_agree']}/{cp['n_certified']} ({100*cp['frac_certified']:.1f}% pairs)")
 
+    print(f"\n=== EXP 6C / 7 LIVE 40-NODE GRENOBLE M3 HARDWARE (EXP_ID={live_hw['iotlab_exp_id']}, SHA-256 valid={live_hw['prediction_lock_verified']}) ===")
+    for ph in ("quiet_2hop", "quiet_4hop", "jammer_4hop"):
+        pi = live_hw["phases"][ph]
+        print(
+            f"  [{ph:11s}] trials={pi['n_trials']}, max_hop={pi['max_hop_observed']}, "
+            f"r(DMP,raw)={pi['strategy_r_pred_dmp_vs_raw']:.3f}, r(DMP,sent)={pi['strategy_r_pred_dmp_vs_per_sent']:.3f}, "
+            f"r(DMP,fired)={pi['strategy_r_pred_dmp_vs_fired']:.3f}, in_box={pi['n_strategies_inside_cert_box_per_sent']}/8, "
+            f"certs={pi['frozen_robust_pairwise_certs_agreed_raw']}/{pi['frozen_robust_pairwise_certs_total']}, "
+            f"OML={pi['oml_energy_mean_j']:.2f}J (CV={pi['oml_energy_strategy_cv_pct']:.3f}%)"
+        )
+
     print("\n=== EXP 7: CERTIFIED EXPERIMENTAL CONTROL (7 STRATEGIES, 30 INSTANCES, 95% CLOPPER-PEARSON ENVELOPE) ===")
     for sname in ["random", "round_robin", "rate_link_strength", "exact_2hop", "sandwich_midpoint", "hetero_dmp", "certified_maximin"]:
         st = exp7_summary["strategies"][sname]
@@ -842,7 +1054,7 @@ def main() -> None:
     ca = exp7_summary["robust_certificate_audit"]
     print(f"  Robust Envelope Certificates: {100*ca['mean_pool_cert_robust_frac']:.1f}% pairs certified, accuracy={100*ca['mean_pool_cert_robust_accuracy']:.2f}% | "
           f"Certified upgrades vs persistent: {ca['certified_upgrade_over_persistent_true_wins']}/{ca['certified_upgrade_over_persistent_count']} (100% wins!)")
-    print(f"  Live IoT-LAB proposal saved (NOT submitted): SHA-256={plan['protocol_sha256'][:16]}...")
+    print(f"  Live IoT-LAB execution plan updated: status={plan['status']}")
 
 
 if __name__ == "__main__":

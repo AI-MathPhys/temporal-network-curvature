@@ -7,7 +7,7 @@ Covers:
        - Zero-violation sandwich verification N_2^exact <= E[N_SI] <= N_UB via Monte Carlo
        - Monotonicity-certified envelope [N_2(p_lo), N_UB(p_hi)] under link uncertainty
   2. Artifact integrity & scientific invariants across all 10 programme JSON/CSV deliverables
-     (zero NaNs/infs in headline summaries, zero personal paths, live IoT-LAB proposal NOT submitted).
+     (zero NaNs/infs in headline summaries, zero personal paths, live Grenoble M3 EXP_ID=463692 verification).
 """
 from __future__ import annotations
 
@@ -146,11 +146,28 @@ def test_fig45_programme_artifacts_present_and_consistent():
     assert e2["n_colonies"] == 3
     assert e2["direct_state_correlations"]["pearson_r_deltaQ_vs_recipient_empty_capacity"] > 0.15
 
-    # Exp 6 & 7: Zero unapproved live FIT IoT-LAB submission & 100% certified pairwise accuracy
+    # Exp 6 & 7: Executed live 40-node Grenoble M3 run (EXP_ID=463692) & 100% certified pairwise accuracy
     plan = json.loads((REPO_ROOT / "experiments/physical_wireless/configs/live_exp6_7_multihop_certified_plan.json").read_text())
-    assert plan["status"] == "READY_FOR_USER_APPROVAL_NOT_SUBMITTED"
+    assert plan["status"] == "EXECUTED_ON_FIT_IOTLAB_GRENOBLE_EXP_463692"
+    assert plan["execution_record"]["iotlab_exp_id"] == 463692
+    assert plan["execution_record"]["prediction_lock_verified"] is True
     e7 = json.loads((DATA_DIR / "fig45_exp7_certified_control.json").read_text())
     assert e7["robust_certificate_audit"]["mean_pool_cert_robust_accuracy"] >= 0.99
+    lh = e7["live_hardware_exp463692"]
+    assert lh["iotlab_exp_id"] == 463692
+    assert lh["n_nodes_protocol"] == 32 and lh["n_nodes_jammer"] == 8
+    assert lh["n_trials_total"] == 144 and lh["n_messages_total"] == 1440
+    assert lh["prediction_lock_verified"] is True
+    p2 = lh["phases"]["quiet_2hop"]
+    p4 = lh["phases"]["quiet_4hop"]
+    pj = lh["phases"]["jammer_4hop"]
+    assert p2["frozen_robust_pairwise_certs_total"] == 13
+    assert p2["frozen_robust_pairwise_certs_agreed_raw"] == 13
+    assert p4["n_strategies_inside_cert_box_per_sent"] == 8
+    assert p4["oml_energy_strategy_cv_pct"] < 0.5
+    assert p4["sent_balance_anova_p"] > 0.10
+    assert pj["n_strategies_inside_cert_box_per_sent"] == 0
+    assert pj["recalibrated_pjam_in_sandwich_count"] >= 7
 
     # Exp 9: Exact heterogeneous capacity identity G = sum min(c_{i,w}, K_i)
     e9 = json.loads((DATA_DIR / "fig45_exp9_hetero_gossipsub.json").read_text())

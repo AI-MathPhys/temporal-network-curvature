@@ -63,22 +63,25 @@ static volatile uint32_t g_bg_intra_ms = 4u;
 static volatile uint32_t g_bg_inter_ms = 25u;
 static volatile uint32_t g_bg_sent = 0u;
 
-/* Physical 2-hop relay forwarding engine (non-blocking worker + 32-entry dedup table) */
+/* Physical multi-hop relay forwarding engine (non-blocking worker + 64-entry dedup table) */
 typedef struct {
     uint16_t exp_id;
     uint32_t msg_id;
     uint16_t source_id;
     uint8_t policy_id;
+    uint8_t next_hop;
 } relay_job_t;
 
-#define RELAY_QUEUE_CAP 16u
-#define RELAY_SEEN_CAP  32u
+#define RELAY_QUEUE_CAP 32u
+#define RELAY_SEEN_CAP  64u
 static char relay_thread_stack[THREAD_STACKSIZE_SMALL + 512];
 static volatile int g_relay_enabled = 0;
 static volatile uint32_t g_relay_nfwd = 2u;
 static volatile uint32_t g_relay_gap_ms = 8u;
 static volatile uint32_t g_relay_slot_ms = 22u;
 static volatile uint32_t g_relay_guard_ms = 80u;
+static volatile uint32_t g_relay_max_hops = 2u;
+static volatile uint32_t g_relay_hop_guard_ms = 240u;
 static volatile uint32_t g_relay_fwd_count = 0u;
 static relay_job_t g_relay_q[RELAY_QUEUE_CAP];
 static volatile uint32_t g_relay_q_head = 0u;
@@ -214,8 +217,10 @@ static void *relay_thread_fn(void *arg) {
         if (!g_relay_enabled) {
             continue;
         }
-        /* Guard delay lets source finish all hop-1 attempts; TDMA slot prevents relay-relay collisions */
-        uint32_t slot_delay = g_relay_guard_ms + ((uint32_t)(g_node_id & 0x0Fu)) * g_relay_slot_ms;
+        /* Guard delay lets prior hop finish; 32-node TDMA slot prevents relay-relay collisions */
+        uint32_t base_guard = (job.next_hop <= 2u) ? g_relay_guard_ms : g_relay_hop_guard_ms;
+        uint32_t slot_idx = (g_node_id > 0u) ? (((uint32_t)(g_node_id - 1u)) & 0x1Fu) : 0u;
+        uint32_t slot_delay = base_guard + slot_idx * g_relay_slot_ms;
         if (slot_delay > 0u) {
             ztimer_sleep(ZTIMER_MSEC, slot_delay);
         }
@@ -226,7 +231,7 @@ static void *relay_thread_fn(void *arg) {
         fwd.source_id = job.source_id;
         fwd.sender_id = g_node_id;
         fwd.target_id = 0xFFFFu;
-        fwd.hop_count = 2u;
+        fwd.hop_count = job.next_hop;
         fwd.policy_id = job.policy_id;
         memset(fwd.payload, 0x6E, CURVATURE_PAYLOAD_BYTES);
 
@@ -294,8 +299,10 @@ static void *rx_thread_fn(void *arg) {
                                (int)rssi,
                                (unsigned)lqi,
                                (unsigned long)rx_us);
-                        /* Physical 2-hop relay: forward novel hop-1 application messages once */
-                        if (g_relay_enabled && p.hop_count == 1u && p.policy_id != 99u && p.source_id != g_node_id) {
+                        /* Physical multi-hop relay: forward novel application messages once up to max_hops */
+                        if (g_relay_enabled && p.hop_count >= 1u && p.hop_count < g_relay_max_hops &&
+                            p.policy_id != 99u && p.source_id != g_node_id &&
+                            (p.hop_count > 1u || p.target_id == g_node_id || p.target_id == 0xFFFFu)) {
                             if (relay_mark_if_novel(p.experiment_id, p.message_id)) {
                                 uint32_t next_tail = g_relay_q_tail + 1u;
                                 if ((next_tail - g_relay_q_head) <= RELAY_QUEUE_CAP) {
@@ -304,6 +311,7 @@ static void *rx_thread_fn(void *arg) {
                                     slot->msg_id = p.message_id;
                                     slot->source_id = p.source_id;
                                     slot->policy_id = p.policy_id;
+                                    slot->next_hop = (uint8_t)(p.hop_count + 1u);
                                     g_relay_q_tail = next_tail;
                                 }
                             }
@@ -627,7 +635,7 @@ static int cmd_bgstop(int argc, char **argv) {
 
 static int cmd_relaymode(int argc, char **argv) {
     if (argc < 2) {
-        printf("ERR usage: relaymode <enable> [n_fwd] [gap_ms] [slot_ms]\n");
+        printf("ERR usage: relaymode <enable> [n_fwd] [gap_ms] [slot_ms] [guard_ms] [max_hops] [hop_guard_ms]\n");
         return 1;
     }
     int en = atoi(argv[1]);
@@ -638,15 +646,24 @@ static int cmd_relaymode(int argc, char **argv) {
         g_relay_gap_ms = (argc >= 4) ? (uint32_t)strtoul(argv[3], NULL, 10) : 8u;
         g_relay_slot_ms = (argc >= 5) ? (uint32_t)strtoul(argv[4], NULL, 10) : 22u;
         g_relay_guard_ms = (argc >= 6) ? (uint32_t)strtoul(argv[5], NULL, 10) : 80u;
+        g_relay_max_hops = (argc >= 7) ? (uint32_t)strtoul(argv[6], NULL, 10) : 2u;
+        g_relay_hop_guard_ms = (argc >= 8) ? (uint32_t)strtoul(argv[7], NULL, 10) : 240u;
         if (g_relay_nfwd < 1u) {
             g_relay_nfwd = 1u;
         }
+        if (g_relay_max_hops < 2u) {
+            g_relay_max_hops = 2u;
+        }
+        if (g_relay_max_hops > 6u) {
+            g_relay_max_hops = 6u;
+        }
         g_relay_enabled = 1;
     }
-    printf("OK relaymode node=%u en=%d nfwd=%lu gap=%lu slot=%lu guard=%lu\n",
+    printf("OK relaymode node=%u en=%d nfwd=%lu gap=%lu slot=%lu guard=%lu maxh=%lu hguard=%lu\n",
            (unsigned)g_node_id, g_relay_enabled,
            (unsigned long)g_relay_nfwd, (unsigned long)g_relay_gap_ms,
-           (unsigned long)g_relay_slot_ms, (unsigned long)g_relay_guard_ms);
+           (unsigned long)g_relay_slot_ms, (unsigned long)g_relay_guard_ms,
+           (unsigned long)g_relay_max_hops, (unsigned long)g_relay_hop_guard_ms);
     return 0;
 }
 
