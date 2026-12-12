@@ -1,0 +1,263 @@
+{
+  "hardware_execution_note": "Evaluated on previously recorded live FIT IoT-LAB Grenoble M3 traces (330 live trials) plus calibrated Grenoble M3 multi-hop topologies; NO new live FIT IoT-LAB job was submitted.",
+  "exp6a_recorded_hardware_traces": {
+    "B1_quiet_1hop": {
+      "n_topologies": 4,
+      "n_trials": 120,
+      "n_topo_policy_cells": 20,
+      "pearson_r": 0.9999244645589395,
+      "spearman_rho": 0.9981182490884662,
+      "mae_nodes": 0.01733403398598258,
+      "signed_bias_pred_minus_obs": 0.010925875093234783,
+      "pairwise_ordering_acc": 1.0,
+      "pairwise_ordering_ok": 33,
+      "pairwise_ordering_total": 33,
+      "frac_cells_obs_below_indep_pred": 0.1,
+      "mean_energy_j": 9.850146422885425,
+      "mean_deliv_per_j": 14.134904092804607,
+      "regime_interpretation": "Independent-link model closely tracks physical hardware"
+    },
+    "B2_burst_interference": {
+      "n_topologies": 3,
+      "n_trials": 120,
+      "n_topo_policy_cells": 15,
+      "pearson_r": 0.9426742796902337,
+      "spearman_rho": 0.8821428571428571,
+      "mae_nodes": 1.0429862347793324,
+      "signed_bias_pred_minus_obs": 1.0429862347793324,
+      "pairwise_ordering_acc": 0.9615384615384616,
+      "pairwise_ordering_ok": 25,
+      "pairwise_ordering_total": 26,
+      "frac_cells_obs_below_indep_pred": 1.0,
+      "mean_energy_j": 10.449997338131459,
+      "mean_deliv_per_j": 4.281037692301278,
+      "regime_interpretation": "Deliberate co-channel burst interference induces correlated frame drops, pushing measured reach below independent-link predictions (signed bias > 0) while preserving relative policy ranking"
+    },
+    "B3_quiet_2hop": {
+      "n_topologies": 3,
+      "n_trials": 90,
+      "n_topo_policy_cells": 15,
+      "pearson_r": 0.8937066530032641,
+      "spearman_rho": 0.932142857142857,
+      "mae_nodes": 2.9665650000380164,
+      "signed_bias_pred_minus_obs": 2.9665650000380164,
+      "pairwise_ordering_acc": 0.9642857142857143,
+      "pairwise_ordering_ok": 27,
+      "pairwise_ordering_total": 28,
+      "frac_cells_obs_below_indep_pred": 1.0,
+      "mean_energy_j": 14.248834052734152,
+      "mean_deliv_per_j": 8.831849865388724,
+      "regime_interpretation": "Independent-link model closely tracks physical hardware"
+    }
+  },
+  "exp6b_calibrated_multihop_regimes": {
+    "two_hop_sufficient": {
+      "n_instances": 72,
+      "median_interval_width_nodes": 1.8575544115345917,
+      "indep_sandwich_valid_frac": 1.0,
+      "corr_burst_sandwich_valid_frac": 0.013888888888888888,
+      "independent_links": {
+        "exact_1hop": {
+          "pearson_r": 0.7487741900008775,
+          "spearman_rho": 0.7581765592449475,
+          "mae": 7.971345886274686,
+          "rmse": 8.054326282830075,
+          "bias": -7.971345886274686,
+          "cal_slope": 2.150651668009582
+        },
+        "exact_2hop": {
+          "pearson_r": 0.9323247251565135,
+          "spearman_rho": 0.9267888771224586,
+          "mae": 0.9687556890741001,
+          "rmse": 1.1097249669413554,
+          "bias": -0.9687556890741001,
+          "cal_slope": 0.9615357022703761
+        },
+        "frozen_cap4": {
+          "pearson_r": 0.8262758433938304,
+          "spearman_rho": 0.7927158744081073,
+          "mae": 3.923371724333284,
+          "rmse": 4.015052753544006,
+          "bias": 3.923371724333284,
+          "cal_slope": 1.1454989493604113
+        },
+        "sandwich_midpoint": {
+          "pearson_r": 0.9791753138677369,
+          "spearman_rho": 0.9770541933235933,
+          "mae": 0.2548142702785545,
+          "rmse": 0.31455464189453497,
+          "bias": 0.0018216465863371617,
+          "cal_slope": 0.943697441067763
+        },
+        "hetero_dmp": {
+          "pearson_r": 0.9990900951084772,
+          "spearman_rho": 0.9976041210603336,
+          "mae": 0.04877628578432583,
+          "rmse": 0.06747512801960556,
+          "bias": 0.0206596804612809,
+          "cal_slope": 0.9935456081177564
+        },
+        "certified_pairwise": {
+          "n_pairs": 180,
+          "n_certified": 58,
+          "frac_certified": 0.32222222222222224,
+          "n_certified_agree": 58,
+          "certified_accuracy": 1.0
+        }
+      },
+      "correlated_burst_interference": {
+        "exact_1hop": {
+          "pearson_r": 0.6805460712162716,
+          "spearman_rho": 0.6907219842405457,
+          "mae": 5.193440793682093,
+          "rmse": 5.264169857345243,
+          "bias": -5.193440793682093,
+          "cal_slope": 1.4761037947664226
+        },
+        "exact_2hop": {
+          "pearson_r": 0.8959246131794683,
+          "spearman_rho": 0.8782119352658917,
+          "mae": 1.8091494035184925,
+          "rmse": 1.926884621141701,
+          "bias": 1.8091494035184925,
+          "cal_slope": 0.6977660530439265
+        },
+        "frozen_cap4": {
+          "pearson_r": 0.8442704307478671,
+          "spearman_rho": 0.8231548518773167,
+          "mae": 6.701276816925877,
+          "rmse": 6.729470891869517,
+          "bias": 6.701276816925877,
+          "cal_slope": 0.8838760668820095
+        },
+        "sandwich_midpoint": {
+          "pearson_r": 0.9064565671778843,
+          "spearman_rho": 0.9134909191895287,
+          "mae": 2.77972673917893,
+          "rmse": 2.868574773627466,
+          "bias": 2.77972673917893,
+          "cal_slope": 0.6597197376563101
+        },
+        "hetero_dmp": {
+          "pearson_r": 0.9560524616796822,
+          "spearman_rho": 0.9502492406341208,
+          "mae": 2.7985647730538736,
+          "rmse": 2.849379907506509,
+          "bias": 2.7985647730538736,
+          "cal_slope": 0.7179679121006906
+        },
+        "certified_pairwise": {
+          "n_pairs": 180,
+          "n_certified": 58,
+          "frac_certified": 0.32222222222222224,
+          "n_certified_agree": 58,
+          "certified_accuracy": 1.0
+        }
+      }
+    },
+    "three_plus_hop": {
+      "n_instances": 72,
+      "median_interval_width_nodes": 14.578586373880828,
+      "indep_sandwich_valid_frac": 1.0,
+      "corr_burst_sandwich_valid_frac": 1.0,
+      "independent_links": {
+        "exact_1hop": {
+          "pearson_r": 0.46783642560430005,
+          "spearman_rho": 0.6902451416150267,
+          "mae": 17.811793369907257,
+          "rmse": 17.95870244786924,
+          "bias": -17.811793369907257,
+          "cal_slope": 1.9674895111059927
+        },
+        "exact_2hop": {
+          "pearson_r": 0.8271567515917353,
+          "spearman_rho": 0.6860965312964161,
+          "mae": 13.141755861898964,
+          "rmse": 13.224470980608366,
+          "bias": -13.141755861898964,
+          "cal_slope": 1.2666959649251288
+        },
+        "frozen_cap4": {
+          "pearson_r": 0.8324335278821652,
+          "spearman_rho": 0.4099405870645643,
+          "mae": 9.219705717717988,
+          "rmse": 9.340840378940033,
+          "bias": -9.219705717717988,
+          "cal_slope": 0.7886094834146362
+        },
+        "sandwich_midpoint": {
+          "pearson_r": 0.9400268687157991,
+          "spearman_rho": 0.856639791138213,
+          "mae": 5.844618916816511,
+          "rmse": 6.026499478390662,
+          "bias": -5.844618916816511,
+          "cal_slope": 2.024711434992675
+        },
+        "hetero_dmp": {
+          "pearson_r": 0.9880714371266026,
+          "spearman_rho": 0.9964383109444153,
+          "mae": 0.4434866120888409,
+          "rmse": 0.7467804150642187,
+          "bias": 0.44306001710126125,
+          "cal_slope": 1.2279446932606095
+        },
+        "certified_pairwise": {
+          "n_pairs": 180,
+          "n_certified": 0,
+          "frac_certified": 0.0,
+          "n_certified_agree": 0,
+          "certified_accuracy": NaN
+        }
+      },
+      "correlated_burst_interference": {
+        "exact_1hop": {
+          "pearson_r": 0.5580568313278256,
+          "spearman_rho": 0.6800829764053997,
+          "mae": 13.418138277314666,
+          "rmse": 13.661385312538211,
+          "bias": -13.418138277314666,
+          "cal_slope": 2.665990795842752
+        },
+        "exact_2hop": {
+          "pearson_r": 0.8946246991505032,
+          "spearman_rho": 0.7868399073480014,
+          "mae": 8.748100769306369,
+          "rmse": 8.887283793419547,
+          "bias": -8.748100769306369,
+          "cal_slope": 1.5562783513788399
+        },
+        "frozen_cap4": {
+          "pearson_r": 0.8634167486289466,
+          "spearman_rho": 0.5787129368418872,
+          "mae": 4.826050625125395,
+          "rmse": 5.039367547396899,
+          "bias": -4.826050625125395,
+          "cal_slope": 0.9291690263414508
+        },
+        "sandwich_midpoint": {
+          "pearson_r": 0.9464884954433426,
+          "spearman_rho": 0.866083491575316,
+          "mae": 2.159122726044419,
+          "rmse": 2.3029219211059675,
+          "bias": -1.4509638242239182,
+          "cal_slope": 2.3157945732741547
+        },
+        "hetero_dmp": {
+          "pearson_r": 0.9239066664588247,
+          "spearman_rho": 0.8888692380952233,
+          "mae": 4.836715109693854,
+          "rmse": 4.996180689833347,
+          "bias": 4.836715109693854,
+          "cal_slope": 1.30430868548122
+        },
+        "certified_pairwise": {
+          "n_pairs": 180,
+          "n_certified": 0,
+          "frac_certified": 0.0,
+          "n_certified_agree": 0,
+          "certified_accuracy": NaN
+        }
+      }
+    }
+  }
+}

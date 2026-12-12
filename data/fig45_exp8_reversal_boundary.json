@@ -1,0 +1,159 @@
+{
+  "elapsed_s": 90.83907710399944,
+  "part8a_live_64node_udp": {
+    "n_phase_cells": 100,
+    "pearson_r_pred_vs_obs": 0.9999966808520198,
+    "mae_delta_eff": 0.00022329904773982822,
+    "winner_sign_accuracy": 1.0,
+    "reversal_boundary_p_star_by_r": {
+      "1": {
+        "p_star_pred": null,
+        "p_star_obs_interp": null,
+        "abs_err_p_star": null
+      },
+      "2": {
+        "p_star_pred": 0.2857386685368048,
+        "p_star_obs_interp": 0.27613129176778656,
+        "abs_err_p_star": 0.009607376769018239
+      },
+      "3": {
+        "p_star_pred": 0.558765810510175,
+        "p_star_obs_interp": 0.5547172574703462,
+        "abs_err_p_star": 0.004048553039828873
+      },
+      "4": {
+        "p_star_pred": 0.828501168855893,
+        "p_star_obs_interp": 0.8286495922183745,
+        "abs_err_p_star": 0.0001484233624815534
+      },
+      "5": {
+        "p_star_pred": null,
+        "p_star_obs_interp": null,
+        "abs_err_p_star": null
+      }
+    },
+    "reversal_boundary_p_star_by_r_extreme_q090": {
+      "1": {
+        "p_star_pred": null,
+        "p_star_obs_interp": null,
+        "abs_err_p_star": null
+      },
+      "2": {
+        "p_star_pred": 0.8192195594200682,
+        "p_star_obs_interp": 0.81734341452062,
+        "abs_err_p_star": 0.0018761448994482066
+      },
+      "3": {
+        "p_star_pred": null,
+        "p_star_obs_interp": null,
+        "abs_err_p_star": null
+      },
+      "4": {
+        "p_star_pred": null,
+        "p_star_obs_interp": null,
+        "abs_err_p_star": null
+      },
+      "5": {
+        "p_star_pred": null,
+        "p_star_obs_interp": null,
+        "abs_err_p_star": null
+      }
+    },
+    "parameter_sweeps": {
+      "budget_D": [
+        {
+          "deadline_s": 0.12,
+          "mean_mult_conc": 5.433534743202417,
+          "p_star_r3_pred": 0.799256973660686,
+          "p_star_r3_obs": 0.7929542102153875
+        },
+        {
+          "deadline_s": 0.22,
+          "mean_mult_conc": 7.292059966685175,
+          "p_star_r3_pred": 0.558765810510175,
+          "p_star_r3_obs": 0.5555592534286711
+        },
+        {
+          "deadline_s": 0.36,
+          "mean_mult_conc": 8.783374283374282,
+          "p_star_r3_pred": 0.45375493299514685,
+          "p_star_r3_obs": 0.45280115947697125
+        }
+      ],
+      "retention_tau_c": [
+        {
+          "tau_c_s": 0.03,
+          "mean_mult_conc": 3.6557468073292614,
+          "p_star_r2_pred": 0.6643426754585584,
+          "p_star_r2_obs": 0.6625335545201585
+        },
+        {
+          "tau_c_s": 0.08,
+          "mean_mult_conc": 5.497501388117712,
+          "p_star_r2_pred": 0.42031495987874534,
+          "p_star_r2_obs": 0.41189343940224354
+        },
+        {
+          "tau_c_s": 0.18,
+          "mean_mult_conc": 7.096612992781788,
+          "p_star_r2_pred": 0.29844342555999265,
+          "p_star_r2_obs": 0.2957101256395478
+        },
+        {
+          "tau_c_s": -1.0,
+          "mean_mult_conc": 7.292059966685175,
+          "p_star_r2_pred": 0.2857386685368048,
+          "p_star_r2_obs": 0.2828841325669154
+        }
+      ],
+      "recurrence_q": [
+        {
+          "q_ref": 0.25,
+          "mean_mult_ref": 3.5869857488572197,
+          "p_star_r2_pred": 0.2857386685368048,
+          "p_star_r2_obs": 0.28384192818155074
+        },
+        {
+          "q_ref": 0.55,
+          "mean_mult_ref": 1.8951704545454546,
+          "p_star_r2_pred": 0.4493153016341873,
+          "p_star_r2_obs": 0.4406282663784896
+        },
+        {
+          "q_ref": 0.9,
+          "mean_mult_ref": 1.2442496229260935,
+          "p_star_r2_pred": 0.8192195594200682,
+          "p_star_r2_obs": 0.8181457006486208
+        }
+      ]
+    }
+  },
+  "part8b_robotarium_threshold_free": {
+    "calibration_frozen_params": {
+      "p_max": 0.999,
+      "snr_0": 5.086523520100854,
+      "k_exp": 4.289336631839998,
+      "n_cal_robot_trajectories": 216
+    },
+    "n_heldout_trials": 160,
+    "arrival_pearson_r": 0.9651615888781906,
+    "arrival_mae": 0.029606272218598118,
+    "policy_margin_pearson_r": 0.9034355802555588,
+    "policy_margin_mae": 0.0468828849615564,
+    "optimal_policy_accuracy": 0.9,
+    "reversal_boundary_sigma_star_by_budget": {
+      "4": {
+        "sigma_star_pred_m": 0.15976760586540287,
+        "sigma_star_obs_interp_m": 0.16166666666666668,
+        "mean_enc_broad": 0.7166666666666667,
+        "mean_enc_conc": 1.6333333333333333
+      },
+      "6": {
+        "sigma_star_pred_m": null,
+        "sigma_star_obs_interp_m": 0.6749999999999999,
+        "mean_enc_broad": 0.625,
+        "mean_enc_conc": 1.6208333333333333
+      }
+    }
+  }
+}

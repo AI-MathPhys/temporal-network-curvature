@@ -1,0 +1,38 @@
+{
+  "status": "READY_FOR_USER_APPROVAL_NOT_SUBMITTED",
+  "site": "grenoble",
+  "board_architecture": "m3:at86rf231",
+  "rf_channel": 26,
+  "tx_power_dbm": -17,
+  "n_nodes_protocol": 32,
+  "n_nodes_bg_jammer": 8,
+  "estimated_duration_min": 45,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "directed_link_prr_calibration",
+      "probes_per_directed_link": 80,
+      "duration_min": 10,
+      "output": "Empirical directed P_hat and 95% Clopper-Pearson uncertainty box [P_lo, P_hi]"
+    },
+    {
+      "stage": 2,
+      "name": "offline_preregistration_sha256_lock",
+      "duration_min": 1,
+      "output": "Freeze heterogeneous-p_e Exact 2-hop, Sandwich Midpoint, Certified Bounds, DMP predictions and select matched-budget schedules for all 7 control strategies before execution"
+    },
+    {
+      "stage": 3,
+      "name": "live_multihop_quiet_corridor_exp6_exp7",
+      "duration_min": 20,
+      "protocol": "Randomized block design (10 blocks x 7 strategies, matched RF budget, 3-4 hop forwarding enabled, OML voltage/current power logging)"
+    },
+    {
+      "stage": 4,
+      "name": "live_cochannel_burst_interference_stress_test",
+      "duration_min": 14,
+      "protocol": "Repeat matched schedules with 8 co-channel burst jammer M3 nodes active to directly contrast independent-link bounds vs. correlated channel failures on real RF hardware"
+    }
+  ],
+  "protocol_sha256": "80df03787ee19304aadedc2905e022ffaf95447d4f448516a1a74c2eb284314e"
+}

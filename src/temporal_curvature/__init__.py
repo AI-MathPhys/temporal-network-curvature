@@ -23,9 +23,14 @@ from .multiplicity import (
 from .paths import RepoPaths, get_paths
 from .shards import build_shard_index, compute_mu, load_shard, make_csr, timestamp_shuffle
 from .strict_time import (
+    certified_envelope_hetero_strict,
+    certify_policy_ordering,
     contagion_group_unit_strict,
+    contagion_simple_hetero_strict,
     contagion_simple_strict,
+    exact_twohop_and_bounds_hetero_strict,
     exact_twohop_and_bounds_strict,
+    temporal_dmp_si_hetero_strict,
     temporal_dmp_si_strict,
 )
 from .twohop import (
@@ -60,9 +65,14 @@ __all__ = [
     "classify_dominance",
     "extract_source_dyad_counts",
     "contagion_simple_strict",
+    "contagion_simple_hetero_strict",
     "contagion_group_unit_strict",
     "exact_twohop_and_bounds_strict",
+    "exact_twohop_and_bounds_hetero_strict",
     "temporal_dmp_si_strict",
+    "temporal_dmp_si_hetero_strict",
+    "certified_envelope_hetero_strict",
+    "certify_policy_ordering",
     "exact_twohop_operator",
     "exact_twohop_with_certified_ub",
     "temporal_dmp_si",

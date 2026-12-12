@@ -1,0 +1,537 @@
+{
+  "n_live_gossipsub_runs": 60,
+  "elapsed_s": 238.74721434002277,
+  "max_hetero_capacity_identity_abs_err": 0.0,
+  "part9a_heterogeneous_capacities_and_unseen_latencies": {
+    "bimodal_K1_K4__none": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.0,
+        "mean_admit_rate": 1.0,
+        "mean_theory_admit": 1.0,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 540.0,
+        "mean_p95_latency_ms": 3.48811
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.2402777777777778,
+        "mean_admit_rate": 0.7597222222222222,
+        "mean_theory_admit": 0.7597222222222222,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 410.25,
+        "mean_p95_latency_ms": 3.8980645000000003
+      }
+    },
+    "bimodal_K1_K4__normal_12_4": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.07939814814814816,
+        "mean_admit_rate": 0.9206018518518518,
+        "mean_theory_admit": 0.9206018518518518,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 497.125,
+        "mean_p95_latency_ms": 60.484991
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.22893518518518519,
+        "mean_admit_rate": 0.7710648148148148,
+        "mean_theory_admit": 0.7710648148148148,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 416.375,
+        "mean_p95_latency_ms": 48.299622
+      }
+    },
+    "bimodal_K1_K4__pareto_18_8": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.09375,
+        "mean_admit_rate": 0.90625,
+        "mean_theory_admit": 0.90625,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 489.375,
+        "mean_p95_latency_ms": 88.08332949999999
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.14097222222222222,
+        "mean_admit_rate": 0.8590277777777777,
+        "mean_theory_admit": 0.8590277777777777,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 463.875,
+        "mean_p95_latency_ms": 71.9171355
+      }
+    },
+    "homogeneous_K2__none": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.0,
+        "mean_admit_rate": 1.0,
+        "mean_theory_admit": 1.0,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 540.0,
+        "mean_p95_latency_ms": 5.4234945
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.0,
+        "mean_admit_rate": 1.0,
+        "mean_theory_admit": 1.0,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 540.0,
+        "mean_p95_latency_ms": 7.98113
+      }
+    },
+    "homogeneous_K2__normal_12_4": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.0,
+        "mean_admit_rate": 1.0,
+        "mean_theory_admit": 1.0,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 540.0,
+        "mean_p95_latency_ms": 43.2524375
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.0,
+        "mean_admit_rate": 1.0,
+        "mean_theory_admit": 1.0,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 540.0,
+        "mean_p95_latency_ms": 47.0876375
+      }
+    },
+    "homogeneous_K2__pareto_18_8": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.004398148148148151,
+        "mean_admit_rate": 0.9956018518518519,
+        "mean_theory_admit": 0.9956018518518519,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 537.625,
+        "mean_p95_latency_ms": 69.8912455
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.0,
+        "mean_admit_rate": 1.0,
+        "mean_theory_admit": 1.0,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 540.0,
+        "mean_p95_latency_ms": 65.7115055
+      }
+    },
+    "skewed_K1_K2_K8__none": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.0,
+        "mean_admit_rate": 1.0,
+        "mean_theory_admit": 1.0,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 540.0,
+        "mean_p95_latency_ms": 2.7460245
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.12037037037037035,
+        "mean_admit_rate": 0.8796296296296297,
+        "mean_theory_admit": 0.8796296296296297,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 475.0,
+        "mean_p95_latency_ms": 4.6320945
+      }
+    },
+    "skewed_K1_K2_K8__normal_12_4": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.05115740740740743,
+        "mean_admit_rate": 0.9488425925925925,
+        "mean_theory_admit": 0.9488425925925925,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 512.375,
+        "mean_p95_latency_ms": 51.185936
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.1159722222222222,
+        "mean_admit_rate": 0.8840277777777779,
+        "mean_theory_admit": 0.8840277777777779,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 477.375,
+        "mean_p95_latency_ms": 43.987162
+      }
+    },
+    "skewed_K1_K2_K8__pareto_18_8": {
+      "curvature_adaptive_phase": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.021990740740740755,
+        "mean_admit_rate": 0.9780092592592593,
+        "mean_theory_admit": 0.9780092592592593,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 528.125,
+        "mean_p95_latency_ms": 66.87992550000001
+      },
+      "static_uniform_stagger": {
+        "n_runs": 2,
+        "mean_reject_rate": 0.06666666666666665,
+        "mean_admit_rate": 0.9333333333333333,
+        "mean_theory_admit": 0.9333333333333333,
+        "max_hetero_identity_err": 0.0,
+        "mean_throughput": 504.0,
+        "mean_p95_latency_ms": 71.72288
+      }
+    }
+  },
+  "part9b_dynamic_3phase_regime_shifts": {
+    "none": {
+      "adaptive_rate_control": {
+        "overall_reject_rate": 0.0989536500690637,
+        "overall_throughput": 225.41666666666666,
+        "overall_published_per_phase": 37.22222222222222,
+        "overall_p95_latency_ms": 4.227467333333333,
+        "overall_deadline_hit": 0.8982038052030309,
+        "max_hetero_identity_err": 0.0,
+        "by_phase": {
+          "phase1": {
+            "reject_rate": 0.1640011948366815,
+            "admit_rate": 0.8359988051633186,
+            "throughput_deliv_per_s": 255.75,
+            "published_msgs": 45.333333333333336,
+            "effective_rate_mult": 0.5992128,
+            "median_latency_ms": 1.8239133333333335,
+            "p95_latency_ms": 4.568203,
+            "frac_reached_deadline": 0.8286974021804596,
+            "switches": 0.0
+          },
+          "phase2": {
+            "reject_rate": 0.06587159883410398,
+            "admit_rate": 0.934128401165896,
+            "throughput_deliv_per_s": 205.75,
+            "published_msgs": 32.333333333333336,
+            "effective_rate_mult": 0.40602986666666663,
+            "median_latency_ms": 1.711836,
+            "p95_latency_ms": 4.470066,
+            "frac_reached_deadline": 0.9384448776261641,
+            "switches": 0.0
+          },
+          "phase3": {
+            "reject_rate": 0.06698815653640566,
+            "admit_rate": 0.9330118434635942,
+            "throughput_deliv_per_s": 214.75,
+            "published_msgs": 34.0,
+            "effective_rate_mult": 0.42976,
+            "median_latency_ms": 1.6284196666666668,
+            "p95_latency_ms": 3.644133,
+            "frac_reached_deadline": 0.9274691358024691,
+            "switches": 0.0
+          }
+        }
+      },
+      "curvature_adaptive_phase": {
+        "overall_reject_rate": 0.07519538630949554,
+        "overall_throughput": 501.02777777777777,
+        "overall_published_per_phase": 80.33333333333333,
+        "overall_p95_latency_ms": 4.642659444444444,
+        "overall_deadline_hit": 0.9189719992008509,
+        "max_hetero_identity_err": 0.0,
+        "by_phase": {
+          "phase1": {
+            "reject_rate": 0.00015627441787779972,
+            "admit_rate": 0.9998437255821222,
+            "throughput_deliv_per_s": 539.9166666666666,
+            "published_msgs": 80.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 1.62484,
+            "p95_latency_ms": 3.9511760000000002,
+            "frac_reached_deadline": 0.9998456790123457,
+            "switches": 0.0
+          },
+          "phase2": {
+            "reject_rate": 0.10854669996684278,
+            "admit_rate": 0.8914533000331573,
+            "throughput_deliv_per_s": 491.1666666666667,
+            "published_msgs": 81.66666666666667,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 1.6885199999999998,
+            "p95_latency_ms": 4.191663,
+            "frac_reached_deadline": 0.8874583840620828,
+            "switches": 1.0
+          },
+          "phase3": {
+            "reject_rate": 0.11688318454376605,
+            "admit_rate": 0.8831168154562339,
+            "throughput_deliv_per_s": 472.0,
+            "published_msgs": 79.33333333333333,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 1.6438566666666665,
+            "p95_latency_ms": 5.785139333333333,
+            "frac_reached_deadline": 0.8696119345281245,
+            "switches": 1.0
+          }
+        }
+      },
+      "static_latency_aware": {
+        "overall_reject_rate": 0.17959036602184483,
+        "overall_throughput": 446.22222222222223,
+        "overall_published_per_phase": 80.77777777777777,
+        "overall_p95_latency_ms": 27.285213666666664,
+        "overall_deadline_hit": 0.8026608351475404,
+        "max_hetero_identity_err": 0.0,
+        "by_phase": {
+          "phase1": {
+            "reject_rate": 0.0,
+            "admit_rate": 1.0,
+            "throughput_deliv_per_s": 540.0,
+            "published_msgs": 80.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 1.5649066666666667,
+            "p95_latency_ms": 3.8026926666666667,
+            "frac_reached_deadline": 1.0,
+            "switches": 0.0
+          },
+          "phase2": {
+            "reject_rate": 0.24924662839100695,
+            "admit_rate": 0.750753371608993,
+            "throughput_deliv_per_s": 415.0833333333333,
+            "published_msgs": 82.33333333333333,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 1.6039133333333335,
+            "p95_latency_ms": 6.531109666666666,
+            "frac_reached_deadline": 0.7365971136702786,
+            "switches": 0.0
+          },
+          "phase3": {
+            "reject_rate": 0.28952446967452755,
+            "admit_rate": 0.7104755303254725,
+            "throughput_deliv_per_s": 383.5833333333333,
+            "published_msgs": 80.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 1.7847366666666666,
+            "p95_latency_ms": 71.52183866666667,
+            "frac_reached_deadline": 0.6713853917723425,
+            "switches": 0.0
+          }
+        }
+      },
+      "static_uniform_stagger": {
+        "overall_reject_rate": 0.2274069088919508,
+        "overall_throughput": 413.0833333333333,
+        "overall_published_per_phase": 79.11111111111111,
+        "overall_p95_latency_ms": 20.550986555555554,
+        "overall_deadline_hit": 0.7596972265014855,
+        "max_hetero_identity_err": 0.0,
+        "by_phase": {
+          "phase1": {
+            "reject_rate": 0.2407407407407407,
+            "admit_rate": 0.7592592592592592,
+            "throughput_deliv_per_s": 408.5,
+            "published_msgs": 80.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 2.025863333333333,
+            "p95_latency_ms": 5.761593,
+            "frac_reached_deadline": 0.7512345679012347,
+            "switches": 0.0
+          },
+          "phase2": {
+            "reject_rate": 0.33492619431025233,
+            "admit_rate": 0.6650738056897477,
+            "throughput_deliv_per_s": 349.9166666666667,
+            "published_msgs": 78.33333333333333,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 1.9107966666666665,
+            "p95_latency_ms": 50.17284333333333,
+            "frac_reached_deadline": 0.6344569363602285,
+            "switches": 0.0
+          },
+          "phase3": {
+            "reject_rate": 0.10655379162485938,
+            "admit_rate": 0.8934462083751407,
+            "throughput_deliv_per_s": 480.8333333333333,
+            "published_msgs": 79.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 1.8852433333333334,
+            "p95_latency_ms": 5.718523333333333,
+            "frac_reached_deadline": 0.8934001752429936,
+            "switches": 0.0
+          }
+        }
+      }
+    },
+    "normal_12_4": {
+      "adaptive_rate_control": {
+        "overall_reject_rate": 0.08452658854936837,
+        "overall_throughput": 229.05555555555554,
+        "overall_published_per_phase": 37.22222222222222,
+        "overall_p95_latency_ms": 46.021683333333335,
+        "overall_deadline_hit": 0.9123357740296983,
+        "max_hetero_identity_err": 0.0,
+        "by_phase": {
+          "phase1": {
+            "reject_rate": 0.14091309924643258,
+            "admit_rate": 0.8590869007535673,
+            "throughput_deliv_per_s": 267.6666666666667,
+            "published_msgs": 46.333333333333336,
+            "effective_rate_mult": 0.6129792000000001,
+            "median_latency_ms": 28.704848,
+            "p95_latency_ms": 50.87941966666667,
+            "frac_reached_deadline": 0.8444766505636071,
+            "switches": 0.0
+          },
+          "phase2": {
+            "reject_rate": 0.0778140422244296,
+            "admit_rate": 0.9221859577755703,
+            "throughput_deliv_per_s": 198.16666666666666,
+            "published_msgs": 31.333333333333332,
+            "effective_rate_mult": 0.4053461333333333,
+            "median_latency_ms": 28.06820466666667,
+            "p95_latency_ms": 43.687113333333336,
+            "frac_reached_deadline": 0.9323716584252982,
+            "switches": 0.0
+          },
+          "phase3": {
+            "reject_rate": 0.03485262417724292,
+            "admit_rate": 0.965147375822757,
+            "throughput_deliv_per_s": 221.33333333333334,
+            "published_msgs": 34.0,
+            "effective_rate_mult": 0.4090666666666667,
+            "median_latency_ms": 27.567954666666665,
+            "p95_latency_ms": 43.498517,
+            "frac_reached_deadline": 0.9601590131001897,
+            "switches": 0.0
+          }
+        }
+      },
+      "curvature_adaptive_phase": {
+        "overall_reject_rate": 0.14170556941748244,
+        "overall_throughput": 463.80555555555554,
+        "overall_published_per_phase": 80.33333333333333,
+        "overall_p95_latency_ms": 117.98480166666666,
+        "overall_deadline_hit": 0.8256963201707476,
+        "max_hetero_identity_err": 0.0,
+        "by_phase": {
+          "phase1": {
+            "reject_rate": 0.10527726429360314,
+            "admit_rate": 0.8947227357063968,
+            "throughput_deliv_per_s": 483.5833333333333,
+            "published_msgs": 80.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 32.549958000000004,
+            "p95_latency_ms": 79.70820433333333,
+            "frac_reached_deadline": 0.8808641975308643,
+            "switches": 0.0
+          },
+          "phase2": {
+            "reject_rate": 0.09581457108075593,
+            "admit_rate": 0.9041854289192441,
+            "throughput_deliv_per_s": 470.1666666666667,
+            "published_msgs": 77.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 27.558774666666665,
+            "p95_latency_ms": 47.829903333333334,
+            "frac_reached_deadline": 0.9014383311148432,
+            "switches": 1.0
+          },
+          "phase3": {
+            "reject_rate": 0.22402487287808825,
+            "admit_rate": 0.7759751271219116,
+            "throughput_deliv_per_s": 437.6666666666667,
+            "published_msgs": 84.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 38.223700666666666,
+            "p95_latency_ms": 226.41629733333332,
+            "frac_reached_deadline": 0.6947864318665352,
+            "switches": 1.0
+          }
+        }
+      },
+      "static_latency_aware": {
+        "overall_reject_rate": 0.17813064069442774,
+        "overall_throughput": 450.52777777777777,
+        "overall_published_per_phase": 81.33333333333333,
+        "overall_p95_latency_ms": 69.54182844444443,
+        "overall_deadline_hit": 0.8062088933458517,
+        "max_hetero_identity_err": 0.0,
+        "by_phase": {
+          "phase1": {
+            "reject_rate": 0.10104485107434458,
+            "admit_rate": 0.8989551489256554,
+            "throughput_deliv_per_s": 486.1666666666667,
+            "published_msgs": 80.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 35.121323999999994,
+            "p95_latency_ms": 55.03144966666667,
+            "frac_reached_deadline": 0.8941358024691358,
+            "switches": 0.0
+          },
+          "phase2": {
+            "reject_rate": 0.23458826924919926,
+            "admit_rate": 0.7654117307508007,
+            "throughput_deliv_per_s": 433.9166666666667,
+            "published_msgs": 84.33333333333333,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 27.56774833333333,
+            "p95_latency_ms": 63.819798333333345,
+            "frac_reached_deadline": 0.7497487303579174,
+            "switches": 0.0
+          },
+          "phase3": {
+            "reject_rate": 0.19875880175973948,
+            "admit_rate": 0.8012411982402604,
+            "throughput_deliv_per_s": 431.5,
+            "published_msgs": 79.66666666666667,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 31.036931,
+            "p95_latency_ms": 89.77423733333335,
+            "frac_reached_deadline": 0.7747421472105017,
+            "switches": 0.0
+          }
+        }
+      },
+      "static_uniform_stagger": {
+        "overall_reject_rate": 0.19326911280387055,
+        "overall_throughput": 422.05555555555554,
+        "overall_published_per_phase": 77.66666666666667,
+        "overall_p95_latency_ms": 62.519066555555554,
+        "overall_deadline_hit": 0.7976261865228682,
+        "max_hetero_identity_err": 0.0,
+        "by_phase": {
+          "phase1": {
+            "reject_rate": 0.20892687559354226,
+            "admit_rate": 0.7910731244064578,
+            "throughput_deliv_per_s": 427.0833333333333,
+            "published_msgs": 80.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 28.811351000000002,
+            "p95_latency_ms": 57.92365933333334,
+            "frac_reached_deadline": 0.7870370370370371,
+            "switches": 0.0
+          },
+          "phase2": {
+            "reject_rate": 0.27482846016769574,
+            "admit_rate": 0.7251715398323043,
+            "throughput_deliv_per_s": 388.75,
+            "published_msgs": 80.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 28.669765,
+            "p95_latency_ms": 76.20742066666666,
+            "frac_reached_deadline": 0.7039148822083029,
+            "switches": 0.0
+          },
+          "phase3": {
+            "reject_rate": 0.09605200265037361,
+            "admit_rate": 0.9039479973496264,
+            "throughput_deliv_per_s": 450.3333333333333,
+            "published_msgs": 73.0,
+            "effective_rate_mult": 1.0,
+            "median_latency_ms": 29.11052833333333,
+            "p95_latency_ms": 53.426119666666665,
+            "frac_reached_deadline": 0.9019266403232647,
+            "switches": 0.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -635,3 +635,429 @@ def temporal_dmp_si_strict(seg_t, seg_ptr, seg_flat, n, deadline, source, p, max
                     sv = 1.0
                 reach += 1.0 - sv
     return reach
+
+
+@njit(cache=True)
+def contagion_simple_hetero_strict(ev_t, ev_src, ev_dst, ev_p, n, deadline, source, seed):
+    """Strict-time directed SI cascade with heterogeneous per-contact probabilities ``p_e``.
+
+    Processes constant-timestamp batches ``[e_lo, e_hi)`` reading sender states strictly
+    from ``t^-`` and committing newly infected targets at ``t^+``. Works for arbitrary
+    asymmetric directed link reliabilities ``p_{j->l} != p_{l->j}`` (undirected links are
+    represented by emitting both directed edges at the same timestamp).
+    """
+    np.random.seed(seed)
+    state = np.zeros(n, np.uint8)
+    state[source] = 1
+    count = 1
+
+    buf_cap = 256
+    new_buf = np.empty(buf_cap, np.int64)
+
+    n_ev = len(ev_t)
+    e = 0
+    while e < n_ev:
+        t_cur = ev_t[e]
+        if t_cur > deadline:
+            break
+        e_hi = e + 1
+        while e_hi < n_ev and ev_t[e_hi] == t_cur:
+            e_hi += 1
+
+        n_new = 0
+        for idx in range(e, e_hi):
+            j = ev_src[idx]
+            l = ev_dst[idx]
+            if j == l or state[j] == 0 or state[l] != 0:
+                continue
+            pe = ev_p[idx]
+            if pe <= 0.0:
+                continue
+            if pe >= 1.0 or np.random.random() < pe:
+                if n_new >= buf_cap:
+                    buf_cap <<= 1
+                    tmp = np.empty(buf_cap, np.int64)
+                    for q in range(n_new):
+                        tmp[q] = new_buf[q]
+                    new_buf = tmp
+                new_buf[n_new] = l
+                n_new += 1
+
+        for q in range(n_new):
+            u = new_buf[q]
+            if state[u] == 0:
+                state[u] = 1
+                count += 1
+
+        e = e_hi
+
+    return count
+
+
+@njit(cache=True)
+def exact_twohop_and_bounds_hetero_strict(ev_t, ev_src, ev_dst, ev_p, n, deadline, source):
+    """Exact strict-time 1-hop, 2-hop, and certified SI upper bound for heterogeneous ``p_e``.
+
+    For a directed temporal contact stream ``(t_e, j_e -> l_e, p_e)`` sorted by ``t_e``:
+      * Exact 1-hop: ``u_1(l, t^+) = 1 - (1 - u_1(l, t^-)) * prod_{e=(i->l,t)} (1 - p_e)``
+      * Exact 2-hop: ``T_{jl}(t^+) = (1 - p_e) * T_{jl}(t^-) + p_e * u_1(j, t^-)``
+      * Rigorous certified upper bounds ``bar_A`` and ``P_{<=2} + bar_F`` hold by Fréchet
+        monotonicity across arbitrary heterogeneous ``p_e in [0, 1]`` and simultaneous ties.
+
+    Returns
+    -------
+    tuple of 9 floats
+        ``(m1_raw, g1_sat, g2_tree_raw, g2_net_exact, g3_tree_bound,
+           n2_exact, n_ub_tight, n_ub_f, n_ub_a)``
+    """
+    u1 = np.zeros(n, np.float64)
+    prod_q2_live = np.ones(n, np.float64)
+    bar_f = np.zeros(n, np.float64)
+    bar_a = np.zeros(n, np.float64)
+    bar_a[source] = 1.0
+    u2_running = np.zeros(n, np.float64)
+
+    batch_stamp = np.zeros(n, np.int64)
+    node_bidx = np.zeros(n, np.int64)
+    cur_stamp = np.int64(0)
+
+    b_cap = 256
+    b_u1 = np.empty(b_cap, np.float64)
+    b_p2 = np.empty(b_cap, np.float64)
+    b_f = np.empty(b_cap, np.float64)
+    b_a = np.empty(b_cap, np.float64)
+    b_u2r = np.empty(b_cap, np.float64)
+
+    cap = 1024
+    mask = cap - 1
+    keys = np.full(cap, -1, np.int64)
+    vals = np.zeros(cap, np.float64)
+    used_keys = np.empty(cap, np.int64)
+    n_used = 0
+
+    m1_raw = 0.0
+    g2_tree_raw = 0.0
+    g3_tree_bound = 0.0
+
+    n_ev = len(ev_t)
+    e = 0
+    while e < n_ev:
+        t_cur = ev_t[e]
+        if t_cur > deadline:
+            break
+        e_hi = e + 1
+        while e_hi < n_ev and ev_t[e_hi] == t_cur:
+            e_hi += 1
+
+        # Snapshot t^- states of all senders appearing in this constant-timestamp batch
+        cur_stamp += 1
+        nb = 0
+        for idx in range(e, e_hi):
+            j = ev_src[idx]
+            if batch_stamp[j] != cur_stamp:
+                batch_stamp[j] = cur_stamp
+                if nb >= b_cap:
+                    b_cap <<= 1
+                    nu1 = np.empty(b_cap, np.float64)
+                    np2 = np.empty(b_cap, np.float64)
+                    nf = np.empty(b_cap, np.float64)
+                    na = np.empty(b_cap, np.float64)
+                    nu2r = np.empty(b_cap, np.float64)
+                    for q in range(nb):
+                        nu1[q] = b_u1[q]
+                        np2[q] = b_p2[q]
+                        nf[q] = b_f[q]
+                        na[q] = b_a[q]
+                        nu2r[q] = b_u2r[q]
+                    b_u1, b_p2, b_f, b_a, b_u2r = nu1, np2, nf, na, nu2r
+                node_bidx[j] = nb
+                b_u1[nb] = u1[j]
+                b_p2[nb] = 1.0 - prod_q2_live[j]
+                b_f[nb] = bar_f[j]
+                b_a[nb] = bar_a[j]
+                b_u2r[nb] = u2_running[j]
+                nb += 1
+
+        for idx in range(e, e_hi):
+            j = ev_src[idx]
+            l = ev_dst[idx]
+            pe = ev_p[idx]
+            if j == l or l == source or pe <= 0.0:
+                continue
+            if pe > 1.0:
+                pe = 1.0
+            bi_j = node_bidx[j]
+            aj = b_a[bi_j]
+            if aj <= 1e-15:
+                continue
+
+            al = bar_a[l]
+            inc_a = aj if aj < (1.0 - al) else (1.0 - al)
+            if inc_a > 0.0:
+                bar_a[l] = al + pe * inc_a
+
+            if j == source:
+                m1_raw += pe
+                u1[l] = 1.0 - (1.0 - u1[l]) * (1.0 - pe)
+                continue
+
+            f_in_j = b_p2[bi_j] + b_f[bi_j]
+            if f_in_j > 1.0:
+                f_in_j = 1.0
+            if f_in_j > 1e-15:
+                fl = bar_f[l]
+                inc_f = f_in_j if f_in_j < (1.0 - fl) else (1.0 - fl)
+                if inc_f > 0.0:
+                    bar_f[l] = fl + pe * inc_f
+
+            u2j = b_u2r[bi_j]
+            if u2j > 1e-15:
+                g3_tree_bound += u2j * pe
+
+            uj = b_u1[bi_j]
+            if uj > 1e-15:
+                g2_tree_raw += uj * pe
+                if (n_used + 1) * 2 >= cap:
+                    cap <<= 1
+                    mask = cap - 1
+                    keys, vals, used_keys = _rehash_kv(keys, vals, used_keys, n_used, cap)
+                key = np.int64(j) * np.int64(n) + np.int64(l)
+                h = ((key * np.int64(11400714819323198485)) >> np.int64(24)) & mask
+                while True:
+                    kk = keys[h]
+                    if kk == key:
+                        old_t = vals[h]
+                        new_t = (1.0 - pe) * old_t + pe * uj
+                        if new_t > 0.999999999999:
+                            new_t = 0.999999999999
+                        vals[h] = new_t
+                        u2_running[l] += new_t - old_t
+                        denom = 1.0 - old_t
+                        if denom > 1e-12:
+                            prod_q2_live[l] *= (1.0 - new_t) / denom
+                        break
+                    elif kk == -1:
+                        keys[h] = key
+                        new_t = pe * uj
+                        if new_t > 0.999999999999:
+                            new_t = 0.999999999999
+                        vals[h] = new_t
+                        used_keys[n_used] = h
+                        n_used += 1
+                        u2_running[l] += new_t
+                        prod_q2_live[l] *= 1.0 - new_t
+                        break
+                    h = (h + 1) & mask
+
+        e = e_hi
+
+    prod_q2 = np.ones(n, np.float64)
+    for idx in range(n_used):
+        slot = used_keys[idx]
+        l = keys[slot] % n
+        t_jl = vals[slot]
+        if t_jl > 1.0:
+            t_jl = 1.0
+        prod_q2[l] *= 1.0 - t_jl
+
+    g1_sat = 0.0
+    g2_net_exact = 0.0
+    n2_exact = 1.0
+    n_ub_tight = 1.0
+    n_ub_f = 1.0
+    n_ub_a = 1.0
+    for l in range(n):
+        if l == source:
+            continue
+        u1_l = u1[l]
+        g1_sat += u1_l
+        g2_l = (1.0 - u1_l) * (1.0 - prod_q2[l])
+        g2_net_exact += g2_l
+        p2 = u1_l + g2_l
+        ub_f = p2 + bar_f[l]
+        if ub_f > 1.0:
+            ub_f = 1.0
+        ub_a = bar_a[l]
+        if ub_a > 1.0:
+            ub_a = 1.0
+        ub = ub_f if ub_f < ub_a else ub_a
+        if ub < p2:
+            ub = p2
+        n2_exact += p2
+        n_ub_tight += ub
+        n_ub_f += ub_f
+        n_ub_a += ub_a
+
+    return (
+        m1_raw,
+        g1_sat,
+        g2_tree_raw,
+        g2_net_exact,
+        g3_tree_bound,
+        n2_exact,
+        n_ub_tight,
+        n_ub_f,
+        n_ub_a,
+    )
+
+
+@njit(cache=True)
+def temporal_dmp_si_hetero_strict(ev_t, ev_src, ev_dst, ev_p, n, deadline, source):
+    """Strict-time event-driven Temporal DMP for directed heterogeneous-probability contacts."""
+    surv = np.ones(n, np.float64)
+    surv[source] = 0.0
+
+    cap = 1024
+    mask = cap - 1
+    keys = np.full(cap, -1, np.int64)
+    vals = np.zeros(cap, np.float64)
+    used = np.empty(cap, np.int64)
+    n_used = 0
+
+    u_cap = 512
+    upd_j = np.empty(u_cap, np.int64)
+    upd_l = np.empty(u_cap, np.int64)
+    upd_p = np.empty(u_cap, np.float64)
+    upd_pcav = np.empty(u_cap, np.float64)
+
+    n_ev = len(ev_t)
+    e = 0
+    while e < n_ev:
+        t_cur = ev_t[e]
+        if t_cur > deadline:
+            break
+        e_hi = e + 1
+        while e_hi < n_ev and ev_t[e_hi] == t_cur:
+            e_hi += 1
+
+        nu = 0
+        for idx in range(e, e_hi):
+            j = ev_src[idx]
+            l = ev_dst[idx]
+            pe = ev_p[idx]
+            if j == l or l == source or pe <= 0.0:
+                continue
+            if pe > 1.0:
+                pe = 1.0
+            sj = surv[j]
+            if sj >= 1.0 - 1e-15:
+                continue
+            if j == source:
+                p_cav = 1.0
+            else:
+                rkey = np.int64(l) * np.int64(n) + np.int64(j)
+                rh = ((rkey * np.int64(11400714819323198485)) >> np.int64(24)) & mask
+                t_rev = 0.0
+                while True:
+                    kk = keys[rh]
+                    if kk == rkey:
+                        t_rev = vals[rh]
+                        break
+                    elif kk == -1:
+                        break
+                    rh = (rh + 1) & mask
+                denom = 1.0 - t_rev
+                if denom > 1e-12:
+                    s_cav = sj / denom
+                    if s_cav > 1.0:
+                        s_cav = 1.0
+                    p_cav = 1.0 - s_cav
+                else:
+                    p_cav = 1.0 - sj
+            if p_cav <= 1e-15:
+                continue
+            if nu >= u_cap:
+                u_cap <<= 1
+                nj = np.empty(u_cap, np.int64)
+                nl = np.empty(u_cap, np.int64)
+                np_e = np.empty(u_cap, np.float64)
+                npv = np.empty(u_cap, np.float64)
+                for q in range(nu):
+                    nj[q] = upd_j[q]
+                    nl[q] = upd_l[q]
+                    np_e[q] = upd_p[q]
+                    npv[q] = upd_pcav[q]
+                upd_j, upd_l, upd_p, upd_pcav = nj, nl, np_e, npv
+            upd_j[nu] = j
+            upd_l[nu] = l
+            upd_p[nu] = pe
+            upd_pcav[nu] = p_cav
+            nu += 1
+
+        for q in range(nu):
+            j = upd_j[q]
+            l = upd_l[q]
+            pe = upd_p[q]
+            p_cav = upd_pcav[q]
+            if (n_used + 1) * 2 >= cap:
+                cap <<= 1
+                mask = cap - 1
+                keys, vals, used = _rehash_kv(keys, vals, used, n_used, cap)
+            fkey = np.int64(j) * np.int64(n) + np.int64(l)
+            fh = ((fkey * np.int64(11400714819323198485)) >> np.int64(24)) & mask
+            while True:
+                kk = keys[fh]
+                if kk == fkey:
+                    old_t = vals[fh]
+                    new_t = (1.0 - pe) * old_t + pe * p_cav
+                    if new_t > 0.999999999999:
+                        new_t = 0.999999999999
+                    vals[fh] = new_t
+                    surv[l] *= (1.0 - new_t) / max(1.0 - old_t, 1e-12)
+                    break
+                elif kk == -1:
+                    keys[fh] = fkey
+                    new_t = pe * p_cav
+                    if new_t > 0.999999999999:
+                        new_t = 0.999999999999
+                    vals[fh] = new_t
+                    used[n_used] = fh
+                    n_used += 1
+                    surv[l] *= 1.0 - new_t
+                    break
+                fh = (fh + 1) & mask
+
+        e = e_hi
+
+    reach = 1.0
+    for node in range(n):
+        if node != source:
+            sv = surv[node]
+            if sv < 0.0:
+                sv = 0.0
+            elif sv > 1.0:
+                sv = 1.0
+            reach += 1.0 - sv
+    return reach
+
+
+def certified_envelope_hetero_strict(
+    ev_t: np.ndarray,
+    ev_src: np.ndarray,
+    ev_dst: np.ndarray,
+    ev_p_lo: np.ndarray,
+    ev_p_hi: np.ndarray,
+    n: int,
+    deadline: float,
+    source: int,
+) -> tuple[float, float]:
+    """Monotonicity-certified reach envelope ``[N_2(p_lo), N_UB(p_hi)]`` under link uncertainty.
+
+    Because expected SI reach ``E[N_SI(p)]`` is sample-path monotone in every edge probability
+    ``p_e``, evaluating the exact 2-hop lower bound at ``p_lo`` and the certified upper bound
+    at ``p_hi`` guarantees ``L <= E[N_SI(p)] <= H`` for every ``p in [p_lo, p_hi]``.
+    """
+    res_lo = exact_twohop_and_bounds_hetero_strict(ev_t, ev_src, ev_dst, ev_p_lo, n, deadline, source)
+    res_hi = exact_twohop_and_bounds_hetero_strict(ev_t, ev_src, ev_dst, ev_p_hi, n, deadline, source)
+    return float(res_lo[5]), float(res_hi[6])
+
+
+def certify_policy_ordering(lo_a: float, hi_a: float, lo_b: float, hi_b: float) -> int:
+    """Return ``+1`` if ``B`` is certified strictly better than ``A`` (``lo_b > hi_a``),
+    ``-1`` if ``A`` is certified strictly better than ``B`` (``lo_a > hi_b``), else ``0``."""
+    if lo_b > hi_a:
+        return 1
+    if lo_a > hi_b:
+        return -1
+    return 0
+

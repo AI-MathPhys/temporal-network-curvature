@@ -1,0 +1,87 @@
+{
+  "n_instances": 30,
+  "n_calibration_probes_per_link": 80,
+  "clopper_pearson_alpha": 0.05,
+  "strategies": {
+    "certified_maximin": {
+      "n_instances": 30,
+      "mean_reach": 14.330644444444443,
+      "mean_regret_nodes": 0.1652444444444443,
+      "median_regret_nodes": 0.0420000000000007,
+      "mean_rel_regret_pct": 1.213679768392059,
+      "mean_reach_per_joule": 1.2653685206026801,
+      "mean_compute_ms": 0.2625872807887693,
+      "win_vs_persistent_frac": 0.8666666666666667
+    },
+    "exact_2hop": {
+      "n_instances": 30,
+      "mean_reach": 14.41908888888889,
+      "mean_regret_nodes": 0.07679999999999977,
+      "median_regret_nodes": 0.011666666666666714,
+      "mean_rel_regret_pct": 0.5020841331093513,
+      "mean_reach_per_joule": 1.273340912800405,
+      "mean_compute_ms": 0.2639387579013904,
+      "win_vs_persistent_frac": 0.8666666666666667
+    },
+    "hetero_dmp": {
+      "n_instances": 30,
+      "mean_reach": 14.452644444444445,
+      "mean_regret_nodes": 0.0432444444444443,
+      "median_regret_nodes": 0.0,
+      "mean_rel_regret_pct": 0.26948612322819215,
+      "mean_reach_per_joule": 1.276333750324434,
+      "mean_compute_ms": 0.21261177607811987,
+      "win_vs_persistent_frac": 0.8666666666666667
+    },
+    "random": {
+      "n_instances": 30,
+      "mean_reach": 13.917666666666666,
+      "mean_regret_nodes": 0.5782222222222221,
+      "median_regret_nodes": 0.27199999999999847,
+      "mean_rel_regret_pct": 4.317232086270299,
+      "mean_reach_per_joule": 1.228146454938855,
+      "mean_compute_ms": 0.010000000000000002,
+      "win_vs_persistent_frac": 0.7333333333333333
+    },
+    "rate_link_strength": {
+      "n_instances": 30,
+      "mean_reach": 13.281644444444446,
+      "mean_regret_nodes": 1.2142444444444445,
+      "median_regret_nodes": 0.317333333333333,
+      "mean_rel_regret_pct": 9.0219762312336,
+      "mean_reach_per_joule": 1.1679218559350382,
+      "mean_compute_ms": 0.020000000000000004,
+      "win_vs_persistent_frac": 0.7666666666666667
+    },
+    "round_robin": {
+      "n_instances": 30,
+      "mean_reach": 14.096155555555557,
+      "mean_regret_nodes": 0.3997333333333332,
+      "median_regret_nodes": 0.27066666666666617,
+      "mean_rel_regret_pct": 3.081581505425668,
+      "mean_reach_per_joule": 1.2433435092012224,
+      "mean_compute_ms": 0.010000000000000002,
+      "win_vs_persistent_frac": 0.8333333333333334
+    },
+    "sandwich_midpoint": {
+      "n_instances": 30,
+      "mean_reach": 14.437555555555555,
+      "mean_regret_nodes": 0.058333333333333216,
+      "median_regret_nodes": 0.0,
+      "mean_rel_regret_pct": 0.3703168953997806,
+      "mean_reach_per_joule": 1.275004912800405,
+      "mean_compute_ms": 0.2639387579013904,
+      "win_vs_persistent_frac": 0.8666666666666667
+    }
+  },
+  "robust_certificate_audit": {
+    "mean_pool_cert_robust_frac": 0.07472222222222222,
+    "mean_pool_cert_robust_accuracy": 1.0,
+    "mean_pool_cert_point_frac": 0.2127777777777778,
+    "mean_pool_cert_point_accuracy": 0.9929975506527834,
+    "certified_upgrade_over_persistent_count": 7,
+    "certified_upgrade_over_persistent_true_wins": 7,
+    "certified_upgrade_over_rr_count": 1,
+    "certified_upgrade_over_rr_true_wins": 1
+  }
+}
