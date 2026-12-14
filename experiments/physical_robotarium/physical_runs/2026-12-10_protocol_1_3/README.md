@@ -1,6 +1,6 @@
 # Robotarium hardware study — protocol 1.3
 
-**Four completed hardware trials, 4 further submissions accepted and 32 unsubmitted.** The [manifest](submission_manifest.json) links each accepted experiment. All counts refer to portal observations.
+**Four completed hardware trials, 36 further submissions accepted and 0 unsubmitted.** The [manifest](submission_manifest.json) links each accepted experiment. All counts refer to portal observations.
 
 ## Physical results for seed 910001
 
@@ -18,6 +18,8 @@ Rotating minus persistent was +1/6 with single cues and −1/6 with uncertain ev
 The portal supplied log.txt and MP4 for each trial, with no return messages or separate data downloads at retrieval. The logs contain initialization and start records, an unrelated Matplotlib 3D import warning and a complete final JSON line. The scripts printed these summaries after navigation. Timing in the summaries follows controller steps. Video duration includes other activity. Without NPZ traces, continuous safety margins and full path matching cannot be independently reconstructed. The primary outcome is available, so the remaining submissions use the frozen scripts without protocol changes.
 
 See [hardware provenance](hardware_910001.json) for completion times, video durations, checksums and the file inventory. The original rejected attempt remains in [submission history](submission_history.json). The first four submission times in the manifest use portal display strings. Later UTC submission times record the local observation at the submission click.
+
+For RS and PS at seed 910005, the portal confirmed both experiment IDs after a browser interruption. The manifest preserves the displayed creation minute and leaves the exact click times blank.
 
 ## Files and provenance
 
