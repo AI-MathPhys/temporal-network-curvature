@@ -2,6 +2,10 @@
 
 **Four completed hardware trials, 36 further submissions accepted and 0 unsubmitted.** The [manifest](submission_manifest.json) links each accepted experiment. All counts refer to portal observations.
 
+## Video reconstruction for seed 910001
+
+The [pipeline and validation report](trajectory_reconstruction/) include [four reconstructed track sets and supporting tables](trajectory_reconstruction/results/) and [two pages of figures](trajectory_reconstruction/results/trajectories.pdf). The video analysis matched all 152 logged proximity episodes by pair within 0.5 seconds and reproduced all 24 recipient arrival classifications. Median position error across 32 endpoints was 7.3 mm. Full-path errors remain unknown because the controller did not return its original pose arrays.
+
 ## Physical results for seed 910001
 
 Each of the four [hardware logs and recordings](returned/) documents an eight-robot run. All four logs report a completed six-tour schedule, 36 tour contacts and 12 selected proximity-gated virtual exchanges. The primary outcome counts initially uninformed robots that were confident and within 0.28 m of their assigned target at the deadline. Final poses and the last confidence state reproduce all four counts. First-arrival records give the same counts here.
