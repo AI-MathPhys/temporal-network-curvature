@@ -1,16 +1,17 @@
 {
-  "recorded_utc": "2026-12-11T16:39:29.843813+00:00",
-  "status": "first_seed_block_submitted_awaiting_results",
+  "recorded_utc": "2026-12-14T16:57:13.445237+00:00",
+  "status": "first_block_completed_followup_submitted",
   "account_submission_access_confirmed": true,
   "prepared_trials": 40,
-  "submission_attempts": 5,
-  "accepted_submissions": 4,
-  "remaining_unsubmitted": 36,
-  "physical_trials_completed_observed": 0,
-  "physical_execution_started_observed": false,
-  "measurement_return_tested": false,
-  "queue_position_observed": 37,
-  "queue_total_observed": 42,
+  "submission_attempts": 9,
+  "accepted_submissions": 8,
+  "remaining_unsubmitted": 32,
+  "physical_trials_completed_observed": 4,
+  "physical_execution_started_observed": true,
+  "measurement_return_tested": true,
+  "queue_position_observed": null,
+  "queue_total_observed": null,
   "portal": "https://www.robotarium.gatech.edu/dashboard",
-  "next_gate": "Inspect physical execution and returned measurement files for the first four-arm seed block before submitting the remaining 36 trials."
+  "next_gate": "Inspect returned hardware logs and recordings as each submitted trial finishes.",
+  "measurement_channel": "JSON summary in stdout and MP4, no separate JSON or NPZ returned"
 }

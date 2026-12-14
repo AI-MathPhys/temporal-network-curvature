@@ -1,0 +1,126 @@
+[
+  {
+    "run_id": "tnc_v13_ps_910001",
+    "experiment_id": "6b1c21ff809a4d4ef6441f90",
+    "portal_url": "https://www.robotarium.gatech.edu/experiment/6b1c21ff809a4d4ef6441f90",
+    "status": "completed",
+    "completed_utc": "2026-12-14T13:14:52Z",
+    "retrieved_utc": "2026-12-14T16:52:53.485607+00:00",
+    "video_duration_s": 409.16,
+    "log_summary": true,
+    "separate_data_files": [],
+    "return_messages": [],
+    "schedule_complete": true,
+    "tour_completion_s": 146.223,
+    "contacts": 36,
+    "exchanges": 12,
+    "arrived": 2,
+    "confident": 2,
+    "uninformed": 6,
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910001/log.txt",
+        "sha256": "d0736e4c54808257db8b80fbc9c49259ffa92914f715002f7cc46d035424d464",
+        "bytes": 15284
+      },
+      {
+        "path": "returned/tnc_v13_ps_910001/robotarium_video.mp4",
+        "sha256": "d5f18abd58dbe6a3d64a5aff91e12937de2bc0b5811aeb746b9ef0a345c87221",
+        "bytes": 51203081
+      }
+    ]
+  },
+  {
+    "run_id": "tnc_v13_ru_910001",
+    "experiment_id": "6b1c22cc809a4d4ef6441f91",
+    "portal_url": "https://www.robotarium.gatech.edu/experiment/6b1c22cc809a4d4ef6441f91",
+    "status": "completed",
+    "completed_utc": "2026-12-14T13:23:38Z",
+    "retrieved_utc": "2026-12-14T16:52:53.948025+00:00",
+    "video_duration_s": 402.0,
+    "log_summary": true,
+    "separate_data_files": [],
+    "return_messages": [],
+    "schedule_complete": true,
+    "tour_completion_s": 147.906,
+    "contacts": 36,
+    "exchanges": 12,
+    "arrived": 0,
+    "confident": 0,
+    "uninformed": 6,
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910001/log.txt",
+        "sha256": "e906e42f404f8991e017930be5bae25721bcf6bb2ef5e77eac073e560923343a",
+        "bytes": 15551
+      },
+      {
+        "path": "returned/tnc_v13_ru_910001/robotarium_video.mp4",
+        "sha256": "5fa893d3de1bc7683022df9b4be86c4f79b58405916abdc0ceda687cf9ad9f3b",
+        "bytes": 50767516
+      }
+    ]
+  },
+  {
+    "run_id": "tnc_v13_pu_910001",
+    "experiment_id": "6b1c22e930d01d7762218dba",
+    "portal_url": "https://www.robotarium.gatech.edu/experiment/6b1c22e930d01d7762218dba",
+    "status": "completed",
+    "completed_utc": "2026-12-14T13:32:24Z",
+    "retrieved_utc": "2026-12-14T16:52:54.395602+00:00",
+    "video_duration_s": 407.48,
+    "log_summary": true,
+    "separate_data_files": [],
+    "return_messages": [],
+    "schedule_complete": true,
+    "tour_completion_s": 148.467,
+    "contacts": 36,
+    "exchanges": 12,
+    "arrived": 1,
+    "confident": 2,
+    "uninformed": 6,
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910001/log.txt",
+        "sha256": "224ff4762ffe67325763d1447a65f3f752d7d97ac958da6201378f71b5113c2b",
+        "bytes": 15762
+      },
+      {
+        "path": "returned/tnc_v13_pu_910001/robotarium_video.mp4",
+        "sha256": "a56156091643b0c7b75627e92e24712d81e3fb62e28e9a977b6937526698958a",
+        "bytes": 51179147
+      }
+    ]
+  },
+  {
+    "run_id": "tnc_v13_rs_910001",
+    "experiment_id": "6b1c270b809a4d4ef6441fe2",
+    "portal_url": "https://www.robotarium.gatech.edu/experiment/6b1c270b809a4d4ef6441fe2",
+    "status": "completed",
+    "completed_utc": "2026-12-14T14:02:00Z",
+    "retrieved_utc": "2026-12-14T16:52:54.843959+00:00",
+    "video_duration_s": 408.12,
+    "log_summary": true,
+    "separate_data_files": [],
+    "return_messages": [],
+    "schedule_complete": true,
+    "tour_completion_s": 148.104,
+    "contacts": 36,
+    "exchanges": 12,
+    "arrived": 3,
+    "confident": 6,
+    "uninformed": 6,
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910001/log.txt",
+        "sha256": "d0241f518d9ea2d75e0133360f424d3e7ba2c76f821ef1e8c8d2db0ccd362be3",
+        "bytes": 15181
+      },
+      {
+        "path": "returned/tnc_v13_rs_910001/robotarium_video.mp4",
+        "sha256": "89f5e9ef0ebaa6138b59b71c9ed9c322ffd5037285562360664567897ddf626e",
+        "bytes": 51838145
+      }
+    ]
+  }
+]

@@ -1,18 +1,23 @@
-# Robotarium prepared batch â€” protocol 1.3
+# Robotarium hardware study — protocol 1.3
 
-**Account approved for submission: the first four trials are accepted and queued; 36 remain unsubmitted.**
-All four conditions for seed 910001 showed `Submitted` on December 11, 2026. No completed physical results were available at the recorded observation. The dashboard showed queue position 37 of 42.
+**Four completed hardware trials, 4 further submissions accepted and 32 unsubmitted.** The [manifest](submission_manifest.json) links each accepted experiment. All counts refer to portal observations.
 
-| Condition | Accepted experiment |
-| --- | --- |
-| Persistent / single cue | [PS 910001](https://www.robotarium.gatech.edu/experiment/6b1c21ff809a4d4ef6441f90) |
-| Rotating / uncertain evidence | [RU 910001](https://www.robotarium.gatech.edu/experiment/6b1c22cc809a4d4ef6441f91) |
-| Persistent / uncertain evidence | [PU 910001](https://www.robotarium.gatech.edu/experiment/6b1c22e930d01d7762218dba) |
-| Rotating / single cue | [RS 910001](https://www.robotarium.gatech.edu/experiment/6b1c270b809a4d4ef6441fe2) |
+## Physical results for seed 910001
 
-The original account-review rejection is retained in `submission_history.json`; it no longer blocks submission.
-All numerical results in this folder are from the **local simulator**, not physical robots.
-The folder date is December 10, 2026 (America/Los_Angeles); UTC records can be December 11.
+Each of the four [hardware logs and recordings](returned/) documents an eight-robot run. All four logs report a completed six-tour schedule, 36 tour contacts and 12 selected proximity-gated virtual exchanges. The primary outcome counts initially uninformed robots that were confident and within 0.28 m of their assigned target at the deadline. Final poses and the last confidence state reproduce all four counts. First-arrival records give the same counts here.
+
+| Portal record | Condition | Arrived | Confident | Tour completion, nominal s | Log | Video |
+|---|---|---:|---:|---:|---|---|
+| [TNC v1.3 PS seed 910001](https://www.robotarium.gatech.edu/experiment/6b1c21ff809a4d4ef6441f90) | persistent / single cue | 2/6 | 2/6 | 146.223 | [log](returned/tnc_v13_ps_910001/log.txt) | [MP4](returned/tnc_v13_ps_910001/robotarium_video.mp4) |
+| [TNC v1.3 RU seed 910001](https://www.robotarium.gatech.edu/experiment/6b1c22cc809a4d4ef6441f91) | rotating / uncertain evidence | 0/6 | 0/6 | 147.906 | [log](returned/tnc_v13_ru_910001/log.txt) | [MP4](returned/tnc_v13_ru_910001/robotarium_video.mp4) |
+| [TNC v1.3 PU seed 910001](https://www.robotarium.gatech.edu/experiment/6b1c22e930d01d7762218dba) | persistent / uncertain evidence | 1/6 | 2/6 | 148.467 | [log](returned/tnc_v13_pu_910001/log.txt) | [MP4](returned/tnc_v13_pu_910001/robotarium_video.mp4) |
+| [TNC v1.3 RS seed 910001](https://www.robotarium.gatech.edu/experiment/6b1c270b809a4d4ef6441fe2) | rotating / single cue | 3/6 | 6/6 | 148.104 | [log](returned/tnc_v13_rs_910001/log.txt) | [MP4](returned/tnc_v13_rs_910001/robotarium_video.mp4) |
+
+Rotating minus persistent was +1/6 with single cues and −1/6 with uncertain evidence. Their difference was +2/6. This is one paired seed. It cannot establish a population effect. The zero under rotating uncertain evidence is expected because two observations cannot reach the threshold of three.
+
+The portal supplied log.txt and MP4 for each trial, with no return messages or separate data downloads at retrieval. The logs contain initialization and start records, an unrelated Matplotlib 3D import warning and a complete final JSON line. The scripts printed these summaries after navigation. Timing in the summaries follows controller steps. Video duration includes other activity. Without NPZ traces, continuous safety margins and full path matching cannot be independently reconstructed. The primary outcome is available, so the remaining submissions use the frozen scripts without protocol changes.
+
+See [hardware provenance](hardware_910001.json) for completion times, video durations, checksums and the file inventory. The original rejected attempt remains in [submission history](submission_history.json). The first four submission times in the manifest use portal display strings. Later UTC submission times record the local observation at the submission click.
 
 ## Files and provenance
 
@@ -22,7 +27,7 @@ The folder date is December 10, 2026 (America/Los_Angeles); UTC records can be D
 - `simulation_validation/`: completed calibration and holdout evidence, described below.
 - `publication_checksums.json`: SHA-256 inventory of published files (excluding itself).
 
-No physical measurement files are available. A `returned/` directory will be added when hardware outputs are actually retrieved, preserving original files with hashes and trial provenance.
+The `returned/` directory stores the unmodified physical logs and recordings grouped by run ID. Simulator output is kept separately.
 
 ## Simulator results
 
@@ -42,8 +47,6 @@ The zero response under rotating uncertain evidence follows from the designed tw
 
 The audit checked 120 summary/stdout round trips, 30 matched four-condition seed blocks, 90 identical information-phase trajectory comparisons, and 4,320 proximity dwells. Maximum total simulated duration was 418.572 s, minimum robot-centre separation 0.24089 m, and maximum wheel-rim speed 0.19 m/s. These checks do not guarantee hardware performance.
 
-## Physical protocol and remaining gate
+## Physical protocol
 
-Trials use eight robots, full initialization, official safety barriers, an explicit stop, and a 600-second portal estimate. Both organizations have 12 scheduled virtual cue opportunities under identical planned motion: six each to two recipients for persistent, and two each to six recipients for rotating. This tests controlled virtual information, not onboard radio communication.
-
-The first four-condition seed block has been submitted. The frozen plan requires checking physical execution and measurement retrieval before submitting the remaining 36 trials. Physical transfer of the JSON/NPZ exports remains untested. Retain failures and zeros, and never pool physical measurements with simulator results.
+Trials use eight robots with initialization, barrier certificates and a final stop. Both organizations schedule 12 virtual cue opportunities under the same intended movement. Persistent gives six each to two recipients. Rotating gives two each to six recipients. This tests controlled virtual information, not onboard radio communication.
