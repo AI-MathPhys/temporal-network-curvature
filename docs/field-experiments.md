@@ -1,0 +1,31 @@
+# Field experiments in temporal network curvature
+
+The question across these studies is when a limited number of contacts is better spent reaching new recipients or revisiting the same ones. Each test changes one aspect of timing or allocation under a fixed budget. A delivery, a confident robot arrival and a delivery per joule are different outcomes. Interpret each against its own controls.
+
+| Platform | Intervention | Primary evidence |
+|---|---|---|
+| [FIT IoT-LAB](../experiments/physical_wireless/) | Phase offsets and recipient selection on Grenoble M3 boards | [Live trial tables, prediction locks and energy measurements](../experiments/physical_wireless/results_hardware/) |
+| [Robotarium](../experiments/physical_robotarium/physical_runs/2026-12-10_protocol_1_3/) | Concentrate or distribute 12 cues during the same planned movement | [Submitted scripts](../experiments/physical_robotarium/physical_runs/2026-12-10_protocol_1_3/scripts/), [simulator records](../experiments/physical_robotarium/physical_runs/2026-12-10_protocol_1_3/simulation_validation/), [physical returns](../experiments/physical_robotarium/physical_runs/2026-12-10_protocol_1_3/returned/) |
+| [Wide-area GossipSub](../experiments/distributed_gossipsub/wan_2026/) | Choose publication phases under a receiver admission limit | [809 shared-worker assignments](../experiments/distributed_gossipsub/wan_2026/r8work-261213/results/) and [252 dedicated-worker assignments](../experiments/distributed_gossipsub/wan_2026/transfer60-asia/verified/) |
+
+## Wireless delivery and energy
+
+On the radio testbed, staggering can reduce competition for the same channel. In experiment A the 108 hardware trials provided 36 matched comparisons. Staggering raised delivery by 24.14 percentage points on average over synchronization and yielded 14.64 additional deliveries per joule. In quiet conditions (B1) the guided schedule produced 18.26 unique deliveries/J, close to the strength-calibrated round robin at 18.20 (p = 0.345). Under burst interference (B2) it achieved 5.42 deliveries/J versus 4.45 for ordinary round robin. The [hardware summary](../experiments/physical_wireless/results_hardware/wireless_hardware_summary.json) and [protocol](../experiments/physical_wireless/README.md) separate these tests from the two-hop extension and emulator.
+
+For new data, map hardware IDs to dense zero-based matrix indices before calling the [radio CSV parser](../experiments/physical_wireless/characterize_links.py). The [offline readiness check](../experiments/physical_wireless/audit_checks.py) demonstrates the indexing error with hardware IDs 21 and 23 in a 16-node array. The bundled link-characterization fixture is simulated. The hardware results above come from the separate live trial files.
+
+## Robotarium and the value of repeat contacts
+
+The same eight robots execute a six-tour schedule. A persistent allocation gives six cues each to two recipients. Rotation gives two cues each to six recipients. A single reliable cue can make broad coverage valuable. If confidence requires three observations, rotation leaves every recipient below threshold by design.
+
+Across ten held-out simulator seeds, rotation changed the fraction arriving confidently by +30 percentage points with single cues and −25 points with uncertain evidence. The 80 calibration and 40 held-out simulator trials are separate from the physical submissions. The [submission ledger](../experiments/physical_robotarium/physical_runs/2026-12-10_protocol_1_3/submission_manifest.json) contains 40 accepted runs. This repository snapshot contains hardware returns for **one four-condition seed block**, 910001. With single cues, 2/6 arrived under persistence and 3/6 under rotation. With uncertain evidence, the counts were 1/6 and 0/6. One block cannot establish the hardware effect size.
+
+The [video reconstruction](../experiments/physical_robotarium/physical_runs/2026-12-10_protocol_1_3/trajectory_reconstruction/) matched all 152 logged proximity episodes and 24 arrival classifications. Only 12 encounters per run carried a cue. The median endpoint discrepancy was 7.3 mm. Full-path accuracy remains unknown because the original pose arrays were unavailable. Earlier calibration attempts are kept under [protocol development](../experiments/physical_robotarium/protocol_development/).
+
+## GossipSub and the value of staggering
+
+Receiver limits make arrivals in the same window compete. The guided schedule fits measured delays to reduce predicted overflow. At 128 peers and one admission per 20 ms, the guided schedule beat ordinary staggering by 15.48 percentage points in the shared-worker study. Comparisons against grouped and independently delay-aware schedules were inconclusive after correction.
+
+The dedicated-worker study held the trained schedules fixed across three deployments. The mean advantage over delay-aware scheduling was +7.03, +7.93 and +7.78 points. The same direction held against both staggering controls. Interruptions left 57 complete matched blocks of 60. Report these by deployment because splitting the run changed its design. The [methods and results](../experiments/distributed_gossipsub/wan_2026/README.md) include the two-site diagnostics, calibration, timing amendments, excluded assignments, uncertainty estimates and offline verification command.
+
+These live wide-area trials used DigitalOcean. [FABRIC preparation](../experiments/distributed_gossipsub/LIVE_SETUP.md) and the [local TCP benchmark](../experiments/distributed_gossipsub/README.md) are distinct. Evidence for a useful policy under these conditions does not establish a universal quantitative law across platforms.

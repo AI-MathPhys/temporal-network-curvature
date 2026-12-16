@@ -1,0 +1,5 @@
+{
+  "status": "aborted before prediction freeze or holdout",
+  "reason": "New calibration seeds exposed missed fixed cue windows; retain all partial outputs as a failed engineering revision.",
+  "completed_reports_at_stop": 27
+}

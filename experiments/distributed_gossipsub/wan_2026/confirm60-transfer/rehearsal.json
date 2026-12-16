@@ -1,0 +1,37 @@
+{
+  "label": "Windows loopback only. Synthetic training data. No WAN results.",
+  "checks": [
+    {
+      "arm": "staggered",
+      "peers": 128,
+      "workers": 8,
+      "published": 48,
+      "mesh": true,
+      "drops": 0
+    },
+    {
+      "arm": "grouped_staggered",
+      "peers": 128,
+      "workers": 8,
+      "published": 48,
+      "mesh": true,
+      "drops": 0
+    },
+    {
+      "arm": "delay_aware",
+      "peers": 128,
+      "workers": 8,
+      "published": 48,
+      "mesh": true,
+      "drops": 0
+    },
+    {
+      "arm": "curvature_guided",
+      "peers": 128,
+      "workers": 8,
+      "published": 48,
+      "mesh": true,
+      "drops": 0
+    }
+  ]
+}

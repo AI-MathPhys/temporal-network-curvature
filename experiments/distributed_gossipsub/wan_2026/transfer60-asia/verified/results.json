@@ -1,0 +1,1912 @@
+{
+  "status": "Separate deployment analyses after interruptions. No pooling.",
+  "phase_sha256": "8ed748ce7827df5adfbeb18ecb367b8398e66d232cc59d1320aa084f12a7f358",
+  "interruptions": {
+    "80": "controller standby, no logs",
+    "183": "three clock series started late",
+    "250": "one clock series started late"
+  },
+  "excluded_blocks": [
+    "F4_r16_k1",
+    "F4_r42_k1",
+    "F4_r59_k1"
+  ],
+  "fleets": {
+    "A": {
+      "assigned_complete": 16,
+      "failed_arms": {},
+      "strict_complete": 16,
+      "geography_descriptive": {
+        "lon1->lon1": {
+          "staggered": {
+            "opportunities": 99200,
+            "by140_pct": 86.62197580645162,
+            "by200_pct": 90.90826612903226,
+            "observed_pct": 91.23790322580645
+          },
+          "grouped_staggered": {
+            "opportunities": 99200,
+            "by140_pct": 89.17842741935483,
+            "by200_pct": 91.39516129032258,
+            "observed_pct": 91.6008064516129
+          },
+          "delay_aware": {
+            "opportunities": 99200,
+            "by140_pct": 93.21471774193549,
+            "by200_pct": 96.62096774193549,
+            "observed_pct": 96.73387096774194
+          },
+          "curvature_guided": {
+            "opportunities": 99200,
+            "by140_pct": 84.43145161290323,
+            "by200_pct": 84.87399193548387,
+            "observed_pct": 84.98084677419355
+          }
+        },
+        "lon1->nyc1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 86.6162109375,
+            "by200_pct": 89.3642578125,
+            "observed_pct": 89.55859375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 92.044921875,
+            "by200_pct": 92.7744140625,
+            "observed_pct": 93.109375
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 74.896484375,
+            "by200_pct": 75.52734375,
+            "observed_pct": 75.6943359375
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 91.6240234375,
+            "by200_pct": 91.732421875,
+            "observed_pct": 91.798828125
+          }
+        },
+        "lon1->sfo2": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 80.4169921875,
+            "by200_pct": 84.9423828125,
+            "observed_pct": 85.2978515625
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 95.0439453125,
+            "by200_pct": 96.4697265625,
+            "observed_pct": 96.8388671875
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 77.435546875,
+            "by200_pct": 78.6103515625,
+            "observed_pct": 79.1083984375
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 97.7060546875,
+            "by200_pct": 97.861328125,
+            "observed_pct": 97.958984375
+          }
+        },
+        "lon1->sgp1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 47.27734375,
+            "by200_pct": 77.9150390625,
+            "observed_pct": 78.6201171875
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 65.30859375,
+            "by200_pct": 80.177734375,
+            "observed_pct": 80.7490234375
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 67.1552734375,
+            "by200_pct": 77.998046875,
+            "observed_pct": 78.3017578125
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 68.1708984375,
+            "by200_pct": 76.953125,
+            "observed_pct": 77.2646484375
+          }
+        },
+        "nyc1->lon1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 49.7314453125,
+            "by200_pct": 50.2119140625,
+            "observed_pct": 50.771484375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 57.833984375,
+            "by200_pct": 58.5322265625,
+            "observed_pct": 58.92578125
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 90.923828125,
+            "by200_pct": 91.2138671875,
+            "observed_pct": 91.337890625
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 95.634765625,
+            "by200_pct": 95.6533203125,
+            "observed_pct": 95.697265625
+          }
+        },
+        "nyc1->nyc1": {
+          "staggered": {
+            "opportunities": 99200,
+            "by140_pct": 96.28427419354838,
+            "by200_pct": 96.3820564516129,
+            "observed_pct": 96.96572580645162
+          },
+          "grouped_staggered": {
+            "opportunities": 99200,
+            "by140_pct": 87.18850806451613,
+            "by200_pct": 88.25806451612904,
+            "observed_pct": 88.85987903225806
+          },
+          "delay_aware": {
+            "opportunities": 99200,
+            "by140_pct": 93.74899193548387,
+            "by200_pct": 94.1320564516129,
+            "observed_pct": 94.23790322580645
+          },
+          "curvature_guided": {
+            "opportunities": 99200,
+            "by140_pct": 96.66431451612904,
+            "by200_pct": 96.70766129032258,
+            "observed_pct": 96.73689516129032
+          }
+        },
+        "nyc1->sfo2": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 91.0537109375,
+            "by200_pct": 91.453125,
+            "observed_pct": 92.0380859375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 76.6337890625,
+            "by200_pct": 78.1689453125,
+            "observed_pct": 78.7509765625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 93.361328125,
+            "by200_pct": 93.6552734375,
+            "observed_pct": 93.7900390625
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 82.748046875,
+            "by200_pct": 82.97265625,
+            "observed_pct": 83.005859375
+          }
+        },
+        "nyc1->sgp1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 89.46484375,
+            "by200_pct": 89.71875,
+            "observed_pct": 90.48828125
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 79.76953125,
+            "by200_pct": 80.125,
+            "observed_pct": 80.62109375
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 95.4423828125,
+            "by200_pct": 95.671875,
+            "observed_pct": 95.734375
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 97.63671875,
+            "by200_pct": 97.7001953125,
+            "observed_pct": 97.7529296875
+          }
+        },
+        "sfo2->lon1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 79.1162109375,
+            "by200_pct": 80.4609375,
+            "observed_pct": 80.529296875
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 91.375,
+            "by200_pct": 92.6630859375,
+            "observed_pct": 93.0625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 79.275390625,
+            "by200_pct": 80.6279296875,
+            "observed_pct": 80.7783203125
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 93.5419921875,
+            "by200_pct": 93.7919921875,
+            "observed_pct": 93.794921875
+          }
+        },
+        "sfo2->nyc1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 64.4345703125,
+            "by200_pct": 65.3154296875,
+            "observed_pct": 65.427734375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 89.41015625,
+            "by200_pct": 91.1572265625,
+            "observed_pct": 92.0869140625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 92.4853515625,
+            "by200_pct": 92.9619140625,
+            "observed_pct": 93.296875
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 97.3310546875,
+            "by200_pct": 97.3564453125,
+            "observed_pct": 97.359375
+          }
+        },
+        "sfo2->sfo2": {
+          "staggered": {
+            "opportunities": 99200,
+            "by140_pct": 78.80947580645162,
+            "by200_pct": 86.44556451612904,
+            "observed_pct": 86.49092741935483
+          },
+          "grouped_staggered": {
+            "opportunities": 99200,
+            "by140_pct": 85.08971774193549,
+            "by200_pct": 88.85584677419355,
+            "observed_pct": 89.09677419354838
+          },
+          "delay_aware": {
+            "opportunities": 99200,
+            "by140_pct": 82.50100806451613,
+            "by200_pct": 87.1804435483871,
+            "observed_pct": 87.21975806451613
+          },
+          "curvature_guided": {
+            "opportunities": 99200,
+            "by140_pct": 93.01713709677419,
+            "by200_pct": 93.76512096774194,
+            "observed_pct": 93.76612903225806
+          }
+        },
+        "sfo2->sgp1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 94.7119140625,
+            "by200_pct": 96.2138671875,
+            "observed_pct": 96.345703125
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 93.9423828125,
+            "by200_pct": 97.66015625,
+            "observed_pct": 97.7978515625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 93.63671875,
+            "by200_pct": 95.873046875,
+            "observed_pct": 95.9833984375
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 95.138671875,
+            "by200_pct": 96.55078125,
+            "observed_pct": 96.5712890625
+          }
+        },
+        "sgp1->lon1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 79.986328125,
+            "by200_pct": 92.390625,
+            "observed_pct": 92.7119140625
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 92.4013671875,
+            "by200_pct": 95.8935546875,
+            "observed_pct": 96.54296875
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 76.1572265625,
+            "by200_pct": 89.7275390625,
+            "observed_pct": 93.8212890625
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 84.0244140625,
+            "by200_pct": 87.064453125,
+            "observed_pct": 92.892578125
+          }
+        },
+        "sgp1->nyc1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 76.3720703125,
+            "by200_pct": 76.9990234375,
+            "observed_pct": 77.2021484375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 52.189453125,
+            "by200_pct": 52.5390625,
+            "observed_pct": 53.3388671875
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 69.6240234375,
+            "by200_pct": 70.8896484375,
+            "observed_pct": 73.826171875
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 91.0791015625,
+            "by200_pct": 91.7265625,
+            "observed_pct": 96.0166015625
+          }
+        },
+        "sgp1->sfo2": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 82.482421875,
+            "by200_pct": 90.38671875,
+            "observed_pct": 90.8134765625
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 67.3974609375,
+            "by200_pct": 72.517578125,
+            "observed_pct": 73.7587890625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 75.5439453125,
+            "by200_pct": 86.724609375,
+            "observed_pct": 91.2001953125
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 70.0830078125,
+            "by200_pct": 86.5498046875,
+            "observed_pct": 91.4033203125
+          }
+        },
+        "sgp1->sgp1": {
+          "staggered": {
+            "opportunities": 99200,
+            "by140_pct": 55.51209677419355,
+            "by200_pct": 84.78427419354838,
+            "observed_pct": 85.41229838709677
+          },
+          "grouped_staggered": {
+            "opportunities": 99200,
+            "by140_pct": 53.54133064516129,
+            "by200_pct": 84.80947580645162,
+            "observed_pct": 85.36895161290323
+          },
+          "delay_aware": {
+            "opportunities": 99200,
+            "by140_pct": 34.16431451612903,
+            "by200_pct": 80.9899193548387,
+            "observed_pct": 85.0413306451613
+          },
+          "curvature_guided": {
+            "opportunities": 99200,
+            "by140_pct": 63.34375,
+            "by200_pct": 86.07862903225806,
+            "observed_pct": 91.15927419354838
+          }
+        },
+        "all_routes": {
+          "staggered": {
+            "opportunities": 1625600,
+            "by140_pct": 77.41596948818898,
+            "by200_pct": 83.94888041338582,
+            "observed_pct": 84.32492618110236
+          },
+          "grouped_staggered": {
+            "opportunities": 1625600,
+            "by140_pct": 79.27589812992126,
+            "by200_pct": 83.83975147637796,
+            "observed_pct": 84.37278543307086
+          },
+          "delay_aware": {
+            "opportunities": 1625600,
+            "by140_pct": 80.63484251968504,
+            "by200_pct": 86.75203001968504,
+            "observed_pct": 87.85857529527559
+          },
+          "curvature_guided": {
+            "opportunities": 1625600,
+            "by140_pct": 87.6617249015748,
+            "by200_pct": 91.08938238188976,
+            "observed_pct": 92.39068651574803
+          }
+        },
+        "singapore_cross": {
+          "staggered": {
+            "opportunities": 614400,
+            "by140_pct": 78.38248697916667,
+            "by200_pct": 87.27067057291667,
+            "observed_pct": 87.69694010416667
+          },
+          "grouped_staggered": {
+            "opportunities": 614400,
+            "by140_pct": 75.16813151041667,
+            "by200_pct": 79.81884765625,
+            "observed_pct": 80.46809895833333
+          },
+          "delay_aware": {
+            "opportunities": 614400,
+            "by140_pct": 79.59326171875,
+            "by200_pct": 86.1474609375,
+            "observed_pct": 88.14453125
+          },
+          "curvature_guided": {
+            "opportunities": 614400,
+            "by140_pct": 84.35546875,
+            "by200_pct": 89.42415364583333,
+            "observed_pct": 91.98356119791667
+          }
+        },
+        "other_routes": {
+          "staggered": {
+            "opportunities": 1011200,
+            "by140_pct": 76.82871835443038,
+            "by200_pct": 81.93057753164557,
+            "observed_pct": 82.2761075949367
+          },
+          "grouped_staggered": {
+            "opportunities": 1011200,
+            "by140_pct": 81.77175632911393,
+            "by200_pct": 86.28283227848101,
+            "observed_pct": 86.74525316455696
+          },
+          "delay_aware": {
+            "opportunities": 1011200,
+            "by140_pct": 81.26770174050633,
+            "by200_pct": 87.11936313291139,
+            "observed_pct": 87.6848299050633
+          },
+          "curvature_guided": {
+            "opportunities": 1011200,
+            "by140_pct": 89.67058939873418,
+            "by200_pct": 92.10116693037975,
+            "observed_pct": 92.63805379746836
+          }
+        }
+      },
+      "comparisons": [
+        {
+          "control": "staggered",
+          "guided_pct": 87.6617249015748,
+          "control_pct": 77.41596948818898,
+          "wins": 16,
+          "ties": 0,
+          "mean_gain_pp": 10.245755413385826,
+          "bootstrap95_pp": [
+            8.23029650590551,
+            12.120740034448819
+          ],
+          "p": 3.0517578125e-05,
+          "paired_counts": {
+            "F4_r00_k1": 4009,
+            "F4_r01_k1": 15169,
+            "F4_r02_k1": 12255,
+            "F4_r03_k1": 8662,
+            "F4_r04_k1": 9818,
+            "F4_r05_k1": 3449,
+            "F4_r06_k1": 16224,
+            "F4_r07_k1": 7514,
+            "F4_r08_k1": 11312,
+            "F4_r09_k1": 10994,
+            "F4_r10_k1": 13359,
+            "F4_r11_k1": 12018,
+            "F4_r12_k1": 2504,
+            "F4_r13_k1": 11976,
+            "F4_r14_k1": 12167,
+            "F4_r15_k1": 15125
+          },
+          "clock_pp": [
+            7.023252952755906,
+            12.315391240157481
+          ],
+          "holm_p": 9.1552734375e-05
+        },
+        {
+          "control": "grouped_staggered",
+          "guided_pct": 87.6617249015748,
+          "control_pct": 79.27589812992126,
+          "wins": 16,
+          "ties": 0,
+          "mean_gain_pp": 8.385826771653543,
+          "bootstrap95_pp": [
+            7.311675688976378,
+            9.477915846456693
+          ],
+          "p": 3.0517578125e-05,
+          "paired_counts": {
+            "F4_r00_k1": 10630,
+            "F4_r01_k1": 10475,
+            "F4_r02_k1": 9079,
+            "F4_r03_k1": 7544,
+            "F4_r04_k1": 5860,
+            "F4_r05_k1": 4824,
+            "F4_r06_k1": 8385,
+            "F4_r07_k1": 9301,
+            "F4_r08_k1": 8218,
+            "F4_r09_k1": 13264,
+            "F4_r10_k1": 5742,
+            "F4_r11_k1": 11722,
+            "F4_r12_k1": 6843,
+            "F4_r13_k1": 9584,
+            "F4_r14_k1": 6002,
+            "F4_r15_k1": 8847
+          },
+          "clock_pp": [
+            6.569574311023624,
+            10.188484251968505
+          ],
+          "holm_p": 9.1552734375e-05
+        },
+        {
+          "control": "delay_aware",
+          "guided_pct": 87.6617249015748,
+          "control_pct": 80.63484251968504,
+          "wins": 15,
+          "ties": 0,
+          "mean_gain_pp": 7.026882381889764,
+          "bootstrap95_pp": [
+            5.168453186515748,
+            8.816277066929132
+          ],
+          "p": 9.1552734375e-05,
+          "paired_counts": {
+            "F4_r00_k1": 12556,
+            "F4_r01_k1": 8520,
+            "F4_r02_k1": 11572,
+            "F4_r03_k1": 11675,
+            "F4_r04_k1": 5188,
+            "F4_r05_k1": 5274,
+            "F4_r06_k1": 5995,
+            "F4_r07_k1": 11600,
+            "F4_r08_k1": 6287,
+            "F4_r09_k1": 9171,
+            "F4_r10_k1": 4708,
+            "F4_r11_k1": 6827,
+            "F4_r12_k1": 858,
+            "F4_r13_k1": 6431,
+            "F4_r14_k1": -1337,
+            "F4_r15_k1": 8904
+          },
+          "clock_pp": [
+            5.2945374015748055,
+            8.708169291338583
+          ],
+          "holm_p": 9.1552734375e-05
+        }
+      ],
+      "cleanup": {
+        "verified_empty": true,
+        "epoch": 1797295613.7654366,
+        "hours": 1.491591074930297,
+        "total_tx_GiB": 27.88928034901619,
+        "pre_tax_estimate": 1.870483878420459,
+        "stop": false
+      },
+      "verified": 79,
+      "qc_pass": 79,
+      "max_clock_ms": 3.4444985,
+      "max_host_p95_ms": 0.442389
+    },
+    "B": {
+      "assigned_complete": 25,
+      "failed_arms": {},
+      "strict_complete": 25,
+      "geography_descriptive": {
+        "lon1->lon1": {
+          "staggered": {
+            "opportunities": 155000,
+            "by140_pct": 85.11419354838709,
+            "by200_pct": 89.94322580645161,
+            "observed_pct": 90.55612903225807
+          },
+          "grouped_staggered": {
+            "opportunities": 155000,
+            "by140_pct": 91.00516129032258,
+            "by200_pct": 92.93032258064517,
+            "observed_pct": 92.97483870967741
+          },
+          "delay_aware": {
+            "opportunities": 155000,
+            "by140_pct": 91.85354838709678,
+            "by200_pct": 92.65548387096774,
+            "observed_pct": 92.92903225806451
+          },
+          "curvature_guided": {
+            "opportunities": 155000,
+            "by140_pct": 93.09806451612903,
+            "by200_pct": 93.33483870967741,
+            "observed_pct": 93.35483870967742
+          }
+        },
+        "lon1->nyc1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 83.759375,
+            "by200_pct": 88.05125,
+            "observed_pct": 88.39875
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 93.178125,
+            "by200_pct": 94.715625,
+            "observed_pct": 94.739375
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 74.329375,
+            "by200_pct": 75.158125,
+            "observed_pct": 75.426875
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 91.13625,
+            "by200_pct": 91.283125,
+            "observed_pct": 91.284375
+          }
+        },
+        "lon1->sfo2": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 75.07625,
+            "by200_pct": 80.171875,
+            "observed_pct": 80.725625
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 95.1075,
+            "by200_pct": 97.005625,
+            "observed_pct": 97.14875
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 79.210625,
+            "by200_pct": 80.554375,
+            "observed_pct": 80.806875
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 96.935625,
+            "by200_pct": 97.094375,
+            "observed_pct": 97.118125
+          }
+        },
+        "lon1->sgp1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 53.42875,
+            "by200_pct": 78.379375,
+            "observed_pct": 79.608125
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 67.765,
+            "by200_pct": 82.63625,
+            "observed_pct": 82.909375
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 65.615,
+            "by200_pct": 78.429375,
+            "observed_pct": 78.929375
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 68.74125,
+            "by200_pct": 82.365625,
+            "observed_pct": 82.47
+          }
+        },
+        "nyc1->lon1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 76.206875,
+            "by200_pct": 76.429375,
+            "observed_pct": 76.431875
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 61.556875,
+            "by200_pct": 62.159375,
+            "observed_pct": 62.465
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 87.48625,
+            "by200_pct": 87.63625,
+            "observed_pct": 87.7475
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 96.165,
+            "by200_pct": 96.185625,
+            "observed_pct": 96.188125
+          }
+        },
+        "nyc1->nyc1": {
+          "staggered": {
+            "opportunities": 155000,
+            "by140_pct": 95.63741935483871,
+            "by200_pct": 95.65677419354839,
+            "observed_pct": 95.67677419354838
+          },
+          "grouped_staggered": {
+            "opportunities": 155000,
+            "by140_pct": 84.19806451612904,
+            "by200_pct": 84.76451612903226,
+            "observed_pct": 85.42258064516129
+          },
+          "delay_aware": {
+            "opportunities": 155000,
+            "by140_pct": 92.27741935483871,
+            "by200_pct": 92.38967741935484,
+            "observed_pct": 92.53096774193548
+          },
+          "curvature_guided": {
+            "opportunities": 155000,
+            "by140_pct": 96.52064516129032,
+            "by200_pct": 96.53806451612903,
+            "observed_pct": 96.53806451612903
+          }
+        },
+        "nyc1->sfo2": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 75.89375,
+            "by200_pct": 76.096875,
+            "observed_pct": 76.12375
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 90.21375,
+            "by200_pct": 91.123125,
+            "observed_pct": 91.895
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 93.560625,
+            "by200_pct": 93.701875,
+            "observed_pct": 93.876875
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 94.178125,
+            "by200_pct": 94.2275,
+            "observed_pct": 94.2275
+          }
+        },
+        "nyc1->sgp1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 91.891875,
+            "by200_pct": 92.189375,
+            "observed_pct": 92.22625
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 91.20125,
+            "by200_pct": 91.61125,
+            "observed_pct": 91.888125
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 92.060625,
+            "by200_pct": 92.225625,
+            "observed_pct": 92.369375
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 98.14875,
+            "by200_pct": 98.25625,
+            "observed_pct": 98.26625
+          }
+        },
+        "sfo2->lon1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 47.635625,
+            "by200_pct": 50.10375,
+            "observed_pct": 50.30875
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 88.608125,
+            "by200_pct": 89.205625,
+            "observed_pct": 89.406875
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 94.761875,
+            "by200_pct": 94.955,
+            "observed_pct": 95.010625
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 90.645,
+            "by200_pct": 91.003125,
+            "observed_pct": 91.010625
+          }
+        },
+        "sfo2->nyc1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 62.664375,
+            "by200_pct": 63.65375,
+            "observed_pct": 63.828125
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 93.805625,
+            "by200_pct": 94.371875,
+            "observed_pct": 94.49875
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 91.933125,
+            "by200_pct": 92.4725,
+            "observed_pct": 93.100625
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 93.105625,
+            "by200_pct": 93.46125,
+            "observed_pct": 93.5175
+          }
+        },
+        "sfo2->sfo2": {
+          "staggered": {
+            "opportunities": 155000,
+            "by140_pct": 91.8741935483871,
+            "by200_pct": 93.04967741935484,
+            "observed_pct": 93.06064516129032
+          },
+          "grouped_staggered": {
+            "opportunities": 155000,
+            "by140_pct": 89.86903225806452,
+            "by200_pct": 90.59483870967742,
+            "observed_pct": 90.76451612903226
+          },
+          "delay_aware": {
+            "opportunities": 155000,
+            "by140_pct": 84.17483870967742,
+            "by200_pct": 87.13870967741936,
+            "observed_pct": 87.20258064516129
+          },
+          "curvature_guided": {
+            "opportunities": 155000,
+            "by140_pct": 86.94,
+            "by200_pct": 88.28451612903226,
+            "observed_pct": 88.28451612903226
+          }
+        },
+        "sfo2->sgp1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 96.123125,
+            "by200_pct": 96.736875,
+            "observed_pct": 96.87875
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 90.968125,
+            "by200_pct": 94.5025,
+            "observed_pct": 94.876875
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 89.673125,
+            "by200_pct": 95.05875,
+            "observed_pct": 95.118125
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 96.65,
+            "by200_pct": 98.356875,
+            "observed_pct": 98.3675
+          }
+        },
+        "sgp1->lon1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 85.310625,
+            "by200_pct": 94.29625,
+            "observed_pct": 94.934375
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 89.859375,
+            "by200_pct": 95.048125,
+            "observed_pct": 95.67625
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 70.306875,
+            "by200_pct": 91.446875,
+            "observed_pct": 95.388125
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 82.9525,
+            "by200_pct": 90.888125,
+            "observed_pct": 92.52625
+          }
+        },
+        "sgp1->nyc1": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 84.905,
+            "by200_pct": 85.72,
+            "observed_pct": 86.465625
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 59.396875,
+            "by200_pct": 60.015625,
+            "observed_pct": 60.493125
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 73.340625,
+            "by200_pct": 75.325,
+            "observed_pct": 78.87125
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 95.865625,
+            "by200_pct": 96.17375,
+            "observed_pct": 97.25125
+          }
+        },
+        "sgp1->sfo2": {
+          "staggered": {
+            "opportunities": 160000,
+            "by140_pct": 73.485,
+            "by200_pct": 81.738125,
+            "observed_pct": 82.678125
+          },
+          "grouped_staggered": {
+            "opportunities": 160000,
+            "by140_pct": 58.589375,
+            "by200_pct": 67.4725,
+            "observed_pct": 68.473125
+          },
+          "delay_aware": {
+            "opportunities": 160000,
+            "by140_pct": 77.170625,
+            "by200_pct": 85.48,
+            "observed_pct": 90.01375
+          },
+          "curvature_guided": {
+            "opportunities": 160000,
+            "by140_pct": 84.875625,
+            "by200_pct": 92.75375,
+            "observed_pct": 94.34125
+          }
+        },
+        "sgp1->sgp1": {
+          "staggered": {
+            "opportunities": 155000,
+            "by140_pct": 53.50451612903226,
+            "by200_pct": 83.80774193548388,
+            "observed_pct": 84.83806451612904
+          },
+          "grouped_staggered": {
+            "opportunities": 155000,
+            "by140_pct": 53.73096774193549,
+            "by200_pct": 83.27483870967743,
+            "observed_pct": 83.94
+          },
+          "delay_aware": {
+            "opportunities": 155000,
+            "by140_pct": 40.0141935483871,
+            "by200_pct": 80.87935483870967,
+            "observed_pct": 85.55032258064516
+          },
+          "curvature_guided": {
+            "opportunities": 155000,
+            "by140_pct": 58.519354838709674,
+            "by200_pct": 87.8458064516129,
+            "observed_pct": 89.2374193548387
+          }
+        },
+        "all_routes": {
+          "staggered": {
+            "opportunities": 2540000,
+            "by140_pct": 76.99649606299212,
+            "by200_pct": 82.8155905511811,
+            "observed_pct": 83.23531496062992
+          },
+          "grouped_staggered": {
+            "opportunities": 2540000,
+            "by140_pct": 81.20255905511812,
+            "by200_pct": 85.69736220472441,
+            "observed_pct": 86.08114173228347
+          },
+          "delay_aware": {
+            "opportunities": 2540000,
+            "by140_pct": 81.14228346456693,
+            "by200_pct": 87.21094488188976,
+            "observed_pct": 88.42066929133858
+          },
+          "curvature_guided": {
+            "opportunities": 2540000,
+            "by140_pct": 89.07125984251968,
+            "by200_pct": 93.01511811023622,
+            "observed_pct": 93.38594488188977
+          }
+        },
+        "singapore_cross": {
+          "staggered": {
+            "opportunities": 960000,
+            "by140_pct": 80.85739583333333,
+            "by200_pct": 88.17666666666666,
+            "observed_pct": 88.79854166666667
+          },
+          "grouped_staggered": {
+            "opportunities": 960000,
+            "by140_pct": 76.29666666666667,
+            "by200_pct": 81.88104166666666,
+            "observed_pct": 82.38614583333333
+          },
+          "delay_aware": {
+            "opportunities": 960000,
+            "by140_pct": 78.0278125,
+            "by200_pct": 86.32760416666666,
+            "observed_pct": 88.44833333333334
+          },
+          "curvature_guided": {
+            "opportunities": 960000,
+            "by140_pct": 87.87229166666667,
+            "by200_pct": 93.13239583333333,
+            "observed_pct": 93.87041666666667
+          }
+        },
+        "other_routes": {
+          "staggered": {
+            "opportunities": 1580000,
+            "by140_pct": 74.6506329113924,
+            "by200_pct": 79.55822784810127,
+            "observed_pct": 79.85512658227849
+          },
+          "grouped_staggered": {
+            "opportunities": 1580000,
+            "by140_pct": 84.18335443037975,
+            "by200_pct": 88.01613924050633,
+            "observed_pct": 88.32620253164556
+          },
+          "delay_aware": {
+            "opportunities": 1580000,
+            "by140_pct": 83.03462025316456,
+            "by200_pct": 87.7476582278481,
+            "observed_pct": 88.40386075949367
+          },
+          "curvature_guided": {
+            "opportunities": 1580000,
+            "by140_pct": 89.79974683544303,
+            "by200_pct": 92.94386075949367,
+            "observed_pct": 93.09158227848101
+          }
+        }
+      },
+      "comparisons": [
+        {
+          "control": "staggered",
+          "guided_pct": 89.07125984251968,
+          "control_pct": 76.99649606299212,
+          "wins": 25,
+          "ties": 0,
+          "mean_gain_pp": 12.074763779527558,
+          "bootstrap95_pp": [
+            10.129532480314959,
+            14.01373031496063
+          ],
+          "p": 5.960464477539063e-08,
+          "paired_counts": {
+            "F4_r17_k1": 21062,
+            "F4_r18_k1": 7360,
+            "F4_r19_k1": 12955,
+            "F4_r20_k1": 19448,
+            "F4_r21_k1": 9740,
+            "F4_r22_k1": 14826,
+            "F4_r23_k1": 7589,
+            "F4_r24_k1": 11969,
+            "F4_r25_k1": 11882,
+            "F4_r26_k1": 21317,
+            "F4_r27_k1": 10337,
+            "F4_r28_k1": 10847,
+            "F4_r29_k1": 15323,
+            "F4_r30_k1": 7531,
+            "F4_r31_k1": 15684,
+            "F4_r32_k1": 18805,
+            "F4_r33_k1": 10965,
+            "F4_r34_k1": 6515,
+            "F4_r35_k1": 5721,
+            "F4_r36_k1": 14691,
+            "F4_r37_k1": 1211,
+            "F4_r38_k1": 12175,
+            "F4_r39_k1": 6632,
+            "F4_r40_k1": 14375,
+            "F4_r41_k1": 17739
+          },
+          "clock_pp": [
+            9.231692913385826,
+            14.197598425196853
+          ],
+          "holm_p": 1.7881393432617188e-07
+        },
+        {
+          "control": "grouped_staggered",
+          "guided_pct": 89.07125984251968,
+          "control_pct": 81.20255905511812,
+          "wins": 25,
+          "ties": 0,
+          "mean_gain_pp": 7.8687007874015755,
+          "bootstrap95_pp": [
+            6.527549212598425,
+            9.289476377952756
+          ],
+          "p": 5.960464477539063e-08,
+          "paired_counts": {
+            "F4_r17_k1": 12066,
+            "F4_r18_k1": 6227,
+            "F4_r19_k1": 8280,
+            "F4_r20_k1": 9045,
+            "F4_r21_k1": 7481,
+            "F4_r22_k1": 15957,
+            "F4_r23_k1": 3525,
+            "F4_r24_k1": 6562,
+            "F4_r25_k1": 4938,
+            "F4_r26_k1": 11694,
+            "F4_r27_k1": 6115,
+            "F4_r28_k1": 7241,
+            "F4_r29_k1": 10156,
+            "F4_r30_k1": 4481,
+            "F4_r31_k1": 15069,
+            "F4_r32_k1": 11075,
+            "F4_r33_k1": 5626,
+            "F4_r34_k1": 10058,
+            "F4_r35_k1": 3395,
+            "F4_r36_k1": 9519,
+            "F4_r37_k1": 1273,
+            "F4_r38_k1": 7715,
+            "F4_r39_k1": 3069,
+            "F4_r40_k1": 8893,
+            "F4_r41_k1": 10405
+          },
+          "clock_pp": [
+            5.908818897637796,
+            9.725826771653544
+          ],
+          "holm_p": 1.7881393432617188e-07
+        },
+        {
+          "control": "delay_aware",
+          "guided_pct": 89.07125984251968,
+          "control_pct": 81.14228346456693,
+          "wins": 25,
+          "ties": 0,
+          "mean_gain_pp": 7.928976377952756,
+          "bootstrap95_pp": [
+            6.2409379921259855,
+            9.649621062992125
+          ],
+          "p": 5.960464477539063e-08,
+          "paired_counts": {
+            "F4_r17_k1": 5039,
+            "F4_r18_k1": 8457,
+            "F4_r19_k1": 13101,
+            "F4_r20_k1": 16024,
+            "F4_r21_k1": 3880,
+            "F4_r22_k1": 13593,
+            "F4_r23_k1": 4418,
+            "F4_r24_k1": 2280,
+            "F4_r25_k1": 7270,
+            "F4_r26_k1": 7453,
+            "F4_r27_k1": 6134,
+            "F4_r28_k1": 9557,
+            "F4_r29_k1": 11367,
+            "F4_r30_k1": 8704,
+            "F4_r31_k1": 16770,
+            "F4_r32_k1": 9162,
+            "F4_r33_k1": 2671,
+            "F4_r34_k1": 1872,
+            "F4_r35_k1": 3646,
+            "F4_r36_k1": 12103,
+            "F4_r37_k1": 661,
+            "F4_r38_k1": 9447,
+            "F4_r39_k1": 3796,
+            "F4_r40_k1": 12131,
+            "F4_r41_k1": 11860
+          },
+          "clock_pp": [
+            6.2798425196850385,
+            9.717677165354333
+          ],
+          "holm_p": 1.7881393432617188e-07
+        }
+      ],
+      "cleanup": {
+        "verified_empty": true,
+        "epoch": 1797302111.2648456,
+        "hours": 1.663338970012135,
+        "total_tx_GiB": 39.807416804134846,
+        "pre_tax_estimate": 4.161413138053484,
+        "stop": false
+      },
+      "verified": 102,
+      "qc_pass": 102,
+      "max_clock_ms": 3.4619590000000002,
+      "max_host_p95_ms": 0.237369
+    },
+    "C": {
+      "assigned_complete": 16,
+      "failed_arms": {},
+      "strict_complete": 16,
+      "geography_descriptive": {
+        "lon1->lon1": {
+          "staggered": {
+            "opportunities": 99200,
+            "by140_pct": 84.96068548387096,
+            "by200_pct": 88.46370967741936,
+            "observed_pct": 89.19858870967742
+          },
+          "grouped_staggered": {
+            "opportunities": 99200,
+            "by140_pct": 89.0070564516129,
+            "by200_pct": 92.09677419354838,
+            "observed_pct": 92.43346774193549
+          },
+          "delay_aware": {
+            "opportunities": 99200,
+            "by140_pct": 93.75504032258064,
+            "by200_pct": 94.15524193548387,
+            "observed_pct": 94.57762096774194
+          },
+          "curvature_guided": {
+            "opportunities": 99200,
+            "by140_pct": 93.25100806451613,
+            "by200_pct": 93.61391129032258,
+            "observed_pct": 93.70665322580645
+          }
+        },
+        "lon1->nyc1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 82.0166015625,
+            "by200_pct": 85.94140625,
+            "observed_pct": 86.533203125
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 90.791015625,
+            "by200_pct": 94.1259765625,
+            "observed_pct": 94.5068359375
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 78.1875,
+            "by200_pct": 78.3623046875,
+            "observed_pct": 78.875
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 87.9697265625,
+            "by200_pct": 88.0615234375,
+            "observed_pct": 88.107421875
+          }
+        },
+        "lon1->sfo2": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 79.4580078125,
+            "by200_pct": 84.3369140625,
+            "observed_pct": 85.271484375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 92.59765625,
+            "by200_pct": 96.3134765625,
+            "observed_pct": 96.91015625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 82.259765625,
+            "by200_pct": 82.771484375,
+            "observed_pct": 83.3662109375
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 97.6298828125,
+            "by200_pct": 97.958984375,
+            "observed_pct": 98.0234375
+          }
+        },
+        "lon1->sgp1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 49.6728515625,
+            "by200_pct": 77.04296875,
+            "observed_pct": 78.8662109375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 72.0341796875,
+            "by200_pct": 82.2705078125,
+            "observed_pct": 83.2080078125
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 64.7333984375,
+            "by200_pct": 83.005859375,
+            "observed_pct": 83.4404296875
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 69.6474609375,
+            "by200_pct": 83.8935546875,
+            "observed_pct": 83.94921875
+          }
+        },
+        "nyc1->lon1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 64.958984375,
+            "by200_pct": 65.2607421875,
+            "observed_pct": 65.447265625
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 64.4169921875,
+            "by200_pct": 65.0517578125,
+            "observed_pct": 65.5087890625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 91.2919921875,
+            "by200_pct": 91.45703125,
+            "observed_pct": 91.515625
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 96.2822265625,
+            "by200_pct": 96.5751953125,
+            "observed_pct": 97.3349609375
+          }
+        },
+        "nyc1->nyc1": {
+          "staggered": {
+            "opportunities": 99200,
+            "by140_pct": 94.46370967741936,
+            "by200_pct": 94.5524193548387,
+            "observed_pct": 94.72076612903226
+          },
+          "grouped_staggered": {
+            "opportunities": 99200,
+            "by140_pct": 84.33770161290323,
+            "by200_pct": 84.86995967741936,
+            "observed_pct": 85.44858870967742
+          },
+          "delay_aware": {
+            "opportunities": 99200,
+            "by140_pct": 90.93951612903226,
+            "by200_pct": 91.24798387096774,
+            "observed_pct": 91.38608870967742
+          },
+          "curvature_guided": {
+            "opportunities": 99200,
+            "by140_pct": 95.5413306451613,
+            "by200_pct": 95.6320564516129,
+            "observed_pct": 96.38004032258064
+          }
+        },
+        "nyc1->sfo2": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 75.6611328125,
+            "by200_pct": 75.86328125,
+            "observed_pct": 75.9990234375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 91.4501953125,
+            "by200_pct": 92.41015625,
+            "observed_pct": 92.654296875
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 94.775390625,
+            "by200_pct": 95.0078125,
+            "observed_pct": 95.2197265625
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 94.427734375,
+            "by200_pct": 94.564453125,
+            "observed_pct": 95.46875
+          }
+        },
+        "nyc1->sgp1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 88.0478515625,
+            "by200_pct": 88.41015625,
+            "observed_pct": 88.6318359375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 87.6650390625,
+            "by200_pct": 87.7216796875,
+            "observed_pct": 87.7568359375
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 95.5556640625,
+            "by200_pct": 95.6953125,
+            "observed_pct": 95.7626953125
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 96.7587890625,
+            "by200_pct": 97.0205078125,
+            "observed_pct": 97.8779296875
+          }
+        },
+        "sfo2->lon1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 61.16015625,
+            "by200_pct": 63.1923828125,
+            "observed_pct": 63.2919921875
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 86.3134765625,
+            "by200_pct": 87.4560546875,
+            "observed_pct": 87.806640625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 93.921875,
+            "by200_pct": 94.90234375,
+            "observed_pct": 95.0693359375
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 93.59765625,
+            "by200_pct": 93.7470703125,
+            "observed_pct": 93.7490234375
+          }
+        },
+        "sfo2->nyc1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 59.419921875,
+            "by200_pct": 60.0595703125,
+            "observed_pct": 60.2880859375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 91.6533203125,
+            "by200_pct": 92.9189453125,
+            "observed_pct": 93.125
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 90.2626953125,
+            "by200_pct": 92.1240234375,
+            "observed_pct": 92.5625
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 95.806640625,
+            "by200_pct": 95.8603515625,
+            "observed_pct": 95.8603515625
+          }
+        },
+        "sfo2->sfo2": {
+          "staggered": {
+            "opportunities": 99200,
+            "by140_pct": 94.10987903225806,
+            "by200_pct": 95.00302419354838,
+            "observed_pct": 95.07459677419355
+          },
+          "grouped_staggered": {
+            "opportunities": 99200,
+            "by140_pct": 90.23891129032258,
+            "by200_pct": 92.35181451612904,
+            "observed_pct": 92.4475806451613
+          },
+          "delay_aware": {
+            "opportunities": 99200,
+            "by140_pct": 82.46875,
+            "by200_pct": 86.85181451612904,
+            "observed_pct": 86.86693548387096
+          },
+          "curvature_guided": {
+            "opportunities": 99200,
+            "by140_pct": 92.65524193548387,
+            "by200_pct": 93.26915322580645,
+            "observed_pct": 93.27016129032258
+          }
+        },
+        "sfo2->sgp1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 96.50390625,
+            "by200_pct": 96.9677734375,
+            "observed_pct": 97.013671875
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 93.5966796875,
+            "by200_pct": 95.408203125,
+            "observed_pct": 95.6357421875
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 93.97265625,
+            "by200_pct": 96.8779296875,
+            "observed_pct": 96.927734375
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 97.1943359375,
+            "by200_pct": 98.1669921875,
+            "observed_pct": 98.17578125
+          }
+        },
+        "sgp1->lon1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 86.55078125,
+            "by200_pct": 94.548828125,
+            "observed_pct": 94.845703125
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 91.3408203125,
+            "by200_pct": 94.8681640625,
+            "observed_pct": 95.357421875
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 76.4814453125,
+            "by200_pct": 85.572265625,
+            "observed_pct": 91.326171875
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 85.5869140625,
+            "by200_pct": 93.71875,
+            "observed_pct": 94.3759765625
+          }
+        },
+        "sgp1->nyc1": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 86.24609375,
+            "by200_pct": 86.6376953125,
+            "observed_pct": 86.9130859375
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 59.884765625,
+            "by200_pct": 61.0703125,
+            "observed_pct": 61.4384765625
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 71.5263671875,
+            "by200_pct": 72.5751953125,
+            "observed_pct": 78.9501953125
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 97.544921875,
+            "by200_pct": 97.6025390625,
+            "observed_pct": 98.224609375
+          }
+        },
+        "sgp1->sfo2": {
+          "staggered": {
+            "opportunities": 102400,
+            "by140_pct": 83.5078125,
+            "by200_pct": 89.126953125,
+            "observed_pct": 89.46875
+          },
+          "grouped_staggered": {
+            "opportunities": 102400,
+            "by140_pct": 55.5126953125,
+            "by200_pct": 64.810546875,
+            "observed_pct": 65.62109375
+          },
+          "delay_aware": {
+            "opportunities": 102400,
+            "by140_pct": 66.97265625,
+            "by200_pct": 79.4951171875,
+            "observed_pct": 85.9736328125
+          },
+          "curvature_guided": {
+            "opportunities": 102400,
+            "by140_pct": 83.923828125,
+            "by200_pct": 91.6845703125,
+            "observed_pct": 92.560546875
+          }
+        },
+        "sgp1->sgp1": {
+          "staggered": {
+            "opportunities": 99200,
+            "by140_pct": 51.86592741935484,
+            "by200_pct": 82.34576612903226,
+            "observed_pct": 82.76915322580645
+          },
+          "grouped_staggered": {
+            "opportunities": 99200,
+            "by140_pct": 53.650201612903224,
+            "by200_pct": 83.67439516129032,
+            "observed_pct": 84.36189516129032
+          },
+          "delay_aware": {
+            "opportunities": 99200,
+            "by140_pct": 42.238911290322584,
+            "by200_pct": 80.70564516129032,
+            "observed_pct": 86.30040322580645
+          },
+          "curvature_guided": {
+            "opportunities": 99200,
+            "by140_pct": 55.84778225806452,
+            "by200_pct": 89.65725806451613,
+            "observed_pct": 90.47681451612904
+          }
+        },
+        "all_routes": {
+          "staggered": {
+            "opportunities": 1625600,
+            "by140_pct": 77.38176673228347,
+            "by200_pct": 82.92864173228347,
+            "observed_pct": 83.34036663385827
+          },
+          "grouped_staggered": {
+            "opportunities": 1625600,
+            "by140_pct": 80.91824557086615,
+            "by200_pct": 85.44174458661418,
+            "observed_pct": 85.86687992125984
+          },
+          "delay_aware": {
+            "opportunities": 1625600,
+            "by140_pct": 81.86927903543307,
+            "by200_pct": 87.54502952755905,
+            "observed_pct": 89.25338336614173
+          },
+          "curvature_guided": {
+            "opportunities": 1625600,
+            "by140_pct": 89.64566929133858,
+            "by200_pct": 93.82025098425197,
+            "observed_pct": 94.22736220472441
+          }
+        },
+        "singapore_cross": {
+          "staggered": {
+            "opportunities": 614400,
+            "by140_pct": 81.7548828125,
+            "by200_pct": 88.7890625,
+            "observed_pct": 89.28987630208333
+          },
+          "grouped_staggered": {
+            "opportunities": 614400,
+            "by140_pct": 76.67236328125,
+            "by200_pct": 81.02490234375,
+            "observed_pct": 81.5029296875
+          },
+          "delay_aware": {
+            "opportunities": 614400,
+            "by140_pct": 78.20703125,
+            "by200_pct": 85.53694661458333,
+            "observed_pct": 88.73014322916667
+          },
+          "curvature_guided": {
+            "opportunities": 614400,
+            "by140_pct": 88.44270833333333,
+            "by200_pct": 93.68115234375,
+            "observed_pct": 94.19401041666667
+          }
+        },
+        "other_routes": {
+          "staggered": {
+            "opportunities": 1011200,
+            "by140_pct": 74.7246835443038,
+            "by200_pct": 79.36787974683544,
+            "observed_pct": 79.7254746835443
+          },
+          "grouped_staggered": {
+            "opportunities": 1011200,
+            "by140_pct": 83.49802215189874,
+            "by200_pct": 88.12539556962025,
+            "observed_pct": 88.51839398734177
+          },
+          "delay_aware": {
+            "opportunities": 1011200,
+            "by140_pct": 84.09444224683544,
+            "by200_pct": 88.76513053797468,
+            "observed_pct": 89.57130142405063
+          },
+          "curvature_guided": {
+            "opportunities": 1011200,
+            "by140_pct": 90.37658227848101,
+            "by200_pct": 93.90476661392405,
+            "observed_pct": 94.24762658227849
+          }
+        }
+      },
+      "comparisons": [
+        {
+          "control": "staggered",
+          "guided_pct": 89.64566929133858,
+          "control_pct": 77.38176673228347,
+          "wins": 16,
+          "ties": 0,
+          "mean_gain_pp": 12.263902559055119,
+          "bootstrap95_pp": [
+            10.073863496555118,
+            14.289457738681103
+          ],
+          "p": 3.0517578125e-05,
+          "paired_counts": {
+            "F4_r43_k1": 16812,
+            "F4_r44_k1": 14145,
+            "F4_r45_k1": 13822,
+            "F4_r46_k1": 7091,
+            "F4_r47_k1": 12264,
+            "F4_r48_k1": 10256,
+            "F4_r49_k1": 12601,
+            "F4_r50_k1": 19647,
+            "F4_r51_k1": 16189,
+            "F4_r52_k1": 14872,
+            "F4_r53_k1": 10455,
+            "F4_r54_k1": 12595,
+            "F4_r55_k1": 2448,
+            "F4_r56_k1": 12926,
+            "F4_r57_k1": 5989,
+            "F4_r58_k1": 17250
+          },
+          "clock_pp": [
+            9.576894685039369,
+            14.304441437007876
+          ],
+          "holm_p": 9.1552734375e-05
+        },
+        {
+          "control": "grouped_staggered",
+          "guided_pct": 89.64566929133858,
+          "control_pct": 80.91824557086615,
+          "wins": 15,
+          "ties": 0,
+          "mean_gain_pp": 8.72742372047244,
+          "bootstrap95_pp": [
+            6.4419660433070876,
+            10.901883919783463
+          ],
+          "p": 6.103515625e-05,
+          "paired_counts": {
+            "F4_r43_k1": 17316,
+            "F4_r44_k1": 8058,
+            "F4_r45_k1": 10253,
+            "F4_r46_k1": 2187,
+            "F4_r47_k1": 7241,
+            "F4_r48_k1": 8658,
+            "F4_r49_k1": 9292,
+            "F4_r50_k1": 13318,
+            "F4_r51_k1": 10453,
+            "F4_r52_k1": 9630,
+            "F4_r53_k1": 4096,
+            "F4_r54_k1": 12527,
+            "F4_r55_k1": -1438,
+            "F4_r56_k1": 10686,
+            "F4_r57_k1": 4793,
+            "F4_r58_k1": 14803
+          },
+          "clock_pp": [
+            7.077140748031496,
+            10.840120570866144
+          ],
+          "holm_p": 0.0001220703125
+        },
+        {
+          "control": "delay_aware",
+          "guided_pct": 89.64566929133858,
+          "control_pct": 81.86927903543307,
+          "wins": 15,
+          "ties": 0,
+          "mean_gain_pp": 7.776390255905512,
+          "bootstrap95_pp": [
+            5.576196481299213,
+            9.97376968503937
+          ],
+          "p": 6.103515625e-05,
+          "paired_counts": {
+            "F4_r43_k1": 10129,
+            "F4_r44_k1": 8600,
+            "F4_r45_k1": 4486,
+            "F4_r46_k1": 4486,
+            "F4_r47_k1": 5228,
+            "F4_r48_k1": 7281,
+            "F4_r49_k1": 10780,
+            "F4_r50_k1": 13822,
+            "F4_r51_k1": 9936,
+            "F4_r52_k1": 7284,
+            "F4_r53_k1": 3324,
+            "F4_r54_k1": 10455,
+            "F4_r55_k1": -1806,
+            "F4_r56_k1": 17412,
+            "F4_r57_k1": 3211,
+            "F4_r58_k1": 11785
+          },
+          "clock_pp": [
+            5.4816067913385815,
+            9.857837106299213
+          ],
+          "holm_p": 0.0001220703125
+        }
+      ],
+      "cleanup": {
+        "verified_empty": true,
+        "epoch": 1797307267.15638,
+        "hours": 1.1437235944800908,
+        "total_tx_GiB": 25.88618603348732,
+        "pre_tax_estimate": 5.7025854548149635,
+        "stop": false
+      },
+      "verified": 66,
+      "qc_pass": 66,
+      "max_clock_ms": 6.339179,
+      "max_host_p95_ms": 0.311017
+    }
+  }
+}

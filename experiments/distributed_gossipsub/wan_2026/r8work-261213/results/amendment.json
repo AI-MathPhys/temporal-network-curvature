@@ -1,0 +1,24 @@
+{
+  "before_order": 7,
+  "code": {
+    "guard.py": "c92fcb1bb3696276488609479ca8bea67856d730226e77fbe445c7fbbc1fc0f1",
+    "shared_campaign.py": "4d4f3c2bfdd28aeab5ca10b098953428a4dfae9a269b526327c33a066d33988b",
+    "shared_guarded.py": "b83c4bddd8091cf73874418042c6d337f2a50dd9496a32605660cb1d15647298",
+    "shared_rule.py": "a23e724f68b713b1a9744d983a80c3694b44b87fe97d62c67f3eb1729db197a3",
+    "shared_study.py": "6249d399a6bfb59edcdeed8e980f465f1f9f764f51bb0db9e0652c4d9de74e65"
+  },
+  "first_six": {
+    "full_F0_r00_k0_regular": "226b30b2bc0b7bd3e3e3dc2140e96d729a2fea7bd21ff6b91a3ed9b5ee588d2b",
+    "full_F0_r01_k0_regular": "9b2a6f1aca1bbfdebe300c0749d3244cffb66d6046c813d53a1003d380d1798c",
+    "full_F0_r02_k0_regular": "836c9f0819a113f211eebc4c57bec6614e2c366ec15e6953121bb2badd670df4",
+    "full_F1_r00_k2_bursty": "f495ef7150f830e3898afe762b6a9116b156380130dbbfc64f80df9280940719",
+    "full_F1_r00_k2_regular": "3204aa9b766fc9c75bcd0b15670c07a270fdd846e9527c9da7dfb0f717e54c35",
+    "full_F1_r00_k2_synchronized": "d7c0b0c5f843e627f5077e9fa5fb165731792524defc0f8e9a6d73c8c37cbb88"
+  },
+  "original_campaign_sha256": "c34d31ec6c01b5bef36d815cdd88aa8a671103db69cc744069e6e6b0a77d1be8",
+  "reason": "NYC1 shared CPU contention. Order 6 per-host p95 3.940682 ms. No delivery outcomes examined.",
+  "rule": "Keep preplanned timing gates except per-host publication median and p95, now reported as flags. Retain pooled median <=1ms, pooled p95 <=3ms, drift <=1ms, clock <=8ms, connectivity and integrity gates.",
+  "scope": "Shared CPU exploratory analysis of all assigned policies. Retain all measured trials, including trial six. No measured trial reruns. Original metadata, per-trial summaries, worker checks and QC flags preserved.",
+  "sensitivity": "For each cell also report original-QC subset of complete matched blocks (all seven schedules passing), descriptive only. Training includes all nine designated calibration trials under the amended rule.",
+  "timestamp_utc": "2026-12-13T19:40:48.880589+00:00"
+}

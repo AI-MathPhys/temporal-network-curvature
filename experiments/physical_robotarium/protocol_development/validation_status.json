@@ -1,0 +1,25 @@
+{
+  "protocol": "1.3-pilot",
+  "simulator_validation": "passed",
+  "physical_submission_authorized": false,
+  "physical_execution_started": false,
+  "portal_file_uploaded": false,
+  "portal_save_or_submit_clicked": false,
+  "remaining_unvalidated": [
+    "physical performance and timing",
+    "facility return of JSON/NPZ files"
+  ],
+  "sha256": {
+    "submit_physical_template.py": "a17b1bc5e7e48d164f7cdb104ea0ca06359dcf59c44767d170b0c59d2a9a0524",
+    "test_submission.py": "6faeca37dee590c0cee4a38ab0b3108092b863cc494e385d38becb5cb3dbca20",
+    "check_submission_v1_3.py": "55a5a133d4c5d8937d88f13569d9ad8184b46dd5027451665d96633cdcbe7fce",
+    "calibrate_v1_3.py": "12b6fa0fda31f7ce3cdb1976865615bf65115f5081dc674579af9b5573ed536d",
+    "audit_v1_3.py": "ddca700748f8ae517e8fca556f410ba8ca4716713d6cddaa2ee7a4bd392efa95",
+    "calibration_v1_3/calibration_plan.json": "32fc06f69be8fc2e6b517b5a2786f461698f87513d7ac586abdc696b26867bc2",
+    "calibration_v1_3/frozen_predictions.json": "ee7a78393b18f4e01ee501ad6bfcd19caab6fbfa70b61afd106550ee9cf69dca",
+    "calibration_v1_3/calibration_report.json": "6f64fdf6758552d3906a8f6c53449d981dffbd5a3a958753d703fc417a59a5d1",
+    "calibration_v1_3/audit_report.json": "c05082af5d3ae5cbad29a59e232bbdfd1f28aa2e7eb2dea5f7ccd70a6ae94e82",
+    "calibration_v1_3/trace_manifest.json": "65d10dce50c828f9ade935377cf43418dce2eb18a1492131af8ed92eb81d2517",
+    "portal_form.json": "fb258e026b0cf54bc780cd6332111403e284d65495b481184ed93d1bd6a597b3"
+  }
+}

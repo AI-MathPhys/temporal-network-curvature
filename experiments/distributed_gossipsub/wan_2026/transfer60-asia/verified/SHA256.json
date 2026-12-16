@@ -1,0 +1,16 @@
+{
+  "Report.md": "54a6c74427ec70b39c8afc6a40a075802a3b8935e81507740f9b81c36125cd22",
+  "verify.py": "b9b0e47342e2f95664bc5efd8e83fc8f8fbeae3fb152a4f0b263cea6a59f0e1b",
+  "results.json": "10866af316d32066eb6965c7e67cb32a7d2936da60cc833ed9f382e0af627fcc",
+  "trials-audit.csv": "8eaff0e0c9660a19ed88f7e4a9d26de4348bca1c2f254f82d78c57810b4bdede",
+  "routes.csv": "33398c20d098bce670b4dbfcdbca1b75197e4413136b34b606e7cafbbfcaadee",
+  "comparisons.csv": "64d93591320b8d9762f81745bd55e51e97e9becd4a3e258beb9807b5cf91a222",
+  "schedules.json": "3290c760b090522c1600125ac3b21f6e4b36b10479ebafb6b1e64a86ffdffbe4",
+  "hashes.csv": "07a7b4fe61b698c4f398c32e624e77ea57dd0520bc3274dc4b6cf3a6e7018586",
+  "cleanup.json": "ebf881a801e29293922e01c3033855edf473f5ea5ef37b2eee1f081ec1907ae0",
+  "plan/design.json": "9e8b6f64340a615cc609fa159c87e594eaedd56c2b42b029470a4a4f6b772bdd",
+  "plan/protocol.json": "c49eb5d3a7f99f4828bde7e231aa742ae483fe4a127abc90e8e7567cb7acf9d2",
+  "plan/trials.csv": "795ca4c051963eab751b7fd9af520442e81685a5135c3f9c6943f1bba0557a95",
+  "plan/SHA256.json": "5e88b5eeda320cf3a6d3384c3e3a82f02b0e3be50825695ddda524a0535fe5d6",
+  "plan/budget.json": "cd2317b1d1b40b48ba49576bad58a014e6cfab810bdd13da5a757c6d0c8c8495"
+}

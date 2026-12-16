@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight-VM GossipSub budget</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f8;color:#152e40;font:16px/1.5 system-ui;margin:4vw auto;padding:0 18px;max-width:950px}
+section{background:white;border:1px solid #dae2e7;border-radius:14px;padding:clamp(16px,4vw,34px);margin:18px 0}
+h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.04em;line-height:1.14;margin:8px 0}h2{font-size:20px;margin:0 0 12px}
+small{font-weight:700;color:#007064;letter-spacing:.1em}p{max-width:78ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+input,select,button{padding:10px;background:white;border:1px solid #bac8d0;border-radius:7px;font:inherit;color:inherit;width:100%;margin-top:5px}
+button{background:#164f62;color:white;cursor:pointer}label{font-size:14px}strong{display:block;font-size:28px;color:#07554d;letter-spacing:-.03em}
+.bar{display:flex;height:16px;overflow:hidden;border-radius:5px;background:#ccd6d9;margin:22px 0 10px}.bar i{background:#146c71}.bar b{background:#e19428}
+output{font-variant-numeric:tabular-nums}a{color:#116181}footer{font-size:14px;color:#435b6d}
+</style>
+<small>GOSSIPSUB &nbsp; / &nbsp; COST PLANNING &nbsp; / &nbsp; USD</small>
+<h1>Eight machines in four regions</h1>
+<p>Two CPU-optimized Droplets per region in San Francisco, New York, Toronto and London. This offline calculator cannot rent machines or make payments.</p>
+<section><div class="grid">
+<label>Trial plan<select id="scope"><option value="full">Full · 809 trials</option><option value="focused">Focused · 159 trials</option><option value="cal">Readiness + training · 39</option></select></label>
+<label>Timing and traffic<select id="scenario"><option value="1">Central</option><option value="0">Low</option><option value="2">High</option></select></label>
+<label>Per VM per hour ($)<input id="rate" type="number" step=".001" min="0" value=".125"></label>
+<label>Available credits ($)<input id="credit" type="number" step=".01" min="0" value="4.68"></label>
+<label>Seconds per trial<input id="secs" type="number" min="40" value="55"></label>
+<label>Setup and idle hours<input id="overhead" type="number" step=".25" min="0" value=".75"></label>
+<label>Cross-region GiB<input id="gib" type="number" step=".01" min="0" value="136.12"></label>
+<label>Extra trials (%)<input id="extra" type="number" min="0" value="0"></label>
+</div></section>
+<section><h2>Estimated charges before taxes</h2><output id="out" aria-live="polite"></output></section>
+<footer>Each VM costs $0.125 per hour at the selected c-4 rate. Transfer costs $0.01 per GiB across peered regions. Changes to the trial plan or scenario reset timing and traffic. Extra trials scale both trial time and traffic. Credits are adjustable and may expire or be used elsewhere. Long pauses and failed attempts can increase the bill. <a href="https://www.digitalocean.com/pricing/droplets">Droplet prices</a> · <a href="https://docs.digitalocean.com/products/networking/vpc/details/pricing/">VPC rates</a></footer>
+<script>
+const el=id=>document.getElementById(id),num=id=>Math.max(0,Number(el(id).value)||0)
+const plans={full:[809,68.06091],focused:[159,13.06541],cal:[39,1.07301]}
+function choose(){
+ const i=num("scenario")
+ el("secs").value=[50,55,65][i]
+ el("overhead").value=[.5,.75,1][i]
+ el("gib").value=(plans[el("scope").value][1]*[1.5,2,3][i]).toFixed(2)
+ update()
+}
+function update(){
+ const n=plans[el("scope").value][0],count=Math.ceil(n*(1+num("extra")/100))
+ const duration=count*Math.max(40,num("secs"))/3600+num("overhead")
+ const compute=8*duration*num("rate"),transfer=num("gib")*count/n*.01
+ const total=compute+transfer,credit=num("credit"),share=total?100*compute/total:0
+ const usd=x=>"$"+x.toFixed(2)
+ el("out").innerHTML='<div class="grid"><div>Trial count<strong>'+count+'</strong></div><div>Rental time<strong>'+duration.toFixed(2)+' h</strong></div><div>Gross cost<strong>'+usd(total)+'</strong></div><div>After credit<strong>'+usd(Math.max(0,total-credit))+'</strong></div></div><div class="bar"><i style="width:'+share+'%"></i><b style="width:'+(100-share)+'%"></b></div>Compute '+usd(compute)+' · Transfer '+usd(transfer)+' · Remaining credit '+usd(Math.max(0,credit-total))
+}
+for(const e of document.querySelectorAll("input"))e.oninput=update
+el("scope").onchange=el("scenario").onchange=choose
+choose()
+</script></html>

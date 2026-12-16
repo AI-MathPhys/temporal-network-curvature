@@ -1,0 +1,29 @@
+{
+  "two-site.zip": {
+    "bytes": 91991587,
+    "sha256": "e4df3f236af7578880a9c3af095af7b0284d8c1db17ae843998615527a16cd91",
+    "files": {
+      ".gz": 232,
+      ".stderr": 248,
+      ".json": 582
+    }
+  },
+  "shared-809.zip": {
+    "bytes": 1313483611,
+    "sha256": "0690bb5cbe6f4ad0b2f1e9f590d5f2ffe02c53ae537a13baef2c198b42bca2bd",
+    "files": {
+      ".json": 4048,
+      ".gz": 6464,
+      ".stderr": 6472
+    }
+  },
+  "dedicated-252.zip": {
+    "bytes": 773116363,
+    "sha256": "f75206584a526f897b5c605c24d8510d92547fd056deb41647c4b381eb5ba11f",
+    "files": {
+      ".json": 1248,
+      ".gz": 1992,
+      ".stderr": 2000
+    }
+  }
+}

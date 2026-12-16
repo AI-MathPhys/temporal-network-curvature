@@ -1,0 +1,254 @@
+{
+  "execution_environment": "official local Robotarium simulator, full initialization enabled",
+  "source_revision": "a731aa594a8215e4f882b3e138a995542184d5cb",
+  "simulator_revision": "2b1b6136a242c164e53081b794ebf10d904cbaae",
+  "submission_sha256": "46db3894ecb48480b8d282f6e47b07ba54e96476f4dffee8eab3853628f8c498",
+  "validated_conditions": 4,
+  "seeds_per_condition": 3,
+  "full_trials": 12,
+  "additional_replay": true,
+  "exact_replay_passed": true,
+  "information_trajectories_matched_across_mechanisms": true,
+  "max_simulated_duration_including_initialization_s": 156.948,
+  "minimum_collision_centre_separation_m": 0.262246554217035,
+  "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+  "all_runs_stopped": true,
+  "all_simulator_error_counts_zero": true,
+  "runs": [
+    {
+      "organization": "persistent",
+      "mechanism": "single_cue",
+      "seed": 20261211,
+      "wall_seconds": 5.407000000006519,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1056,
+      "total_steps": 4330,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.2697774606666992,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "persistent",
+      "mechanism": "single_cue",
+      "seed": 20261212,
+      "wall_seconds": 5.687999999994645,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1247,
+      "total_steps": 4521,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.26973624614298763,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "persistent",
+      "mechanism": "uncertain_evidence",
+      "seed": 20261211,
+      "wall_seconds": 5.421999999991385,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1056,
+      "total_steps": 4330,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.2697294162970752,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "persistent",
+      "mechanism": "single_cue",
+      "seed": 20261213,
+      "wall_seconds": 5.905999999988126,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1482,
+      "total_steps": 4756,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.26224688611579067,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "persistent",
+      "mechanism": "uncertain_evidence",
+      "seed": 20261212,
+      "wall_seconds": 13.03200000000652,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1247,
+      "total_steps": 4521,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.26976871751013404,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "persistent",
+      "mechanism": "uncertain_evidence",
+      "seed": 20261213,
+      "wall_seconds": 14.23399999999674,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1482,
+      "total_steps": 4756,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.262246554217035,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "rotating",
+      "mechanism": "single_cue",
+      "seed": 20261211,
+      "wall_seconds": 13.421999999991385,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1056,
+      "total_steps": 4330,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.26529191541572505,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "rotating",
+      "mechanism": "single_cue",
+      "seed": 20261212,
+      "wall_seconds": 14.594000000011874,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1247,
+      "total_steps": 4521,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.2676045699543629,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "rotating",
+      "mechanism": "uncertain_evidence",
+      "seed": 20261211,
+      "wall_seconds": 12.625,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1056,
+      "total_steps": 4330,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.26535805666143836,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "rotating",
+      "mechanism": "single_cue",
+      "seed": 20261213,
+      "wall_seconds": 15.59299999999348,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1482,
+      "total_steps": 4756,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.2669671974833034,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "rotating",
+      "mechanism": "uncertain_evidence",
+      "seed": 20261212,
+      "wall_seconds": 15.265999999974156,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1247,
+      "total_steps": 4521,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.2679449709674091,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    },
+    {
+      "organization": "rotating",
+      "mechanism": "uncertain_evidence",
+      "seed": 20261213,
+      "wall_seconds": 16.312999999994645,
+      "exception": null,
+      "warnings": [],
+      "simulator_errors": {},
+      "initialization_steps": 1482,
+      "total_steps": 4756,
+      "final_velocity_zero": true,
+      "trace_checks": {
+        "finite": true,
+        "sample_count": 3274,
+        "minimum_collision_centre_separation_m": 0.26892667759782946,
+        "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+        "body_inside_arena": true
+      }
+    }
+  ],
+  "limitations": [
+    "Local simulation is not a physical execution or facility approval.",
+    "Controller revision requires fresh calibration before confirmatory inference.",
+    "Facility return of custom output files must be confirmed before physical execution."
+  ],
+  "regression_tests_passed": 8,
+  "export_failure_stop_test_passed": true
+}

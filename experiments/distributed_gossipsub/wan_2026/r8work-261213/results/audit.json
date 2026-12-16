@@ -1,0 +1,58 @@
+{
+  "assigned": 809,
+  "eligible": 797,
+  "strict": 707,
+  "shared_blocks": 103,
+  "strict_blocks": 68,
+  "primary": [
+    {
+      "sample": "shared",
+      "peers": 128,
+      "capacity": 1,
+      "blocks": 9,
+      "competitor": "staggered",
+      "guided_pct": 94.14840332458442,
+      "control_pct": 78.67082239720035,
+      "gain_pp": 15.477580927384079,
+      "wins": 9,
+      "ties": 0,
+      "clock_lower_pp": 15.326006124234473,
+      "clock_upper_pp": 15.649715660542434,
+      "sign_flip_p": 0.00390625,
+      "holm_p": 0.01171875
+    },
+    {
+      "sample": "shared",
+      "peers": 128,
+      "capacity": 1,
+      "blocks": 9,
+      "competitor": "grouped_staggered",
+      "guided_pct": 94.14840332458442,
+      "control_pct": 91.72047244094489,
+      "gain_pp": 2.4279308836395455,
+      "wins": 7,
+      "ties": 0,
+      "clock_lower_pp": 2.4075896762904643,
+      "clock_upper_pp": 2.46194225721785,
+      "sign_flip_p": 0.0546875,
+      "holm_p": 0.109375
+    },
+    {
+      "sample": "shared",
+      "peers": 128,
+      "capacity": 1,
+      "blocks": 9,
+      "competitor": "delay_aware",
+      "guided_pct": 94.14840332458442,
+      "control_pct": 92.34787839020123,
+      "gain_pp": 1.8005249343832033,
+      "wins": 8,
+      "ties": 0,
+      "clock_lower_pp": 1.7789807524059489,
+      "clock_upper_pp": 1.8278652668416444,
+      "sign_flip_p": 0.109375,
+      "holm_p": 0.109375
+    }
+  ],
+  "phase_file_sha256": "f7039fdc0230a290db6b1c43ee1c7867184adb78a3433cc00cd0a03bed2c6ea7"
+}

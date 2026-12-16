@@ -1,0 +1,49 @@
+{
+  "submission_sha256": "46db3894ecb48480b8d282f6e47b07ba54e96476f4dffee8eab3853628f8c498",
+  "frozen_hashes_verified": true,
+  "checked_trials": 120,
+  "invalid_trials_retained": [],
+  "summary_file_stdout_roundtrips": 120,
+  "identical_information_trajectories_across_mechanisms": 60,
+  "zero_encounter_trials_retained": 2,
+  "minimum_collision_centre_separation_m": 0.26047557534151,
+  "maximum_wheel_rim_speed_m_s": 0.19000000000000006,
+  "all_bodies_inside_arena": true,
+  "maximum_total_duration_s": 1709.3010000000002,
+  "trials_exceeding_portal_estimate": [
+    {
+      "stage": "calibration",
+      "seed": 310017,
+      "organization": "persistent",
+      "mechanism": "single_cue",
+      "initialization_duration_s": 1601.259,
+      "total_duration_s": 1709.3010000000002
+    },
+    {
+      "stage": "calibration",
+      "seed": 310017,
+      "organization": "persistent",
+      "mechanism": "uncertain_evidence",
+      "initialization_duration_s": 1601.259,
+      "total_duration_s": 1709.3010000000002
+    },
+    {
+      "stage": "calibration",
+      "seed": 310017,
+      "organization": "rotating",
+      "mechanism": "single_cue",
+      "initialization_duration_s": 1601.259,
+      "total_duration_s": 1709.3010000000002
+    },
+    {
+      "stage": "calibration",
+      "seed": 310017,
+      "organization": "rotating",
+      "mechanism": "uncertain_evidence",
+      "initialization_duration_s": 1601.259,
+      "total_duration_s": 1709.3010000000002
+    }
+  ],
+  "ready_for_physical_submission": false,
+  "physical_file_transfer_tested": false
+}

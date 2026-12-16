@@ -1,0 +1,8 @@
+run,peers,schedule,cap,connected,published,failed,trace_drops,unique_received,possible,reach_pct,cross_received,cross_possible,median_ms,p95_ms,max_drift_ms,clock_before_ms,clock_after_ms,private_tx_bytes,max_cpu_pct,max_steal_pct,max_process_MiB,calibration_eligible
+diagnostic_primary_F0_r00_k0_regular,16,regular,0,True,800,0,0,12000,12000,100.0,6400,6400,0.026026,0.052917,0.000908,7.156687,6.380888,15500664,3.6,0.11,45.2,False
+diagnostic_primary_F0_r01_k0_regular,16,regular,0,True,800,0,0,12000,12000,100.0,6400,6400,0.026818,0.047968,0.000753,6.478938,6.834158,12856479,3.6,0.03,44.56,False
+diagnostic_primary_F0_r02_k0_regular,16,regular,0,True,800,0,0,12000,12000,100.0,6400,6400,0.024879,0.047045,0.000498,6.843482,6.628928,13733863,3.92,0.08,44.93,False
+diagnostic_primary_F1_r00_k2_regular,32,regular,2,True,800,0,0,20354,24800,82.073,10290,12800,0.022052,0.109395,0.000576,6.637122,6.484541,28323323,6.47,0.12,65.57,False
+diagnostic_primary_F1_r00_k2_bursty,32,bursty,2,True,800,0,0,18394,24800,74.169,9353,12800,0.026931,0.150591,0.000573,6.489365,6.661153,30519164,6.96,0.51,65.33,False
+diagnostic_primary_F1_r00_k2_synchronized,32,synchronized,2,True,800,0,0,13772,24800,55.532,7202,12800,0.217303,0.675441,0.00063,6.668493,6.36185,25845504,6.42,0.71,65.38,False
+diagnostic_primary_F1_r00_k2_staggered,32,staggered,2,True,800,0,0,24795,24800,99.98,12795,12800,0.041348,0.111441,0.000646,6.366776,6.367713,28647732,7.76,2.2,65.31,False

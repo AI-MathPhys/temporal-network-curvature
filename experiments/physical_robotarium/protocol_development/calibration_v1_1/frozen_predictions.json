@@ -1,0 +1,304 @@
+{
+  "frozen_utc": "2026-12-11T04:39:54.070359+00:00",
+  "payload_sha256": "1f015df79b8c7a1051201143a5917f7df55af2ff69cbad2cd4a2692eb932d275",
+  "payload": {
+    "plan_sha256": "3817ddc3f023bd20c8344b397d7285d7b67e910962233d9b3906f35722a1c07f",
+    "script_sha256": "46db3894ecb48480b8d282f6e47b07ba54e96476f4dffee8eab3853628f8c498",
+    "calibration_data_sha256": "cdff2ef1682a6f003887f238ed20467f9361e8e08ff63baece9c0c2398cc52f9",
+    "calibration": {
+      "attempted_trials": 80,
+      "invalid_trials": 0,
+      "complete_paired_seeds": [
+        310001,
+        310002,
+        310003,
+        310004,
+        310005,
+        310006,
+        310007,
+        310008,
+        310009,
+        310010,
+        310011,
+        310012,
+        310013,
+        310014,
+        310015,
+        310016,
+        310017,
+        310018,
+        310019,
+        310020
+      ],
+      "excluded_seeds": [],
+      "arms": {
+        "persistent__single_cue": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.24999999999999994,
+            "sd": 0.10116282977781399,
+            "bootstrap_95_ci": [
+              0.20833333333333331,
+              0.29166666666666663
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.29999999999999993,
+            "sd": 0.08719139396343281,
+            "bootstrap_95_ci": [
+              0.25833333333333325,
+              0.33333333333333326
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 6.65,
+            "sd": 2.8520537383288884,
+            "bootstrap_95_ci": [
+              5.448750000000001,
+              7.85
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 1.9,
+            "sd": 0.30779350562554625,
+            "bootstrap_95_ci": [
+              1.75,
+              2.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 3.886597469683076,
+            "sd": 1.0166679378154673,
+            "bootstrap_95_ci": [
+              3.442234964025025,
+              4.299771752137626
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.1515093203385969,
+            "sd": 0.24640511715100166,
+            "bootstrap_95_ci": [
+              1.0393456278977062,
+              1.251943215382717
+            ]
+          }
+        },
+        "persistent__uncertain_evidence": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.13333333333333333,
+            "sd": 0.10259783520851541,
+            "bootstrap_95_ci": [
+              0.09166666666666666,
+              0.175
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.19166666666666665,
+            "sd": 0.1241933033950991,
+            "bootstrap_95_ci": [
+              0.14166666666666664,
+              0.24166666666666664
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 6.65,
+            "sd": 2.8520537383288884,
+            "bootstrap_95_ci": [
+              5.448750000000001,
+              7.85
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 1.9,
+            "sd": 0.30779350562554625,
+            "bootstrap_95_ci": [
+              1.75,
+              2.0
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 3.886597469683076,
+            "sd": 1.0166679378154673,
+            "bootstrap_95_ci": [
+              3.442234964025025,
+              4.299771752137626
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.189597521847446,
+            "sd": 0.23362919620842576,
+            "bootstrap_95_ci": [
+              1.0893994616900036,
+              1.2848469065023382
+            ]
+          }
+        },
+        "rotating__single_cue": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.21666666666666665,
+            "sd": 0.14408412097843626,
+            "bootstrap_95_ci": [
+              0.1583333333333333,
+              0.275
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.4333333333333333,
+            "sd": 0.18257418583505539,
+            "bootstrap_95_ci": [
+              0.35,
+              0.5083333333333333
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 3.9,
+            "sd": 1.8035053587243284,
+            "bootstrap_95_ci": [
+              3.15,
+              4.7
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 2.9,
+            "sd": 1.1192102478745307,
+            "bootstrap_95_ci": [
+              2.4,
+              3.35
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 3.084894841085288,
+            "sd": 0.3582640044900857,
+            "bootstrap_95_ci": [
+              2.924913823288915,
+              3.231267589395609
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 1.0228575537482385,
+            "sd": 0.29441885182733485,
+            "bootstrap_95_ci": [
+              0.9003664708417928,
+              1.151504010567292
+            ]
+          }
+        },
+        "rotating__uncertain_evidence": {
+          "arrival_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.016666666666666666,
+            "sd": 0.051298917604257706,
+            "bootstrap_95_ci": [
+              0.0,
+              0.041666666666666664
+            ]
+          },
+          "confident_fraction": {
+            "n_independent_seeds": 20,
+            "mean": 0.03333333333333333,
+            "sd": 0.08719139396343283,
+            "bootstrap_95_ci": [
+              0.0,
+              0.075
+            ]
+          },
+          "beacon_encounters": {
+            "n_independent_seeds": 20,
+            "mean": 3.9,
+            "sd": 1.8035053587243284,
+            "bootstrap_95_ci": [
+              3.15,
+              4.7
+            ]
+          },
+          "distinct_recipients": {
+            "n_independent_seeds": 20,
+            "mean": 2.9,
+            "sd": 1.1192102478745307,
+            "bootstrap_95_ci": [
+              2.4,
+              3.35
+            ]
+          },
+          "mean_information_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 3.084894841085288,
+            "sd": 0.3582640044900857,
+            "bootstrap_95_ci": [
+              2.924913823288915,
+              3.231267589395609
+            ]
+          },
+          "mean_navigation_travel_m": {
+            "n_independent_seeds": 20,
+            "mean": 0.806595523985721,
+            "sd": 0.29031416648564723,
+            "bootstrap_95_ci": [
+              0.6826664015031759,
+              0.9318117696025784
+            ]
+          }
+        }
+      },
+      "paired_contrasts": {
+        "rotating_minus_persistent__single_cue": {
+          "n_independent_seeds": 20,
+          "mean": -0.03333333333333334,
+          "sd": 0.19941434720537293,
+          "bootstrap_95_ci": [
+            -0.11666666666666665,
+            0.05
+          ]
+        },
+        "rotating_minus_persistent__uncertain_evidence": {
+          "n_independent_seeds": 20,
+          "mean": -0.11666666666666667,
+          "sd": 0.1335524515310053,
+          "bootstrap_95_ci": [
+            -0.17499999999999996,
+            -0.05833333333333333
+          ]
+        },
+        "interaction_single_cue_minus_uncertain_evidence": {
+          "n_independent_seeds": 20,
+          "mean": 0.08333333333333334,
+          "sd": 0.1911797782254681,
+          "bootstrap_95_ci": [
+            1.3877787807814458e-18,
+            0.16666666666666666
+          ]
+        }
+      }
+    },
+    "interpretation": "Empirical simulation means and uncertainty; physical transfer remains unvalidated.",
+    "holdout_seeds": [
+      410001,
+      410002,
+      410003,
+      410004,
+      410005,
+      410006,
+      410007,
+      410008,
+      410009,
+      410010
+    ]
+  }
+}

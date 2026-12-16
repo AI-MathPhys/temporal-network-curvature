@@ -38,6 +38,14 @@ def provision_l2sts_slice(
 ) -> dict[str, object]:
     if len(sites) != 2:
         raise ValueError("L2STS connects exactly two FABRIC sites; use FABNetv4 for >=3 sites.")
+    if len(set(sites)) != 2:
+        raise ValueError("Choose two distinct FABRIC sites.")
+    if min(vms_per_site, cores, ram_gb, disk_gb) <= 0:
+        raise ValueError("VM count and resource sizes must be positive.")
+    from ipaddress import IPv4Network
+    network = IPv4Network(subnet_cidr)
+    if 10 + 2 * vms_per_site > network.num_addresses - 1:
+        raise ValueError("Subnet does not have enough usable addresses starting at offset 10.")
 
     manifest = {
         "slice_name": slice_name,
@@ -55,7 +63,7 @@ def provision_l2sts_slice(
                 "cores": cores,
                 "ram_gb": ram_gb,
                 "disk_gb": disk_gb,
-                "exp_ip": f"10.77.0.{10 + host_idx}",
+                "exp_ip": str(network.network_address + 10 + host_idx),
             })
             host_idx += 1
 
@@ -104,10 +112,19 @@ def main() -> None:
     parser.add_argument("--slice-name", type=str, default="curvature-gossipsub")
     parser.add_argument("--sites", nargs=2, default=["STAR", "TACC"])
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--vms-per-site", type=int, default=2)
+    parser.add_argument("--cores", type=int, default=8)
+    parser.add_argument("--ram-gb", type=int, default=16)
+    parser.add_argument("--disk-gb", type=int, default=30)
+    parser.add_argument("--subnet", default="10.77.0.0/24")
     parser.add_argument("--manifest-out", type=Path, default=Path(__file__).parent.parent / "manifests" / "slice_manifest.json")
     args = parser.parse_args()
 
-    manifest = provision_l2sts_slice(slice_name=args.slice_name, sites=args.sites, dry_run=args.dry_run)
+    manifest = provision_l2sts_slice(
+        slice_name=args.slice_name, sites=args.sites, dry_run=args.dry_run,
+        vms_per_site=args.vms_per_site, cores=args.cores, ram_gb=args.ram_gb,
+        disk_gb=args.disk_gb, subnet_cidr=args.subnet,
+    )
     args.manifest_out.parent.mkdir(parents=True, exist_ok=True)
     args.manifest_out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote FABRIC slice manifest ({'dry-run' if args.dry_run else 'live'}) -> {args.manifest_out}")

@@ -1,0 +1,170 @@
+{
+  "artificial_wan_delay_ms": 0,
+  "artificial_wan_jitter_ms": 0,
+  "bursty_normalization": "50 positive Weibull gaps per publisher normalized to 0.96 times measurement duration, with a seeded initial offset in [0, 0.03 times duration); this is a finite-budget conditioned schedule, not an unconditioned renewal process",
+  "bursty_weibull_shape": 0.45,
+  "clock_targets": {
+    "cross_vm_error_bound_ms": 8,
+    "median_absolute_phase_error_ms": 1,
+    "p95_absolute_phase_error_ms": 3
+  },
+  "competitor": {
+    "kernel_ms": 12.5,
+    "method": "circular median-delay arrival separation",
+    "seed": 39861213
+  },
+  "deadline_ms": 140,
+  "drain_seconds": 5,
+  "execution_gates": [
+    "eight private workers and all routes verified",
+    "clock and scheduling checks each host",
+    "freeze training and record SHA256 before holdouts",
+    "no automatic replacement of measured trials"
+  ],
+  "execution_mode": "digitalocean_live",
+  "geographical_transfer_sites": null,
+  "grouped": {
+    "order": "all 24 region permutations",
+    "rotations_ms": [
+      0,
+      5,
+      10,
+      15
+    ]
+  },
+  "infrastructure": {
+    "cores_per_vm": 4,
+    "hosts": [
+      "sfo3",
+      "nyc3",
+      "tor1",
+      "lon1",
+      "sfo3",
+      "nyc3",
+      "tor1",
+      "lon1"
+    ],
+    "links": 6,
+    "price_usd_hour": 0.125,
+    "private_peering": true,
+    "ram_gb_per_vm": 8,
+    "size": "c-4"
+  },
+  "measurement_seconds": 20,
+  "n_publishers": 16,
+  "open_design_decisions": [],
+  "optimizer": {
+    "evaluation_scenarios": 1000,
+    "maximum_sweeps": 10,
+    "phase_grid_ms": 5,
+    "random_starts": 16,
+    "seed": 39061213,
+    "target_capacity": 1,
+    "training_scenarios": 100
+  },
+  "payload_bytes": 512,
+  "primary_comparison": {
+    "capacity": 1,
+    "controls": [
+      "staggered",
+      "grouped_staggered",
+      "delay_aware"
+    ],
+    "correction": "Holm",
+    "stage": "F4",
+    "treatment": "curvature_guided"
+  },
+  "primary_endpoint": "scheduled_message_deadline_reach",
+  "programme": "robust8_focused",
+  "protocol_version": "robust8-v1",
+  "public_discovery": false,
+  "publisher_period_ms": 400,
+  "replication_unit": "matched_block",
+  "seed": 39061213,
+  "sites": [
+    "sfo3",
+    "nyc3",
+    "tor1",
+    "lon1"
+  ],
+  "stages": {
+    "F0": {
+      "capacities": [
+        0
+      ],
+      "mesh_degree": 4,
+      "peers": 16,
+      "repeats": 3,
+      "role": "infrastructure",
+      "schedules": [
+        "regular"
+      ]
+    },
+    "F1": {
+      "capacities": [
+        0,
+        1,
+        2
+      ],
+      "mesh_degree": 4,
+      "peers": 32,
+      "repeats": 3,
+      "role": "calibration",
+      "schedules": [
+        "bursty",
+        "regular",
+        "synchronized",
+        "staggered"
+      ]
+    },
+    "F2": {
+      "capacities": [
+        1
+      ],
+      "mesh_degree": 4,
+      "peers": 32,
+      "repeats": 10,
+      "role": "secondary",
+      "schedules": [
+        "staggered",
+        "grouped_staggered",
+        "delay_aware",
+        "curvature_guided"
+      ]
+    },
+    "F3": {
+      "capacities": [
+        1
+      ],
+      "mesh_degree": 4,
+      "peers": 64,
+      "repeats": 10,
+      "role": "secondary",
+      "schedules": [
+        "staggered",
+        "grouped_staggered",
+        "delay_aware",
+        "curvature_guided"
+      ]
+    },
+    "F4": {
+      "capacities": [
+        1
+      ],
+      "mesh_degree": 6,
+      "peers": 128,
+      "repeats": 10,
+      "role": "primary",
+      "schedules": [
+        "staggered",
+        "grouped_staggered",
+        "delay_aware",
+        "curvature_guided"
+      ]
+    }
+  },
+  "status": "planned_not_executed",
+  "unlimited_capacity_encoding": 0,
+  "validator_window_ms": 20,
+  "warmup_seconds": 15
+}

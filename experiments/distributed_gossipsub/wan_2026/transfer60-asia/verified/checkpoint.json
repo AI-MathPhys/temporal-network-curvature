@@ -1,0 +1,29 @@
+{
+  "A": {
+    "complete": 79,
+    "passed": 79,
+    "max_clock_ms": 3.4444985,
+    "max_host_p95_ms": 0.442389,
+    "cleanup": true
+  },
+  "B": {
+    "complete": 102,
+    "passed": 102,
+    "max_clock_ms": 3.4619590000000002,
+    "max_host_p95_ms": 0.237369,
+    "cleanup": true
+  },
+  "frozen_phase_sha": "8ed748ce7827df5adfbeb18ecb367b8398e66d232cc59d1320aa084f12a7f358",
+  "interrupted": {
+    "80": "Standby during sampling, manifest only",
+    "183": "Recording began late on three hosts, raw logs retained"
+  },
+  "excluded_blocks": [
+    "F4_r16_k1",
+    "F4_r42_k1"
+  ],
+  "unstarted_at_second_cleanup": [
+    184,
+    252
+  ]
+}

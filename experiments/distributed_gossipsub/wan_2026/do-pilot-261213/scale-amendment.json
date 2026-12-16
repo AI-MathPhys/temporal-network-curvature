@@ -1,0 +1,5 @@
+{
+  "scope": "64 peers only. Before first publication, pace startup to 8 ms per dial with 12 outstanding per worker and a process file limit of 8192. Original graph and trials retained.",
+  "timestamp": 1797179862.4617767,
+  "worker": "0a15f7cd58b673feac4bd963e78eb12ad85c2895c206fad51000a45f65008141"
+}

@@ -1,0 +1,66 @@
+{
+  "mode": "exploratory_pilot_only",
+  "input_runs": [
+    "shift_06_original_+0_32p_k0_regular",
+    "shift_09_original_+0_32p_k0_synchronized",
+    "shift_11_original_+0_32p_k0_staggered",
+    "shift_28_original_+0_32p_k0_staggered",
+    "shift_32_original_+0_32p_k0_synchronized",
+    "shift_33_original_+0_32p_k0_regular",
+    "shift_40_original_+0_32p_k0_regular",
+    "shift_42_original_+0_32p_k0_synchronized",
+    "shift_45_original_+0_32p_k0_staggered"
+  ],
+  "interpretation": "Forecast of validation overflow only. Evaluated by resampling calibration data. No holdout or live guided tests.",
+  "grid_warning": "5 ms phase steps are smaller than the allowed 8 ms clock uncertainty.",
+  "host_sensitivity_exclusions": [
+    "shift_20_capacity1_+0_32p_k1_staggered",
+    "shift_47_original_+0_32p_k2_regular",
+    "shift_48_stress_-8_32p_k2_synchronized"
+  ],
+  "complete_host_filtered_shift_blocks": 2,
+  "min_host_filtered_advantage_pp": 66.93951612903226,
+  "fit": {
+    "phases_ms": [
+      80,
+      120,
+      150,
+      320,
+      50,
+      80,
+      200,
+      300,
+      350,
+      0,
+      325,
+      220,
+      220,
+      0,
+      140,
+      250
+    ],
+    "train_loss": 0.0,
+    "predicted_overflow": {
+      "curvature_guided": {
+        "1": 0.48388709677419356,
+        "2": 0.0006995967741935484,
+        "4": 0.0,
+        "8": 0.0
+      },
+      "staggered": {
+        "1": 0.48392137096774196,
+        "2": 0.0007157258064516129,
+        "4": 0.0,
+        "8": 0.0
+      },
+      "synchronized": {
+        "1": 0.9347923387096774,
+        "2": 0.869820564516129,
+        "4": 0.7406149193548387,
+        "8": 0.4825181451612903
+      }
+    },
+    "source": "uncapped F1 periodic blocks",
+    "missing_rate_excluding_self": 0.0
+  }
+}

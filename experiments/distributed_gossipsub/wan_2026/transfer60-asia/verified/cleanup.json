@@ -1,0 +1,49 @@
+{
+  "attempts": [
+    {
+      "folder": "ops",
+      "elapsed_hours": 0.027215096751848855,
+      "last_measured_tx_GiB": 0,
+      "verified_empty": true,
+      "epoch": 1797290057.784124
+    },
+    {
+      "folder": "run",
+      "elapsed_hours": 0.023907598190837435,
+      "last_measured_tx_GiB": 0,
+      "verified_empty": true,
+      "epoch": 1797290212.3891652
+    },
+    {
+      "folder": "live",
+      "elapsed_hours": 1.491591074930297,
+      "last_measured_tx_GiB": 27.88928034901619,
+      "verified_empty": true,
+      "epoch": 1797295613.7654366
+    },
+    {
+      "folder": "continuation",
+      "elapsed_hours": 0.05323884076542325,
+      "last_measured_tx_GiB": 0,
+      "verified_empty": true,
+      "epoch": 1797296083.4907484
+    },
+    {
+      "folder": "fleetB",
+      "elapsed_hours": 1.663338970012135,
+      "last_measured_tx_GiB": 40.22373505309224,
+      "verified_empty": true,
+      "epoch": 1797302111.2648456
+    },
+    {
+      "folder": "fleetC",
+      "elapsed_hours": 1.1437235944800908,
+      "last_measured_tx_GiB": 26.27951818332076,
+      "verified_empty": true,
+      "epoch": 1797307267.15638
+    }
+  ],
+  "prior_reserve_usd": 4.3,
+  "conservative_estimate_before_tax_usd": 5.706518776313298,
+  "revocation_verified": true
+}

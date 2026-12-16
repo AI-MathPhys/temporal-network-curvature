@@ -1,0 +1,16 @@
+{
+  "organization": "rotating",
+  "mechanism": "single_cue",
+  "seed": 20261211,
+  "wall_seconds": 5.5789999999979045,
+  "exception": null,
+  "warnings": [],
+  "result": null,
+  "simulator_errors": {
+    "exceeded_actuator_limits": 437,
+    "robots_too_close": 13
+  },
+  "initialization_steps": 1305,
+  "total_steps": 4578,
+  "final_velocity_zero": false
+}

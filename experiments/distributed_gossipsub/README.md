@@ -1,5 +1,7 @@
 # FABRIC Distributed GossipSub v1.1 Programme
 
+See [wide-area field experiments](wan_2026/) for the DigitalOcean deployments, data and paired comparisons. The [FABRIC setup](LIVE_SETUP.md) and the local benchmark below describe separate work.
+
 Implements the refactored unmodified `go-libp2p` GossipSub v1.1 (`v0.41.1` / `go-libp2p-pubsub v0.13.1`)
 peer harness (`peer/`), FABlib L2STS multi-site VM orchestrator (`orchestrator/`), calibration-based
 curvature-guided phase optimizer (`predict.py`), and out-of-sample generalization analysis (`analyze.py`).

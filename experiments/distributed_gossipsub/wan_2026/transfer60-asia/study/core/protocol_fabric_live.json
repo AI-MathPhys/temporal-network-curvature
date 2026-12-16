@@ -1,0 +1,61 @@
+{
+  "programme": "fabric_live_gossipsub",
+  "protocol_version": "2.0.0-draft",
+  "status": "setup_only_not_preregistered_or_executable",
+  "execution_mode": "fabric_live",
+  "seed": 20261213,
+  "sites": ["STAR", "TACC"],
+  "geographical_transfer_sites": null,
+  "infrastructure": {
+    "slice_name": "curvature-gossipsub-live",
+    "network_service": "L2STS",
+    "subnet": "10.77.0.0/24",
+    "vms_per_site": 1,
+    "cores_per_vm": 2,
+    "ram_gb_per_vm": 8,
+    "disk_gb_per_vm": 10,
+    "scale_up_policy": "Benchmark CPU, memory, disk headroom and publication timing before 64/128 peers; increase cores or VM count only if pilot diagnostics require it. Record allocation changes and preserve matched blocks."
+  },
+  "artificial_wan_delay_ms": 0,
+  "artificial_wan_jitter_ms": 0,
+  "public_discovery": false,
+  "n_publishers": 16,
+  "publisher_period_ms": 400,
+  "validator_window_ms": 50,
+  "deadline_ms": 140,
+  "payload_bytes": 512,
+  "measurement_seconds": 20,
+  "warmup_seconds": 15,
+  "drain_seconds": 5,
+  "bursty_weibull_shape": 0.45,
+  "bursty_normalization": "50 positive Weibull gaps per publisher normalized to 0.96 times measurement duration, with a seeded initial offset in [0, 0.03 times duration); this is a finite-budget conditioned schedule, not an unconditioned renewal process",
+  "unlimited_capacity_encoding": 0,
+  "primary_endpoint": "scheduled_message_deadline_reach",
+  "primary_comparison": {"stage": "F2", "capacity": 2, "treatment": "curvature_guided", "control": "staggered"},
+  "replication_unit": "matched_block",
+  "clock_targets": {"cross_vm_error_bound_ms": 1, "median_absolute_phase_error_ms": 1, "p95_absolute_phase_error_ms": 3},
+  "optimizer": {"target_capacity": 2, "phase_grid_ms": 5, "random_starts": 16, "training_scenarios": 100, "evaluation_scenarios": 1000, "maximum_sweeps": 10, "seed": 20261213},
+  "stages": {
+    "F0": {"peers": 16, "mesh_degree": 4, "capacities": [0], "schedules": ["regular"], "repeats": 3, "role": "infrastructure"},
+    "F1": {"peers": 32, "mesh_degree": 4, "capacities": [0, 2, 8], "schedules": ["bursty", "regular", "synchronized", "staggered"], "repeats": 3, "role": "calibration"},
+    "F2": {"peers": 32, "mesh_degree": 4, "capacities": [1, 2, 4, 8, 0], "schedules": ["bursty", "regular", "synchronized", "staggered", "curvature_guided"], "repeats": 10, "role": "confirmation"},
+    "F3": {"peers": 64, "mesh_degree": 4, "capacities": [1, 2, 4], "schedules": ["bursty", "regular", "synchronized", "staggered", "curvature_guided"], "repeats": 10, "role": "scale_transfer"},
+    "F4": {"peers": 128, "mesh_degree": 6, "capacities": [1, 2, 4], "schedules": ["bursty", "regular", "synchronized", "staggered", "curvature_guided"], "repeats": 10, "role": "scale_transfer"},
+    "F5": {"peers": 64, "mesh_degree": 4, "capacities": [1, 2, 4], "schedules": ["bursty", "regular", "synchronized", "staggered", "curvature_guided"], "repeats": 10, "role": "geographical_transfer"}
+  },
+  "execution_gates": [
+    "approved account and active project with two-site network permissions",
+    "configured and verified controller authentication, bastion and slice SSH keys",
+    "implemented and validated distributed runner with complete telemetry",
+    "observed cross-site experimental-interface routing and clock error bounds",
+    "F0 passed before F1",
+    "calibration-only predictions and phases frozen and published before F2-F5",
+    "F5 site pair selected and transfer interpretation frozen before confirmation"
+  ],
+  "open_design_decisions": [
+    "F5 site selection and whether new-site delay calibration defines method transfer",
+    "clock uncertainty acceptance and deadline interval classification",
+    "topology generation, readiness criteria and failure/retry policy",
+    "ranking tie tolerance and secondary comparison families"
+  ]
+}

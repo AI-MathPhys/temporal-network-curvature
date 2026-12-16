@@ -1,0 +1,13 @@
+{
+  "design_sha": "0e8058650a2c78de5a9f1e619d40c335796a5e4910bf687ac485c893ad91cd10",
+  "programme": "robust8_full",
+  "scripts": {
+    "__init__.py": "efb71accc97da18f4988aa81a46009bc741b8a9c4142d3901a29c7ad83032f41",
+    "controller.py": "4d589d023527d276692537b9676c80340d83f7da5f0b83291c8d190b4290c456",
+    "design.py": "8abb227f79faaec6ac719d443a261bc3ffe142c3c8a1b9d754a4502e1627f0a8",
+    "model.py": "ea89f2e211270ca3dc0b1d497fb285255a1bc8f8262192f5a8734115530825c1",
+    "prepare_live.py": "f44ff097f1bf22da8deac3e0edc741da11f0bab4900db1adbe71500b9183934b",
+    "study.py": "487d85d8de3be50f8829f2e7956d3f3745c209bb2a4dd929f3ca76d888cc925c"
+  },
+  "worker_sha": "b0ecade6898c95745b3b64749796337093ce3a1a2e2f6b3b8f7c235c545c3e0c"
+}

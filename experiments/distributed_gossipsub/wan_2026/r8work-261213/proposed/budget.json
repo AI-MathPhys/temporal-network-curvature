@@ -1,0 +1,43 @@
+{
+  "minimum_compute_usd": 6.848677248677248,
+  "minimum_hours": 8.988888888888889,
+  "publications": 647200,
+  "rate_usd_host_hour": 0.09523809523809523,
+  "scenarios": {
+    "central": {
+      "compute_usd": 9.988359788359787,
+      "hours": 13.109722222222222,
+      "seconds_per_trial": 55,
+      "setup_hours": 0.75,
+      "total_usd": 11.349577988359787,
+      "transfer_gib": 136.12182,
+      "transfer_usd": 1.3612182000000002
+    },
+    "high": {
+      "compute_usd": 11.89100529100529,
+      "hours": 15.606944444444444,
+      "seconds_per_trial": 65,
+      "setup_hours": 1,
+      "total_usd": 13.93283259100529,
+      "transfer_gib": 204.18273000000002,
+      "transfer_usd": 2.0418273000000005
+    },
+    "low": {
+      "compute_usd": 8.941798941798941,
+      "hours": 11.73611111111111,
+      "seconds_per_trial": 50,
+      "setup_hours": 0.5,
+      "total_usd": 9.962712591798942,
+      "transfer_gib": 102.09136500000001,
+      "transfer_usd": 1.0209136500000002
+    }
+  },
+  "stages": {
+    "F0": 3,
+    "F1": 36,
+    "F2": 350,
+    "F3": 210,
+    "F4": 210
+  },
+  "trials": 809
+}

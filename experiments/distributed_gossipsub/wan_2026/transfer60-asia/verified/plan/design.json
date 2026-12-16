@@ -1,0 +1,15 @@
+{
+  "design_sha": "743ebaca48392e25014f4ce34f8d52d036d57f8a0e2c891107cb64e3e6010a2e",
+  "programme": "dedicated60_transfer",
+  "scripts": {
+    "__init__.py": "efb71accc97da18f4988aa81a46009bc741b8a9c4142d3901a29c7ad83032f41",
+    "controller.py": "0bfb401b69fa5ab4fdc21cb535ca517224afc2b1c49a897b6742edc44386219c",
+    "design.py": "c47074b80dc8e2994a4801b4e9ccb6b13de6adbdad3948ecead13d268f7383bd",
+    "geography.py": "8035c4524b1bf2db1c329de847a59bde4119cb44050189a28cabb184af96f442",
+    "model.py": "ea89f2e211270ca3dc0b1d497fb285255a1bc8f8262192f5a8734115530825c1",
+    "prepare_live.py": "f44ff097f1bf22da8deac3e0edc741da11f0bab4900db1adbe71500b9183934b",
+    "protocol_fabric_live.json": "b9e603c32851587ae7f4b759e8cccfd38e96e15e1f58d2f31eca2a81663a8898",
+    "study.py": "955897ac7ecfee9aae838e6713fc870c1591a969f102ed599174e35362e912fc"
+  },
+  "worker_sha": "b0ecade6898c95745b3b64749796337093ce3a1a2e2f6b3b8f7c235c545c3e0c"
+}

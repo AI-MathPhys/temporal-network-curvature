@@ -1,0 +1,14 @@
+{
+  "design_sha": "4af8755a0efe8213885b773002f90601302d7fb1c89c26231f06a8a6a87e5d9b",
+  "programme": "dedicated60",
+  "scripts": {
+    "__init__.py": "efb71accc97da18f4988aa81a46009bc741b8a9c4142d3901a29c7ad83032f41",
+    "controller.py": "4d589d023527d276692537b9676c80340d83f7da5f0b83291c8d190b4290c456",
+    "design.py": "c4b6c3e5faf7907e357ea20f2d0a0a0691c932cdee51fb7ba112c26f0c8a1f0b",
+    "model.py": "ea89f2e211270ca3dc0b1d497fb285255a1bc8f8262192f5a8734115530825c1",
+    "prepare_live.py": "f44ff097f1bf22da8deac3e0edc741da11f0bab4900db1adbe71500b9183934b",
+    "protocol_fabric_live.json": "b9e603c32851587ae7f4b759e8cccfd38e96e15e1f58d2f31eca2a81663a8898",
+    "study.py": "05e7411a2fd0a716a6c80dbdd8770a52b8f0af69e1fa0823ec0819d1a77a810c"
+  },
+  "worker_sha": "b0ecade6898c95745b3b64749796337093ce3a1a2e2f6b3b8f7c235c545c3e0c"
+}

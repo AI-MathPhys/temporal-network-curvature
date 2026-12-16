@@ -1,0 +1,19 @@
+{
+  "messages": 591200,
+  "minimum_compute_usd": 2.0527777777777776,
+  "minimum_hours": 8.21111111111111,
+  "regions": [
+    "sfo3",
+    "nyc3"
+  ],
+  "stages": {
+    "F0": 3,
+    "F1": 36,
+    "F2": 250,
+    "F3": 150,
+    "F4": 150,
+    "F5": 150
+  },
+  "status": "planned_not_executed",
+  "trials": 739
+}

@@ -1,5 +1,7 @@
 # Temporal Network Curvature
 
+[Field experiments and results](docs/field-experiments.md) · [Wide-area GossipSub data and reproducibility guide](experiments/distributed_gossipsub/wan_2026/)
+
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25033849.svg)](https://doi.org/10.5281/zenodo.25033849)
 [![Lean 4](https://img.shields.io/badge/Lean%204-Formalized-7c3aed.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/lean)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/AI-MathPhys/temporal-network-curvature/blob/main/LICENSE)

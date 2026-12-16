@@ -1,0 +1,142 @@
+{
+  "artificial_wan_delay_ms": 0,
+  "artificial_wan_jitter_ms": 0,
+  "bursty_normalization": "50 positive Weibull gaps per publisher normalized to 0.96 times measurement duration, with a seeded initial offset in [0, 0.03 times duration); this is a finite-budget conditioned schedule, not an unconditioned renewal process",
+  "bursty_weibull_shape": 0.45,
+  "clock_targets": {
+    "cross_vm_error_bound_ms": 8,
+    "maximum_drift_ms": 1,
+    "median_absolute_phase_error_ms": 1,
+    "p95_absolute_phase_error_ms": 3
+  },
+  "competitor": {
+    "kernel_ms": 12.5,
+    "method": "circular median-delay arrival separation",
+    "seed": 60921426
+  },
+  "deadline_ms": 140,
+  "drain_seconds": 5,
+  "execution_gates": [
+    "eight identical dedicated workers with verified region, size, pinned keys and routes",
+    "per-host and pooled publication limits, drift <=1 ms, worst-pair clock <=8 ms",
+    "all readiness and training trials pass; freeze phases and report digest before F4",
+    "60 assigned blocks; preserve all attempts, no measured replacements or early efficacy stop"
+  ],
+  "execution_mode": "digitalocean_live",
+  "geographical_transfer_sites": null,
+  "grouped": {
+    "order": "all 24 region permutations",
+    "rotations_ms": [
+      0,
+      5,
+      10,
+      15
+    ]
+  },
+  "infrastructure": {
+    "cores_per_vm": 4,
+    "cpu": "dedicated",
+    "hosts": [
+      "sfo2",
+      "nyc1",
+      "sgp1",
+      "lon1",
+      "sfo2",
+      "nyc1",
+      "sgp1",
+      "lon1"
+    ],
+    "identical_sizes": true,
+    "links": 28,
+    "minimum_ram_gib": 8,
+    "preferred_size": "c-4",
+    "transport": "WireGuard over public IPv4 between pinned workers, MTU 1380"
+  },
+  "measurement_seconds": 20,
+  "n_publishers": 16,
+  "open_design_decisions": [],
+  "optimizer": {
+    "evaluation_scenarios": 1000,
+    "maximum_sweeps": 10,
+    "phase_grid_ms": 5,
+    "random_starts": 16,
+    "seed": 60121426,
+    "target_capacity": 1,
+    "training_scenarios": 100
+  },
+  "payload_bytes": 512,
+  "primary_comparison": {
+    "alpha": 0.05,
+    "capacity": 1,
+    "controls": [
+      "staggered",
+      "grouped_staggered",
+      "delay_aware"
+    ],
+    "correction": "Holm",
+    "sample": "all complete strict four-arm blocks, report every exclusion",
+    "stage": "F4",
+    "test": "two-sided exact sign flips of matched on-time counts",
+    "treatment": "curvature_guided"
+  },
+  "primary_endpoint": "delivery within 140 ms of send attempt, denominator 101600 per F4 trial",
+  "programme": "dedicated60_transfer",
+  "protocol_version": "confirm60-transfer-v1",
+  "public_discovery": false,
+  "publisher_period_ms": 400,
+  "replication_unit": "matched_block",
+  "seed": 60121426,
+  "sites": [
+    "sfo2",
+    "nyc1",
+    "sgp1",
+    "lon1"
+  ],
+  "stages": {
+    "F0": {
+      "capacities": [
+        1
+      ],
+      "mesh_degree": 6,
+      "peers": 128,
+      "repeats": 3,
+      "role": "infrastructure",
+      "schedules": [
+        "staggered"
+      ]
+    },
+    "F1": {
+      "capacities": [
+        0
+      ],
+      "mesh_degree": 4,
+      "peers": 32,
+      "repeats": 3,
+      "role": "calibration",
+      "schedules": [
+        "regular",
+        "synchronized",
+        "staggered"
+      ]
+    },
+    "F4": {
+      "capacities": [
+        1
+      ],
+      "mesh_degree": 6,
+      "peers": 128,
+      "repeats": 60,
+      "role": "primary",
+      "schedules": [
+        "staggered",
+        "grouped_staggered",
+        "delay_aware",
+        "curvature_guided"
+      ]
+    }
+  },
+  "status": "planned_not_executed",
+  "unlimited_capacity_encoding": 0,
+  "validator_window_ms": 20,
+  "warmup_seconds": 15
+}
