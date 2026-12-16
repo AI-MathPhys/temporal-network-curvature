@@ -54,6 +54,8 @@ This standard-library check verifies the two-site counts and contrasts, both eig
 
 ## Source map
 
+The [per-trial summaries](summaries/) contain 116 two-site, 805 shared-worker and 247 dedicated-worker records. Each JSON line preserves the source path, original summary digest and metrics. These include diagnostics and timing misses where a summary exists. Use the eligibility columns in the trial tables to identify the analysis sample. For the dedicated trials, the summary includes delivery counts by ordered regional pair. [Extraction code](extract_summaries.py) rebuilds these files from the original measurement bundles.
+
 The [archive inventory](archives.json) records the byte sizes, file counts and SHA-256 digests of the three underlying measurement bundles. If you have the bundles, pass their containing directory as the optional argument to `verify_results.py`. The result tables and primary checks above work without the bundles.
 
 - The parent [DigitalOcean controller](../digitalocean/) and [Go worker](../peer/cmd/wan/) implement the two-site testbed. The `pilot_*`, `shift_*` and `cal2*` scripts here record the successive designs. For their original import layout set `PYTHONPATH` to the repository root. They were originally run alongside a checkout named `source`.

@@ -31,16 +31,31 @@ def check_manifest(folder, filename):
         assert sha(folder / name) == digest, name
 
 
+def summaries(stem, n):
+    path = ROOT / "summaries" / (stem + ".jsonl")
+    records = [json.loads(line) for line in path.read_text().splitlines()]
+    index = {r["metrics"]["run"]: r for r in records}
+    assert len(records) == len(index) == n, stem
+    return index
+
+
 def main():
     diagnostics = rows("do-diagnostic-261212/diagnostics.csv", 7)
     assert all(r["calibration_eligible"] == "False" for r in diagnostics)
     pilot = rows("do-pilot-261213/results.csv", 57)
+    two = summaries("two-site", 116)
+    for item in diagnostics + pilot:
+        assert two[item["run"]]["metrics"]["unique"] == int(
+            item.get("unique", item.get("unique_received"))
+        )
     assert sum(int(r["published"]) for r in pilot) == 45600
     for filename, group, target in [
         ("results.csv", "compare", 24.853),
         ("grouped_results.csv", "grouped", 1.474),
     ]:
         data = rows("do-cal2-261213/" + filename, 32 if group == "compare" else 20)
+        for item in data:
+            assert two[item["run"]]["metrics"]["unique"] == int(item["unique"])
         diffs = []
         for i in range(10):
             pair = [r for r in data if r["group"] == group and int(r["rep"]) == i]
@@ -57,12 +72,30 @@ def main():
         == (shared / "phase-lock.sha256").read_text().strip()
     )
     data = rows("r8work-261213/results/trials.csv", 809)
+    records = summaries("shared-809", 805)
+    assert set(records) <= {r["run_id"] for r in data}
+    for item in data:
+        if item["on_time"]:
+            assert records[item["run_id"]]["metrics"]["counts"]["on_time"] == int(
+                item["on_time"]
+            )
     assert sum(r["eligible"] == "True" for r in data) == 797
     for label, n in [("complete_shared", 103), ("complete_strict", 68)]:
         blocks = [r["block_id"] for r in data if r[label] == "True"]
         assert len(set(blocks)) == n and all(blocks.count(k) == 7 for k in set(blocks))
     subprocess.run([sys.executable, "validate_pairs.py"], cwd=shared, check=True)
     dedicated = ROOT / "transfer60-asia/verified"
+    records = summaries("dedicated-252", 247)
+    for item in rows("transfer60-asia/verified/trials-audit.csv", 252):
+        assert (item["id"] in records) == (item["pass_qc"] == "True")
+        if item["on_time"]:
+            assert records[item["id"]]["metrics"]["counts"]["on_time"] == int(
+                item["on_time"]
+            )
+    with (dedicated / "hashes.csv").open() as file:
+        for entry in csv.DictReader(file):
+            if entry["file"] == "summary.json":
+                assert records[entry["trial"]]["sha256"] == entry["sha256"]
     subprocess.run([sys.executable, "verify.py"], cwd=dedicated, check=True)
     for folder, plan in [
         (shared, "proposed"),
