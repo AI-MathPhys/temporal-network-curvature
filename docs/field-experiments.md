@@ -24,6 +24,8 @@ The [video reconstruction](../experiments/physical_robotarium/physical_runs/2026
 
 ## GossipSub and the value of staggering
 
+[Download the raw worker logs](https://github.com/AI-MathPhys/temporal-network-curvature/releases/tag/wan-data-2026-12) · [Browse trial summaries](../experiments/distributed_gossipsub/wan_2026/summaries/) · [Verify the files offline](../experiments/distributed_gossipsub/wan_2026/README.md#reproduce-the-tables-offline)
+
 Receiver limits make arrivals in the same window compete. The guided schedule fits measured delays to reduce predicted overflow. At 128 peers and one admission per 20 ms, the guided schedule beat ordinary staggering by 15.48 percentage points in the shared-worker study. Comparisons against grouped and independently delay-aware schedules were inconclusive after correction.
 
 The dedicated-worker study held the trained schedules fixed across three deployments. The mean advantage over delay-aware scheduling was +7.03, +7.93 and +7.78 points. The same direction held against both staggering controls. Interruptions left 57 complete matched blocks of 60. Report these by deployment because splitting the run changed its design. The [methods and results](../experiments/distributed_gossipsub/wan_2026/README.md) include the two-site diagnostics, calibration, timing amendments, excluded assignments, uncertainty estimates and offline verification command.

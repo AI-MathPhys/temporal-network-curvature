@@ -54,9 +54,21 @@ This standard-library check verifies the two-site counts and contrasts, both eig
 
 ## Source map
 
+### Raw data
+
+The [December measurement release](https://github.com/AI-MathPhys/temporal-network-curvature/releases/tag/wan-data-2026-12) includes all 8,688 compressed worker event streams, including partial or excluded measurements where they exist. The bundles omit credentials, SSH inventories and public worker addresses. Historical reports describe the original private working directories. This release contains the checked measurement files.
+
+| Download | Compressed worker logs | Contents |
+|---|---:|---|
+| [Two-site ZIP](https://github.com/AI-MathPhys/temporal-network-curvature/releases/download/wan-data-2026-12/two-site.zip) | 232 | Clock diagnostics, timing pilot and second calibration |
+| [Shared ZIP](https://github.com/AI-MathPhys/temporal-network-curvature/releases/download/wan-data-2026-12/shared-809.zip) | 6,464 | Eight-worker study including incomplete blocks |
+| [Dedicated ZIP](https://github.com/AI-MathPhys/temporal-network-curvature/releases/download/wan-data-2026-12/dedicated-252.zip) | 1,992 | Fleets A, B and C under `live`, `fleetB` and `fleetC` |
+
 The [per-trial summaries](summaries/) contain 116 two-site, 805 shared-worker and 247 dedicated-worker records. Each JSON line preserves the source path, original summary digest and metrics. These include diagnostics and timing misses where a summary exists. Use the eligibility columns in the trial tables to identify the analysis sample. For the dedicated trials, the summary includes delivery counts by ordered regional pair. [Extraction code](extract_summaries.py) rebuilds these files from the original measurement bundles.
 
 The [archive inventory](archives.json) records the byte sizes, file counts and SHA-256 digests of the three underlying measurement bundles. If you have the bundles, pass their containing directory as the optional argument to `verify_results.py`. The result tables and primary checks above work without the bundles.
+
+### Controllers and analysis
 
 - The parent [DigitalOcean controller](../digitalocean/) and [Go worker](../peer/cmd/wan/) implement the two-site testbed. The `pilot_*`, `shift_*` and `cal2*` scripts here record the successive designs. For their original import layout set `PYTHONPATH` to the repository root. They were originally run alongside a checkout named `source`.
 - [Shared measurement controller](r8work-261213/shared_study.py), [quality rule](r8work-261213/shared_rule.py), [audit](r8work-261213/audit.py), [Go source](robust8/peer/) and [executed design](r8work-261213/proposed/).
