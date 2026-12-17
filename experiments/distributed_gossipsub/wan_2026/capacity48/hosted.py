@@ -160,6 +160,19 @@ def start(state, root, prefix):
     raise Fail("clock qualification failed")
 
 
+def wait_for_clocks(cmds):
+    """Wait before allocation of a trial ID. Never repeat an experiment."""
+    for attempt in range(15):
+        try:
+            clocks(cmds, 6.5)
+            return
+        except ValueError:
+            if attempt == 14:
+                raise
+            print("Waiting for clock stability before launch", flush=True)
+            time.sleep(8)
+
+
 def group(state, root, prefix, index):
     require(0 <= index < 4, "checkpoint index")
     rows = verify()
@@ -183,6 +196,7 @@ def group(state, root, prefix, index):
                 (root / rows[pos - 1]["run_id"] / "metrics.json").is_file(),
                 "prior assignment incomplete",
             )
+        wait_for_clocks(deploy[1])
         guard(state, root, "before " + r["run_id"])
         logs = [json.loads(x) for x in (root / "budget.jsonl").read_text().splitlines()]
         recent = max(

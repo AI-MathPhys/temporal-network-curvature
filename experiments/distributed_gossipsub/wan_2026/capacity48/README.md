@@ -14,6 +14,8 @@ Eight fresh intended topology seeds 48121701 through 48121708 each define a matc
 
 Each trial uses 32 peers, 16 publishers, mesh degree 4 and 50 periods of 400 ms. Payloads are 512 bytes. Eight workers host four peers each by peer index modulo eight. The order is SFO2, NYC1, TOR1, LON1 repeated twice, over a WireGuard mesh. Publication lasts 20 seconds after warmup with a five-second drain. There are 800 publications, 24,800 possible recipient deliveries per trial and 1,190,400 across the plan. Missing deliveries count as failures.
 
+Before any field measurement, startup was extended to wait for the same 6.5 ms readiness bound before each assignment (up to 15 checks eight seconds apart). The original 8 ms measurement gate, drift checks, plan and budget guards remain in force. The wait cannot repeat a started measurement and transport errors still stop the run.
+
 ## Endpoints and decisions
 
 - Measure unique first deliveries within 140 ms of the actual publisher send attempt. Separately count eventual deliveries, offers, timely admissions and rejections. Replay each unlimited stream's actual validator ranks under K = 1 and 2. Late offers still consume capacity.

@@ -103,6 +103,17 @@ class Design(unittest.TestCase):
 
 
 class Safety(unittest.TestCase):
+    def test_clock_wait(self):
+        with patch.object(hosted.time, "sleep"), patch.object(
+            hosted, "clocks", side_effect=[ValueError("clock"), []]
+        ) as check:
+            hosted.wait_for_clocks(["test"])
+            self.assertEqual(check.call_count, 2)
+            check.assert_called_with(["test"], 6.5)
+        with patch.object(hosted, "clocks", side_effect=OSError("transport")):
+            with self.assertRaises(OSError):
+                hosted.wait_for_clocks(["test"])
+
     tag = "tncb-" + "c" * 20
 
     def test_budget_and_identity(self):
