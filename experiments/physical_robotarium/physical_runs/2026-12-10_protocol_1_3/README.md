@@ -1,6 +1,10 @@
 # Robotarium hardware study — protocol 1.3
 
-**Four completed hardware trials, 36 further submissions accepted and 0 unsubmitted.** The [manifest](submission_manifest.json) links each accepted experiment. All counts refer to portal observations.
+**All 40 hardware trials completed by 17 December 2026.** See the [full results and paired analysis](hardware_40/), [run table](hardware_40/runs.csv), [submission manifest](submission_manifest.json) and [original returns](returned/).
+
+Across ten matched seed blocks, rotating the cues changed the fraction of six recipients meeting the deadline by **+30.0 percentage points** for a single cue and **−23.3 points** for uncertain evidence. The difference between effects was **+53.3 points** (95% paired bootstrap interval 46.7 to 60.0). The three-observation threshold makes confidence impossible under rotating uncertain evidence. The physical outcome includes both confidence and timely arrival.
+
+All 40 runs have hardware logs. Nine also have recordings in this archive. The first four have full video reconstructions. [Five additional recordings](hardware_40/video_spot_checks.csv) were used for scene checks.
 
 ## Video reconstruction for seed 910001
 
@@ -19,7 +23,7 @@ Each of the four [hardware logs and recordings](returned/) documents an eight-ro
 
 Rotating minus persistent was +1/6 with single cues and −1/6 with uncertain evidence. Their difference was +2/6. This is one paired seed. It cannot establish a population effect. The zero under rotating uncertain evidence is expected because two observations cannot reach the threshold of three.
 
-The portal supplied log.txt and MP4 for each trial, with no return messages or separate data downloads at retrieval. The logs contain initialization and start records, an unrelated Matplotlib 3D import warning and a complete final JSON line. The scripts printed these summaries after navigation. Timing in the summaries follows controller steps. Video duration includes other activity. Without NPZ traces, continuous safety margins and full path matching cannot be independently reconstructed. The primary outcome is available, so the remaining submissions use the frozen scripts without protocol changes.
+The portal supplied log.txt and MP4 for each trial, with no return messages or separate data downloads at retrieval. The logs contain initialization and start records, an unrelated Matplotlib 3D import warning and a complete final JSON line. The scripts printed these summaries after navigation. Timing in the summaries follows controller steps. Video duration includes other activity. Without NPZ traces, continuous safety margins and full path matching cannot be independently reconstructed. The remaining 36 submissions used the frozen scripts without protocol changes.
 
 See [hardware provenance](hardware_910001.json) for completion times, video durations, checksums and the file inventory. The original rejected attempt remains in [submission history](submission_history.json). The first four submission times in the manifest use portal display strings. Later UTC submission times record the local observation at the submission click.
 
@@ -28,8 +32,8 @@ For RS and PS at seed 910005, the portal confirmed both experiment IDs after a b
 ## Files and provenance
 
 - `physical_plan.json`: immutable plan and predictions frozen before the submission attempt. Its trial statuses describe preparation at freeze time.
-- `physical_status.json` and `submission_manifest.json`: current queue status, trial IDs, and returned-file inventory; historical rejection is retained separately.
-- `scripts/`: 40 standalone entries, four conditions Ã— ten paired seeds (910001â€“910010). Only organization, mechanism, and seed differ from `template_v1_3.py`.
+- `physical_status.json` and `submission_manifest.json`: completion status, trial IDs and returned-file inventory. The historical rejection is retained separately.
+- `scripts/`: 40 standalone entries, four conditions × ten paired seeds (910001–910010). Only organization, mechanism, and seed differ from `template_v1_3.py`.
 - `simulation_validation/`: completed calibration and holdout evidence, described below.
 - `publication_checksums.json`: SHA-256 inventory of published files (excluding itself).
 
@@ -48,7 +52,7 @@ Mean fraction of the six initially uninformed robots arriving before the deadlin
 | Persistent / uncertain evidence | 0.2333 | 0.2500 |
 | Rotating / uncertain evidence | 0.0000 | 0.0000 |
 
-Held-out rotating-minus-persistent contrasts were +0.30 for single cue (95% paired-seed bootstrap interval [0.20, 0.40]) and âˆ’0.25 for uncertain evidence ([âˆ’0.30, âˆ’0.20]). The interaction was +0.55 ([0.4667, 0.65]). These are simulator estimates from ten paired seeds, not independent robot observations.
+Held-out rotating-minus-persistent contrasts were +0.30 for single cue (95% paired-seed bootstrap interval [0.20, 0.40]) and −0.25 for uncertain evidence ([−0.30, −0.20]). The interaction was +0.55 ([0.4667, 0.65]). These are simulator estimates from ten paired seeds, not independent robot observations.
 The zero response under rotating uncertain evidence follows from the designed two observations per recipient versus the three-observation threshold; it is not a new physical finding.
 
 The audit checked 120 summary/stdout round trips, 30 matched four-condition seed blocks, 90 identical information-phase trajectory comparisons, and 4,320 proximity dwells. Maximum total simulated duration was 418.572 s, minimum robot-centre separation 0.24089 m, and maximum wheel-rim speed 0.19 m/s. These checks do not guarantee hardware performance.

@@ -1,0 +1,107 @@
+{
+  "status": "Local simulator validation passed",
+  "plan_sha256": "95358bc1e82ddc359db6346241fc984f0a01dbc17e3353dc9eabfa8749146ed6",
+  "verified_runs": 40,
+  "matched_quartets": 10,
+  "totals": {
+    "visits": 1440,
+    "offers": 480,
+    "accepted": 290,
+    "completed": 290,
+    "unfinished": 0
+  },
+  "completed_per_run": {
+    "A1": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "B1": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "A2": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "B2": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  "simulator_ranges": {
+    "total_s": [
+      326.37,
+      356.26800000000003
+    ],
+    "tour_s": [
+      148.203,
+      148.96200000000002
+    ],
+    "last_cycle_s": [
+      6.963,
+      13.134
+    ],
+    "min_m": [
+      0.3565455621234281,
+      0.3897132122790027
+    ],
+    "init_min_m": [
+      0.261863639975299,
+      0.300645811449001
+    ],
+    "max_rim_m_s": [
+      0.17564434675970103,
+      0.18005995984259598
+    ]
+  },
+  "paired_means_A1_B1_A2_B2_interaction": [
+    1.0,
+    -2.0,
+    3.0
+  ],
+  "bootstrap_percentiles_2_5_97_5": [
+    [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    [
+      1.0,
+      -2.0,
+      3.0
+    ]
+  ],
+  "caution": "Deterministic simulation. Constant contrasts give zero bootstrap spread and no estimate of hardware uncertainty."
+}

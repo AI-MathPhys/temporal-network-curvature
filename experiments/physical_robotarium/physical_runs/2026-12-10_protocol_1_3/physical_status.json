@@ -1,17 +1,20 @@
 {
-  "recorded_utc": "2026-12-14T17:32:52.231664+00:00",
-  "status": "first_block_completed_followup_submitted",
+  "recorded_utc": "2026-12-17T16:44:04.077392+00:00",
+  "status": "completed",
   "account_submission_access_confirmed": true,
   "prepared_trials": 40,
   "submission_attempts": 41,
   "accepted_submissions": 40,
   "remaining_unsubmitted": 0,
-  "physical_trials_completed_observed": 4,
+  "physical_trials_completed_observed": 40,
   "physical_execution_started_observed": true,
   "measurement_return_tested": true,
-  "queue_position_observed": 74,
-  "queue_total_observed": 110,
   "portal": "https://www.robotarium.gatech.edu/dashboard",
-  "next_gate": "Inspect returned hardware logs and recordings as each submitted trial finishes.",
-  "measurement_channel": "JSON summary in stdout and MP4, no separate JSON or NPZ returned"
+  "measurement_channel": "JSON summary in stdout and MP4, no separate JSON or NPZ returned",
+  "final_completion_utc": "2026-12-17T15:11:55Z",
+  "hardware_logs": 40,
+  "archived_recordings": 9,
+  "full_video_reconstructions": 4,
+  "additional_video_spot_checks": 5,
+  "evidence": "hardware_40/receipts.json"
 }

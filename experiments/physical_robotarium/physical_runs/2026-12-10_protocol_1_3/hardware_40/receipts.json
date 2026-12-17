@@ -1,0 +1,362 @@
+[
+  {
+    "run_id": "tnc_v13_ps_910001",
+    "title": "TNC v1.3 PS seed 910001",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b1c21ff809a4d4ef6441f90",
+    "completed_utc": "2026-12-14T13:14:52Z",
+    "log": "../returned/tnc_v13_ps_910001/log.txt",
+    "sha256": "d0736e4c54808257db8b80fbc9c49259ffa92914f715002f7cc46d035424d464",
+    "bytes": 15284
+  },
+  {
+    "run_id": "tnc_v13_ru_910001",
+    "title": "TNC v1.3 RU seed 910001",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b1c22cc809a4d4ef6441f91",
+    "completed_utc": "2026-12-14T13:23:38Z",
+    "log": "../returned/tnc_v13_ru_910001/log.txt",
+    "sha256": "e906e42f404f8991e017930be5bae25721bcf6bb2ef5e77eac073e560923343a",
+    "bytes": 15551
+  },
+  {
+    "run_id": "tnc_v13_pu_910001",
+    "title": "TNC v1.3 PU seed 910001",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b1c22e930d01d7762218dba",
+    "completed_utc": "2026-12-14T13:32:24Z",
+    "log": "../returned/tnc_v13_pu_910001/log.txt",
+    "sha256": "224ff4762ffe67325763d1447a65f3f752d7d97ac958da6201378f71b5113c2b",
+    "bytes": 15762
+  },
+  {
+    "run_id": "tnc_v13_rs_910001",
+    "title": "TNC v1.3 RS seed 910001",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b1c270b809a4d4ef6441fe2",
+    "completed_utc": "2026-12-14T14:02:00Z",
+    "log": "../returned/tnc_v13_rs_910001/log.txt",
+    "sha256": "d0241f518d9ea2d75e0133360f424d3e7ba2c76f821ef1e8c8d2db0ccd362be3",
+    "bytes": 15181
+  },
+  {
+    "run_id": "tnc_v13_ru_910002",
+    "title": "TNC v1.3 RU seed 910002",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b201f5330d01d776221905d",
+    "completed_utc": "2026-12-17T05:41:19Z",
+    "log": "../returned/tnc_v13_ru_910002/log.txt",
+    "sha256": "82b2d5612242fe47bb05f5846f4bca2d21c5245f676e036375e88faff1f50b45",
+    "bytes": 15712
+  },
+  {
+    "run_id": "tnc_v13_ps_910002",
+    "title": "TNC v1.3 PS seed 910002",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b201f73809a4d4ef6442216",
+    "completed_utc": "2026-12-17T05:49:41Z",
+    "log": "../returned/tnc_v13_ps_910002/log.txt",
+    "sha256": "6bf531406e13c06d4603159c798b92cf617ea7311d714c55455cacce87427496",
+    "bytes": 15146
+  },
+  {
+    "run_id": "tnc_v13_rs_910002",
+    "title": "TNC v1.3 RS seed 910002",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b201fa030d01d7762219060",
+    "completed_utc": "2026-12-17T05:58:02Z",
+    "log": "../returned/tnc_v13_rs_910002/log.txt",
+    "sha256": "82398a93c099bcb0891e0cb3811e1c25b7edd4f486f6187b6b8324bea8af0bed",
+    "bytes": 15085
+  },
+  {
+    "run_id": "tnc_v13_pu_910002",
+    "title": "TNC v1.3 PU seed 910002",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b201fc2809a4d4ef6442219",
+    "completed_utc": "2026-12-17T06:07:11Z",
+    "log": "../returned/tnc_v13_pu_910002/log.txt",
+    "sha256": "e800ee83253015aeb0bf2d8497a0407b76fcddfe51223ece7df200d7b7ba6d5d",
+    "bytes": 15482
+  },
+  {
+    "run_id": "tnc_v13_ps_910003",
+    "title": "TNC v1.3 PS seed 910003",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202010809a4d4ef644221a",
+    "completed_utc": "2026-12-17T06:15:46Z",
+    "log": "../returned/tnc_v13_ps_910003/log.txt",
+    "sha256": "c833db30a5a5372e0aecacd1bd4df2297b7f8198ef1ac434a558172f4e3588a7",
+    "bytes": 15195
+  },
+  {
+    "run_id": "tnc_v13_rs_910003",
+    "title": "TNC v1.3 RS seed 910003",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20203530d01d7762219065",
+    "completed_utc": "2026-12-17T06:24:41Z",
+    "log": "../returned/tnc_v13_rs_910003/log.txt",
+    "sha256": "a5d6545c20682b02df527a904ddbc4d1ff2af6455b2736cb88232c4ddfb175b2",
+    "bytes": 15161
+  },
+  {
+    "run_id": "tnc_v13_pu_910003",
+    "title": "TNC v1.3 PU seed 910003",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202056809a4d4ef644221d",
+    "completed_utc": "2026-12-17T07:05:33Z",
+    "log": "../returned/tnc_v13_pu_910003/log.txt",
+    "sha256": "d7b1bbcbaf185a7126c78fa122f628725287970015a5a3b1444fcb5c8bd2b79d",
+    "bytes": 419152
+  },
+  {
+    "run_id": "tnc_v13_ru_910003",
+    "title": "TNC v1.3 RU seed 910003",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20207730d01d7762219068",
+    "completed_utc": "2026-12-17T07:14:57Z",
+    "log": "../returned/tnc_v13_ru_910003/log.txt",
+    "sha256": "0c2b245b7571e1bf38bce953a51ed7fa4b7644d75ffc2deced3fbec0387def40",
+    "bytes": 15541
+  },
+  {
+    "run_id": "tnc_v13_rs_910004",
+    "title": "TNC v1.3 RS seed 910004",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202099809a4d4ef6442220",
+    "completed_utc": "2026-12-17T07:24:41Z",
+    "log": "../returned/tnc_v13_rs_910004/log.txt",
+    "sha256": "d6acd59eeb500968f4457dce33e0b2cab1f68b19b02789225ed42e37a3942446",
+    "bytes": 15123
+  },
+  {
+    "run_id": "tnc_v13_ru_910004",
+    "title": "TNC v1.3 RU seed 910004",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2020ba30d01d776221906b",
+    "completed_utc": "2026-12-17T07:33:48Z",
+    "log": "../returned/tnc_v13_ru_910004/log.txt",
+    "sha256": "7eb63a137c26dceefd8f4aebe6015f53967e0537fdffa48a071209d899b87d52",
+    "bytes": 15284
+  },
+  {
+    "run_id": "tnc_v13_pu_910004",
+    "title": "TNC v1.3 PU seed 910004",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2020db809a4d4ef6442223",
+    "completed_utc": "2026-12-17T07:42:09Z",
+    "log": "../returned/tnc_v13_pu_910004/log.txt",
+    "sha256": "715c8d041bf4b8194289f6eb0588ab8ac6faf69edd3fc5a5daea4105bbaab2e9",
+    "bytes": 15547
+  },
+  {
+    "run_id": "tnc_v13_ps_910004",
+    "title": "TNC v1.3 PS seed 910004",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2020fd30d01d776221906e",
+    "completed_utc": "2026-12-17T07:51:06Z",
+    "log": "../returned/tnc_v13_ps_910004/log.txt",
+    "sha256": "9fcc080e70e1f3a075ac3048b348fbc8049745ec8fec29b121f70887372e4fd1",
+    "bytes": 15205
+  },
+  {
+    "run_id": "tnc_v13_rs_910005",
+    "title": "TNC v1.3 RS seed 910005",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20211e809a4d4ef6442226",
+    "completed_utc": "2026-12-17T07:59:35Z",
+    "log": "../returned/tnc_v13_rs_910005/log.txt",
+    "sha256": "0a61d1779f9961fba3f9c90efc4150931c56e6d1ae4bad1ae774bd7eb66ac87d",
+    "bytes": 15320
+  },
+  {
+    "run_id": "tnc_v13_ps_910005",
+    "title": "TNC v1.3 PS seed 910005",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20213f30d01d7762219071",
+    "completed_utc": "2026-12-17T08:07:46Z",
+    "log": "../returned/tnc_v13_ps_910005/log.txt",
+    "sha256": "305722454876c1e822d249406a4920ed5a798db794d1e2a8f09d555b3239aec9",
+    "bytes": 15359
+  },
+  {
+    "run_id": "tnc_v13_ru_910005",
+    "title": "TNC v1.3 RU seed 910005",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20254f30d01d7762219074",
+    "completed_utc": "2026-12-17T08:16:17Z",
+    "log": "../returned/tnc_v13_ru_910005/log.txt",
+    "sha256": "49bbded3b4c1e2b5650f2f565e5e47f9886b9828770d88999b263d8be39277db",
+    "bytes": 15580
+  },
+  {
+    "run_id": "tnc_v13_pu_910005",
+    "title": "TNC v1.3 PU seed 910005",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202571809a4d4ef644222b",
+    "completed_utc": "2026-12-17T08:25:01Z",
+    "log": "../returned/tnc_v13_pu_910005/log.txt",
+    "sha256": "f9e857d226f62ec91841d75418f6b6df8664a98898aaaec73f25ae9d7c2c27ea",
+    "bytes": 15413
+  },
+  {
+    "run_id": "tnc_v13_rs_910006",
+    "title": "TNC v1.3 RS seed 910006",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20259230d01d7762219077",
+    "completed_utc": "2026-12-17T08:37:13Z",
+    "log": "../returned/tnc_v13_rs_910006/log.txt",
+    "sha256": "b96667f3cde5e18e4ecc8765812c65af5f4587863433e2554f603dac61115611",
+    "bytes": 2950168
+  },
+  {
+    "run_id": "tnc_v13_pu_910006",
+    "title": "TNC v1.3 PU seed 910006",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2025b4809a4d4ef644222e",
+    "completed_utc": "2026-12-17T08:45:58Z",
+    "log": "../returned/tnc_v13_pu_910006/log.txt",
+    "sha256": "cd0d0fd2f6a9fc4ae9c98e7f731e28d4897fbce10478213091dbc3d7269bd9f6",
+    "bytes": 15461
+  },
+  {
+    "run_id": "tnc_v13_ru_910006",
+    "title": "TNC v1.3 RU seed 910006",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2025d530d01d776221907a",
+    "completed_utc": "2026-12-17T08:56:27Z",
+    "log": "../returned/tnc_v13_ru_910006/log.txt",
+    "sha256": "04b26074fe03e625212ef7828915d0c0ba8c9e3b5c90a94cdd63f72af6d46791",
+    "bytes": 15418
+  },
+  {
+    "run_id": "tnc_v13_ps_910006",
+    "title": "TNC v1.3 PS seed 910006",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2025f6809a4d4ef644224d",
+    "completed_utc": "2026-12-17T09:05:04Z",
+    "log": "../returned/tnc_v13_ps_910006/log.txt",
+    "sha256": "7aba06c6ed2d0066b1a9f12131ded59e897cb96c9f794863b36e099e3cb50aa6",
+    "bytes": 15041
+  },
+  {
+    "run_id": "tnc_v13_ru_910007",
+    "title": "TNC v1.3 RU seed 910007",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20261730d01d7762219099",
+    "completed_utc": "2026-12-17T09:13:53Z",
+    "log": "../returned/tnc_v13_ru_910007/log.txt",
+    "sha256": "d070dd8c25712a0cc6a75e464b855703dc7428d30630373e91d5e21e87dcc94b",
+    "bytes": 15375
+  },
+  {
+    "run_id": "tnc_v13_rs_910007",
+    "title": "TNC v1.3 RS seed 910007",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20263830d01d776221909d",
+    "completed_utc": "2026-12-17T09:46:40Z",
+    "log": "../returned/tnc_v13_rs_910007/log.txt",
+    "sha256": "20e6c1bad0d47e97e4ade8fc8e3b70538e093c7b3227c1f4074a2685299fa094",
+    "bytes": 15045
+  },
+  {
+    "run_id": "tnc_v13_pu_910007",
+    "title": "TNC v1.3 PU seed 910007",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202659809a4d4ef6442250",
+    "completed_utc": "2026-12-17T09:55:09Z",
+    "log": "../returned/tnc_v13_pu_910007/log.txt",
+    "sha256": "1502038e114e7e12863819447495435d6c8d1806792d8a9eee07beaceef42a6e",
+    "bytes": 15674
+  },
+  {
+    "run_id": "tnc_v13_ps_910007",
+    "title": "TNC v1.3 PS seed 910007",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20267b809a4d4ef6442253",
+    "completed_utc": "2026-12-17T10:03:41Z",
+    "log": "../returned/tnc_v13_ps_910007/log.txt",
+    "sha256": "3a301c26c64ca15544cd76461fc4de215ecfb7ddc3e6aba905b3009cfdd90149",
+    "bytes": 15187
+  },
+  {
+    "run_id": "tnc_v13_rs_910008",
+    "title": "TNC v1.3 RS seed 910008",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20269c809a4d4ef6442256",
+    "completed_utc": "2026-12-17T10:12:06Z",
+    "log": "../returned/tnc_v13_rs_910008/log.txt",
+    "sha256": "b80bf62b66e0a8a17369000861f0b16a617d82abaa787295053e6bd05409e0be",
+    "bytes": 15141
+  },
+  {
+    "run_id": "tnc_v13_pu_910008",
+    "title": "TNC v1.3 PU seed 910008",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2026be30d01d77622190a0",
+    "completed_utc": "2026-12-17T10:21:59Z",
+    "log": "../returned/tnc_v13_pu_910008/log.txt",
+    "sha256": "cc397ef4c22b4e4dfd62e2eebd1f066975ef31f11d8e262987ea5b47c34d6c8d",
+    "bytes": 98510
+  },
+  {
+    "run_id": "tnc_v13_ps_910008",
+    "title": "TNC v1.3 PS seed 910008",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2026e030d01d77622190a3",
+    "completed_utc": "2026-12-17T10:30:58Z",
+    "log": "../returned/tnc_v13_ps_910008/log.txt",
+    "sha256": "77ec6b24806208f34dde9c4ec3468b60d2f0c885b91be38be57edaff1334f08a",
+    "bytes": 15071
+  },
+  {
+    "run_id": "tnc_v13_ru_910008",
+    "title": "TNC v1.3 RU seed 910008",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202701809a4d4ef6442259",
+    "completed_utc": "2026-12-17T10:40:06Z",
+    "log": "../returned/tnc_v13_ru_910008/log.txt",
+    "sha256": "bb434066cc3b56895a9bcfb7ccd9b832abbca66336618aceee1281a988080255",
+    "bytes": 15420
+  },
+  {
+    "run_id": "tnc_v13_ps_910009",
+    "title": "TNC v1.3 PS seed 910009",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202723809a4d4ef644225a",
+    "completed_utc": "2026-12-17T11:04:18Z",
+    "log": "../returned/tnc_v13_ps_910009/log.txt",
+    "sha256": "681c55da023bf4d0ce3ab3a3525970253c938fe0ac8f7788e05a85a243ee5e81",
+    "bytes": 1408955
+  },
+  {
+    "run_id": "tnc_v13_rs_910009",
+    "title": "TNC v1.3 RS seed 910009",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20274530d01d77622190a8",
+    "completed_utc": "2026-12-17T11:13:17Z",
+    "log": "../returned/tnc_v13_rs_910009/log.txt",
+    "sha256": "c6116250f4e3f7aa85f06901b8c49c67e3c3106a00e3511bbf272a89a47e6e14",
+    "bytes": 15179
+  },
+  {
+    "run_id": "tnc_v13_pu_910009",
+    "title": "TNC v1.3 PU seed 910009",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202767809a4d4ef644225d",
+    "completed_utc": "2026-12-17T11:21:44Z",
+    "log": "../returned/tnc_v13_pu_910009/log.txt",
+    "sha256": "a4151fd4b91988fb7df430086ac004f818b881245265f5d57365f8ef8ca7a328",
+    "bytes": 15527
+  },
+  {
+    "run_id": "tnc_v13_ru_910009",
+    "title": "TNC v1.3 RU seed 910009",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b20278d30d01d77622190ab",
+    "completed_utc": "2026-12-17T11:43:20Z",
+    "log": "../returned/tnc_v13_ru_910009/log.txt",
+    "sha256": "f993fe3f3a1177d313b259f645d1f92e153b445f699a42008ab5d3604f64bafc",
+    "bytes": 15385
+  },
+  {
+    "run_id": "tnc_v13_ps_910010",
+    "title": "TNC v1.3 PS seed 910010",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2027ae30d01d77622190ae",
+    "completed_utc": "2026-12-17T11:51:53Z",
+    "log": "../returned/tnc_v13_ps_910010/log.txt",
+    "sha256": "80b79dde1b7bc43cf28a6cb3a33075ced6ec61b028e1f181dee95a003faeed60",
+    "bytes": 15146
+  },
+  {
+    "run_id": "tnc_v13_ru_910010",
+    "title": "TNC v1.3 RU seed 910010",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2027d0809a4d4ef6442260",
+    "completed_utc": "2026-12-17T12:17:22Z",
+    "log": "../returned/tnc_v13_ru_910010/log.txt",
+    "sha256": "048e95a08d00321169064d07b96200a4373b0a8db40104500ec6273d8d367ebd",
+    "bytes": 15638
+  },
+  {
+    "run_id": "tnc_v13_pu_910010",
+    "title": "TNC v1.3 PU seed 910010",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b2027f1809a4d4ef6442261",
+    "completed_utc": "2026-12-17T12:25:50Z",
+    "log": "../returned/tnc_v13_pu_910010/log.txt",
+    "sha256": "31edf929eac7abbd1cf78846372452792368f5b085df673a217a38da81f74c2a",
+    "bytes": 15619
+  },
+  {
+    "run_id": "tnc_v13_rs_910010",
+    "title": "TNC v1.3 RS seed 910010",
+    "url": "https://www.robotarium.gatech.edu/experiment/6b202813809a4d4ef6442264",
+    "completed_utc": "2026-12-17T15:11:55Z",
+    "log": "../returned/tnc_v13_rs_910010/log.txt",
+    "sha256": "14149ed34e7d89b079f51ecc5e16182983cb1e5fc5bc13f0d1e5daf6874fb11b",
+    "bytes": 15281
+  }
+]

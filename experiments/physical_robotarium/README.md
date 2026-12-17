@@ -16,7 +16,6 @@ python -m experiments.physical_robotarium.prediction
 python -m experiments.physical_robotarium.analyze
 ```
 
-## Submitting to Physical Robotarium Hardware
+## Hardware experiments and results
 
-Upload `submit_physical_template.py` through your approved account at https://www.robotarium.gatech.edu
-for the 40-trial confirmatory physical benchmark (`persistent` vs. `rotating` × `single_cue` vs. `uncertain_evidence`, 10 reps each), and place returned trajectory logs in `physical_runs/`.
+See the [hardware archive](physical_runs/) for the exact submitted scripts, completed navigation study, video trajectories and the subsequent capacity study. The labels Task A and Task B above refer to response rules within the navigation benchmark.

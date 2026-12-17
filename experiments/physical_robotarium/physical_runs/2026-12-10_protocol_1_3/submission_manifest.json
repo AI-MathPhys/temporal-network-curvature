@@ -168,16 +168,25 @@
     "validated_simulator_report_sha256": "d65bc7eac0a1ce1beb7e47721c260f1b2ddf5eed827028b7d5f39d2e181b98d1",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b201f5330d01d776221905d",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b201f5330d01d776221905d",
     "submitted_utc": "2026-12-14T16:54:43.303Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T05:41:19Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910002/log.txt",
+        "sha256": "82b2d5612242fe47bb05f5846f4bca2d21c5245f676e036375e88faff1f50b45",
+        "bytes": 15712
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 6,
@@ -192,16 +201,25 @@
     "validated_simulator_report_sha256": "7ba259fc7e2c4d0a89b887ccc88bfc7ab19e660feef0b7e42ceaa41919ce720d",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b201f73809a4d4ef6442216",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b201f73809a4d4ef6442216",
     "submitted_utc": "2026-12-14T16:55:15.587Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T05:49:41Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910002/log.txt",
+        "sha256": "6bf531406e13c06d4603159c798b92cf617ea7311d714c55455cacce87427496",
+        "bytes": 15146
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 7,
@@ -216,16 +234,25 @@
     "validated_simulator_report_sha256": "59ffc067c6806fa3b11070b4e2a7f71dd946d869e59ba497c1f6927ae759fe15",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b201fa030d01d7762219060",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b201fa030d01d7762219060",
     "submitted_utc": "2026-12-14T16:56:00.690Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T05:58:02Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910002/log.txt",
+        "sha256": "82398a93c099bcb0891e0cb3811e1c25b7edd4f486f6187b6b8324bea8af0bed",
+        "bytes": 15085
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 3,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 8,
@@ -240,16 +267,25 @@
     "validated_simulator_report_sha256": "97be3c24d945ec4375442f99160d1f631e8e034516c017896a569b6c805a19ff",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b201fc2809a4d4ef6442219",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b201fc2809a4d4ef6442219",
     "submitted_utc": "2026-12-14T16:56:34.219Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T06:07:11Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910002/log.txt",
+        "sha256": "e800ee83253015aeb0bf2d8497a0407b76fcddfe51223ece7df200d7b7ba6d5d",
+        "bytes": 15482
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 9,
@@ -264,16 +300,25 @@
     "validated_simulator_report_sha256": "094763d32335382839262ce59372a365e22ea4f23ff0434a06a294f8cb256a9d",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202010809a4d4ef644221a",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202010809a4d4ef644221a",
     "submitted_utc": "2026-12-14T16:57:52.594Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T06:15:46Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910003/log.txt",
+        "sha256": "c833db30a5a5372e0aecacd1bd4df2297b7f8198ef1ac434a558172f4e3588a7",
+        "bytes": 15195
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 10,
@@ -288,16 +333,25 @@
     "validated_simulator_report_sha256": "85bed45ca8c4a43a20d9f73745a9888dbad6c043732b15e3c6de6f9f47c5f64f",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20203530d01d7762219065",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20203530d01d7762219065",
     "submitted_utc": "2026-12-14T16:58:29.599Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T06:24:41Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910003/log.txt",
+        "sha256": "a5d6545c20682b02df527a904ddbc4d1ff2af6455b2736cb88232c4ddfb175b2",
+        "bytes": 15161
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 4,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 11,
@@ -312,16 +366,30 @@
     "validated_simulator_report_sha256": "9a7d093162630cd33132614243261c0b312d36c7dae7f37e3e207f0657943b17",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202056809a4d4ef644221d",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202056809a4d4ef644221d",
     "submitted_utc": "2026-12-14T16:59:02.638Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T07:05:33Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910003/log.txt",
+        "sha256": "d7b1bbcbaf185a7126c78fa122f628725287970015a5a3b1444fcb5c8bd2b79d",
+        "bytes": 419152
+      },
+      {
+        "path": "returned/tnc_v13_pu_910003/robotarium_video.mp4",
+        "sha256": "ea0a8affa896c395255a27d7cfb5a5cf973831bfbb3afa9563561cbb39c33295",
+        "bytes": 52020674
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 12,
@@ -336,16 +404,30 @@
     "validated_simulator_report_sha256": "4eca7e79ffddd1e279a6278b351e7d9ba746e9e759657334a5c3a2adb6220baf",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20207730d01d7762219068",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20207730d01d7762219068",
     "submitted_utc": "2026-12-14T16:59:35.916Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T07:14:57Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910003/log.txt",
+        "sha256": "0c2b245b7571e1bf38bce953a51ed7fa4b7644d75ffc2deced3fbec0387def40",
+        "bytes": 15541
+      },
+      {
+        "path": "returned/tnc_v13_ru_910003/robotarium_video.mp4",
+        "sha256": "0c9b22b73f1f875c572796405b2a828181b3cfa9917fcb9e9f6eac34fa477690",
+        "bytes": 50670515
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 13,
@@ -360,16 +442,25 @@
     "validated_simulator_report_sha256": "a039691c869ec9b73c658d1ce5245ec01e89de4eddbe2f89b3d43194078d2638",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202099809a4d4ef6442220",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202099809a4d4ef6442220",
     "submitted_utc": "2026-12-14T17:00:09.179Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T07:24:41Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910004/log.txt",
+        "sha256": "d6acd59eeb500968f4457dce33e0b2cab1f68b19b02789225ed42e37a3942446",
+        "bytes": 15123
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 4,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 14,
@@ -384,16 +475,25 @@
     "validated_simulator_report_sha256": "5afb485e6d0286198819c9ca2df800074b855bad248bd7ad748ff8c742bada9c",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2020ba30d01d776221906b",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2020ba30d01d776221906b",
     "submitted_utc": "2026-12-14T17:00:42.455Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T07:33:48Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910004/log.txt",
+        "sha256": "7eb63a137c26dceefd8f4aebe6015f53967e0537fdffa48a071209d899b87d52",
+        "bytes": 15284
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 15,
@@ -408,16 +508,25 @@
     "validated_simulator_report_sha256": "353aee7d5ed8bd6472144ff0a969590fc8bdfd7341c7ee3b0bcfab0b3b1b3176",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2020db809a4d4ef6442223",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2020db809a4d4ef6442223",
     "submitted_utc": "2026-12-14T17:01:15.708Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T07:42:09Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910004/log.txt",
+        "sha256": "715c8d041bf4b8194289f6eb0588ab8ac6faf69edd3fc5a5daea4105bbaab2e9",
+        "bytes": 15547
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 16,
@@ -432,16 +541,25 @@
     "validated_simulator_report_sha256": "172d75658a7468bb04ed5c5b80bcc4a1b5c1174863a9fe4da91d71c8894c841c",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2020fd30d01d776221906e",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2020fd30d01d776221906e",
     "submitted_utc": "2026-12-14T17:01:49.010Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T07:51:06Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910004/log.txt",
+        "sha256": "9fcc080e70e1f3a075ac3048b348fbc8049745ec8fec29b121f70887372e4fd1",
+        "bytes": 15205
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 17,
@@ -456,17 +574,26 @@
     "validated_simulator_report_sha256": "8d93a2226f5ff2cfa5789af8eebd97e5c241abdace76842bbcb0e2743b1634da",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20211e809a4d4ef6442226",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20211e809a4d4ef6442226",
     "submitted_utc": null,
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T07:59:35Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910005/log.txt",
+        "sha256": "0a61d1779f9961fba3f9c90efc4150931c56e6d1ae4bad1ae774bd7eb66ac87d",
+        "bytes": 15320
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00",
-    "portal_created_display": "Dec 14, 26, 09:02 AM"
+    "portal_created_display": "Dec 14, 26, 09:02 AM",
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 3,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 18,
@@ -481,17 +608,26 @@
     "validated_simulator_report_sha256": "82450dcde679244b9ad0e3561026f280b9df3d31a29ef3ccc57f8009793fb74a",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20213f30d01d7762219071",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20213f30d01d7762219071",
     "submitted_utc": null,
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T08:07:46Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910005/log.txt",
+        "sha256": "305722454876c1e822d249406a4920ed5a798db794d1e2a8f09d555b3239aec9",
+        "bytes": 15359
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00",
-    "portal_created_display": "Dec 14, 26, 09:02 AM"
+    "portal_created_display": "Dec 14, 26, 09:02 AM",
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 19,
@@ -506,16 +642,25 @@
     "validated_simulator_report_sha256": "4d61e926b6b63e4aa1056edeb77dc10b1da310d873e7b83f84b5a79c535ab60d",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20254f30d01d7762219074",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20254f30d01d7762219074",
     "submitted_utc": "2026-12-14T17:20:15.437Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T08:16:17Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910005/log.txt",
+        "sha256": "49bbded3b4c1e2b5650f2f565e5e47f9886b9828770d88999b263d8be39277db",
+        "bytes": 15580
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 20,
@@ -530,16 +675,25 @@
     "validated_simulator_report_sha256": "0d4ff8427abe3925ba2311482ec49bbe6b5ead2abf37cdc6f994229694c095a6",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202571809a4d4ef644222b",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202571809a4d4ef644222b",
     "submitted_utc": "2026-12-14T17:20:48.943Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T08:25:01Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910005/log.txt",
+        "sha256": "f9e857d226f62ec91841d75418f6b6df8664a98898aaaec73f25ae9d7c2c27ea",
+        "bytes": 15413
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 21,
@@ -554,16 +708,30 @@
     "validated_simulator_report_sha256": "fc3e207fd2aaac7fc9db5ff5e8a6deb1df691d8112a10c321941734ef509f247",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20259230d01d7762219077",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20259230d01d7762219077",
     "submitted_utc": "2026-12-14T17:21:22.451Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T08:37:13Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910006/log.txt",
+        "sha256": "b96667f3cde5e18e4ecc8765812c65af5f4587863433e2554f603dac61115611",
+        "bytes": 2950168
+      },
+      {
+        "path": "returned/tnc_v13_rs_910006/robotarium_video.mp4",
+        "sha256": "4ceb1588ea2aad63fef805033581ea72d370d71bf82edee2a199e9d4c190a90b",
+        "bytes": 62683719
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 4,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 22,
@@ -578,16 +746,25 @@
     "validated_simulator_report_sha256": "3c169fa6947df35724cca6adfe7c8ddc1764dbfa2927038fbaa6750b2850c896",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2025b4809a4d4ef644222e",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2025b4809a4d4ef644222e",
     "submitted_utc": "2026-12-14T17:21:55.959Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T08:45:58Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910006/log.txt",
+        "sha256": "cd0d0fd2f6a9fc4ae9c98e7f731e28d4897fbce10478213091dbc3d7269bd9f6",
+        "bytes": 15461
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 23,
@@ -602,16 +779,25 @@
     "validated_simulator_report_sha256": "c39a1f2e96c281cc339a65d3c189312304c5e1a3561f17eb7f0b9582a982654a",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2025d530d01d776221907a",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2025d530d01d776221907a",
     "submitted_utc": "2026-12-14T17:22:29.182Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T08:56:27Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910006/log.txt",
+        "sha256": "04b26074fe03e625212ef7828915d0c0ba8c9e3b5c90a94cdd63f72af6d46791",
+        "bytes": 15418
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 24,
@@ -626,16 +812,25 @@
     "validated_simulator_report_sha256": "5f82fcee9baac4c1e52a66275971c0f621a94d19b4468eb16834aa644c7d74a9",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2025f6809a4d4ef644224d",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2025f6809a4d4ef644224d",
     "submitted_utc": "2026-12-14T17:23:02.446Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T09:05:04Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910006/log.txt",
+        "sha256": "7aba06c6ed2d0066b1a9f12131ded59e897cb96c9f794863b36e099e3cb50aa6",
+        "bytes": 15041
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 25,
@@ -650,16 +845,25 @@
     "validated_simulator_report_sha256": "c0451106ec65480198320c795051fd64890b5e38d46509c1a9bf05c88b6621f9",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20261730d01d7762219099",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20261730d01d7762219099",
     "submitted_utc": "2026-12-14T17:23:35.436Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T09:13:53Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910007/log.txt",
+        "sha256": "d070dd8c25712a0cc6a75e464b855703dc7428d30630373e91d5e21e87dcc94b",
+        "bytes": 15375
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 26,
@@ -674,16 +878,25 @@
     "validated_simulator_report_sha256": "a4f0832cbb1ac21eaea1ded7fb858f6298ce7b6230b607979f67ee659a6f1b14",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20263830d01d776221909d",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20263830d01d776221909d",
     "submitted_utc": "2026-12-14T17:24:08.451Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T09:46:40Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910007/log.txt",
+        "sha256": "20e6c1bad0d47e97e4ade8fc8e3b70538e093c7b3227c1f4074a2685299fa094",
+        "bytes": 15045
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 3,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 27,
@@ -698,16 +911,25 @@
     "validated_simulator_report_sha256": "fe08f37d5bd1debc8981c1c8a252670750f39cf74b944ce7d58d2e7df357da88",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202659809a4d4ef6442250",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202659809a4d4ef6442250",
     "submitted_utc": "2026-12-14T17:24:41.491Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T09:55:09Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910007/log.txt",
+        "sha256": "1502038e114e7e12863819447495435d6c8d1806792d8a9eee07beaceef42a6e",
+        "bytes": 15674
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 28,
@@ -722,16 +944,25 @@
     "validated_simulator_report_sha256": "b9cf80aeb70670db679b147df7dc7af301e04b892290260639e49fa3bc40bc1c",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20267b809a4d4ef6442253",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20267b809a4d4ef6442253",
     "submitted_utc": "2026-12-14T17:25:15.066Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T10:03:41Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910007/log.txt",
+        "sha256": "3a301c26c64ca15544cd76461fc4de215ecfb7ddc3e6aba905b3009cfdd90149",
+        "bytes": 15187
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 29,
@@ -746,16 +977,25 @@
     "validated_simulator_report_sha256": "062809acd3d7fb1ef8310d9b916f2c30114a48c5731ee17b4ca22d754e11beb7",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20269c809a4d4ef6442256",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20269c809a4d4ef6442256",
     "submitted_utc": "2026-12-14T17:25:48.754Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T10:12:06Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910008/log.txt",
+        "sha256": "b80bf62b66e0a8a17369000861f0b16a617d82abaa787295053e6bd05409e0be",
+        "bytes": 15141
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 3,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 30,
@@ -770,16 +1010,30 @@
     "validated_simulator_report_sha256": "eff0385036c7fadc7be8a04766442c26f279e5f9e005de6894980704af5b3e14",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2026be30d01d77622190a0",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2026be30d01d77622190a0",
     "submitted_utc": "2026-12-14T17:26:22.404Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T10:21:59Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910008/log.txt",
+        "sha256": "cc397ef4c22b4e4dfd62e2eebd1f066975ef31f11d8e262987ea5b47c34d6c8d",
+        "bytes": 98510
+      },
+      {
+        "path": "returned/tnc_v13_pu_910008/robotarium_video.mp4",
+        "sha256": "ae4f9ea4fd07d0071ca0a70b27103c13a522dd4422b583ee83fbe757856a5830",
+        "bytes": 56037314
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 31,
@@ -794,16 +1048,25 @@
     "validated_simulator_report_sha256": "f1e5da29eb07de409c59e39c2a24c2034c3d9efbe01fbffd5e525a293ac18bdd",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2026e030d01d77622190a3",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2026e030d01d77622190a3",
     "submitted_utc": "2026-12-14T17:26:56.016Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T10:30:58Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910008/log.txt",
+        "sha256": "77ec6b24806208f34dde9c4ec3468b60d2f0c885b91be38be57edaff1334f08a",
+        "bytes": 15071
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 32,
@@ -818,16 +1081,25 @@
     "validated_simulator_report_sha256": "a88885205da207ab8f14acd7b499944bb42ee1a4d55f3974a23e7ba95d83f323",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202701809a4d4ef6442259",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202701809a4d4ef6442259",
     "submitted_utc": "2026-12-14T17:27:29.678Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T10:40:06Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910008/log.txt",
+        "sha256": "bb434066cc3b56895a9bcfb7ccd9b832abbca66336618aceee1281a988080255",
+        "bytes": 15420
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 33,
@@ -842,16 +1114,30 @@
     "validated_simulator_report_sha256": "39f3d7329dedf362bc30f6cf86a6f62a1653be97184c8a2067643421da23d147",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202723809a4d4ef644225a",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202723809a4d4ef644225a",
     "submitted_utc": "2026-12-14T17:28:03.489Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T11:04:18Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910009/log.txt",
+        "sha256": "681c55da023bf4d0ce3ab3a3525970253c938fe0ac8f7788e05a85a243ee5e81",
+        "bytes": 1408955
+      },
+      {
+        "path": "returned/tnc_v13_ps_910009/robotarium_video.mp4",
+        "sha256": "a39cff7d2138dce3a656e4a5f799c984eb07e1ac808591d63619fabb2fe9c982",
+        "bytes": 74689428
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 34,
@@ -866,16 +1152,25 @@
     "validated_simulator_report_sha256": "1ab06723b7878f1c72b532c6d07fae4df5a43dc0fbb70c623e08c00d633e8502",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20274530d01d77622190a8",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20274530d01d77622190a8",
     "submitted_utc": "2026-12-14T17:28:37.105Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T11:13:17Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910009/log.txt",
+        "sha256": "c6116250f4e3f7aa85f06901b8c49c67e3c3106a00e3511bbf272a89a47e6e14",
+        "bytes": 15179
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 3,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 35,
@@ -890,16 +1185,25 @@
     "validated_simulator_report_sha256": "07954fc8b66a6670c6efb2adc0db92339ffefeedddd152e5c28e10cf36ebea38",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202767809a4d4ef644225d",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202767809a4d4ef644225d",
     "submitted_utc": "2026-12-14T17:29:10.929Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T11:21:44Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910009/log.txt",
+        "sha256": "a4151fd4b91988fb7df430086ac004f818b881245265f5d57365f8ef8ca7a328",
+        "bytes": 15527
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 1,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 36,
@@ -914,16 +1218,25 @@
     "validated_simulator_report_sha256": "5f560d58080e1f4383907ca57ba49121e548aaa977ba6a1f0ae575351cf5cd40",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b20278d30d01d77622190ab",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b20278d30d01d77622190ab",
     "submitted_utc": "2026-12-14T17:29:49.044Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T11:43:20Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910009/log.txt",
+        "sha256": "f993fe3f3a1177d313b259f645d1f92e153b445f699a42008ab5d3604f64bafc",
+        "bytes": 15385
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 37,
@@ -938,16 +1251,25 @@
     "validated_simulator_report_sha256": "0da42c34c08150e04b7bc4fe5105522bb7e5f1bfd03442e79cf5aaae81072cb9",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2027ae30d01d77622190ae",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2027ae30d01d77622190ae",
     "submitted_utc": "2026-12-14T17:30:22.703Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T11:51:53Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ps_910010/log.txt",
+        "sha256": "80b79dde1b7bc43cf28a6cb3a33075ced6ec61b028e1f181dee95a003faeed60",
+        "bytes": 15146
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 38,
@@ -962,16 +1284,25 @@
     "validated_simulator_report_sha256": "05853d84c2ff6afcf99582d188c1c881cc469a0a57fcb7c1f827466764d3b59c",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2027d0809a4d4ef6442260",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2027d0809a4d4ef6442260",
     "submitted_utc": "2026-12-14T17:30:56.321Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T12:17:22Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_ru_910010/log.txt",
+        "sha256": "048e95a08d00321169064d07b96200a4373b0a8db40104500ec6273d8d367ebd",
+        "bytes": 15638
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 0,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 39,
@@ -986,16 +1317,25 @@
     "validated_simulator_report_sha256": "fbbde9d062a07c6a265239f4178df7385b71a29e0952dabaad032c8b9fe94707",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b2027f1809a4d4ef6442261",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b2027f1809a4d4ef6442261",
     "submitted_utc": "2026-12-14T17:31:29.814Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T12:25:50Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_pu_910010/log.txt",
+        "sha256": "31edf929eac7abbd1cf78846372452792368f5b085df673a217a38da81f74c2a",
+        "bytes": 15619
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 2,
+    "physical_uninformed": 6
   },
   {
     "submission_order": 40,
@@ -1010,15 +1350,24 @@
     "validated_simulator_report_sha256": "ccc25c31009d6b7879e825cd145dba5e8c7c8e272fa24f9e1fd77b36264f8bed",
     "number_of_robots": 8,
     "estimated_duration_seconds": 600,
-    "status": "submitted",
+    "status": "completed",
     "portal_experiment_id": "6b202813809a4d4ef6442264",
     "portal_url": "https://www.robotarium.gatech.edu/experiment/6b202813809a4d4ef6442264",
     "submitted_utc": "2026-12-14T17:32:03.310Z",
-    "completed_utc": null,
-    "returned_files": [],
+    "completed_utc": "2026-12-17T15:11:55Z",
+    "returned_files": [
+      {
+        "path": "returned/tnc_v13_rs_910010/log.txt",
+        "sha256": "14149ed34e7d89b079f51ecc5e16182983cb1e5fc5bc13f0d1e5daf6874fb11b",
+        "bytes": 15281
+      }
+    ],
     "submission_attempted": true,
     "file_uploaded_to_form": true,
     "submission_blocker": null,
-    "last_observed_utc": "2026-12-14T17:32:52.231664+00:00"
+    "last_submission_observation_utc": "2026-12-14T17:32:52.231664+00:00",
+    "schedule_complete": true,
+    "physical_arrivals": 4,
+    "physical_uninformed": 6
   }
 ]
