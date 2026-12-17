@@ -259,6 +259,14 @@ def remote(state, i, cmd, **kw):
 
 def bootstrap(addr, nonce, site):
     zone = {"sfo2": "us", "nyc1": "us", "lon1": "uk", "tor1": "ca"}[site]
+    # Regional public NTP sources seen in the December shared study.
+    # Chrony still decides which sources are usable. No forced offsets.
+    nearby = {
+        "sfo2": "17.253.16.253 17.253.4.45",
+        "nyc1": "17.253.2.45 17.253.2.37",
+        "tor1": "167.160.187.179",
+        "lon1": "17.253.28.45 17.253.28.37",
+    }[site]
     require(
         ipaddress.IPv4Address(addr).is_global and re.fullmatch("[a-f0-9]{64}", nonce),
         "bad startup material",
@@ -277,6 +285,9 @@ apt-get -o DPkg::Lock::Timeout=90 install -y --no-install-recommends wireguard-t
 for src in time.apple.com time.cloudflare.com time.google.com time2.google.com time3.google.com time4.google.com time.aws.com; do
  echo "server $src iburst minpoll 4 maxpoll 6"
 done > /etc/chrony/sources.d/tncb.sources
+for src in {nearby}; do
+ echo "server $src iburst minpoll 6 maxpoll 6"
+done >> /etc/chrony/sources.d/tncb.sources
 echo "pool {zone}.pool.ntp.org iburst maxsources 4" >> /etc/chrony/sources.d/tncb.sources
 for i in 0 1 2 3; do
  echo "server $i.{zone}.pool.ntp.org iburst" >> /etc/chrony/sources.d/tncb.sources

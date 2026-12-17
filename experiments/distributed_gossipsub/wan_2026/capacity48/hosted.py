@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 from analysis import extract
-from core.controller import clocks, trial
+from core.controller import check_clock, clocks, trial
 from core.design import HOSTS, digest
 from core.design import write as put
 from fleet import (
@@ -142,11 +142,16 @@ def start(state, root, prefix):
     screen_cpu(state, root)
     stable = 0
     cmds = [ssh(state, i) for i in range(8)]
-    for _ in range(42):
+    for attempt in range(42):
         try:
-            clocks(cmds, 6.5)
-            stable += 1
-        except ValueError:
+            bounds = list(map(check_clock, clocks(cmds, float("inf"))))
+            bound = sum(sorted(bounds)[-2:])
+            print("Clock bounds (ms)", [round(b, 3) for b in bounds], flush=True)
+            stable = stable + 1 if bound <= 6.5 else 0
+            if not stable and attempt in (3, 15, 28):
+                parallel(lambda i: remote(state, i, "chronyc reselect"), range(8))
+        except ValueError as error:
+            print("Waiting for synchronized clocks", str(error), flush=True)
             stable = 0
         if stable == 5:
             guard(state, root, "ready")
