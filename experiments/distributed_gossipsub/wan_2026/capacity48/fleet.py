@@ -123,9 +123,10 @@ def preflight(prefix):
     for s in catalog:
         if (
             s["available"]
-            and s["vcpus"] == 4
+            and s["vcpus"] >= 4
             and s["memory"] >= 8192
-            and s["price_hourly"] <= 0.16
+            and s["price_hourly"] <= 0.36
+            and (s["slug"].endswith("-intel") or s["slug"] in ("s-4vcpu-8gb", "c-4"))
         ):
             print(
                 "Option",
@@ -133,6 +134,8 @@ def preflight(prefix):
                 s["price_hourly"],
                 "missing",
                 sorted(set(SITES) - set(s["regions"])),
+                "same metro alternatives",
+                sorted(set(["nyc2", "nyc3", "sfo2", "sfo1"]) & set(s["regions"])),
                 flush=True,
             )
     for size in sizes:
