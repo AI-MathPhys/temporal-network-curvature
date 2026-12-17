@@ -119,6 +119,11 @@ def preflight(prefix):
     )
     slug, hourly = machine(prefix)
     sizes = [s for s in listing("sizes", "sizes") if s["slug"] == slug]
+    for size in sizes:
+        print("Catalog",slug,"available",size["available"],"rate",size["price_hourly"],
+              "USD/h, missing sites", sorted(set(SITES)-set(size["regions"])),flush=True)
+    if not sizes:
+        print("Catalog has no entry for",slug,flush=True)
     require(
         len(sizes) == 1
         and sizes[0]["available"]
