@@ -1,0 +1,30 @@
+{
+  "archive_test": "Temporary RSA certificate round-trip of full rehearsal",
+  "assignments": 48,
+  "eligible_live_blocks": 0,
+  "full_connected": 6,
+  "full_duration_loopback": 6,
+  "full_p95_ms": [
+    1.884301,
+    1.869701,
+    1.577,
+    1.731401,
+    1.5434,
+    1.4109
+  ],
+  "full_publications": 4800,
+  "go": "1.27.5",
+  "pending": [
+    "GitHub installation",
+    "temporary credentials and recipient certificate",
+    "live quota and size availability",
+    "approval of budget",
+    "hosted run"
+  ],
+  "plan_sha256": "f393c3384dd28555adf2165d6ced23fc498cb9d4d8810434c609bd4159c51f2d",
+  "short_loopback": 6,
+  "status": "local_only_no_cloud_execution",
+  "unit_tests_passed": 7,
+  "worker_matches_shared_study": true,
+  "workflow_checks": "actionlint v1.7.9"
+}

@@ -1,0 +1,137 @@
+name: TNC GossipSub capacity 48
+run-name: TNC capacity48 ${{ inputs.consent }}
+on:
+  workflow_dispatch:
+    inputs:
+      consent:
+        description: "CHECK runs preflight only. RUN-48-USD3 rents 8 workers once with a $3 budget."
+        type: string
+        required: true
+        default: CHECK
+permissions:
+  contents: read
+concurrency:
+  group: tnc-capacity48
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: >-
+      github.repository == 'AI-MathPhys/temporal-network-curvature' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      (inputs.consent == 'CHECK' || inputs.consent == 'RUN-48-USD3')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    env:
+      PILOT_RUN: ${{ github.run_id }}
+      PILOT_ATTEMPT: ${{ github.run_attempt }}
+      CGO_ENABLED: '0'
+    defaults:
+      run:
+        working-directory: experiments/distributed_gossipsub/wan_2026/capacity48
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/capacity48
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Test locked design and worker before allocation
+        run: |
+          mkdir -p build runs
+          (cd worker && go test -mod=readonly ./... && go build -mod=readonly -trimpath -o ../build/pilot ./cmd/wan)
+          python3 pilot.py verify
+          python3 -m unittest -v
+          python3 pilot.py short runs/smoke
+      - name: Verify recipient for encrypted checkpoints
+        env:
+          CERT: ${{ vars.TNC_PUBLIC_CERT }}
+        run: |
+          printf '%s\n' "$CERT" > "$RUNNER_TEMP/receiver.pem"
+          openssl x509 -in "$RUNNER_TEMP/receiver.pem" -checkend 86400 -noout
+          openssl cms -encrypt -aes256 -binary -outform DER -in plan.json -out "$RUNNER_TEMP/test.der" "$RUNNER_TEMP/receiver.pem"
+      - name: Read-only capacity and account check
+        env:
+          TNC_TOKEN: ${{ secrets.TNC_DO_TOKEN }}
+        run: python3 -c 'import fleet as f; f.preflight(f.identity())'
+      - name: Provision eight workers
+        id: provision
+        if: inputs.consent == 'RUN-48-USD3'
+        timeout-minutes: 18
+        env:
+          TNC_TOKEN: ${{ secrets.TNC_DO_TOKEN }}
+          PILOT_CONSENT: ${{ inputs.consent }}
+        run: python3 -u hosted.py start
+      - name: Assignments 1 through 12
+        if: steps.provision.outcome == 'success'
+        run: python3 -u hosted.py group 0
+      - name: Encrypt checkpoint 1
+        if: steps.provision.outcome == 'success'
+        run: |
+          set -eo pipefail
+          tar -czf - -C runs live | openssl cms -encrypt -binary -aes256 -outform DER -out "$RUNNER_TEMP/1.der" "$RUNNER_TEMP/receiver.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.provision.outcome == 'success'
+        with:
+          name: capacity48-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/1.der
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+      - name: Assignments 13 through 24
+        if: steps.provision.outcome == 'success'
+        run: python3 -u hosted.py group 1
+      - name: Encrypt checkpoint 2
+        if: steps.provision.outcome == 'success'
+        run: |
+          set -eo pipefail
+          tar -czf - -C runs live | openssl cms -encrypt -binary -aes256 -outform DER -out "$RUNNER_TEMP/2.der" "$RUNNER_TEMP/receiver.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.provision.outcome == 'success'
+        with:
+          name: capacity48-${{ github.run_id }}-2
+          path: ${{ runner.temp }}/2.der
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+      - name: Assignments 25 through 36
+        if: steps.provision.outcome == 'success'
+        run: python3 -u hosted.py group 2
+      - name: Encrypt checkpoint 3
+        if: steps.provision.outcome == 'success'
+        run: |
+          set -eo pipefail
+          tar -czf - -C runs live | openssl cms -encrypt -binary -aes256 -outform DER -out "$RUNNER_TEMP/3.der" "$RUNNER_TEMP/receiver.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.provision.outcome == 'success'
+        with:
+          name: capacity48-${{ github.run_id }}-3
+          path: ${{ runner.temp }}/3.der
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+      - name: Assignments 37 through 48
+        if: steps.provision.outcome == 'success'
+        run: python3 -u hosted.py group 3
+      - name: Remove this run's Droplets and SSH key
+        if: always() && steps.provision.outcome != 'skipped'
+        env:
+          TNC_TOKEN: ${{ secrets.TNC_DO_TOKEN }}
+        run: python3 -u hosted.py cleanup
+      - name: Verify all measurements
+        if: steps.provision.outcome == 'success'
+        run: python3 analysis.py live runs/live
+      - name: Encrypt checkpoint final
+        if: always() && steps.provision.outcome != 'skipped'
+        run: |
+          set -eo pipefail
+          tar -czf - -C runs live | openssl cms -encrypt -binary -aes256 -outform DER -out "$RUNNER_TEMP/final.der" "$RUNNER_TEMP/receiver.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.provision.outcome != 'skipped'
+        with:
+          name: capacity48-${{ github.run_id }}-final
+          path: ${{ runner.temp }}/final.der
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error

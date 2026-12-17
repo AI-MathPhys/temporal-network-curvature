@@ -1,0 +1,31 @@
+name: TNC capacity cleanup fallback
+on:
+  workflow_run:
+    workflows: ["TNC GossipSub capacity 48"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    if: >-
+      github.repository == 'AI-MathPhys/temporal-network-curvature' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.display_title == 'TNC capacity48 RUN-48-USD3' &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.conclusion != 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/capacity48
+      - name: Check for surviving workers and key
+        env:
+          TNC_TOKEN: ${{ secrets.TNC_DO_TOKEN }}
+          PILOT_RUN: ${{ github.event.workflow_run.id }}
+          PILOT_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: python3 experiments/distributed_gossipsub/wan_2026/capacity48/fleet.py cleanup
