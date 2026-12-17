@@ -1,0 +1,3498 @@
+[
+  {
+    "run": "tnc_v13_ps_910001",
+    "video_sha256": "d5f18abd58dbe6a3d64a5aff91e12937de2bc0b5811aeb746b9ef0a345c87221",
+    "log_sha256": "d0736e4c54808257db8b80fbc9c49259ffa92914f715002f7cc46d035424d464",
+    "start_video_s": 40.94666666666666,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 10.706719437144917,
+    "min_assignment_margin_px": 138.37369276477864,
+    "min_raw_separation_px": 141.61032440175302,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.615139614565561,
+      "median": 6.990422375361646,
+      "p95": 8.653724793093122,
+      "maximum": 8.856962288552682
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 7.2926312565496,
+      "median": 5.963444541086799,
+      "p95": 16.782191841168018,
+      "maximum": 18.552692919966535
+    },
+    "min_pose": {
+      "pair": [
+        5,
+        7
+      ],
+      "min_m": 0.24760788414693263,
+      "time_s": 353.7996,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        5,
+        7
+      ],
+      "min_m": 0.2619574997968287,
+      "time_s": 358.5912,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.3822700533785594,
+      "time_s": 0.5280000000000122,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      7,
+      6
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      0,
+      6,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      6
+    ],
+    "logged_arrival_ids": [
+      3,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "0f1caa4656157ee2423765102700f12c06ce1ce2078cdf27d9e133f297f60157"
+  },
+  {
+    "run": "tnc_v13_pu_910001",
+    "video_sha256": "a56156091643b0c7b75627e92e24712d81e3fb62e28e9a977b6937526698958a",
+    "log_sha256": "224ff4762ffe67325763d1447a65f3f752d7d97ac958da6201378f71b5113c2b",
+    "start_video_s": 39.34666666666669,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 8.701327473708071,
+    "min_assignment_margin_px": 98.22331675514077,
+    "min_raw_separation_px": 104.96566273404653,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 5.817723328390281,
+      "median": 5.258840422498881,
+      "p95": 9.33308437984158,
+      "maximum": 9.40795716276876
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 4.8136010700746095,
+      "median": 3.461004994535132,
+      "p95": 9.578712401861155,
+      "maximum": 9.929130156114692
+    },
+    "min_pose": {
+      "pair": [
+        5,
+        7
+      ],
+      "min_m": 0.17108477280639856,
+      "time_s": 341.99879999999996,
+      "frames_under_20cm": 378
+    },
+    "min_chassis": {
+      "pair": [
+        5,
+        7
+      ],
+      "min_m": 0.23178894272335088,
+      "time_s": 337.91999999999996,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.3867553374378581,
+      "time_s": 50.22599999999997,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      7,
+      6
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      0,
+      6,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3
+    ],
+    "logged_arrival_ids": [
+      3
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "95f97d5683630f3f398f6375fb77dcea1e1a05102799560d0ccfedbddecf711a"
+  },
+  {
+    "run": "tnc_v13_rs_910001",
+    "video_sha256": "89f5e9ef0ebaa6138b59b71c9ed9c322ffd5037285562360664567897ddf626e",
+    "log_sha256": "d0241f518d9ea2d75e0133360f424d3e7ba2c76f821ef1e8c8d2db0ccd362be3",
+    "start_video_s": 40.026666666666756,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 10.0,
+    "min_assignment_margin_px": 114.46288880765367,
+    "min_raw_separation_px": 123.41337934608181,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 16.082355124425728,
+      "median": 11.533876786604491,
+      "p95": 32.89224716119193,
+      "maximum": 33.14644889238135
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 27.640828788405408,
+      "median": 10.812532409434256,
+      "p95": 84.86118806860335,
+      "maximum": 88.82251604916974
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        4
+      ],
+      "min_m": 0.19450264476625317,
+      "time_s": 359.6208,
+      "frames_under_20cm": 42
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        4
+      ],
+      "min_m": 0.2298235437136558,
+      "time_s": 359.73959999999994,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.36543314686601225,
+      "time_s": 75.17399999999992,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      7,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      6,
+      7
+    ],
+    "logged_arrival_ids": [
+      3,
+      6,
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "partial": false,
+    "final_nominal_s": 359.97719999999987,
+    "trace_sha256": "bf611906d4a0e5413067c61f5cdc4feea9a8caaea6782d418eb2938b013b95df"
+  },
+  {
+    "run": "tnc_v13_ru_910001",
+    "video_sha256": "5fa893d3de1bc7683022df9b4be86c4f79b58405916abdc0ceda687cf9ad9f3b",
+    "log_sha256": "e906e42f404f8991e017930be5bae25721bcf6bb2ef5e77eac073e560923343a",
+    "start_video_s": 33.906666666666695,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 28,
+    "max_step_px": 9.276443021365733,
+    "min_assignment_margin_px": 125.28519029031446,
+    "min_raw_separation_px": 129.43623421274134,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 11.394378211083,
+      "median": 7.733640279121461,
+      "p95": 33.94219122271654,
+      "maximum": 45.69370916538463
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 14.087797897405627,
+      "median": 3.254944677566473,
+      "p95": 61.45155367737401,
+      "maximum": 88.3368764837316
+    },
+    "min_pose": {
+      "pair": [
+        5,
+        7
+      ],
+      "min_m": 0.20678314225794364,
+      "time_s": 324.09960000000007,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        3
+      ],
+      "min_m": 0.2655799514173596,
+      "time_s": 356.8092,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        6
+      ],
+      "min_m": 0.38739767246530193,
+      "time_s": 98.97359999999996,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      7,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "partial": false,
+    "final_nominal_s": 359.9771999999999,
+    "trace_sha256": "c80eed8a1f4d6136798760cd5071f1d68ab4d8d1baa6930bdabb83168204d0db"
+  },
+  {
+    "run": "tnc_v13_ps_910002",
+    "video_sha256": "f0ed1dd099d86044fc0c415804ea9ef5b0e22223bf603ffda236b90c61d1b280",
+    "log_sha256": "6bf531406e13c06d4603159c798b92cf617ea7311d714c55455cacce87427496",
+    "start_video_s": 37.70666666666665,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 8.812829598274744,
+    "min_assignment_margin_px": 97.77308119726237,
+    "min_raw_separation_px": 99.71605063426209,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.328080582059897,
+      "median": 5.137806570736366,
+      "p95": 11.780083390772694,
+      "maximum": 12.370118809291474
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 2.8082466689475014,
+      "median": 1.9060170218759227,
+      "p95": 6.378437214538649,
+      "maximum": 6.454390674034202
+    },
+    "min_pose": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.1649634556849984,
+      "time_s": 356.928,
+      "frames_under_20cm": 654
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.21863295851072265,
+      "time_s": 357.9576000000001,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        7
+      ],
+      "min_m": 0.38501502568702217,
+      "time_s": 0.13200000000002063,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      7
+    ],
+    "logged_arrival_ids": [
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 33.96,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "5f503c835e45ad267f8dfb6d4dcfe13963308e3851ea9dd5f3cd8160fbd3e301"
+  },
+  {
+    "run": "tnc_v13_pu_910002",
+    "video_sha256": "8afe122232b636bfdcd7bd95bd875ecef2db8f505d4a146f8a312afbf5f419aa",
+    "log_sha256": "e800ee83253015aeb0bf2d8497a0407b76fcddfe51223ece7df200d7b7ba6d5d",
+    "start_video_s": 33.94666666666666,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 10.80101961883629,
+    "min_assignment_margin_px": 112.68312793902291,
+    "min_raw_separation_px": 118.48359009410707,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.9493873656845375,
+      "median": 7.232398193723355,
+      "p95": 11.913354397316697,
+      "maximum": 12.889489660729021
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 5.549133071046079,
+      "median": 5.087869993349848,
+      "p95": 12.819952646853801,
+      "maximum": 13.264154538775559
+    },
+    "min_pose": {
+      "pair": [
+        0,
+        4
+      ],
+      "min_m": 0.19089794816418335,
+      "time_s": 323.58480000000003,
+      "frames_under_20cm": 184
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        4
+      ],
+      "min_m": 0.21533069424414855,
+      "time_s": 329.4852,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        7
+      ],
+      "min_m": 0.37405198766196485,
+      "time_s": 0.25080000000001107,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      4,
+      7
+    ],
+    "logged_arrival_ids": [
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 30.28,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "bab0fe89f773f33a1b71f71c2ca6505042e9288a941fb9d1ce034a9072bb67c6"
+  },
+  {
+    "run": "tnc_v13_rs_910002",
+    "video_sha256": "78ac963be1b7391e6d7b94dc97e18062671104a3499825dfa10bea0ed7e1cec1",
+    "log_sha256": "82398a93c099bcb0891e0cb3811e1c25b7edd4f486f6187b6b8324bea8af0bed",
+    "start_video_s": 36.98666666666668,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 12.099972490091469,
+    "min_assignment_margin_px": 108.64197386913676,
+    "min_raw_separation_px": 112.95576476901444,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 7.9934501514035,
+      "median": 8.136078135886644,
+      "p95": 15.030786468202985,
+      "maximum": 16.823739874577267
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 6.124374439812795,
+      "median": 5.317069554707649,
+      "p95": 12.640677883489232,
+      "maximum": 13.211773800809937
+    },
+    "min_pose": {
+      "pair": [
+        0,
+        1
+      ],
+      "min_m": 0.18456332668001466,
+      "time_s": 333.4452,
+      "frames_under_20cm": 609
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        1
+      ],
+      "min_m": 0.23070129647174104,
+      "time_s": 343.9392,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.38281928707451324,
+      "time_s": 108.79439999999998,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      4,
+      7
+    ],
+    "logged_arrival_ids": [
+      3,
+      4,
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 34.0,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "2db49506605bfe792b65ea03fa4040cee49afe74ad2baae1ffe67ad8112e319f"
+  },
+  {
+    "run": "tnc_v13_ru_910002",
+    "video_sha256": "cf609eecf8a8efac0d050665abcdc6fbfe663bcfc0796f616edf964122bc61df",
+    "log_sha256": "82b2d5612242fe47bb05f5846f4bca2d21c5245f676e036375e88faff1f50b45",
+    "start_video_s": 36.146666666666704,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 15.697761625821796,
+    "min_assignment_margin_px": 108.62251156025417,
+    "min_raw_separation_px": 110.29506194639835,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.168955694009203,
+      "median": 6.61577318061488,
+      "p95": 9.14360580049525,
+      "maximum": 9.603675084276253
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 5.641222999946165,
+      "median": 5.265889731698444,
+      "p95": 11.954694873709826,
+      "maximum": 13.821516459386636
+    },
+    "min_pose": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.15711005325224162,
+      "time_s": 357.04679999999996,
+      "frames_under_20cm": 320
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.20900499056886113,
+      "time_s": 357.126,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.3868869900529697,
+      "time_s": 132.55439999999996,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 32.52,
+    "partial": false,
+    "final_nominal_s": 359.9771999999999,
+    "trace_sha256": "8918cd544bdd3351c9761a83e83cf9cd0e6945d30586d12d931503c2027270e0"
+  },
+  {
+    "run": "tnc_v13_ps_910003",
+    "video_sha256": "656c18633297f76f8aedd8db5a2957e22166a827ecc22a57541f898677f2a014",
+    "log_sha256": "c833db30a5a5372e0aecacd1bd4df2297b7f8198ef1ac434a558172f4e3588a7",
+    "start_video_s": 32.146666666666704,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 10.48922253315008,
+    "min_assignment_margin_px": 96.45080647105667,
+    "min_raw_separation_px": 98.53983954355603,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 9.43247423978531,
+      "median": 10.142995808052682,
+      "p95": 14.683380551127485,
+      "maximum": 15.939338993365658
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 5.439115284151983,
+      "median": 4.556685341903245,
+      "p95": 13.24906159601124,
+      "maximum": 14.097534062696809
+    },
+    "min_pose": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.16318298868228578,
+      "time_s": 356.9676,
+      "frames_under_20cm": 622
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.21004714626696386,
+      "time_s": 357.87839999999994,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        3
+      ],
+      "min_m": 0.3657509306075044,
+      "time_s": 0.29039999999996097,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      4,
+      7
+    ],
+    "logged_arrival_ids": [
+      3,
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 28.92,
+    "partial": false,
+    "final_nominal_s": 359.9771999999999,
+    "trace_sha256": "e5e3f081d9ea5e153bc91c204aadb1f498181f31f5adf7a95aae09e3ef4a5cc8"
+  },
+  {
+    "run": "tnc_v13_pu_910003",
+    "video_sha256": "ea0a8affa896c395255a27d7cfb5a5cf973831bfbb3afa9563561cbb39c33295",
+    "log_sha256": "d7b1bbcbaf185a7126c78fa122f628725287970015a5a3b1444fcb5c8bd2b79d",
+    "start_video_s": 47.94666666666666,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 8.324679540237701,
+    "min_assignment_margin_px": 111.41961077786453,
+    "min_raw_separation_px": 113.48669410820858,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 7.433965552530927,
+      "median": 8.710859207579837,
+      "p95": 10.99108761692195,
+      "maximum": 11.03319304577799
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 4.760982279632535,
+      "median": 3.4997366190785177,
+      "p95": 10.46626337237963,
+      "maximum": 11.277751073596901
+    },
+    "min_pose": {
+      "pair": [
+        3,
+        4
+      ],
+      "min_m": 0.2023760452017643,
+      "time_s": 349.1268,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.24018705049051417,
+      "time_s": 332.9700000000001,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        2
+      ],
+      "min_m": 0.3817549176044498,
+      "time_s": 10.744800000000012,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      4,
+      7
+    ],
+    "logged_arrival_ids": [
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 44.84,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "07d9081b2f58635eb5ee2872639c2032b33930421683e0ff3e0ff9ada6701a1c"
+  },
+  {
+    "run": "tnc_v13_rs_910003",
+    "video_sha256": "9d05e04677e50543e6b83a7e6cb477544040e49496acc4fafbe3774de05f3874",
+    "log_sha256": "a5d6545c20682b02df527a904ddbc4d1ff2af6455b2736cb88232c4ddfb175b2",
+    "start_video_s": 67.98666666666668,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 10.601418908319713,
+    "min_assignment_margin_px": 105.03085946624117,
+    "min_raw_separation_px": 107.5118268415992,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.911904485525012,
+      "median": 6.12382100725644,
+      "p95": 14.385455433280471,
+      "maximum": 17.16040973329976
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 9.293707801883082,
+      "median": 6.222401101629655,
+      "p95": 25.03580537342358,
+      "maximum": 32.94025560148892
+    },
+    "min_pose": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.20373019024604616,
+      "time_s": 352.33439999999996,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        7
+      ],
+      "min_m": 0.24296439676525097,
+      "time_s": 359.89799999999997,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        7
+      ],
+      "min_m": 0.3813563105941771,
+      "time_s": 0.3300000000000094,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      3,
+      4,
+      7
+    ],
+    "logged_arrival_ids": [
+      2,
+      3,
+      4,
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 63.64,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "052cc4da97e929fc6a9563d9b86b4b5b371f771f9d3f0a266909aa5241111aeb"
+  },
+  {
+    "run": "tnc_v13_ru_910003",
+    "video_sha256": "0c9b22b73f1f875c572796405b2a828181b3cfa9917fcb9e9f6eac34fa477690",
+    "log_sha256": "0c2b245b7571e1bf38bce953a51ed7fa4b7644d75ffc2deced3fbec0387def40",
+    "start_video_s": 31.026666666666756,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 8.425224951682594,
+    "min_assignment_margin_px": 102.13377220699546,
+    "min_raw_separation_px": 103.35009680451643,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 5.923152111684157,
+      "median": 4.755651121971859,
+      "p95": 12.183218317514877,
+      "maximum": 13.579799623840023
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 6.648008207500816,
+      "median": 4.080561841445351,
+      "p95": 20.276756670712782,
+      "maximum": 25.962146662345855
+    },
+    "min_pose": {
+      "pair": [
+        1,
+        7
+      ],
+      "min_m": 0.15214255556090636,
+      "time_s": 357.9971999999999,
+      "frames_under_20cm": 1119
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        7
+      ],
+      "min_m": 0.20684775400493083,
+      "time_s": 330.03959999999995,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        6
+      ],
+      "min_m": 0.3935144778715527,
+      "time_s": 34.2275999999999,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      6,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 27.96,
+    "partial": false,
+    "final_nominal_s": 359.97719999999987,
+    "trace_sha256": "927c6657263910779011dc6965d3fffa03f0906cdfe0004d9ca560b253076ae9"
+  },
+  {
+    "run": "tnc_v13_ps_910004",
+    "video_sha256": "fd60878ebc6d581ba22fb3357665c63a762982e11a74bca81fff45a1cb34b85f",
+    "log_sha256": "9fcc080e70e1f3a075ac3048b348fbc8049745ec8fec29b121f70887372e4fd1",
+    "start_video_s": 39.30666666666667,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 4,
+    "max_step_px": 9.444374402713082,
+    "min_assignment_margin_px": 99.43706522359314,
+    "min_raw_separation_px": 103.3820512690683,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 7.94914534457571,
+      "median": 7.3520946917969106,
+      "p95": 17.79277780907446,
+      "maximum": 21.62615823473461
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 8.747421417625898,
+      "median": 3.0489192847069577,
+      "p95": 26.741253860593204,
+      "maximum": 34.109267372062256
+    },
+    "min_pose": {
+      "pair": [
+        1,
+        2
+      ],
+      "min_m": 0.1910696151372969,
+      "time_s": 358.2348,
+      "frames_under_20cm": 69
+    },
+    "min_chassis": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.23490802187037133,
+      "time_s": 355.6608,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.37415753758071835,
+      "time_s": 0.21119999999999783,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      6
+    ],
+    "logged_arrival_ids": [
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 36.12,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "a323052e45b24691e9e4e0cd49ef3736ea29eab8dbb746c0e7ff6dc0bcc77138"
+  },
+  {
+    "run": "tnc_v13_pu_910004",
+    "video_sha256": "f81ffce689cca3942edf27374c307b29b1cad66fd33209e81dfce7fdac6c2ece",
+    "log_sha256": "715c8d041bf4b8194289f6eb0588ab8ac6faf69edd3fc5a5daea4105bbaab2e9",
+    "start_video_s": 37.78666666666669,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 2,
+    "max_step_px": 10.071752758230062,
+    "min_assignment_margin_px": 113.8717737612613,
+    "min_raw_separation_px": 116.3717737612613,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 10.062200589618861,
+      "median": 10.285081424141216,
+      "p95": 15.176355525551873,
+      "maximum": 16.811089356482356
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 9.074052544814126,
+      "median": 7.263158961197121,
+      "p95": 23.830370541477233,
+      "maximum": 30.803172833282304
+    },
+    "min_pose": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.20117945548709504,
+      "time_s": 359.9772,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.24402047000171098,
+      "time_s": 359.9376,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        5
+      ],
+      "min_m": 0.3927551608281065,
+      "time_s": 40.08839999999998,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      7
+    ],
+    "logged_arrival_ids": [
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 34.800000000000004,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "8c0de7bc1db36178fa9c24c572ff76ffb9be1a708f95161acc8a4135c17e70ec"
+  },
+  {
+    "run": "tnc_v13_rs_910004",
+    "video_sha256": "12560f7365dfc56e1bcdbe46a72e8c4e2e865f52716704807c9bd5af4aa553a3",
+    "log_sha256": "d6acd59eeb500968f4457dce33e0b2cab1f68b19b02789225ed42e37a3942446",
+    "start_video_s": 38.78666666666669,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 9.922781415568812,
+    "min_assignment_margin_px": 100.23677142265367,
+    "min_raw_separation_px": 101.78321016500222,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.5900162416263495,
+      "median": 6.462678405259609,
+      "p95": 9.937855189959619,
+      "maximum": 10.233607208803027
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 6.579382290069732,
+      "median": 3.6281479558041276,
+      "p95": 19.353513325436452,
+      "maximum": 23.256600694384368
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        4
+      ],
+      "min_m": 0.2124802302379803,
+      "time_s": 358.98720000000003,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        2
+      ],
+      "min_m": 0.21679798681588694,
+      "time_s": 359.9376,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.3902308130597259,
+      "time_s": 97.4292,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "logged_arrival_ids": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 35.480000000000004,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "d7fa16d8158113e9aea2e3c33875fd2ea435aae018584c61f7a8cd1770f3c9d4"
+  },
+  {
+    "run": "tnc_v13_ru_910004",
+    "video_sha256": "13c6217ba59bd41e72969ca5d141d81b14f4dcee09f82890412c8a9b36a625e8",
+    "log_sha256": "7eb63a137c26dceefd8f4aebe6015f53967e0537fdffa48a071209d899b87d52",
+    "start_video_s": 37.18666666666667,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 4,
+    "max_step_px": 13.933811453144736,
+    "min_assignment_margin_px": 111.9345394798548,
+    "min_raw_separation_px": 113.05480694130192,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.572722032342952,
+      "median": 6.3169746012814745,
+      "p95": 9.65215853516478,
+      "maximum": 10.174329425658247
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 8.347163994179088,
+      "median": 6.4418514628970165,
+      "p95": 21.766130106882432,
+      "maximum": 22.110230453365936
+    },
+    "min_pose": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.20969402008870275,
+      "time_s": 353.4432,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.24815724521116156,
+      "time_s": 318.0408,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        3
+      ],
+      "min_m": 0.3746506444426227,
+      "time_s": 4.844399999999998,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      6
+    ],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 33.6,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "f76cf494ad643ca12a258b2e2b221eb3ae762543ca0c71cc5dc69eda181cd17d"
+  },
+  {
+    "run": "tnc_v13_ps_910005",
+    "video_sha256": "c92e5f2a70d5d442195d0fa5e44e82a49060dae3e8a245178bb594ed6dd39f3b",
+    "log_sha256": "305722454876c1e822d249406a4920ed5a798db794d1e2a8f09d555b3239aec9",
+    "start_video_s": 33.70666666666665,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 10,
+    "max_step_px": 8.988229972814526,
+    "min_assignment_margin_px": 81.68061316286511,
+    "min_raw_separation_px": 88.05424205504549,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 5.926338094631768,
+      "median": 5.86193355683492,
+      "p95": 11.153887456092239,
+      "maximum": 12.224341209133616
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 2.731243893876031,
+      "median": 2.5428406369145677,
+      "p95": 4.090471413894969,
+      "maximum": 4.093961859110802
+    },
+    "min_pose": {
+      "pair": [
+        0,
+        6
+      ],
+      "min_m": 0.15592515668326148,
+      "time_s": 355.26480000000004,
+      "frames_under_20cm": 987
+    },
+    "min_chassis": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.19647020823282665,
+      "time_s": 350.3148,
+      "frames_under_20cm": 3
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        3
+      ],
+      "min_m": 0.3776646619461834,
+      "time_s": 0.1716000000000198,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      7,
+      6
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      0,
+      6,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      3,
+      6
+    ],
+    "logged_arrival_ids": [
+      3,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 29.84,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "56490ad77cd7353aacb81e12e07716145606eac28560ed668349f1579a90bf11"
+  },
+  {
+    "run": "tnc_v13_pu_910005",
+    "video_sha256": "5b1781d1f38a977ad77831cd37a7d8aa69887bedf6f6cfccfd3bb8dfee2e939a",
+    "log_sha256": "f9e857d226f62ec91841d75418f6b6df8664a98898aaaec73f25ae9d7c2c27ea",
+    "start_video_s": 33.50666666666666,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 17,
+    "max_step_px": 10.325657018595823,
+    "min_assignment_margin_px": 102.4100414548782,
+    "min_raw_separation_px": 105.52525143445692,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 7.748340220445932,
+      "median": 7.897383126358076,
+      "p95": 11.986345189623636,
+      "maximum": 13.287176581085662
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 8.607764052846429,
+      "median": 4.451450423834724,
+      "p95": 18.87224069227384,
+      "maximum": 20.104829378803863
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        3
+      ],
+      "min_m": 0.1651451864624715,
+      "time_s": 359.9376,
+      "frames_under_20cm": 332
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        2
+      ],
+      "min_m": 0.219514332870931,
+      "time_s": 333.5244,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        3
+      ],
+      "min_m": 0.38382268184952634,
+      "time_s": 24.882000000000005,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      7,
+      6
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      0,
+      6,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      3,
+      6
+    ],
+    "logged_arrival_ids": [
+      3,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 29.36,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "b45bc10352ffac7146aa80a470143a7e26f2503ab61e8632043dfafda0a65624"
+  },
+  {
+    "run": "tnc_v13_rs_910005",
+    "video_sha256": "0981bebb736b3e61ee7fd82e22fa8b5ccd7aeae27ac2438c678b25f2e42c9c15",
+    "log_sha256": "0a61d1779f9961fba3f9c90efc4150931c56e6d1ae4bad1ae774bd7eb66ac87d",
+    "start_video_s": 36.94666666666666,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 7.8072060420704945,
+    "min_assignment_margin_px": 101.16103907295597,
+    "min_raw_separation_px": 107.16364308787425,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.606690135413693,
+      "median": 6.2751298507289555,
+      "p95": 12.246270902956883,
+      "maximum": 12.988840418048849
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 7.354472553769214,
+      "median": 5.353943272860754,
+      "p95": 18.107290851539098,
+      "maximum": 21.85124287291569
+    },
+    "min_pose": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.18813815513250357,
+      "time_s": 355.7004,
+      "frames_under_20cm": 402
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        5
+      ],
+      "min_m": 0.20519243095139428,
+      "time_s": 345.8400000000001,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        3
+      ],
+      "min_m": 0.38736195017646086,
+      "time_s": 97.50840000000001,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      7,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      4,
+      6
+    ],
+    "logged_arrival_ids": [
+      2,
+      4,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 32.480000000000004,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "bf8f2ccebb733b88f9ef1b9212781ae47727164ddd8f908058023b9f2146ba78"
+  },
+  {
+    "run": "tnc_v13_ru_910005",
+    "video_sha256": "cbb90ef9c63d2be4a748ca4da0a0b5b67007fce30551b899843b02fc4d79f24f",
+    "log_sha256": "49bbded3b4c1e2b5650f2f565e5e47f9886b9828770d88999b263d8be39277db",
+    "start_video_s": 49.42666666666668,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 21,
+    "max_step_px": 12.34464510591356,
+    "min_assignment_margin_px": 75.15485112860766,
+    "min_raw_separation_px": 80.80197790761379,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 15.002063653482272,
+      "median": 15.390379713429645,
+      "p95": 25.549864674645853,
+      "maximum": 27.56210059290505
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 7.2077945920072,
+      "median": 4.020076010247491,
+      "p95": 21.243531995468604,
+      "maximum": 26.045179588425455
+    },
+    "min_pose": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.12552576353843492,
+      "time_s": 358.94759999999997,
+      "frames_under_20cm": 777
+    },
+    "min_chassis": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.1804926492712742,
+      "time_s": 358.94759999999997,
+      "frames_under_20cm": 206
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.3782110555650663,
+      "time_s": 0.2903999999999891,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      6,
+      7,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 45.88,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "3463e5cd72c12e1ec375f3732c680c5eebee33d6991cedc68716884e2eb32000"
+  },
+  {
+    "run": "tnc_v13_ps_910006",
+    "video_sha256": "545437ecc9aff0529d529cffc15dfef2f6d7a58b8fbc16b66feaf71078680738",
+    "log_sha256": "7aba06c6ed2d0066b1a9f12131ded59e897cb96c9f794863b36e099e3cb50aa6",
+    "start_video_s": 35.866666666666674,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 11.457241420756048,
+    "min_assignment_margin_px": 121.01955938569316,
+    "min_raw_separation_px": 128.80057640847977,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 7.439079668548503,
+      "median": 6.281062976740634,
+      "p95": 14.138947123404906,
+      "maximum": 14.962903824938582
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 5.749994319975751,
+      "median": 4.798470351308895,
+      "p95": 13.25239823314462,
+      "maximum": 13.727650694393807
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        6
+      ],
+      "min_m": 0.21888347903398314,
+      "time_s": 312.8136,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.26728766922493513,
+      "time_s": 320.6148,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        4
+      ],
+      "min_m": 0.3859525023338174,
+      "time_s": 0.44879999999999276,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      7,
+      6,
+      6,
+      6
+    ],
+    "cue_counts": [
+      0,
+      6,
+      6,
+      0,
+      0,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      4
+    ],
+    "logged_arrival_ids": [
+      3,
+      4
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 32.92,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "f2fb199b77b41bd8db974623cb9c077999dd4e2109c03a9972bbc08ca6275c45"
+  },
+  {
+    "run": "tnc_v13_pu_910006",
+    "video_sha256": "15315e6d192eea95b9d9cfea4a5ab46dc1f42c160f0d2b5a859cf36bd2b47359",
+    "log_sha256": "cd0d0fd2f6a9fc4ae9c98e7f731e28d4897fbce10478213091dbc3d7269bd9f6",
+    "start_video_s": 45.54666666666668,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 15.101647116403784,
+    "min_assignment_margin_px": 98.87528231393766,
+    "min_raw_separation_px": 105.53987195229206,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 9.43380808765476,
+      "median": 8.311714646285651,
+      "p95": 17.379526341881874,
+      "maximum": 19.05560935131007
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 4.948110107085822,
+      "median": 4.451246840074148,
+      "p95": 11.794648420896696,
+      "maximum": 14.385769009905452
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        4
+      ],
+      "min_m": 0.14405025202098884,
+      "time_s": 335.9796,
+      "frames_under_20cm": 748
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        4
+      ],
+      "min_m": 0.19028175817118115,
+      "time_s": 334.83119999999997,
+      "frames_under_20cm": 96
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        2
+      ],
+      "min_m": 0.38348810778295966,
+      "time_s": 38.70239999999998,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      7,
+      6,
+      6,
+      6
+    ],
+    "cue_counts": [
+      0,
+      6,
+      6,
+      0,
+      0,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      4
+    ],
+    "logged_arrival_ids": [
+      3,
+      4
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 42.72,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "2ccb77291024e3f1c10911d1c63ade9dff0cda7b2dd769fdfcbc6f22b90d5a66"
+  },
+  {
+    "run": "tnc_v13_rs_910006",
+    "video_sha256": "4ceb1588ea2aad63fef805033581ea72d370d71bf82edee2a199e9d4c190a90b",
+    "log_sha256": "b96667f3cde5e18e4ecc8765812c65af5f4587863433e2554f603dac61115611",
+    "start_video_s": 133.38666666666666,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 9.371634552456213,
+    "min_assignment_margin_px": 96.24338983110144,
+    "min_raw_separation_px": 100.30449942134335,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 8.369663950908542,
+      "median": 9.207828833647138,
+      "p95": 11.207407509217035,
+      "maximum": 11.279243829228529
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 10.944482211429067,
+      "median": 6.99780222215289,
+      "p95": 25.087603916180484,
+      "maximum": 25.22092778257578
+    },
+    "min_pose": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.17274764672391565,
+      "time_s": 326.27760000000006,
+      "frames_under_20cm": 531
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.2082399276475421,
+      "time_s": 328.5348,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        4
+      ],
+      "min_m": 0.3898080134855672,
+      "time_s": 124.04040000000002,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      7,
+      6,
+      6,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "logged_arrival_ids": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 128.72,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "b4d616948ce923281a1bd82b6902ca373e20ffbe21c682799733e69d479eeb51"
+  },
+  {
+    "run": "tnc_v13_ru_910006",
+    "video_sha256": "919886965259fcca6dcf121ef1b62d27692a11ebfc0575adf54fd022885bff82",
+    "log_sha256": "04b26074fe03e625212ef7828915d0c0ba8c9e3b5c90a94cdd63f72af6d46791",
+    "start_video_s": 36.78666666666669,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 12.026441518458611,
+    "min_assignment_margin_px": 115.01085001576017,
+    "min_raw_separation_px": 122.47346370655241,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 9.336662668499404,
+      "median": 8.767501189960976,
+      "p95": 13.708337365434735,
+      "maximum": 15.542053490846705
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 5.552728791100053,
+      "median": 4.85599845592319,
+      "p95": 11.500483553486577,
+      "maximum": 11.875537291782429
+    },
+    "min_pose": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.20352347490784342,
+      "time_s": 349.404,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        4,
+        5
+      ],
+      "min_m": 0.2473535965538371,
+      "time_s": 345.40439999999995,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        2
+      ],
+      "min_m": 0.3903837280514944,
+      "time_s": 83.84639999999997,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      7,
+      6,
+      6,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 33.32,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "eb61e78e036f9446b45a8f1f264ccd06f26bdb5e8cd93cf2da581331912b0f9f"
+  },
+  {
+    "run": "tnc_v13_ps_910007",
+    "video_sha256": "14cc0fd2faecf6b8175b6a3a5a3642418db8ac5f4707922e42bf07a43b45579e",
+    "log_sha256": "3a301c26c64ca15544cd76461fc4de215ecfb7ddc3e6aba905b3009cfdd90149",
+    "start_video_s": 34.866666666666674,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 13.273066145028212,
+    "min_assignment_margin_px": 101.11023139834245,
+    "min_raw_separation_px": 103.00937046738319,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 8.25451579717934,
+      "median": 8.50265118429228,
+      "p95": 12.62805264034817,
+      "maximum": 13.21847710909699
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 4.919000952218885,
+      "median": 3.557200991220679,
+      "p95": 10.96106697173028,
+      "maximum": 12.980361582282203
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        4
+      ],
+      "min_m": 0.18544379123820387,
+      "time_s": 355.8192000000001,
+      "frames_under_20cm": 498
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        6
+      ],
+      "min_m": 0.22232939754139047,
+      "time_s": 339.46439999999996,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.3909211102839467,
+      "time_s": 102.14159999999998,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      6
+    ],
+    "logged_arrival_ids": [
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 31.84,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "3647acdb4f63b8d6b626f0928290a1aec6ce9ccd7027c67754074feebc29298f"
+  },
+  {
+    "run": "tnc_v13_pu_910007",
+    "video_sha256": "72f1ca7792096b48622d16bd1812abfd98900c91af9d0f7418d3f3f7535b0f79",
+    "log_sha256": "1502038e114e7e12863819447495435d6c8d1806792d8a9eee07beaceef42a6e",
+    "start_video_s": 49.54666666666668,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 13.058385700282436,
+    "min_assignment_margin_px": 88.19196763792105,
+    "min_raw_separation_px": 91.17950352604626,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 9.19959892393118,
+      "median": 8.086203473956335,
+      "p95": 14.713847733575296,
+      "maximum": 14.719811735157561
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 8.090280063133758,
+      "median": 7.006552109645929,
+      "p95": 19.039383502727325,
+      "maximum": 22.993050756187518
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        3
+      ],
+      "min_m": 0.15150977690855763,
+      "time_s": 327.42600000000004,
+      "frames_under_20cm": 821
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        3
+      ],
+      "min_m": 0.18463046234269032,
+      "time_s": 326.7132,
+      "frames_under_20cm": 39
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.3803119301010978,
+      "time_s": 108.3192,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      4,
+      6
+    ],
+    "logged_arrival_ids": [
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 46.800000000000004,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "45f0464216cd041dd9e1185f78963fbc38918e219b2bbafcfd97ab3b18c84cd8"
+  },
+  {
+    "run": "tnc_v13_rs_910007",
+    "video_sha256": "15cf5b02cff2547a60a7a114c7789431351d52e06369ff57753b6e7f6e34853a",
+    "log_sha256": "20e6c1bad0d47e97e4ade8fc8e3b70538e093c7b3227c1f4074a2685299fa094",
+    "start_video_s": 36.18666666666667,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 11.076040059810234,
+    "min_assignment_margin_px": 104.87917804115828,
+    "min_raw_separation_px": 106.6801182441019,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 8.277005848445732,
+      "median": 7.739786076073582,
+      "p95": 13.623667207562331,
+      "maximum": 15.190013351803936
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 5.413360436261899,
+      "median": 4.126669322046775,
+      "p95": 13.326607448483559,
+      "maximum": 14.37765712403127
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        3
+      ],
+      "min_m": 0.18256350097556429,
+      "time_s": 358.98720000000003,
+      "frames_under_20cm": 535
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        4
+      ],
+      "min_m": 0.19617925442284964,
+      "time_s": 337.9596,
+      "frames_under_20cm": 8
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.38816681594512,
+      "time_s": 84.9552,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      4,
+      6
+    ],
+    "logged_arrival_ids": [
+      3,
+      4,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 32.88,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "f44272e41c2fe49d7cfdb36870aeb3373140745813f16abb74640b3bd815c534"
+  },
+  {
+    "run": "tnc_v13_ru_910007",
+    "video_sha256": "0917af7bec1c1997bc16f2fbffc225ff6631f437592f9e7f5f6a81a3f77aba33",
+    "log_sha256": "d070dd8c25712a0cc6a75e464b855703dc7428d30630373e91d5e21e87dcc94b",
+    "start_video_s": 37.26666666666665,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 6,
+    "max_step_px": 19.92562787152674,
+    "min_assignment_margin_px": 101.9308213045008,
+    "min_raw_separation_px": 103.513339457284,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 7.606132049636031,
+      "median": 6.609019832810857,
+      "p95": 13.808815362451618,
+      "maximum": 14.295222414956996
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 6.508757725302701,
+      "median": 3.4322022444725184,
+      "p95": 17.29696757656942,
+      "maximum": 17.904290576164094
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        5
+      ],
+      "min_m": 0.20565183963978934,
+      "time_s": 324.7332000000001,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        5
+      ],
+      "min_m": 0.2333177644568815,
+      "time_s": 333.20760000000007,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        2
+      ],
+      "min_m": 0.38265152811677255,
+      "time_s": 149.3844,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 33.8,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "116e357c0f24456b79630f5a326bcf23155b0bf8c1b10f75de17f463f330455c"
+  },
+  {
+    "run": "tnc_v13_ps_910008",
+    "video_sha256": "e82860ce043499e22e3a8fa42060bdf7dc7c4953c0b0d2d0de9e017f69fefb7c",
+    "log_sha256": "77ec6b24806208f34dde9c4ec3468b60d2f0c885b91be38be57edaff1334f08a",
+    "start_video_s": 37.4666666666667,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 9.848150274619382,
+    "min_assignment_margin_px": 98.41339606162468,
+    "min_raw_separation_px": 102.81766034896935,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 8.425029550822742,
+      "median": 8.294020653021285,
+      "p95": 13.874657497976965,
+      "maximum": 15.262346715036706
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 8.540366385075988,
+      "median": 8.88509445249739,
+      "p95": 15.502996325309487,
+      "maximum": 15.759156588846235
+    },
+    "min_pose": {
+      "pair": [
+        5,
+        6
+      ],
+      "min_m": 0.15609097208702238,
+      "time_s": 351.30479999999994,
+      "frames_under_20cm": 821
+    },
+    "min_chassis": {
+      "pair": [
+        5,
+        6
+      ],
+      "min_m": 0.2064849553640837,
+      "time_s": 351.384,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        4
+      ],
+      "min_m": 0.3909231927542166,
+      "time_s": 73.47119999999998,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      7,
+      6,
+      7,
+      6,
+      6,
+      6
+    ],
+    "cue_counts": [
+      6,
+      0,
+      6,
+      0,
+      0,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      4
+    ],
+    "logged_arrival_ids": [
+      2,
+      4
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 34.12,
+    "partial": false,
+    "final_nominal_s": 359.9771999999999,
+    "trace_sha256": "3630e6ba8896f6e8b7e588d62f4f5d330c02e164817d30e0b3b73d0103f904d5"
+  },
+  {
+    "run": "tnc_v13_pu_910008",
+    "video_sha256": "ae4f9ea4fd07d0071ca0a70b27103c13a522dd4422b583ee83fbe757856a5830",
+    "log_sha256": "cc397ef4c22b4e4dfd62e2eebd1f066975ef31f11d8e262987ea5b47c34d6c8d",
+    "start_video_s": 98.82666666666665,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 3,
+    "max_step_px": 9.02893470317178,
+    "min_assignment_margin_px": 126.00952658133374,
+    "min_raw_separation_px": 127.9902474601485,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.056433883178832,
+      "median": 5.91567341541797,
+      "p95": 10.906789077323372,
+      "maximum": 12.014239586245488
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 5.338223559831386,
+      "median": 2.4941742484599265,
+      "p95": 17.784321673076395,
+      "maximum": 23.06506631021934
+    },
+    "min_pose": {
+      "pair": [
+        0,
+        1
+      ],
+      "min_m": 0.23124959662211325,
+      "time_s": 344.3748,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        1
+      ],
+      "min_m": 0.24340694813216915,
+      "time_s": 348.81000000000006,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        7
+      ],
+      "min_m": 0.3531932231772738,
+      "time_s": 10.66560000000002,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      7,
+      6,
+      7,
+      6,
+      6,
+      6
+    ],
+    "cue_counts": [
+      6,
+      0,
+      6,
+      0,
+      0,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      4
+    ],
+    "logged_arrival_ids": [
+      2,
+      4
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 95.44,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "ffd4d21f46bd1ba2e531d23e3da7860eefec551cb8052fd44354b6c03f4df0a7"
+  },
+  {
+    "run": "tnc_v13_rs_910008",
+    "video_sha256": "386eac5bd4a2282825a646889bb1f784487737c36640579ba23a86573766df39",
+    "log_sha256": "b80bf62b66e0a8a17369000861f0b16a617d82abaa787295053e6bd05409e0be",
+    "start_video_s": 37.50666666666666,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 9.72547964862866,
+    "min_assignment_margin_px": 101.21176646243886,
+    "min_raw_separation_px": 105.69374417093346,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 6.422245325908022,
+      "median": 5.259338658976663,
+      "p95": 11.92389351332123,
+      "maximum": 12.679906650101623
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 2.8546146649943083,
+      "median": 1.663610251642902,
+      "p95": 9.786653367986602,
+      "maximum": 13.88208479555282
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        6
+      ],
+      "min_m": 0.16282708236389384,
+      "time_s": 353.166,
+      "frames_under_20cm": 586
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        6
+      ],
+      "min_m": 0.2226397564995062,
+      "time_s": 353.166,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        4
+      ],
+      "min_m": 0.3873339907471972,
+      "time_s": 99.13200000000005,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      7,
+      6,
+      7,
+      6,
+      6,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      4,
+      6
+    ],
+    "logged_arrival_ids": [
+      3,
+      4,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 33.6,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "408415ca8dff8429ba44bc34e3ebd08fc4e16244e8a75031a5ccf494bf8e936e"
+  },
+  {
+    "run": "tnc_v13_ru_910008",
+    "video_sha256": "8881436062ed926a2bb694f172050d67fbccf9f66f7946ad114f40abdaaa4b36",
+    "log_sha256": "bb434066cc3b56895a9bcfb7ccd9b832abbca66336618aceee1281a988080255",
+    "start_video_s": 32.10666666666668,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 8.531107702221307,
+    "min_assignment_margin_px": 108.23685567349366,
+    "min_raw_separation_px": 110.17838284991971,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 8.119595566048119,
+      "median": 6.125151621247548,
+      "p95": 20.338816245139284,
+      "maximum": 26.327856060537556
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 16.975273017257905,
+      "median": 8.205053384606853,
+      "p95": 58.07800247841149,
+      "maximum": 81.37991213975222
+    },
+    "min_pose": {
+      "pair": [
+        1,
+        2
+      ],
+      "min_m": 0.1317112574510328,
+      "time_s": 334.6332,
+      "frames_under_20cm": 1146
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        2
+      ],
+      "min_m": 0.1924631058661217,
+      "time_s": 334.6332,
+      "frames_under_20cm": 568
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        4
+      ],
+      "min_m": 0.38733000959813835,
+      "time_s": 74.4612,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      7,
+      6,
+      7,
+      6,
+      6,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 29.2,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "b20cc1d93985e30af28ef6f66c948f46003a4ad81ad4d2295e1df5b0f9c60773"
+  },
+  {
+    "run": "tnc_v13_ps_910009",
+    "video_sha256": "a39cff7d2138dce3a656e4a5f799c984eb07e1ac808591d63619fabb2fe9c982",
+    "log_sha256": "681c55da023bf4d0ce3ab3a3525970253c938fe0ac8f7788e05a85a243ee5e81",
+    "start_video_s": 253.5866666666667,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 19.28733700485142,
+    "min_assignment_margin_px": 103.21946415615511,
+    "min_raw_separation_px": 105.11507744427793,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 7.502766675848472,
+      "median": 7.845188046332554,
+      "p95": 11.288437765762529,
+      "maximum": 11.643826495566248
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 5.909952916433748,
+      "median": 3.961451733876866,
+      "p95": 14.634691541440654,
+      "maximum": 17.227283548984502
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        3
+      ],
+      "min_m": 0.15425439159848525,
+      "time_s": 359.9772,
+      "frames_under_20cm": 1006
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        3
+      ],
+      "min_m": 0.20683843032872648,
+      "time_s": 359.8584,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.3775096104706489,
+      "time_s": 0.4091999999999655,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      6
+    ],
+    "logged_arrival_ids": [
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 250.64000000000004,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "016a67d871508c9da1f25ec139e59b87fe7b4ad72c9d1a1aa67c66fd2bee96c8"
+  },
+  {
+    "run": "tnc_v13_pu_910009",
+    "video_sha256": "e5bba86711d425dbb739ed314b07324388033ecd4d7b24243095a3790e61fb8c",
+    "log_sha256": "a4151fd4b91988fb7df430086ac004f818b881245265f5d57365f8ef8ca7a328",
+    "start_video_s": 42.386666666666656,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 12.5,
+    "min_assignment_margin_px": 103.80399378079643,
+    "min_raw_separation_px": 104.99397671389737,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 8.978127041618151,
+      "median": 5.788123048437288,
+      "p95": 20.42798716360393,
+      "maximum": 22.568169902814752
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 8.376674409278925,
+      "median": 7.605986288457254,
+      "p95": 15.58762400648749,
+      "maximum": 15.84555095454825
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        5
+      ],
+      "min_m": 0.17260122423533708,
+      "time_s": 340.1772,
+      "frames_under_20cm": 383
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        5
+      ],
+      "min_m": 0.22219698007456778,
+      "time_s": 341.4444000000001,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.3906623048194482,
+      "time_s": 9.51720000000001,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      0,
+      0,
+      0,
+      0,
+      6,
+      6
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      7
+    ],
+    "logged_arrival_ids": [
+      7
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 37.56,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "27db08c794fe3aa52f29d7079d33b1ae5bd5ca99c4f8d9673af26d95ddde5f42"
+  },
+  {
+    "run": "tnc_v13_rs_910009",
+    "video_sha256": "5b06cc15f8cdfe2d73aab2c0697e22ed6a0e80578018316f2437f32505a03bdf",
+    "log_sha256": "c6116250f4e3f7aa85f06901b8c49c67e3c3106a00e3511bbf272a89a47e6e14",
+    "start_video_s": 38.5866666666667,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 10.632692374546583,
+    "min_assignment_margin_px": 103.36490026362618,
+    "min_raw_separation_px": 105.72740528556454,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 5.146591536683097,
+      "median": 4.5458195568780715,
+      "p95": 10.300322641405254,
+      "maximum": 10.30202199511896
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 6.886551936649254,
+      "median": 6.702461271266159,
+      "p95": 12.288387228593617,
+      "maximum": 13.361587389072266
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        3
+      ],
+      "min_m": 0.15865852774728004,
+      "time_s": 352.37399999999997,
+      "frames_under_20cm": 919
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.21051781897994987,
+      "time_s": 322.31759999999997,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        7
+      ],
+      "min_m": 0.3857706971105911,
+      "time_s": 0.013199999999966891,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      4,
+      6
+    ],
+    "logged_arrival_ids": [
+      3,
+      4,
+      6
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 35.36,
+    "partial": false,
+    "final_nominal_s": 359.9771999999999,
+    "trace_sha256": "b7ce4fe370c47d64d336bc76ed044f26f6beaf60605bd930596dd5e5d6e0121b"
+  },
+  {
+    "run": "tnc_v13_ru_910009",
+    "video_sha256": "7cac559ea7350992ea39392d4b219587d105690273b32b5a0207d2c51d76bb56",
+    "log_sha256": "f993fe3f3a1177d313b259f645d1f92e153b445f699a42008ab5d3604f64bafc",
+    "start_video_s": 34.146666666666704,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 455,
+    "max_step_px": 16.47073546370046,
+    "min_assignment_margin_px": 89.45847462076185,
+    "min_raw_separation_px": 92.2818384554702,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 12.981260822716589,
+      "median": 7.1051856657614385,
+      "p95": 35.23651477505604,
+      "maximum": 38.02902910659505
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 9.172262891344287,
+      "median": 8.279853627855537,
+      "p95": 15.496644057720365,
+      "maximum": 15.73569106624291
+    },
+    "min_pose": {
+      "pair": [
+        5,
+        7
+      ],
+      "min_m": 0.1294041580609171,
+      "time_s": 337.128,
+      "frames_under_20cm": 1132
+    },
+    "min_chassis": {
+      "pair": [
+        5,
+        7
+      ],
+      "min_m": 0.18684746842694894,
+      "time_s": 337.128,
+      "frames_under_20cm": 251
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.3610307301879923,
+      "time_s": 35.13839999999996,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 31.2,
+    "partial": false,
+    "final_nominal_s": 359.9771999999999,
+    "trace_sha256": "32e1c01a843faf201f88bb4f3937dc703500972337c9c20c75a57e5854cf8a23"
+  },
+  {
+    "run": "tnc_v13_ps_910010",
+    "video_sha256": "8bd803cdd5d9eae92ebc8e0738d2d6650016d428bc80c86708a6d559c6efa9f2",
+    "log_sha256": "80b79dde1b7bc43cf28a6cb3a33075ced6ec61b028e1f181dee95a003faeed60",
+    "start_video_s": 29.027,
+    "nominal_per_video_s": 0.99,
+    "frames": 4707,
+    "glare_recoveries": 0,
+    "max_step_px": 6.908569262872179,
+    "min_assignment_margin_px": 168.50205037087906,
+    "min_raw_separation_px": 169.92313431902363,
+    "nearest_id_matches": null,
+    "endpoint_mm": null,
+    "heading_deg": null,
+    "min_pose": {
+      "pair": [
+        1,
+        5
+      ],
+      "min_m": 0.3664528015303898,
+      "time_s": 0.40887000000000023,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        1,
+        5
+      ],
+      "min_m": 0.3529893819770393,
+      "time_s": 25.35687,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        5
+      ],
+      "min_m": 0.3664528015303898,
+      "time_s": 0.40887000000000023,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      7,
+      6,
+      6
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      6,
+      0,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": null,
+    "logged_arrival_ids": [
+      3,
+      5
+    ],
+    "geometry_agreements": null,
+    "arrival_agreements": null,
+    "layout_s": 25.36,
+    "partial": true,
+    "final_nominal_s": 186.37046999999998,
+    "trace_sha256": "1bf26423b597ead0f4a206703aa242208a9ec315dde59ad1455cf4f923fbd515"
+  },
+  {
+    "run": "tnc_v13_pu_910010",
+    "video_sha256": "b41ad466c5db3c050961d4f975908681d59be2b47c31c42026fae1d512323bf9",
+    "log_sha256": "31edf929eac7abbd1cf78846372452792368f5b085df673a217a38da81f74c2a",
+    "start_video_s": 36.70666666666665,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 59,
+    "max_step_px": 13.838910357876875,
+    "min_assignment_margin_px": 110.40463657859755,
+    "min_raw_separation_px": 119.78407791384197,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 8.672987319378699,
+      "median": 7.833454009384881,
+      "p95": 14.111216879382729,
+      "maximum": 15.895340045405964
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 6.209860093769629,
+      "median": 5.795796579216727,
+      "p95": 11.322870827282134,
+      "maximum": 11.579087479233099
+    },
+    "min_pose": {
+      "pair": [
+        1,
+        3
+      ],
+      "min_m": 0.25091286658155637,
+      "time_s": 352.176,
+      "frames_under_20cm": 0
+    },
+    "min_chassis": {
+      "pair": [
+        0,
+        1
+      ],
+      "min_m": 0.26690425236452575,
+      "time_s": 352.0572,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        6
+      ],
+      "min_m": 0.3892931591569562,
+      "time_s": 60.12600000000001,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      7,
+      6,
+      6
+    ],
+    "cue_counts": [
+      0,
+      6,
+      0,
+      6,
+      0,
+      0
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      3,
+      5
+    ],
+    "logged_arrival_ids": [
+      3,
+      5
+    ],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 33.2,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "70087ef6733fb7291514e4983e89261e272fca0b460b6c26b85fd28157031766"
+  },
+  {
+    "run": "tnc_v13_rs_910010",
+    "video_sha256": "39aec7052aaf6f8a4d470c3d1eac3dec854a9b961966a44c2451364efded5688",
+    "log_sha256": "14149ed34e7d89b079f51ecc5e16182983cb1e5fc5bc13f0d1e5daf6874fb11b",
+    "start_video_s": 39.826666666666654,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 0,
+    "max_step_px": 9.892009926093763,
+    "min_assignment_margin_px": 106.96487085596142,
+    "min_raw_separation_px": 108.65890775813119,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 7.0490333793250475,
+      "median": 6.915275965101128,
+      "p95": 12.726190570699412,
+      "maximum": 14.992021480685677
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 3.2370927863277292,
+      "median": 2.1783016305168657,
+      "p95": 8.202523944298658,
+      "maximum": 10.083243071148177
+    },
+    "min_pose": {
+      "pair": [
+        3,
+        7
+      ],
+      "min_m": 0.14769784749468137,
+      "time_s": 353.8392,
+      "frames_under_20cm": 1318
+    },
+    "min_chassis": {
+      "pair": [
+        3,
+        7
+      ],
+      "min_m": 0.18861914528707677,
+      "time_s": 358.71000000000004,
+      "frames_under_20cm": 274
+    },
+    "min_information_pose": {
+      "pair": [
+        0,
+        3
+      ],
+      "min_m": 0.38641017705340297,
+      "time_s": 123.8028,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      7,
+      6,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [
+      2,
+      4,
+      6
+    ],
+    "logged_arrival_ids": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "geometry_agreements": 5,
+    "arrival_agreements": 5,
+    "layout_s": 36.56,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "14a355a8f22feace53b535034685333b5c303614271964a152025266b16d61df"
+  },
+  {
+    "run": "tnc_v13_ru_910010",
+    "video_sha256": "645454974183eb8383e450e7062a46b8535e53100830c4367b04ea94515383c6",
+    "log_sha256": "048e95a08d00321169064d07b96200a4373b0a8db40104500ec6273d8d367ebd",
+    "start_video_s": 33.94666666666666,
+    "nominal_per_video_s": 0.99,
+    "frames": 9091,
+    "glare_recoveries": 42,
+    "max_step_px": 11.687789083454229,
+    "min_assignment_margin_px": 117.70331144762994,
+    "min_raw_separation_px": 123.34973977892707,
+    "nearest_id_matches": 8,
+    "endpoint_mm": {
+      "n": 8,
+      "mean": 15.56067648631318,
+      "median": 6.596187198342288,
+      "p95": 45.507036476535994,
+      "maximum": 46.54789128785556
+    },
+    "heading_deg": {
+      "n": 8,
+      "mean": 10.391675979323011,
+      "median": 11.785024299375026,
+      "p95": 19.475174576915162,
+      "maximum": 22.82366866345854
+    },
+    "min_pose": {
+      "pair": [
+        2,
+        6
+      ],
+      "min_m": 0.1646977658233631,
+      "time_s": 350.6316,
+      "frames_under_20cm": 467
+    },
+    "min_chassis": {
+      "pair": [
+        2,
+        6
+      ],
+      "min_m": 0.21769097574692217,
+      "time_s": 346.632,
+      "frames_under_20cm": 0
+    },
+    "min_information_pose": {
+      "pair": [
+        1,
+        2
+      ],
+      "min_m": 0.3442075968788856,
+      "time_s": 124.3968,
+      "frames_under_20cm": 0
+    },
+    "episode_count": 38,
+    "matched": 38,
+    "log_episodes": 38,
+    "proximity_by_receiver": [
+      6,
+      7,
+      6,
+      7,
+      6,
+      6
+    ],
+    "cue_counts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "dwell_pass": 36,
+    "cue_support": 12,
+    "video_in_target_ids": [],
+    "logged_arrival_ids": [],
+    "geometry_agreements": 6,
+    "arrival_agreements": 6,
+    "layout_s": 29.8,
+    "partial": false,
+    "final_nominal_s": 359.9772,
+    "trace_sha256": "5d3dbbca5f4a1c7d93c88f2d19ce9d2293960ea04e35a82b2fe4fd3ffc2f4c46"
+  }
+]

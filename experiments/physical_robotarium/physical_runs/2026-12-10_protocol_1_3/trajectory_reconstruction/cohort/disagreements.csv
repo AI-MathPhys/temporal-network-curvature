@@ -1,0 +1,2 @@
+run,robot,x_m,y_m,log_x_m,log_y_m,error_mm,uncorrected_error_mm,heading_error_deg,nearest_log_id,target_error_m,log_target_error_m,within_radius,log_confident,log_arrived,virtual_cues
+tnc_v13_rs_910010,5,0.84332757331252,-0.4914870172125022,0.8399623472082709,-0.48638326229240103,6.113351046453674,51.28304697842116,1.9310453901503903,5,0.2844713120428334,0.27838523109502256,False,True,True,2

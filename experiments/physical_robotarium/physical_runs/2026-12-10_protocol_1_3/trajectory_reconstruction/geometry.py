@@ -53,22 +53,25 @@ def angles(obs):
     return np.angle(filt(u, 1.25)), np.minimum(abs(ref), abs(body))
 
 
-def registration(t, a):
+def registration(t, a, anchor_s=0.0):
     # Detect departure from the long pre-navigation stationary period.
-    base = np.median(a[(t > 250) & (t < 290)], axis=0)
+    # For extended startup, shift the search with the layout, never log times.
+    shift = max(0.0, anchor_s - 40.0)
+    relative = t - shift
+    base = np.median(a[(relative > 250) & (relative < 290)], axis=0)
     displacement = np.linalg.norm(a - base, axis=2)
-    ii = np.flatnonzero((t > 300) & (displacement.max(axis=1) > 12))
+    ii = np.flatnonzero((relative > 300) & (displacement.max(axis=1) > 12))
     if not len(ii):
         raise ValueError("Navigation onset not found")
     nav = t[ii[0]] - 0.22
     rate = 0.033 * 30
     start = nav - 300.003 / rate
-    if not 8 < start < 80 or not 0 < t[-1] - nav - 59.994 / rate < 10:
+    if not 8 < start - shift < 80 or not 0 < t[-1] - nav - 59.994 / rate < 10:
         raise ValueError("Check timing")
     return start, rate
 
 
-def dataset(p, cache=Path("cache")):
+def dataset(p, cache=Path("cache"), *, partial_lag=None):
     log = json.loads((p / "log.txt").read_text().strip().splitlines()[-1])
     name = (
         "tnc_v13_"
@@ -92,7 +95,12 @@ def dataset(p, cache=Path("cache")):
     if not np.isfinite(a[k:]).all():
         raise ValueError("Missing track, review before inference")
     px = smooth(a)
-    start, rate = registration(t, px)
+    if partial_lag is not None:
+        if p.name != "tnc_v13_ps_910010" or not np.isclose(t[-1], 217.28):
+            raise ValueError("Partial timing is reserved for the verified short recording")
+        start, rate = t[k] + partial_lag, 0.033 * 30
+    else:
+        start, rate = registration(t, px, t[k])
     tc = (t - start) * rate
     valid = (tc >= 0) & (
         tc < log["information_duration_s"] + log["navigation_duration_s"]
@@ -103,6 +111,9 @@ def dataset(p, cache=Path("cache")):
     sl = valid[k:]
     return {
         "run": p.name,
+        "layout_s": t[k],
+        "recording_s": t[-1] + 0.04,
+        "partial": partial_lag is not None,
         "log": log,
         "t": tc[valid],
         "video": t[valid],

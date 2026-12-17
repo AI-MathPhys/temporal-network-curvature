@@ -26,6 +26,22 @@ def glare(frame):
     ).reshape(-1, 2)
 
 
+def darker(frame, remove_spurs=False):
+    """Separate a chassis from the dark arena border when glare recovery fails."""
+    g = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
+    m = cv.morphologyEx((g <= 65).astype("uint8"), cv.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    if remove_spurs:
+        m = cv.morphologyEx(m, cv.MORPH_OPEN, cv.getStructuringElement(cv.MORPH_ELLIPSE, (7, 7)))
+    candidates = []
+    for contour in cv.findContours(m, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)[0]:
+        area = cv.contourArea(contour)
+        if 1500 < area < 5000:
+            center, (w, h), _ = cv.minAreaRect(contour)
+            if 35 < min(w, h) and max(w, h) < 85 and area > 0.5*w*h:
+                candidates.append(center)
+    return np.array(candidates).reshape(-1, 2)
+
+
 def layout(seed):
     ids = np.random.default_rng(seed).permutation(np.arange(2, 8))
     a = np.zeros((8, 2))
@@ -52,7 +68,11 @@ def track(folder, cache=Path("cache"), kind=0):
             return np.inf
         return d[linear_sum_assignment(d)].max()
 
-    anchor = next(i for i in np.where((t > 8) & (t < 80))[0] if init(i) < 50)
+    # Long middleware retries can place the first valid layout after 80 s.
+    # Keep the original spatial gate and accept only the first qualifying frame.
+    anchor = next((i for i in np.flatnonzero(t > 8) if init(i) < 50), None)
+    if anchor is None:
+        raise ValueError(f"No eight-robot starting layout in {folder.name}")
     a = np.full((len(t), 8, 2), np.nan)
     recovered = np.zeros(a.shape[:2], bool)
     cap = None
@@ -75,14 +95,28 @@ def track(folder, cache=Path("cache"), kind=0):
             if sign == 1 and len(r) < 8:
                 if cap is None:
                     cap = cv.VideoCapture(str(folder / "robotarium_video.mp4"))
-                if int(cap.get(1)) != k:
+                # Decode small gaps in sequence rather than seeking a keyframe
+                # repeatedly for intermittent glare on adjacent frames.
+                pos = int(cap.get(1))
+                if 0 < k - pos <= 120:
+                    for _ in range(k - pos):
+                        if not cap.grab():
+                            raise ValueError("Frame advance failed")
+                elif pos != k:
                     cap.set(1, k)
                 ok_frame, f = cap.read()
                 if not ok_frame or abs(cap.get(0) / 1000 - t[k]) > 0.002:
                     raise ValueError("Frame seek failed")
-                extra = glare(f)
+                bright = glare(f)
                 for u in sorted(set(range(8)) - set(r)):
+                    extra = bright
                     dist = np.linalg.norm(extra - prev[u], axis=1)
+                    if (dist < 30).sum() != 1:
+                        extra = darker(f)
+                        dist = np.linalg.norm(extra - prev[u], axis=1)
+                    if (dist < 30).sum() != 1:
+                        extra = darker(f, remove_spurs=True)
+                        dist = np.linalg.norm(extra - prev[u], axis=1)
                     if (dist < 30).sum() == 1:
                         a[k, u] = extra[dist.argmin()]
                         recovered[k, u] = True

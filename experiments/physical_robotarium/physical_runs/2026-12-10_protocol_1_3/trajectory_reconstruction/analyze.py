@@ -85,6 +85,12 @@ def analyze(d, w, base, out, tables):
     xy = map_xy(d, w)
     body = basis(d["p"]) @ w[:16].reshape(2, -1).T
     info = t < h["information_duration_s"]
+    partial = d.get("partial", False)
+    if partial:
+        if not info.all() or t[-1] <= h["tour_completion_s"] + 1:
+            raise ValueError("Incomplete tours or unexpected navigation")
+    elif t[-1] < 359.95:
+        raise ValueError("Truncated video cannot supply a deadline endpoint")
     if not np.all(np.isfinite(xy)) or np.max(np.diff(t)) > 0.041:
         raise ValueError("Incomplete record")
     np.savez_compressed(
@@ -114,7 +120,7 @@ def analyze(d, w, base, out, tables):
     conf = np.array([True, True] + [False] * 6)
     for e in h["exchanges"]:
         conf[e["receiver"]] = e["confident"]
-    for j in range(8):
+    for j in range(0 if partial else 8):
         tables["endpoints"].append(
             {
                 "run": name,
@@ -256,6 +262,11 @@ def analyze(d, w, base, out, tables):
         ),
         "camera_weights": w.tolist(),
     }
+    if partial:
+        # Never report a pre-navigation pose as a deadline measurement.
+        for key in ("nearest_id_matches", "endpoint_mm", "heading_deg",
+                    "video_in_target_ids", "geometry_agreements", "arrival_agreements"):
+            summary[key] = None
     return summary, xy
 
 

@@ -1,0 +1,219 @@
+{
+  "all_recordings": 40,
+  "frames": 359256,
+  "partial": [
+    "tnc_v13_ps_910010"
+  ],
+  "development": {
+    "recordings": 4,
+    "endpoints_mm": {
+      "n": 32,
+      "mean": 9.977399069616142,
+      "median": 7.295682885525922,
+      "p95": 32.746989029083686,
+      "maximum": 45.69370916538463
+    },
+    "uncorrected_mm": {
+      "n": 32,
+      "mean": 32.33235575003928,
+      "median": 30.52696096903389,
+      "p95": 56.577109639204366,
+      "maximum": 58.102090740168656
+    },
+    "yaw_deg": {
+      "n": 32,
+      "mean": 13.45871475310881,
+      "median": 4.18709357515772,
+      "p95": 82.37903427526112,
+      "maximum": 88.82251604916974
+    },
+    "nearest_id": 32,
+    "recipients": 24,
+    "geometry_agreements": 24,
+    "arrival_agreements": 24,
+    "video_arrivals": 6,
+    "log_arrivals": 6,
+    "logged_events": 152,
+    "detected_events": 152,
+    "matched_05s": 152,
+    "matched_1s": 152,
+    "timing_absolute_s": {
+      "n": 152,
+      "mean": 0.14394078947371453,
+      "median": 0.1518000000000299,
+      "p95": 0.27060000000003015,
+      "maximum": 0.3036000000000243
+    },
+    "scheduled_visits": 144,
+    "dwell_support": 144,
+    "cue_support": 48,
+    "visit_error_mm": {
+      "n": 144,
+      "mean": 6.263362474134308,
+      "median": 5.958250297893597,
+      "p95": 14.125197483911796,
+      "maximum": 19.56781150906195
+    }
+  },
+  "frozen_camera": {
+    "recordings": 35,
+    "endpoints_mm": {
+      "n": 280,
+      "mean": 8.183717173641844,
+      "median": 7.3053675211883995,
+      "p95": 16.471248440497344,
+      "maximum": 46.54789128785556
+    },
+    "uncorrected_mm": {
+      "n": 280,
+      "mean": 31.531324890023427,
+      "median": 30.882568687368416,
+      "p95": 53.022093481604735,
+      "maximum": 93.25626931282547
+    },
+    "yaw_deg": {
+      "n": 280,
+      "mean": 6.883809981111507,
+      "median": 4.660713183855842,
+      "p95": 21.163294419602494,
+      "maximum": 81.37991213975222
+    },
+    "nearest_id": 280,
+    "recipients": 210,
+    "geometry_agreements": 209,
+    "arrival_agreements": 209,
+    "video_arrivals": 55,
+    "log_arrivals": 56,
+    "logged_events": 1330,
+    "detected_events": 1330,
+    "matched_05s": 1260,
+    "matched_1s": 1330,
+    "timing_absolute_s": {
+      "n": 1330,
+      "mean": 0.2102670676691821,
+      "median": 0.19140000000003354,
+      "p95": 0.5118299999999909,
+      "maximum": 0.9965999999999902
+    },
+    "scheduled_visits": 1260,
+    "dwell_support": 1260,
+    "cue_support": 420,
+    "visit_error_mm": {
+      "n": 1260,
+      "mean": 7.460175036694535,
+      "median": 6.207802562746223,
+      "p95": 17.460709750076205,
+      "maximum": 50.97018601355374
+    }
+  },
+  "complete": {
+    "recordings": 39,
+    "endpoints_mm": {
+      "n": 312,
+      "mean": 8.367684547587926,
+      "median": 7.3053675211883995,
+      "p95": 16.816782089625065,
+      "maximum": 46.54789128785556
+    },
+    "uncorrected_mm": {
+      "n": 312,
+      "mean": 31.613481901307107,
+      "median": 30.882568687368416,
+      "p95": 53.76225874078377,
+      "maximum": 93.25626931282547
+    },
+    "yaw_deg": {
+      "n": 312,
+      "mean": 7.5581591884958454,
+      "median": 4.625553864023871,
+      "p95": 21.967787284118298,
+      "maximum": 88.82251604916974
+    },
+    "nearest_id": 312,
+    "recipients": 234,
+    "geometry_agreements": 233,
+    "arrival_agreements": 233,
+    "video_arrivals": 61,
+    "log_arrivals": 62,
+    "logged_events": 1482,
+    "detected_events": 1482,
+    "matched_05s": 1412,
+    "matched_1s": 1482,
+    "timing_absolute_s": {
+      "n": 1482,
+      "mean": 0.20346437246964694,
+      "median": 0.1913999999999838,
+      "p95": 0.4751999999999931,
+      "maximum": 0.9965999999999902
+    },
+    "scheduled_visits": 1404,
+    "dwell_support": 1404,
+    "cue_support": 468,
+    "visit_error_mm": {
+      "n": 1404,
+      "mean": 7.3374250302781014,
+      "median": 6.163505421548143,
+      "p95": 17.307138054655418,
+      "maximum": 50.97018601355374
+    }
+  },
+  "all_observed_tours": {
+    "episodes": 1520,
+    "matched_1s": 1520,
+    "matched_05s": 1450,
+    "supported_visits": 1440,
+    "shifted_visits": 1440,
+    "supported_cues": 480
+  },
+  "partial_clock_proxy_error_s": {
+    "n": 35,
+    "mean": 0.4813047619047503,
+    "median": 0.4796666666666578,
+    "p95": 0.944133333333323,
+    "maximum": 1.159666666666654
+  },
+  "min_observed_center_m": 0.1804926492712742,
+  "path_medians_mm": {
+    "same_time": {
+      "beacons": {
+        "n": 60,
+        "mean": 231.57552926026298,
+        "median": 118.63453089038882,
+        "p95": 593.8170234127563,
+        "maximum": 613.4420029266616
+      },
+      "recipients": {
+        "n": 60,
+        "mean": 8.358161860570995,
+        "median": 7.718899590956964,
+        "p95": 14.17075258995451,
+        "maximum": 16.031890968150357
+      }
+    },
+    "same_stage_fraction": {
+      "beacons": {
+        "n": 60,
+        "mean": 19.043191428941704,
+        "median": 14.18896200208368,
+        "p95": 39.60535662481345,
+        "maximum": 73.90501834388445
+      },
+      "recipients": {
+        "n": 60,
+        "mean": 8.448835105082747,
+        "median": 7.770625924445369,
+        "p95": 14.870135058549163,
+        "maximum": 16.935794296944394
+      }
+    }
+  },
+  "matched_blocks": 9,
+  "paired_pp": {
+    "log_single": 29.62962962962963,
+    "log_uncertain": -22.222222222222218,
+    "log_interaction": 51.851851851851855,
+    "video_single": 29.62962962962963,
+    "video_uncertain": -22.222222222222218,
+    "video_interaction": 51.851851851851855
+  }
+}

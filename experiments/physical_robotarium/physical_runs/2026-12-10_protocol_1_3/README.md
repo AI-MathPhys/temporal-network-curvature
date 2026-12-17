@@ -4,7 +4,7 @@
 
 Across ten matched seed blocks, rotating the cues changed the fraction of six recipients meeting the deadline by **+30.0 percentage points** for a single cue and **−23.3 points** for uncertain evidence. The difference between effects was **+53.3 points** (95% paired bootstrap interval 46.7 to 60.0). The three-observation threshold makes confidence impossible under rotating uncertain evidence. The physical outcome includes both confidence and timely arrival.
 
-All 40 runs have hardware logs. Nine also have recordings in this archive. The first four have full video reconstructions. [Five additional recordings](hardware_40/video_spot_checks.csv) were used for scene checks.
+All 40 runs have hardware logs. Nine also have recordings in this archive. The [40-run reconstruction](trajectory_reconstruction/cohort/) includes 39 complete runs and the recorded portion of PS 910010. See the [atlas](trajectory_reconstruction/cohort/atlas.pdf) and [source inventory](trajectory_reconstruction/cohort/sources.csv). [Five additional recordings](hardware_40/video_spot_checks.csv) were used for scene checks.
 
 ## Video reconstruction for seed 910001
 

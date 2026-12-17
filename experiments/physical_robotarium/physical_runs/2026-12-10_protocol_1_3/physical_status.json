@@ -14,7 +14,11 @@
   "final_completion_utc": "2026-12-17T15:11:55Z",
   "hardware_logs": 40,
   "archived_recordings": 9,
-  "full_video_reconstructions": 4,
+  "full_video_reconstructions": 39,
   "additional_video_spot_checks": 5,
-  "evidence": "hardware_40/receipts.json"
+  "evidence": "hardware_40/receipts.json",
+  "partial_video_reconstructions": 1,
+  "video_sources_verified": 40,
+  "partial_run": "tnc_v13_ps_910010",
+  "trajectory_report": "trajectory_reconstruction/cohort/README.md"
 }

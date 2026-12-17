@@ -1,4 +1,10 @@
-# Robotarium 1.3 video reconstruction • seed 910001
+# Robotarium 1.3 video reconstruction
+
+**[All 40 trials](cohort/) · [Trajectory atlas](cohort/atlas.pdf) · [Track inventory](cohort/runs.csv)**
+
+The full study covers 39 complete tracks and one recording that ends after the cue tours. The four development recordings and their original outputs below remain unchanged. The [follow-up guide](cohort/README.md) documents time registration for long startups, border recovery, missing data and pooled checks.
+
+## Development block · seed 910001
 
 [Two-page trajectory and encounter figures](results/trajectories.pdf) · [Numerical summary](results/summary.json) · [Endpoint audit](results/endpoints.csv) · [Input recordings and logs](https://github.com/AI-MathPhys/temporal-network-curvature/tree/4ea8746df6beed575895120f7b5c71d7f96738d8/experiments/physical_robotarium/physical_runs/2026-12-10_protocol_1_3/returned)
 
@@ -47,7 +53,7 @@ Rotation gained one arrival with single cues and lost one with uncertain evidenc
 Use Python 3.12 and run the commands below from this directory. The [parent folder](../) contains the original recordings, logs and publication checksums. Analysis checks the eight input hashes. The unit tests use the included results and can run without the videos.
 
     python -m pip install -r requirements.txt
-    python -m unittest -v
+    python -m unittest -v test_pipeline
 
 To reproduce the analysis in a separate directory, run the following commands.
 
@@ -56,7 +62,7 @@ To reproduce the analysis in a separate directory, run the following commands.
     python analyze.py .. --out reproduced
     python figures.py reproduced
 
-Use a fresh cache directory when changing detection code. For future complete blocks, pass --seed 910002 to detection and marker extraction. Then run the following with the updated batch and its checksums. Preserve the original calibration and use a separate output directory.
+Use a fresh cache directory when changing detection code. For individual complete follow-up blocks with local videos and a matching file inventory, pass --seed 910002 to detection and marker extraction. Then run the following with the updated batch and its checksums. Preserve the original calibration and use a separate output directory.
 
     python analyze.py .. --seed 910002 --frozen results/calibration.json --out results_910002
     python figures.py results_910002
