@@ -13,13 +13,13 @@ from concurrent import futures
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-SITES = ["sfo3", "nyc1", "tor1", "lon1"] * 2
+SITES = ["sfo2", "nyc1", "tor1", "lon1"] * 2
 REPO = "AI-MathPhys/temporal-network-curvature"
 MAX_AGE = 95 * 60
 
 
 def machine(prefix):
-    return "s-4vcpu-8gb-240gb-intel", 0.09524
+    return "s-4vcpu-8gb", 0.07143
 
 
 class Fail(RuntimeError):
@@ -258,7 +258,7 @@ def remote(state, i, cmd, **kw):
 
 
 def bootstrap(addr, nonce, site):
-    zone = {"sfo3": "us", "nyc1": "us", "lon1": "uk", "tor1": "ca"}[site]
+    zone = {"sfo2": "us", "nyc1": "us", "lon1": "uk", "tor1": "ca"}[site]
     require(
         ipaddress.IPv4Address(addr).is_global and re.fullmatch("[a-f0-9]{64}", nonce),
         "bad startup material",

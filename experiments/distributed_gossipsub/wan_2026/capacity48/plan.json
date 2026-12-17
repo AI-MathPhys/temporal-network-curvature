@@ -8,11 +8,11 @@
     "deadline_ms": 140,
     "drain_seconds": 5,
     "hosts": [
-      "sfo3",
+      "sfo2",
       "nyc1",
       "tor1",
       "lon1",
-      "sfo3",
+      "sfo2",
       "nyc1",
       "tor1",
       "lon1"

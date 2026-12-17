@@ -106,7 +106,7 @@ class Safety(unittest.TestCase):
     tag = "tncb-" + "c" * 20
 
     def test_budget_and_identity(self):
-        self.assertAlmostEqual(hosted.budget(3600, 2**30), 0.77192)
+        self.assertAlmostEqual(hosted.budget(3600, 2**30), 0.58144)
         for args in [(0, -1), (fleet.MAX_AGE, 0), (3000, 160 * 2**30)]:
             with self.assertRaises(fleet.Fail):
                 hosted.budget(*args)
@@ -116,7 +116,7 @@ class Safety(unittest.TestCase):
     def test_read_only_price_and_quota(self):
         size = {
             "slug": fleet.machine(self.tag)[0],
-            "price_hourly": 0.09524,
+            "price_hourly": 0.07143,
             "available": True,
             "vcpus": 4,
             "memory": 8192,
@@ -133,9 +133,9 @@ class Safety(unittest.TestCase):
         ):
             fleet.preflight(self.tag)
             for field, value in [
-                ("regions", ["sfo3"]),
+                ("regions", ["sfo2"]),
                 ("available", False),
-                ("price_hourly", 0.096),
+                ("price_hourly", 0.072),
             ]:
                 with patch.dict(size, {field: value}), self.assertRaises(fleet.Fail):
                     fleet.preflight(self.tag)

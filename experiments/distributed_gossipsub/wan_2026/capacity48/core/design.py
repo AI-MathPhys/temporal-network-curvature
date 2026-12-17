@@ -5,7 +5,7 @@ import json
 import random
 
 HOSTS = {
-    "robust": ["sfo3", "nyc1", "tor1", "lon1"] * 2,
+    "robust": ["sfo2", "nyc1", "tor1", "lon1"] * 2,
 }
 
 
