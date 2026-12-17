@@ -118,12 +118,37 @@ def preflight(prefix):
         "insufficient quota",
     )
     slug, hourly = machine(prefix)
-    sizes = [s for s in listing("sizes", "sizes") if s["slug"] == slug]
+    catalog = listing("sizes", "sizes")
+    sizes = [s for s in catalog if s["slug"] == slug]
+    for s in catalog:
+        if (
+            s["available"]
+            and s["vcpus"] == 4
+            and s["memory"] >= 8192
+            and s["price_hourly"] <= 0.16
+        ):
+            print(
+                "Option",
+                s["slug"],
+                s["price_hourly"],
+                "missing",
+                sorted(set(SITES) - set(s["regions"])),
+                flush=True,
+            )
     for size in sizes:
-        print("Catalog",slug,"available",size["available"],"rate",size["price_hourly"],
-              "USD/h, missing sites", sorted(set(SITES)-set(size["regions"])),flush=True)
+        print(
+            "Catalog",
+            slug,
+            "available",
+            size["available"],
+            "rate",
+            size["price_hourly"],
+            "USD/h, missing sites",
+            sorted(set(SITES) - set(size["regions"])),
+            flush=True,
+        )
     if not sizes:
-        print("Catalog has no entry for",slug,flush=True)
+        print("Catalog has no entry for", slug, flush=True)
     require(
         len(sizes) == 1
         and sizes[0]["available"]
