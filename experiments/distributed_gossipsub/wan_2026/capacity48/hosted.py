@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from analysis import extract
+from confirm import selected
 from core.controller import check_clock, clocks, trial
 from core.design import HOSTS, digest
 from core.design import write as put
@@ -29,7 +30,7 @@ from fleet import (
     run,
     ssh,
 )
-from pilot import BASE, BINARY, CFG, PHASES, fingerprint, plan, read, verify
+from pilot import BASE, BINARY, CFG, PHASES, fingerprint, read
 
 
 def budget(seconds, tx, limits=(MAX_AGE, 1.85)):
@@ -105,14 +106,15 @@ def screen_cpu(state, root):
 
 
 def start(state, root, prefix):
+    batch = os.environ["CAPACITY_BATCH"]
+    locked = selected(batch)
     require(
-        os.environ.get("PILOT_CONSENT") == "RUN-48-USD3"
+        os.environ.get("PILOT_CONSENT") == batch
         and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
         and os.environ.get("GITHUB_RUN_ID") == os.environ.get("PILOT_RUN")
         and os.environ.get("TNC_TOKEN"),
         "manual dispatch and temporary token required",
     )
-    verify()
     require(
         SITES == HOSTS["robust"] and BINARY.read_bytes()[:4] == b"\x7fELF",
         "incorrect build or sites",
@@ -132,7 +134,7 @@ def start(state, root, prefix):
         root / "lock.json",
         {
             "prefix": prefix,
-            "plan": fingerprint(plan()),
+            "plan": fingerprint(locked),
             "binary": digest(BINARY.read_bytes()),
             "commit": os.environ["GITHUB_SHA"],
             "created": time.time(),
@@ -175,10 +177,11 @@ def wait_for_clocks(cmds):
 
 def group(state, root, prefix, index):
     require(0 <= index < 4, "checkpoint index")
-    rows = verify()
+    locked = selected(os.environ["CAPACITY_BATCH"])
+    rows = locked["trials"]
     lock = read(root / "lock.json")
     require(
-        lock["plan"] == fingerprint(plan())
+        lock["plan"] == fingerprint(locked)
         and lock["binary"] == digest(BINARY.read_bytes())
         and lock["prefix"] == prefix
         and lock["commit"] == os.environ["GITHUB_SHA"],

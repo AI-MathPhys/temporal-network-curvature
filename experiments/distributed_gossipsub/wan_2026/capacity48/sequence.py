@@ -1,0 +1,51 @@
+"""Read workflow history before a confirmation rental. No cloud client."""
+
+import json
+import os
+import sys
+
+from analysis import require
+from confirm import FLEETS, selected
+
+
+def check(pages, batch, current, sha):
+    target = selected(batch)["fleet"]
+    history = [r for page in pages for r in page["workflow_runs"]]
+    require(
+        len({r["id"] for r in history}) == pages[0]["total_count"],
+        "incomplete workflow history",
+    )
+    prefix = "TNC capacity48 "
+    require(
+        any(
+            r["id"] == current
+            and r["display_title"] == prefix + batch
+            and r["head_sha"] == sha
+            for r in history
+        ),
+        "missing current run",
+    )
+    for f in FLEETS:
+        title = prefix + f"RUN-{f}-USD3"
+        seen = [
+            r for r in history if r["id"] != current and r["display_title"] == title
+        ]
+        if f < target:
+            require(
+                len(seen) == 1
+                and seen[0]["conclusion"] == "success"
+                and seen[0]["head_sha"] == sha
+                and seen[0]["run_attempt"] == 1,
+                "missing or changed prerequisite",
+            )
+        else:
+            require(not seen, "prior dispatch exists, review before continuing")
+
+
+if __name__ == "__main__":
+    check(
+        json.load(sys.stdin),
+        os.environ["CAPACITY_BATCH"],
+        int(os.environ["GITHUB_RUN_ID"]),
+        os.environ["GITHUB_SHA"],
+    )

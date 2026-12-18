@@ -12,7 +12,10 @@ jobs:
       github.repository == 'AI-MathPhys/temporal-network-curvature' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.event == 'workflow_dispatch' &&
-      github.event.workflow_run.display_title == 'TNC capacity48 RUN-48-USD3' &&
+      (github.event.workflow_run.display_title == 'TNC capacity48 RUN-48-USD3' ||
+       github.event.workflow_run.display_title == 'TNC capacity48 RUN-F1-USD3' ||
+       github.event.workflow_run.display_title == 'TNC capacity48 RUN-F2-USD3' ||
+       github.event.workflow_run.display_title == 'TNC capacity48 RUN-F3-USD3') &&
       github.event.workflow_run.run_attempt == 1 &&
       github.event.workflow_run.conclusion != 'success'
     runs-on: ubuntu-24.04

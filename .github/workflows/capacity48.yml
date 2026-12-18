@@ -4,12 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       consent:
-        description: "CHECK runs preflight only. RUN-48-USD3 rents 8 workers once with a $3 budget."
-        type: string
+        description: "CHECK is read-only. Each RUN rents eight workers once for up to $3. 48 is the original pilot."
+        type: choice
+        options: [CHECK, RUN-48-USD3, RUN-F1-USD3, RUN-F2-USD3, RUN-F3-USD3]
         required: true
         default: CHECK
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: tnc-capacity48
   cancel-in-progress: false
@@ -18,10 +20,13 @@ jobs:
     if: >-
       github.repository == 'AI-MathPhys/temporal-network-curvature' &&
       github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
-      (inputs.consent == 'CHECK' || inputs.consent == 'RUN-48-USD3')
+      (inputs.consent == 'CHECK' || inputs.consent == 'RUN-48-USD3' ||
+       inputs.consent == 'RUN-F1-USD3' || inputs.consent == 'RUN-F2-USD3' ||
+       inputs.consent == 'RUN-F3-USD3')
     runs-on: ubuntu-24.04
     timeout-minutes: 125
     env:
+      CAPACITY_BATCH: ${{ inputs.consent }}
       PILOT_RUN: ${{ github.run_id }}
       PILOT_ATTEMPT: ${{ github.run_attempt }}
       CGO_ENABLED: '0'
@@ -33,6 +38,13 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: experiments/distributed_gossipsub/wan_2026/capacity48
+      - name: Verify confirmation sequence before any rental
+        if: startsWith(inputs.consent, 'RUN-F')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/capacity48.yml/runs?branch=main&event=workflow_dispatch&per_page=100" | python3 sequence.py
       - name: Check region and price availability before building
         env:
           TNC_TOKEN: ${{ secrets.TNC_DO_TOKEN }}
@@ -46,8 +58,12 @@ jobs:
           mkdir -p build runs
           (cd worker && go test -mod=readonly ./... && go build -mod=readonly -trimpath -o ../build/pilot ./cmd/wan)
           python3 pilot.py verify
+          python3 confirm.py verify
           python3 -m unittest -v
-          python3 pilot.py short runs/smoke
+          case "$CAPACITY_BATCH" in
+            RUN-F*) python3 confirm.py smoke "$CAPACITY_BATCH" runs/smoke ;;
+            *) python3 pilot.py short runs/smoke ;;
+          esac
       - name: Verify recipient for encrypted checkpoints
         env:
           CERT: ${{ vars.TNC_PUBLIC_CERT }}
@@ -61,7 +77,7 @@ jobs:
         run: python3 -c 'import fleet as f; f.preflight(f.identity())'
       - name: Provision eight workers
         id: provision
-        if: inputs.consent == 'RUN-48-USD3'
+        if: inputs.consent != 'CHECK'
         timeout-minutes: 18
         env:
           TNC_TOKEN: ${{ secrets.TNC_DO_TOKEN }}
@@ -125,7 +141,12 @@ jobs:
         run: python3 -u hosted.py cleanup
       - name: Verify all measurements
         if: steps.provision.outcome == 'success'
-        run: python3 analysis.py live runs/live
+        run: |
+          if [ "$CAPACITY_BATCH" = RUN-48-USD3 ]; then
+            python3 analysis.py live runs/live
+          else
+            python3 confirm.py audit "$CAPACITY_BATCH" runs/live
+          fi
       - name: Encrypt checkpoint final
         if: always() && steps.provision.outcome != 'skipped'
         run: |
