@@ -185,6 +185,27 @@ class TestConfirmation(unittest.TestCase):
         first = dict(row(50207661872, 1), head_sha=frozen)
         setup = dict(row(50215359439, 2), head_sha=frozen, conclusion="failure")
         check(first, setup, row(2, 2))
+        dispatch = "28bb32fc3f06bf33ecc9209bd924ff4a111f59a7"
+
+        def third_setup(failure):
+            rows = [
+                first,
+                setup,
+                dict(row(50218119955, 2), head_sha=dispatch),
+                failure,
+                row(4, 3),
+            ]
+            sequence.check(
+                [{"total_count": len(rows), "workflow_runs": rows}],
+                "RUN-F3-USD3",
+                4,
+                "sha",
+            )
+
+        cpu = dict(row(50225179580, 3), head_sha=dispatch, conclusion="failure")
+        third_setup(cpu)
+        with self.assertRaises(ValueError):
+            third_setup(dict(cpu, id=7))
         with self.assertRaises(ValueError):
             check(first, dict(setup, conclusion="success"), row(2, 2))
         with self.assertRaises(ValueError):

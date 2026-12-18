@@ -39,6 +39,18 @@ def check(pages, batch, current, sha):
             and r["display_title"] == "TNC capacity48 RUN-F2-USD3"
         )
     ]
+    second = "28bb32fc3f06bf33ecc9209bd924ff4a111f59a7"
+    history = [
+        r
+        for r in history
+        if not (
+            r["id"] == 50225179580
+            and r["head_sha"] == second
+            and r["run_attempt"] == 1
+            and r["conclusion"] == "failure"
+            and r["display_title"] == "TNC capacity48 RUN-F3-USD3"
+        )
+    ]
     prefix = "TNC capacity48 "
     require(
         any(
@@ -64,6 +76,11 @@ def check(pages, batch, current, sha):
                         f == "F1"
                         and seen[0]["id"] == 50207661872
                         and seen[0]["head_sha"] == frozen
+                    )
+                    or (
+                        f == "F2"
+                        and seen[0]["id"] == 50218119955
+                        and seen[0]["head_sha"] == second
                     )
                 )
                 and seen[0]["run_attempt"] == 1,
