@@ -40,3 +40,9 @@ For the final analysis supply the three decrypted live directories in order and 
 ```sh
 python confirm.py analyze F1/live F2/live F3/live confirmation-report.json
 ```
+
+## Startup review before the first publication
+
+[First setup](https://github.com/AI-MathPhys/temporal-network-curvature/actions/runs/50205734473) stopped during the first mesh exchange. Two TCP dials timed out. The recovered directory contained eight stderr files, no start manifest and no measurements. The controller writes a manifest before releasing a schedule. The [fallback cleanup](https://github.com/AI-MathPhys/temporal-network-curvature/actions/runs/50207177848) also succeeded. This setup cost approximately $0.075 and counts against the overall study budget.
+
+After manual review, only that exact failed setup is exempted from the dispatch history guard. The controller now exercises all directed tunnels after the clock screen. If a dial times out before a start manifest exists and the directory contains only the eight stderr files, preserve them and allow one further connection setup for that assignment, at most three per fleet. All measurements still use the same worker source, phases, graphs, order, timing rules and decision. No measured or started trial can be retried. Report any such additional setups with the results.

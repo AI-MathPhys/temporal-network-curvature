@@ -1,5 +1,7 @@
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import confirm
@@ -149,6 +151,17 @@ class TestConfirmation(unittest.TestCase):
         ):
             hosted.start(None, None, None)
 
+    def test_prepublication_only(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work)
+            for i in range(8):
+                (path / f"{i}.stderr").touch()
+            self.assertFalse(hosted.retryable_start(path))
+            (path / "0.stderr").write_bytes(b"failed to dial: i/o timeout")
+            self.assertTrue(hosted.retryable_start(path))
+            (path / "manifest.json").touch()
+            self.assertFalse(hosted.retryable_start(path))
+
     def test_sequence(self):
         def row(n, batch):
             return {
@@ -168,6 +181,14 @@ class TestConfirmation(unittest.TestCase):
             )
 
         check(row(1, 1), row(2, 2))
+        failed = dict(
+            row(50205734473, 1),
+            conclusion="failure",
+            head_sha="738487de6ecf0ae2c900c52272332943bc980564",
+        )
+        check(failed, row(1, 1), row(2, 2))
+        with self.assertRaises(ValueError):
+            check(dict(failed, id=3), row(1, 1), row(2, 2))
         for other in (
             [],
             [row(1, 1), row(3, 2)],

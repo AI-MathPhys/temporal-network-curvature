@@ -175,6 +175,31 @@ def wait_for_clocks(cmds):
             time.sleep(8)
 
 
+def refresh_links(state):
+    # Exercise each directed tunnel after the (possibly lengthy) clock screen.
+    def probe(i):
+        cmd = " && ".join(
+            f"ping -I wg0 -c 2 -i 0.2 -W 2 {overlay(j)} >/dev/null"
+            for j in range(8)
+            if i != j
+        )
+        remote(state, i, cmd, timeout=45)
+
+    parallel(probe, range(8))
+
+
+def retryable_start(path):
+    # The controller persists manifest.json before giving any worker a send order.
+    if not path.is_dir() or (path / "manifest.json").exists():
+        return False
+    if {p.name for p in path.iterdir()} != {f"{i}.stderr" for i in range(8)}:
+        return False
+    return any(
+        b"failed to dial" in err and b"i/o timeout" in err
+        for err in (p.read_bytes() for p in path.iterdir())
+    )
+
+
 def group(state, root, prefix, index):
     require(0 <= index < 4, "checkpoint index")
     locked = selected(os.environ["CAPACITY_BATCH"])
@@ -192,6 +217,9 @@ def group(state, root, prefix, index):
         [ssh(state, i) for i in range(8)],
         "/root/pilot",
     )
+    confirmation = "fleet" in locked
+    if confirmation and index == 0:
+        refresh_links(state)
     for pos in range(index * 12, (index + 1) * 12):
         r = rows[pos]
         if pos:
@@ -211,7 +239,20 @@ def group(state, root, prefix, index):
         )
         path = root / r["run_id"]
         print("Assignment", pos + 1, r["run_id"], flush=True)
-        trial(path, CFG, r, BINARY, deployment=deploy, phases=PHASES[r["schedule"]])
+        try:
+            trial(path, CFG, r, BINARY, deployment=deploy, phases=PHASES[r["schedule"]])
+        except RuntimeError:
+            if not confirmation or not retryable_start(path):
+                raise
+            # At most one retry per assignment and three in total per fleet.
+            require(len(list(root.glob("setup-only-*"))) < 3, "startup retry limit")
+            path.rename(root / ("setup-only-" + r["run_id"]))
+            print("Pre-publication dial timeout, preserving startup logs", flush=True)
+            time.sleep(8)
+            refresh_links(state)
+            wait_for_clocks(deploy[1])
+            guard(state, root, "retry startup " + r["run_id"])
+            trial(path, CFG, r, BINARY, deployment=deploy, phases=PHASES[r["schedule"]])
         metrics = extract(path, r, lock["binary"])
         put(path / "metrics.json", metrics)
         guard(state, root, "after " + r["run_id"])
