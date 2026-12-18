@@ -2,6 +2,8 @@
 
 **December 2026 · DigitalOcean field measurements** · [All field experiments](../../../docs/field-experiments.md) · [Shared-worker report](r8work-261213/results/README.md) · [Dedicated-worker report](transfer60-asia/verified/Report.md)
 
+**Capacity crossover** · [48 live trials and raw measurements](capacity48/results/README.md). A led by 3.58 percentage points at capacity one. B led by 7.54 points at capacity two. Both reached 100% without a cap.
+
 ## What we tested
 
 Can a publisher change when it sends a message and improve the fraction of recipients reached by a deadline? Each comparison holds the offered workload and intended overlay topology fixed. Libp2p GossipSub forms the actual mesh, so the routes can vary between trials. The test imposes a local admission limit at each receiver. Two messages that arrive in the same window can compete even if their send times differ. A schedule that spreads departures evenly can therefore leave arrivals clustered.

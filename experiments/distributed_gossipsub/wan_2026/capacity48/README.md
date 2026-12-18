@@ -1,6 +1,6 @@
 # GossipSub B Â· Capacity crossover pilot
 
-**Prospective pilot.** The design asks whether schedule A beats B with one admission per receiver window and B beats A with two. This is a feasibility study. The prior exploratory replay used fixed delays from the shared WAN study. A reversal in real dissemination is an open question because a rejected message can stop propagating.
+**Completed on 17 December 2026.** Both predicted directions held in eight of eight blocks. See the [pilot results and downloadable measurements](results/README.md). The following describes the original prospective pilot.
 
 ## Infrastructure amendment before measurement
 
