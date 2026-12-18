@@ -45,6 +45,14 @@ jobs:
         run: |
           set -eo pipefail
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/workflows/capacity48.yml/runs?branch=main&event=workflow_dispatch&per_page=100" | python3 sequence.py
+      - name: Test the dispatch checks
+        run: python3 -m unittest -q test_confirm
+      - name: Check out the exact F1 study source for all measurements
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: c931774a6dfd01d81c62a8e38a279df27038a794
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/capacity48
       - name: Check region and price availability before building
         env:
           TNC_TOKEN: ${{ secrets.TNC_DO_TOKEN }}
@@ -57,6 +65,8 @@ jobs:
         run: |
           mkdir -p build runs
           (cd worker && go test -mod=readonly ./... && go build -mod=readonly -trimpath -o ../build/pilot ./cmd/wan)
+          test "$(git rev-parse HEAD)" = c931774a6dfd01d81c62a8e38a279df27038a794
+          echo '596919568c82cdc1bdf4249b96e293f3f45704c6abc55902addd3ac68ac2edec  build/pilot' | sha256sum -c -
           python3 pilot.py verify
           python3 confirm.py verify
           python3 -m unittest -v
@@ -82,10 +92,16 @@ jobs:
         env:
           TNC_TOKEN: ${{ secrets.TNC_DO_TOKEN }}
           PILOT_CONSENT: ${{ inputs.consent }}
-        run: python3 -u hosted.py start
+        run: |
+          # The pinned controller uses GITHUB_SHA as its study source identifier.
+          # Preserve the distinct workflow revision in the encrypted archive.
+          source_sha=$(git rev-parse HEAD)
+          echo "Dispatch $GITHUB_SHA study $source_sha"
+          trap 'if [ -d runs/live ]; then echo "$GITHUB_SHA $source_sha $GITHUB_RUN_ID" > runs/live/dispatch.txt; fi' EXIT
+          GITHUB_SHA="$source_sha" python3 -u hosted.py start
       - name: Assignments 1 through 12
         if: steps.provision.outcome == 'success'
-        run: python3 -u hosted.py group 0
+        run: GITHUB_SHA="$(git rev-parse HEAD)" python3 -u hosted.py group 0
       - name: Encrypt checkpoint 1
         if: steps.provision.outcome == 'success'
         run: |
@@ -101,7 +117,7 @@ jobs:
           if-no-files-found: error
       - name: Assignments 13 through 24
         if: steps.provision.outcome == 'success'
-        run: python3 -u hosted.py group 1
+        run: GITHUB_SHA="$(git rev-parse HEAD)" python3 -u hosted.py group 1
       - name: Encrypt checkpoint 2
         if: steps.provision.outcome == 'success'
         run: |
@@ -117,7 +133,7 @@ jobs:
           if-no-files-found: error
       - name: Assignments 25 through 36
         if: steps.provision.outcome == 'success'
-        run: python3 -u hosted.py group 2
+        run: GITHUB_SHA="$(git rev-parse HEAD)" python3 -u hosted.py group 2
       - name: Encrypt checkpoint 3
         if: steps.provision.outcome == 'success'
         run: |
@@ -133,7 +149,7 @@ jobs:
           if-no-files-found: error
       - name: Assignments 37 through 48
         if: steps.provision.outcome == 'success'
-        run: python3 -u hosted.py group 3
+        run: GITHUB_SHA="$(git rev-parse HEAD)" python3 -u hosted.py group 3
       - name: Remove this run's Droplets and SSH key
         if: always() && steps.provision.outcome != 'skipped'
         env:

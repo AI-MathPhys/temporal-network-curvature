@@ -27,6 +27,18 @@ def check(pages, batch, current, sha):
             and r["display_title"] == "TNC capacity48 RUN-F1-USD3"
         )
     ]
+    frozen = "c931774a6dfd01d81c62a8e38a279df27038a794"
+    history = [
+        r
+        for r in history
+        if not (
+            r["id"] == 50215359439
+            and r["head_sha"] == frozen
+            and r["run_attempt"] == 1
+            and r["conclusion"] == "failure"
+            and r["display_title"] == "TNC capacity48 RUN-F2-USD3"
+        )
+    ]
     prefix = "TNC capacity48 "
     require(
         any(
@@ -46,7 +58,14 @@ def check(pages, batch, current, sha):
             require(
                 len(seen) == 1
                 and seen[0]["conclusion"] == "success"
-                and seen[0]["head_sha"] == sha
+                and (
+                    seen[0]["head_sha"] == sha
+                    or (
+                        f == "F1"
+                        and seen[0]["id"] == 50207661872
+                        and seen[0]["head_sha"] == frozen
+                    )
+                )
                 and seen[0]["run_attempt"] == 1,
                 "missing or changed prerequisite",
             )

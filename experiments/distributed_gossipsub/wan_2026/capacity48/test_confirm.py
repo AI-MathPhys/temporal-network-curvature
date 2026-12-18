@@ -181,6 +181,14 @@ class TestConfirmation(unittest.TestCase):
             )
 
         check(row(1, 1), row(2, 2))
+        frozen = "c931774a6dfd01d81c62a8e38a279df27038a794"
+        first = dict(row(50207661872, 1), head_sha=frozen)
+        setup = dict(row(50215359439, 2), head_sha=frozen, conclusion="failure")
+        check(first, setup, row(2, 2))
+        with self.assertRaises(ValueError):
+            check(first, dict(setup, conclusion="success"), row(2, 2))
+        with self.assertRaises(ValueError):
+            check(dict(first, id=5), setup, row(2, 2))
         failed = dict(
             row(50205734473, 1),
             conclusion="failure",
