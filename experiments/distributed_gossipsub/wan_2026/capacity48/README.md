@@ -1,6 +1,6 @@
 # GossipSub B · Capacity crossover pilot
 
-**Completed on 17 December 2026.** Both predicted directions held in eight of eight blocks. See the [pilot results and downloadable measurements](results/README.md). The [independent confirmation protocol](confirmation/README.md) specifies 144 new trials. The following describes the original prospective pilot.
+**Completed on 17 December 2026.** Both predicted directions held in eight of eight blocks. See the [pilot results and downloadable measurements](results/README.md). In a separate [144-trial confirmation](confirmation/results/README.md), both directions held in 17 of 24 new blocks. The following describes the original prospective pilot.
 
 ## Infrastructure amendment before measurement
 

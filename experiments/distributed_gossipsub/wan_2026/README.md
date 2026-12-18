@@ -2,7 +2,7 @@
 
 **December 2026 · DigitalOcean field measurements** · [All field experiments](../../../docs/field-experiments.md) · [Shared-worker report](r8work-261213/results/README.md) · [Dedicated-worker report](transfer60-asia/verified/Report.md)
 
-**Capacity crossover** · [48 live trials and raw measurements](capacity48/results/README.md). A led by 3.58 percentage points at capacity one. B led by 7.54 points at capacity two. Both reached 100% without a cap. See the [independent confirmation plan](capacity48/confirmation/README.md).
+**Capacity crossover** · [48 live trials and raw measurements](capacity48/results/README.md). A led by 3.58 percentage points at capacity one. B led by 7.54 points at capacity two. Both reached 100% without a cap. The [144-trial confirmation](capacity48/confirmation/results/README.md) found mean gains of 3.35 and 6.81 points in the same directions across three new fleets.
 
 ## What we tested
 

@@ -1,6 +1,8 @@
 # Independent confirmation of the GossipSub capacity crossover
 
-**Prospective protocol, 17 December 2026. No confirmation measurements yet.** The [48-run pilot](../results/README.md) selected the hypothesis. None of those observations enter this test. The [assignment file](plan.json) and [canonical SHA-256](plan.sha256) fix the study before allocation.
+**Completed 17 December 2026.** See the [144-trial report, figure and raw measurements](results/README.md). The [original prospective protocol](https://github.com/AI-MathPhys/temporal-network-curvature/tree/738487de6ecf0ae2c900c52272332943bc980564/experiments/distributed_gossipsub/wan_2026/capacity48/confirmation) precedes the startup notes below.
+
+The [48-run pilot](../results/README.md) selected the hypothesis. None of those observations enter this test. The [assignment file](plan.json) and [canonical SHA-256](plan.sha256) fix the study before allocation.
 
 ## Question and design
 
