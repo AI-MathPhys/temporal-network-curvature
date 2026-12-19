@@ -1,4 +1,4 @@
-# G5 · Do nearby swimmers align under a shared light signal?
+# F6 · Do nearby swimmers align under a shared light signal?
 
 **All three missing archives have been recovered.** [Zenodo record 5025779](https://zenodo.org/records/5025779) preserves the [Dryad release](https://doi.org/10.5061/dryad.bh52d) by Romensky, Scholz and Lobaskin. All six files match the original Atlas SHA-256 values. The three recovered ZIPs total 1,724,890,080 bytes. The [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4528574/) and [supplementary methods, pp. 4–5](https://www.ebi.ac.uk/biostudies/files/S-EPMC4528574/rsif20150015supp1.pdf) describe the light field, cell lengths, chamber and imaging. See the [analysis protocol](PROTOCOL.md) for processing choices.
 

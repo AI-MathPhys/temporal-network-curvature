@@ -1,4 +1,4 @@
-"""Independent checks of the G5 summary tables, candidate search and bout logic."""
+"""Independent checks of the F6 summary tables, candidate search and bout logic."""
 
 import argparse
 import itertools
