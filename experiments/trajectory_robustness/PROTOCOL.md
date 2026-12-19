@@ -9,6 +9,7 @@ Exploratory protocol set after reading the source descriptions and file headers,
 * Require consecutive entry-radius samples to confirm. Preserve onsets, confirmation times and exclusive stops in native frame indices. After confirmation only, bridge brief excursions within the separation rule. Missing positions terminate a run. Flag left and right censoring, omit unobserved onsets from counts. For subsampling never bridge a native missing position. Count onsets once, including across analysis-window boundaries.
 * Active particles. Require the original tracks, a calibrated scale, identifiers persistent across frames and a control that respects forcing phase, channel geometry, density and individual persistence. Field/order curves alone cannot support this analysis. Do not substitute simulated trajectories for empirical data.
 * OpenSky. Use the separately archived June flight list for 27 June 2022 UTC. Require two distinct reported airports and first and last observations in the day, in positive temporal order. Keep both times locally. Compare directed instantaneous events at first observation, last observation and first observation floored to five minutes. This quantifies timestamp sensitivity. It cannot model travel delays or infer aircraft proximity.
+* OpenSky trajectory extension. The [separate protocol](proximity/PROTOCOL.md) uses selected flight trajectories archived by the EUROCONTROL PRC. It was specified after the airport analysis, with flight pairs as a distinct unit.
 * Transition1x. Catalogue only. No physical clock.
 
 ## Endpoints

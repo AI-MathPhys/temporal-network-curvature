@@ -2,6 +2,8 @@
 
 This supplement tests how a choice of encounter rule changes response predictions on the **same** recordings. See [findings](FINDINGS.md), [protocol](PROTOCOL.md), [provenance and rights](SOURCES.md) and [verification](VALIDATION.md). The data below are outside the primary Atlas inventory. Alternative rules reuse observations. Do not sum their event counts.
 
+The [flight proximity extension](proximity/README.md) uses a separate 4TU release of OpenSky trajectories from the same date. It has its own download option, dependency, work directory and checks. The default commands below reproduce the original analyses.
+
 ## Reproduction
 
 Use Python 3.12 with NumPy, pandas, SciPy, Numba, scikit-learn, threadpoolctl and Matplotlib. Run inside this directory of the full repository so that the original Atlas toolkit and strict-time kernels are importable. In these commands `inputs` and `work` stand for paths **outside** the checkout. The download needs curl, about 23.2 GiB for the default selection and network access. Read the [source terms](SOURCES.md) including the OpenSky licence before downloading. Omit `flights` if not authorized. Chemistry is optional and used only in the inventory.

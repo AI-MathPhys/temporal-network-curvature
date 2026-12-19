@@ -44,3 +44,7 @@ Data from [The OpenSky Network](https://www.opensky-network.org), [June 2022 fli
 * **Stability.** Compared with first reception, the last-reception clock preserves four of six native-versus-shuffled ordering classifications and four of six SI signs. Rounding preserves three classifications and all six signs. First sign reversals interpolate to 5.13, 3.06 and 5.31 mean gaps for first, last and rounded clocks. These estimates are reference-sensitive. Only the rounded one-gap task is certified positive, so no primary certificate was available to test for retention.
 
 Near-day windows overlap heavily and are sensitive to day boundaries. These checks illustrate the distinction between local efficiency and ordered paths for one observed day. See [protocol](PROTOCOL.md), [source limitations](SOURCES.md) and [validation](VALIDATION.md).
+
+## Proximity between flights
+
+An independent reconstruction on the [EUROCONTROL PRC selection](proximity/README.md) used 1,705 same-day flights from OpenSky. The primary rule yielded 591 observed starts in 553 pairs. Removing the exit margin yielded 640 in 556 pairs. Although the number of distinct pairs changed little, the number of repeat onsets within pair-hours rose from 26 to 70. The resulting gap of 0.06538 exceeded the change from either alternative radius. This is a sensitivity result for a selected sample, with no proximity inference from airport edges or incomplete archive fragments.

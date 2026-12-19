@@ -60,7 +60,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--include",
         nargs="+",
-        choices=["fish", "cells", "flights", "particles", "states", "chemistry"],
+        choices=["fish", "cells", "flights", "particles", "states", "chemistry", "prc"],
         default=["fish", "cells", "flights", "chemistry"],
     )
     parser.add_argument("--jobs", type=int, default=5)

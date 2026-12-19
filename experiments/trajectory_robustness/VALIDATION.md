@@ -19,6 +19,8 @@ A fresh run on 19 December 2026 used separate output directories. We checked all
 
 The [hourly state sample](https://opensky-network.org/datasets/states/2022-06-27/) returned HTTP 404 for every original object. No local backup passed an original hourly digest. A separate recovery check decoded 1,043,722 records in complete compressed blocks at just 126 distinct timestamps. Of these records, 1,031,000 fell in the 18:00 UTC hour. The 12,428 records from the 08:00 hour required an inferred container header. Block lengths, record counts and timestamps could be checked, but these checks cannot establish whole-file integrity or representative coverage. No state fragments entered a figure, route count, trajectory estimate or spreading simulation.
 
+The [separate PRC validation](proximity/README.md#reproduction-and-validation) uses three additional inputs and checks 45 comparisons. It directly enumerates all simultaneous primary pairs as a check on spatial indexing. Its outputs are separate from the 24 files above.
+
 ## Checks
 
 Run `python test_trajectory.py` for ten deterministic checks covering threshold chatter, censoring, persistence, directional entry, missing frames during subsampling, confirmation delay, the sharp bound, partial windows, direction and simultaneous events. These include rejection tests for malformed flight times, invalid endpoints, missing outputs and altered estimates. The three-node deterministic cascade uses numerical tolerance for the library's floating-point two-hop recursion.

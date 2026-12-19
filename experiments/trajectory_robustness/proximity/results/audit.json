@@ -1,0 +1,13 @@
+{
+  "parquet_rows": 22251812,
+  "day_rows": 20781373,
+  "parquet_ids": 3329,
+  "listed_ids": 1794,
+  "eligible_listed": 1707,
+  "matched_ids": 1705,
+  "matched_rows": 11942550,
+  "in_band_rows": 10003157,
+  "complete_history_ticks": 1983779,
+  "plausible_ticks": 1877857,
+  "candidate_pairs": 5453
+}
