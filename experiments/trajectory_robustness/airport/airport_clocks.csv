@@ -1,0 +1,2 @@
+canonical_family_id,dataset_id,clock_group,canonical_domain,status,n_eligible_entities,n_fitted_entities,kappa_node_mle_median,kappa_node_mle_q25,kappa_node_mle_q75,frac_kappa_lt_1,frac_kappa_gt_1p2,kappa_node_logstd_median,kappa_pooled_norm_mle,kappa_pooled_raw_mle
+opensky:historical-air-traffic,opensky:historical-air-traffic,Infrastructure_and_mobility,Infrastructure & mobility,ok,681,500,0.8369739235287411,0.7485348054340062,0.9417850788465756,0.832,0.028,1.0209349150656357,0.8442235140848708,0.615083517203442

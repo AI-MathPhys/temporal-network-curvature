@@ -1,5 +1,7 @@
 # Temporal Network Curvature
 
+[Consolidated results](data/atlas_consolidated/) · [Data expansion](experiments/atlas_expansion/) · [OpenSky under the Atlas protocol](experiments/trajectory_robustness/AIRPORT_ATLAS.md)
+
 [Trajectory reconstruction supplement](experiments/trajectory_robustness/) · [Encounter definitions and findings](experiments/trajectory_robustness/FINDINGS.md)
 
 [Field experiments and results](docs/field-experiments.md) · [Wide-area GossipSub data and reproducibility guide](experiments/distributed_gossipsub/wan_2026/)
@@ -12,13 +14,13 @@
 
 Interactions in biological, social, neural, and technological networks unfold in uneven bursts rather than at steady rates. Yet decades of timing-centred measurements—such as burstiness and waiting-time distributions—cannot explain when concentrating contacts in time suppresses collective spreading versus when it accelerates it.
 
-**Temporal Network Curvature (`temporal_curvature`)** is a Python library, Lean 4 formalization, and reproducible research suite establishing a unifying geometric answer: spreading efficiency is governed by **response curvature**. Whenever repeated contacts with the same partner exhibit diminishing returns (concave single-hit contagion), concentrating interactions reduces reach; whenever activation requires reinforcement (convex multi-hit thresholds), concentration amplifies spreading. Alongside the mathematical framework and cross-domain **Temporal Network Atlas** (7.4 billion events across 12 scientific domains), this repository provides exact graph-level reachability operators, certified spreading bounds, biological and epidemiological validations, live Go communication testbeds, and machine-checked Lean 4 proofs.
+**Temporal Network Curvature (`temporal_curvature`)** is a Python library, Lean 4 formalization, and reproducible research suite establishing a unifying geometric answer: spreading efficiency is governed by **response curvature**. Whenever repeated contacts with the same partner exhibit diminishing returns (concave single-hit contagion), concentrating interactions reduces reach; whenever activation requires reinforcement (convex multi-hit thresholds), concentration amplifies spreading. Alongside the mathematical framework and cross-domain **Temporal Network Atlas** (5.82 billion nonredundant elapsed-time events), this repository provides exact graph-level reachability operators, certified spreading bounds, biological and epidemiological validations, live Go communication testbeds, and machine-checked Lean 4 proofs.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AI-MathPhys/temporal-network-curvature/main/figures/fig1_temporal_atlas.png" width="94%" alt="Figure 1: The Temporal Network Atlas and the shift from interaction concentration to response curvature"/>
+  <img src="data/atlas_consolidated/overview.png" width="94%" alt="Structural and timing summaries for the consolidated Temporal Network Atlas"/>
 </p>
 
-*Figure 1 — The Temporal Network Atlas spans 7.4 billion timestamped events across 477 source families and 12 domains (**a**), revealing heterogeneous temporal clocks (**b, c**) and nine recurring cross-domain structural regions (**d**) that motivate shifting from timing summaries to response curvature (**e**). All 5 main figures and 23 supplementary figures are available as vector PDFs in [`figures/`](https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/figures).*
+*The [updated Atlas](data/atlas_consolidated/) characterizes 387 networks in 174 families across ten domains. The [primary spreading comparison](data/atlas_expansion/expanded_primary.csv) includes 354 networks from 154 families. The earlier manuscript and atlas381 suite preserve the original analyses.*
 
 > **Accompanying Paper & Archival Data**  
 > **A curvature principle governs spreading in temporal networks** — Aurélien Pélissier (2026)  
