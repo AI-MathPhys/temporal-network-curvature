@@ -56,7 +56,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts" / "atlas_toolkit"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from exp_atlas_reconcile_stage2a_characterization import (  # noqa: E402
+from atlas_contiguous import (  # noqa: E402
     load_fast_contiguous_csr,
 )
 from temporal_curvature.paths import get_paths  # noqa: E402
@@ -146,6 +146,8 @@ def _eval_single_condition(
     run_legacy_tie_check: bool = False,
     wall_deadline: float | None = None,
     track_memory: bool = False,
+    checkpoint=None,
+    pair_limit: int = MAX_PAIR_OPS,
 ) -> dict[str, Any]:
     """Evaluate all 8 spreading methods on identical matched windows/sources for one (D/mu, p)."""
     deadline = d_mult * mu
@@ -231,10 +233,31 @@ def _eval_single_condition(
                     s_seed = seed + 10007 * r_i + 1009 * w_pos + c_idx
                     source = int(np.random.default_rng(s_seed).choice(active))
 
+                    if checkpoint is not None:
+                        key = (kind, r_i, w_pos, c_idx)
+                        rec = checkpoint.pair(key, seg_t, seg_ptr, seg_flat, n, deadline, source,
+                                              s_seed, p, pair_limit, mc_per_pair_init,
+                                              run_higher_order_nonpairwise, run_legacy_tie_check)
+                        m1,g1,g2t,g2ex,g3t,n2,nub,nubf,nuba = rec["exact"]
+                        m1_l.append(m1); g1_l.append(g1); g2t_l.append(g2t)
+                        g2ex_l.append(g2ex); g3t_l.append(g3t)
+                        n2_l.append(n2); nub_l.append(nub); nubf_l.append(nubf); nuba_l.append(nuba)
+                        dmp_l.append(rec["dmp"])
+                        pair_meta.append((seg_t, seg_ptr, seg_flat, source, s_seed))
+                        mc_pair_sums.append(rec["mc"])
+                        mc_pair_counts.append(mc_per_pair_init)
+                        if run_higher_order_nonpairwise:
+                            grp0_l.append(rec["group"][0]); grp1_l.append(rec["group"][1])
+                        if run_legacy_tie_check:
+                            leg_l.append(rec["legacy"])
+                        t_exact_tot += rec["cost"]["exact"]
+                        t_dmp_tot += rec["cost"]["dmp"]
+                        t_mc_tot += rec["cost"]["mc"]
+                        continue
                     # 1. Exact 1-hop, 2-hop, tree, 3-hop & certified upper bounds (fused strict-time!)
                     t0_c = time.perf_counter()
                     m1, g1, g2t, g2ex, g3t, n2, nub, nubf, nuba = exact_twohop_and_bounds_strict(
-                        seg_t, seg_ptr, seg_flat, n, deadline, source, p, MAX_PAIR_OPS
+                        seg_t, seg_ptr, seg_flat, n, deadline, source, p, pair_limit
                     )
                     t_exact_tot += time.perf_counter() - t0_c
                     if not np.isfinite(n2) or not np.isfinite(nub):
@@ -244,7 +267,7 @@ def _eval_single_condition(
 
                     # 2. Strict-time Temporal DMP
                     t0_d = time.perf_counter()
-                    dmp_r = temporal_dmp_si_strict(seg_t, seg_ptr, seg_flat, n, deadline, source, p, MAX_PAIR_OPS)
+                    dmp_r = temporal_dmp_si_strict(seg_t, seg_ptr, seg_flat, n, deadline, source, p, pair_limit)
                     t_dmp_tot += time.perf_counter() - t0_d
                     if not np.isfinite(dmp_r):
                         if track_memory:
@@ -302,17 +325,27 @@ def _eval_single_condition(
             or (mean_mc > nub_m_tmp + 1e-6)
         ):
             if wall_deadline is not None and time.perf_counter() > wall_deadline:
+                if checkpoint is not None:
+                    raise TimeoutError("wall_clock_timeout_adaptive_mc")
                 break
             add_d = min(20, max_draws_kind - cur_draws)
             t0_m = time.perf_counter()
             for pi, (seg_t, seg_ptr, seg_flat, source, s_seed) in enumerate(pair_meta):
+                if checkpoint is not None:
+                    extra, elapsed = checkpoint.extra(kind, pi, cur_draws, add_d, seg_t, seg_ptr,
+                                                      seg_flat, n, p, deadline, source, s_seed)
+                    mc_pair_sums[pi] += extra
+                    mc_pair_counts[pi] += add_d
+                    t_mc_tot += elapsed
+                    continue
                 s_extra = 0.0
                 for off in range(add_d):
                     d_i = cur_draws + off
                     s_extra += float(contagion_simple_strict(seg_t, seg_ptr, seg_flat, n, p, deadline, source, s_seed + 99991 * d_i))
                 mc_pair_sums[pi] += s_extra
                 mc_pair_counts[pi] += add_d
-            t_mc_tot += time.perf_counter() - t0_m
+            if checkpoint is None:
+                t_mc_tot += time.perf_counter() - t0_m
             cur_draws += add_d
             mc_means = np.asarray([s / c for s, c in zip(mc_pair_sums, mc_pair_counts)], dtype=np.float64)
             mean_mc = float(np.mean(mc_means))
@@ -573,6 +606,8 @@ def _worker_network_spreading(task: dict[str, Any]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     wall_start = time.perf_counter()
     for d_mult, p, is_prim in GRID_CONDITIONS:
+        if "condition" in task and (d_mult, p) != task["condition"]:
+            continue
         # Check span eligibility for secondary horizons (D=1, D=100)
         if not is_prim and float(t_arr[-1] - t_arr[0]) < d_mult * mu * 1.02:
             rows.append({
@@ -584,7 +619,7 @@ def _worker_network_spreading(task: dict[str, Any]) -> list[dict[str, Any]]:
                 "reason": f"span_lt_{int(d_mult)}mu",
             })
             continue
-        rem_budget = PER_NETWORK_WALL_LIMIT_SEC if is_prim else 45.0
+        rem_budget = task.get("primary_seconds",PER_NETWORK_WALL_LIMIT_SEC) if is_prim else task.get("secondary_seconds",45.0)
         w_dead = time.perf_counter() + rem_budget
         # Slightly fewer shuffles/draws on secondary sensitivity grid to keep wall time fast while primary has full precision
         shufs_use = shufs if is_prim else shufs[:2]
@@ -599,7 +634,7 @@ def _worker_network_spreading(task: dict[str, Any]) -> list[dict[str, Any]]:
             seed=SEED,
             run_higher_order_nonpairwise=(is_prim and is_ho),
             run_legacy_tie_check=(is_prim and has_ties),
-            wall_deadline=w_dead,
+            wall_deadline=w_dead, checkpoint=task.get('checkpoint'), pair_limit=task.get('pair_limit', MAX_PAIR_OPS),
             track_memory=is_prim,
         )
         rows.append({**base_meta, "D_over_mu": float(d_mult), "p": float(p), "is_primary": is_prim, **r})

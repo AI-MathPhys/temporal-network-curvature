@@ -1,0 +1,202 @@
+panel,measure,category,count,denominator,families,family_share
+frozen,canonical_domain,Biology & ecology,44,381,169,0.1893491124260355
+frozen,canonical_domain,Clinical & health,4,381,169,0.023668639053254437
+frozen,canonical_domain,Commerce & markets,45,381,169,0.11834319526627221
+frozen,canonical_domain,Communication,18,381,169,0.07100591715976332
+frozen,canonical_domain,Computing & cyber,17,381,169,0.10059171597633136
+frozen,canonical_domain,Human social,220,381,169,0.30177514792899407
+frozen,canonical_domain,Infrastructure & mobility,8,381,169,0.047337278106508875
+frozen,canonical_domain,Physical & quantum,7,381,169,0.04142011834319527
+frozen,canonical_domain,Politics & governance,9,381,169,0.05325443786982249
+frozen,canonical_domain,Scientific & cultural,9,381,169,0.05325443786982249
+expanded,canonical_domain,Biology & ecology,44,387,174,0.1839080459770115
+expanded,canonical_domain,Clinical & health,4,387,174,0.022988505747126436
+expanded,canonical_domain,Commerce & markets,46,387,174,0.12068965517241381
+expanded,canonical_domain,Communication,18,387,174,0.06896551724137931
+expanded,canonical_domain,Computing & cyber,21,387,174,0.1206896551724138
+expanded,canonical_domain,Human social,221,387,174,0.29310344827586204
+expanded,canonical_domain,Infrastructure & mobility,8,387,174,0.04597701149425287
+expanded,canonical_domain,Physical & quantum,7,387,174,0.040229885057471264
+expanded,canonical_domain,Politics & governance,9,387,174,0.05172413793103448
+expanded,canonical_domain,Scientific & cultural,9,387,174,0.05172413793103448
+additional,canonical_domain,Commerce & markets,1,5,5,0.2
+additional,canonical_domain,Computing & cyber,4,5,5,0.8
+frozen,best_iet_fit,gamma,19,381,169,0.02419074138531152
+frozen,best_iet_fit,insufficient_data,14,381,169,0.03278802645318482
+frozen,best_iet_fit,lognormal,153,381,169,0.5392620953706926
+frozen,best_iet_fit,pareto,173,381,169,0.31778628611207793
+frozen,best_iet_fit,weibull,22,381,169,0.08597285067873303
+expanded,best_iet_fit,gamma,19,387,174,0.023495605138607167
+expanded,best_iet_fit,insufficient_data,14,387,174,0.03184584178498986
+expanded,best_iet_fit,lognormal,154,387,174,0.5295131845841784
+expanded,best_iet_fit,pareto,177,387,174,0.3258958755916159
+expanded,best_iet_fit,weibull,23,387,174,0.08924949290060852
+additional,best_iet_fit,lognormal,2,5,5,0.4
+additional,best_iet_fit,pareto,2,5,5,0.4
+additional,best_iet_fit,weibull,1,5,5,0.2
+frozen,propensity_strict,additive,31,103,72,0.20182291666666666
+frozen,propensity_strict,inconclusive,14,103,72,0.140625
+frozen,propensity_strict,multiplicative,58,103,72,0.6575520833333334
+frozen,degk_classification,additive,48,147,88,0.21032357473035435
+frozen,degk_classification,inconclusive,26,147,88,0.15572033898305085
+frozen,degk_classification,multiplicative,73,147,88,0.6339560862865947
+expanded,propensity_strict,additive,31,108,76,0.19120065789473684
+expanded,propensity_strict,inconclusive,16,108,76,0.15953947368421054
+expanded,propensity_strict,multiplicative,61,108,76,0.6492598684210527
+expanded,degk_classification,additive,48,152,92,0.2011790714812085
+expanded,degk_classification,inconclusive,28,152,92,0.17068901989683125
+expanded,degk_classification,multiplicative,76,152,92,0.6281319086219602
+additional,propensity_strict,inconclusive,2,3,3,0.6666666666666666
+additional,propensity_strict,multiplicative,1,3,3,0.3333333333333333
+additional,degk_classification,inconclusive,2,3,3,0.6666666666666666
+additional,degk_classification,multiplicative,1,3,3,0.3333333333333333
+frozen,ordering_regime_D1,crossing_spectra,108,346,147,0.323203777567118
+frozen,ordering_regime_D1,equality,27,346,147,0.021826638923170785
+frozen,ordering_regime_D1,orig_dominates_all_m,193,346,147,0.580056182566512
+frozen,ordering_regime_D1,shuf_dominates_all_m,18,346,147,0.07491340094319937
+frozen,ordering_regime_D2,crossing_spectra,104,347,148,0.3419238695312315
+frozen,ordering_regime_D2,equality,29,347,148,0.03519267514666289
+frozen,ordering_regime_D2,orig_dominates_all_m,192,347,148,0.561500945511682
+frozen,ordering_regime_D2,shuf_dominates_all_m,22,347,148,0.06138250981042392
+frozen,ordering_regime_D5,crossing_spectra,129,347,148,0.35618352796266906
+frozen,ordering_regime_D5,equality,27,347,148,0.028394465894465894
+frozen,ordering_regime_D5,orig_dominates_all_m,173,347,148,0.5405674353143679
+frozen,ordering_regime_D5,shuf_dominates_all_m,18,347,148,0.07485457082849721
+frozen,ordering_regime_D10,crossing_spectra,154,348,149,0.4160105739500065
+frozen,ordering_regime_D10,equality,25,348,149,0.020533716842441676
+frozen,ordering_regime_D10,orig_dominates_all_m,151,348,149,0.5017648575467574
+frozen,ordering_regime_D10,shuf_dominates_all_m,18,348,149,0.061690851660794424
+frozen,ordering_regime_D20,crossing_spectra,174,319,132,0.4327044025157234
+frozen,ordering_regime_D20,equality,21,319,132,0.022005772005772008
+frozen,ordering_regime_D20,orig_dominates_all_m,97,319,132,0.4666285496474176
+frozen,ordering_regime_D20,shuf_dominates_all_m,27,319,132,0.07866127583108715
+frozen,ordering_regime_D50,crossing_spectra,75,165,100,0.41865591397849455
+frozen,ordering_regime_D50,equality,2,165,100,0.019999999999999997
+frozen,ordering_regime_D50,orig_dominates_all_m,62,165,100,0.478763440860215
+frozen,ordering_regime_D50,shuf_dominates_all_m,26,165,100,0.08258064516129031
+frozen,ordering_regime_D100,crossing_spectra,44,101,88,0.4472402597402597
+frozen,ordering_regime_D100,equality,2,101,88,0.022727272727272728
+frozen,ordering_regime_D100,orig_dominates_all_m,49,101,88,0.48295454545454547
+frozen,ordering_regime_D100,shuf_dominates_all_m,6,101,88,0.04707792207792208
+frozen,ordering_regime_D200,crossing_spectra,29,78,71,0.3961267605633803
+frozen,ordering_regime_D200,equality,2,78,71,0.028169014084507043
+frozen,ordering_regime_D200,orig_dominates_all_m,40,78,71,0.4894366197183099
+frozen,ordering_regime_D200,shuf_dominates_all_m,7,78,71,0.08626760563380281
+expanded,ordering_regime_D1,crossing_spectra,111,352,152,0.3290194427787259
+expanded,ordering_regime_D1,equality,27,352,152,0.02110865737964543
+expanded,ordering_regime_D1,orig_dominates_all_m,196,352,152,0.5774227555084032
+expanded,ordering_regime_D1,shuf_dominates_all_m,18,352,152,0.0724491443332257
+expanded,ordering_regime_D2,crossing_spectra,105,353,153,0.3372858345792304
+expanded,ordering_regime_D2,equality,29,353,153,0.03404258772356932
+expanded,ordering_regime_D2,orig_dominates_all_m,197,353,153,0.569295032259666
+expanded,ordering_regime_D2,shuf_dominates_all_m,22,353,153,0.059376545437534234
+expanded,ordering_regime_D5,crossing_spectra,131,353,153,0.35761543881356217
+expanded,ordering_regime_D5,equality,27,353,153,0.027466542172424523
+expanded,ordering_regime_D5,orig_dominates_all_m,175,353,153,0.5294377805655323
+expanded,ordering_regime_D5,shuf_dominates_all_m,20,353,153,0.08548023844848095
+expanded,ordering_regime_D10,crossing_spectra,156,354,154,0.4154907501204609
+expanded,ordering_regime_D10,equality,25,354,154,0.019867037724180584
+expanded,ordering_regime_D10,orig_dominates_all_m,155,354,154,0.5049543102238108
+expanded,ordering_regime_D10,shuf_dominates_all_m,18,354,154,0.059687901931547854
+expanded,ordering_regime_D20,crossing_spectra,175,325,137,0.42421154111004006
+expanded,ordering_regime_D20,equality,21,325,137,0.021202641640597847
+expanded,ordering_regime_D20,orig_dominates_all_m,100,325,137,0.4641968507551761
+expanded,ordering_regime_D20,shuf_dominates_all_m,29,325,137,0.09038896649418615
+expanded,ordering_regime_D50,crossing_spectra,78,171,105,0.4272913466461853
+expanded,ordering_regime_D50,equality,2,171,105,0.019047619047619046
+expanded,ordering_regime_D50,orig_dominates_all_m,65,171,105,0.47501280081925235
+expanded,ordering_regime_D50,shuf_dominates_all_m,26,171,105,0.07864823348694315
+expanded,ordering_regime_D100,crossing_spectra,45,106,92,0.43322981366459623
+expanded,ordering_regime_D100,equality,2,106,92,0.021739130434782608
+expanded,ordering_regime_D100,orig_dominates_all_m,53,106,92,0.5
+expanded,ordering_regime_D100,shuf_dominates_all_m,6,106,92,0.04503105590062112
+expanded,ordering_regime_D200,crossing_spectra,29,80,72,0.390625
+expanded,ordering_regime_D200,equality,2,80,72,0.027777777777777776
+expanded,ordering_regime_D200,orig_dominates_all_m,42,80,72,0.4965277777777778
+expanded,ordering_regime_D200,shuf_dominates_all_m,7,80,72,0.08506944444444445
+additional,ordering_regime_D1,crossing_spectra,2,5,5,0.4
+additional,ordering_regime_D1,orig_dominates_all_m,3,5,5,0.6
+additional,ordering_regime_D2,crossing_spectra,1,5,5,0.2
+additional,ordering_regime_D2,orig_dominates_all_m,4,5,5,0.8
+additional,ordering_regime_D5,crossing_spectra,2,5,5,0.4
+additional,ordering_regime_D5,orig_dominates_all_m,1,5,5,0.2
+additional,ordering_regime_D5,shuf_dominates_all_m,2,5,5,0.4
+additional,ordering_regime_D10,crossing_spectra,3,5,5,0.6
+additional,ordering_regime_D10,orig_dominates_all_m,2,5,5,0.4
+additional,ordering_regime_D20,crossing_spectra,1,4,4,0.25
+additional,ordering_regime_D20,orig_dominates_all_m,1,4,4,0.25
+additional,ordering_regime_D20,shuf_dominates_all_m,2,4,4,0.5
+additional,ordering_regime_D50,crossing_spectra,3,4,4,0.75
+additional,ordering_regime_D50,orig_dominates_all_m,1,4,4,0.25
+additional,ordering_regime_D100,crossing_spectra,1,3,3,0.3333333333333333
+additional,ordering_regime_D100,orig_dominates_all_m,2,3,3,0.6666666666666666
+frozen,simul_95_crossing_D1,0.0,341,346,147,0.9659863945578231
+frozen,simul_95_crossing_D1,1.0,5,346,147,0.034013605442176874
+frozen,simul_95_crossing_D2,0.0,341,347,148,0.9594594594594594
+frozen,simul_95_crossing_D2,1.0,6,347,148,0.04054054054054054
+frozen,simul_95_crossing_D5,0.0,342,347,148,0.9718468468468469
+frozen,simul_95_crossing_D5,1.0,5,347,148,0.028153153153153154
+frozen,simul_95_crossing_D10,0.0,347,348,149,0.9932885906040269
+frozen,simul_95_crossing_D10,1.0,1,348,149,0.006711409395973154
+frozen,simul_95_crossing_D20,0.0,319,319,132,1.0
+frozen,simul_95_crossing_D50,0.0,165,165,100,1.0
+frozen,simul_95_crossing_D100,0.0,101,101,88,1.0
+frozen,simul_95_crossing_D200,0.0,78,78,71,1.0
+expanded,simul_95_crossing_D1,0.0,347,352,152,0.9671052631578947
+expanded,simul_95_crossing_D1,1.0,5,352,152,0.03289473684210526
+expanded,simul_95_crossing_D2,0.0,347,353,153,0.9607843137254902
+expanded,simul_95_crossing_D2,1.0,6,353,153,0.039215686274509796
+expanded,simul_95_crossing_D5,0.0,348,353,153,0.9727668845315904
+expanded,simul_95_crossing_D5,1.0,5,353,153,0.027233115468409584
+expanded,simul_95_crossing_D10,0.0,353,354,154,0.9935064935064937
+expanded,simul_95_crossing_D10,1.0,1,354,154,0.006493506493506494
+expanded,simul_95_crossing_D20,0.0,325,325,137,1.0
+expanded,simul_95_crossing_D50,0.0,171,171,105,1.0
+expanded,simul_95_crossing_D100,0.0,106,106,92,1.0
+expanded,simul_95_crossing_D200,0.0,80,80,72,1.0
+additional,simul_95_crossing_D1,0,5,5,5,1.0
+additional,simul_95_crossing_D2,0,5,5,5,1.0
+additional,simul_95_crossing_D5,0,5,5,5,1.0
+additional,simul_95_crossing_D10,0,5,5,5,1.0
+additional,simul_95_crossing_D20,0,4,4,4,1.0
+additional,simul_95_crossing_D50,0,4,4,4,1.0
+additional,simul_95_crossing_D100,0,3,3,3,1.0
+frozen,all_8_regime,accel_to_supp,34,66,63,0.5158730158730159
+frozen,all_8_regime,multiple_crossovers,8,66,63,0.10317460317460317
+frozen,all_8_regime,persistent_accel,8,66,63,0.12698412698412698
+frozen,all_8_regime,persistent_supp,15,66,63,0.23809523809523808
+frozen,all_8_regime,supp_to_accel,1,66,63,0.015873015873015872
+frozen,obs_regime,accel_to_supp,137,325,140,0.46595238095238106
+frozen,obs_regime,multiple_crossovers,28,325,140,0.10230952380952381
+frozen,obs_regime,persistent_accel,127,325,140,0.23010714285714284
+frozen,obs_regime,persistent_supp,25,325,140,0.16552380952380955
+frozen,obs_regime,supp_to_accel,8,325,140,0.03610714285714286
+expanded,all_8_regime,accel_to_supp,36,68,64,0.5234375
+expanded,all_8_regime,multiple_crossovers,8,68,64,0.1015625
+expanded,all_8_regime,persistent_accel,8,68,64,0.125
+expanded,all_8_regime,persistent_supp,15,68,64,0.234375
+expanded,all_8_regime,supp_to_accel,1,68,64,0.015625
+expanded,obs_regime,accel_to_supp,138,331,145,0.44988505747126445
+expanded,obs_regime,multiple_crossovers,29,331,145,0.10567816091954023
+expanded,obs_regime,persistent_accel,130,331,145,0.2428620689655172
+expanded,obs_regime,persistent_supp,26,331,145,0.16671264367816094
+expanded,obs_regime,supp_to_accel,8,331,145,0.03486206896551724
+additional,obs_regime,multiple_crossovers,1,5,5,0.2
+additional,obs_regime,persistent_accel,3,5,5,0.6
+additional,obs_regime,persistent_supp,1,5,5,0.2
+frozen,priority_primary,additive,54,172,99,0.17676767676767682
+frozen,priority_primary,inconclusive,30,172,99,0.16352716352716357
+frozen,priority_primary,multiplicative,88,172,99,0.6597051597051597
+frozen,priority_strict,additive,38,120,84,0.19755469755469754
+frozen,priority_strict,inconclusive,16,120,84,0.12097812097812097
+frozen,priority_strict,multiplicative,66,120,84,0.6814671814671814
+expanded,priority_primary,additive,54,177,103,0.16990291262135931
+expanded,priority_primary,inconclusive,32,177,103,0.17659406979795333
+expanded,priority_primary,multiplicative,91,177,103,0.6535030175806876
+expanded,priority_strict,additive,38,125,88,0.18857493857493857
+expanded,priority_strict,inconclusive,18,125,88,0.1382063882063882
+expanded,priority_strict,multiplicative,69,125,88,0.6732186732186732
+additional,priority_primary,inconclusive,2,3,3,0.6666666666666666
+additional,priority_primary,multiplicative,1,3,3,0.3333333333333333
+additional,priority_strict,inconclusive,2,3,3,0.6666666666666666
+additional,priority_strict,multiplicative,1,3,3,0.3333333333333333

@@ -1,0 +1,7 @@
+record_id,view,events,counted,duration_s,distinct_times,max_gap_s,id_range,timestamp_origin,ticks_per_second,unit
+google:clusterdata-2011-scheduler-events,google,47218191,True,2505599.562566,47217879,776.194054,24554832,600026913,1000000,Machine to task at schedule time
+mawi:traffic-archive,mawi,193327583,True,900.015698,184282791,0.000144,23212168,1725166800371150,1000000,Directed captured IP packet
+mawi:traffic-archive,mawi_flow,22619096,False,900.015698,22503105,0.00072,23212166,1725166800371150,1000000,Directed TCP or UDP flow start after >30s idle
+nasdaq:totalview-itch-2019-12-30,nasdaq,263241937,True,57600.09640492,260256163,4.435623272,140279415,14400000724386,1000000000,Stock to linked order lifecycle message
+routing:ripe-ris,ripe,74117970,True,86399.0,86400,1.0,105,1756684800000000,1000000,Observed BGP update from peer to RRC00
+alibaba:microservices-v2021-callgraphs,alibaba,538644279,True,43199.998,43087778,0.01,16188,2,1000,Identifiable caller to downstream service

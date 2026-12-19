@@ -1,0 +1,7 @@
+source,observations,finding
+task_events,64,selected original fields agree
+alibaba,64,selected original fields agree
+solana,64,selected original fields agree
+nasdaq,64,"message position, time, symbol code and order reference agree"
+mawi,64,"timestamp, wire length, IP version and IPv4 endpoint fields agree"
+routing,64,"BGP4MP time, peer and update type agree"

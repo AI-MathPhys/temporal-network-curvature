@@ -1,0 +1,13 @@
+panel,filter,predictor,observations,families,family_mae
+frozen,all,delta_2hop,341,142,0.3291089773012756
+frozen,all,delta_cap4,341,142,0.2683544380404314
+frozen,all,delta_dmp,341,142,0.13047535429848395
+frozen,passing,delta_2hop,340,142,0.32911032689229736
+frozen,passing,delta_cap4,340,142,0.2683571669621363
+frozen,passing,delta_dmp,340,142,0.13047516768762737
+expanded,all,delta_2hop,354,154,0.31455039880890134
+expanded,all,delta_cap4,354,154,0.25837078456823565
+expanded,all,delta_dmp,354,154,0.12211633931038786
+expanded,passing,delta_2hop,353,154,0.3145516432369864
+expanded,passing,delta_cap4,353,154,0.2583733008466909
+expanded,passing,delta_dmp,353,154,0.122116167240637

@@ -1,0 +1,3 @@
+success,nodes,events,zero_amount,self_transfers,first_slot,last_slot,distinct_slots,time_unit,status,representation
+False,3149191,55545780,776072,6887,230000000,254999980,9488029,slot,ordered only,SOL transfer instruction
+True,58766579,214567398,16460982,214406,230000000,255000000,22154484,slot,ordered only,SOL transfer instruction

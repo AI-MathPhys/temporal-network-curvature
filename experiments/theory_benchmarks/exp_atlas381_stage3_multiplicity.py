@@ -297,8 +297,16 @@ def _worker_network_multiplicity(task: dict[str, Any]) -> tuple[list[dict[str, A
         if M_o <= 0 or M_s <= 0:
             continue
 
-        L_o = _spectrum_from_hist(h_o, M_o)
-        L_s = _spectrum_from_hist(h_s, M_s)
+        if task.get("spectrum_dir"):
+            # Sum unscaled integer frequencies before normalizing. Early division
+            # accumulates visible roundoff for high multiplicities in RIS.
+            L_o = _spectrum_from_hist(np.pad(h_o_raw,(0,pad_len-len(h_o_raw))),float(cat_o.sum()))
+            L_s = _spectrum_from_hist(np.pad(h_s_raw,(0,pad_len-len(h_s_raw))),float(cat_s.sum()))
+            pd.DataFrame(dict(rank=np.arange(len(L_o))+1,original=L_o,shuffled=L_s)).iloc[:cmax-1].to_csv(
+                Path(task["spectrum_dir"])/f"spectrum_{int(d_mult)}.csv", index=False)
+        else:
+            L_o = _spectrum_from_hist(h_o, M_o)
+            L_s = _spectrum_from_hist(h_s, M_s)
         dL = L_o - L_s
 
         eps = 1e-12
@@ -384,7 +392,7 @@ def _worker_network_multiplicity(task: dict[str, Any]) -> tuple[list[dict[str, A
                 eo, es, d_dir, d_ab, err = _eval_kernel_direct_and_abel(h_o, M_o, h_s, M_s, L_o, L_s, psi, 1.0)
                 abel_errs.append(err)
                 r_d_etas.append(d_dir)
-                if pv in (0.02, 0.10, 0.20, 0.50, 0.70):
+                if task.get("export_grid",False) or pv in (0.02, 0.10, 0.20, 0.50, 0.70):
                     ptag = f"p{int(round(pv * 100)):02d}"
                     row_m[f"d_eta_r{rv}_{ptag}"] = d_dir
             # Check if multi-hit r flips from burst-amplifying (d_eta > 0 at small p) to burst-suppressing (d_eta < 0 at large p)

@@ -1,0 +1,10 @@
+dataset_id,canonical_family_id,stream,source_events,block_events,block_nodes,block_dt_min_pos,block_frac_tied_events,block_span_over_mu,n_horizons_eligible,is_reference_view
+google:clusterdata-2011-scheduler-events,google:clusterdata-2011-scheduler-events,google,47218191,150000,133916,9.999985195463523e-07,0.0,15.562405424611747,4,True
+nasdaq:totalview-itch-2019-12-30,nasdaq:totalview-itch-2019-12-30,nasdaq,263241937,150000,70647,1.7999997226070263e-07,0.0003066666666666667,146.36427391852231,7,True
+routing:ripe-ris,routing:ripe-ris,ripe,74117970,150000,100,1.0,1.0,136.21165629135825,7,True
+mawi:traffic-archive,mawi:traffic-archive,mawi,193327583,150000,40364,9.999999999177334e-07,0.09487333333333334,76.6405632136607,6,True
+mawi:traffic-archive:flow,mawi:traffic-archive,mawi_flow,22619096,150000,98844,9.999999992515995e-07,0.012973333333333333,18.564274575304275,4,False
+alibaba:microservices-v2021-callgraphs,alibaba:microservices-v2021-callgraphs,alibaba,538644279,150000,2444,0.0009999999999994458,0.9986533333333333,199.5350223825207,7,True
+snap:act-mooc,snap:act-mooc,mooc,411749,150000,5433,1.0,0.28498666666666667,173.34531333211405,7,True
+sociopatterns:high-school-dynamic-contact-networks:2011,sociopatterns:high-school-dynamic-contact-networks,school2011,28561,28560,126,10.0,0.973844537815126,423.83519469520644,8,True
+sociopatterns:high-school-dynamic-contact-networks:2012,sociopatterns:high-school-dynamic-contact-networks,school2012,45047,45047,180,20.0,0.9480320554087952,504.83025416335096,8,True

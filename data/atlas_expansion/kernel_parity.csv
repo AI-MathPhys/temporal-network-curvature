@@ -1,0 +1,13 @@
+input_file,source_draw,sparse_dmp_abs_error,dense_dmp_abs_error,exact_max_scaled_error
+ocel-enron-email.npz,0,0.0,0.0,0.0
+ocel-enron-email.npz,1,0.0,0.0,0.0
+ocel-enron-email.npz,2,0.0,0.0,1.5921741354153986e-16
+uci-online-retail-ii.npz,0,9.094947017729282e-13,1.3642420526593924e-12,1.4043532976511846e-15
+uci-online-retail-ii.npz,1,5.4569682106375694e-12,1.3642420526593924e-12,5.199387803207594e-16
+uci-online-retail-ii.npz,2,9.094947017729282e-13,2.2737367544323206e-12,1.5178988149533755e-15
+isc-ehb-arrivals.npz,0,5.684341886080802e-14,0.0,3.64711841471759e-16
+isc-ehb-arrivals.npz,1,5.684341886080802e-14,0.0,2.7474590601000462e-16
+isc-ehb-arrivals.npz,2,5.684341886080802e-14,0.0,1.8184503275831454e-16
+rescan-somar-blue-start.npz,0,0.0,,
+rescan-somar-blue-start.npz,1,0.0,,
+rescan-somar-blue-start.npz,2,0.0,,
