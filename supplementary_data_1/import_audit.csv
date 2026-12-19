@@ -1,0 +1,23 @@
+dataset_id,action,source_rule,events,old_nodes,nodes,streams,comparison
+snap:act-mooc,repaired,Distinct user and activity namespaces,411749,7047,7144,1,all events matched
+sociopatterns:contacts-in-a-workplace,repaired,"time, i, j",9827,7188,92,1,all events matched
+sociopatterns:high-school-contact-and-friendship-networks,repaired,"time, i, j",188508,7695,327,1,all events matched
+sociopatterns:high-school-dynamic-contact-networks,repaired,"time, i, j",73608,17177,306,2,all events matched
+sociopatterns:hospital-ward-dynamic-contact-network,repaired,"time, i, j",32424,9518,75,1,all events matched
+sociopatterns:hypertext-2009-dynamic-contact-network,repaired,"time, i, j",20818,5352,113,1,all events matched
+sociopatterns:infectious-exhibition-dynamic-contact-networks,repaired,"time, i, j",415912,87067,10972,1,all events matched
+sociopatterns:primary-school-temporal-network-data,repaired,"time, i, j",125773,3339,242,1,all events matched
+sociopatterns:sfhh-conference-data-set,repaired,"time, i, j",70261,3906,403,1,all events matched
+sociopatterns:test,repaired,"time, i, j",78249,18699,217,1,all events matched
+snap:collegemsg,verified,Endpoints then time,59835,1899,1899,1,all events matched
+snap:email-eu-core-temporal,verified,Endpoints then time,332334,986,986,1,all events matched
+snap:soc-reddithyperlinks,verified,"Named endpoints and timestamp, both layers",858488,67180,67180,1,all events matched
+snap:soc-sign-bitcoin-alpha,verified,Endpoints then weight and time,24186,3783,3783,1,all events matched
+snap:soc-sign-bitcoin-otc,verified,Endpoints then weight and time,35592,5881,5881,1,all events matched
+snap:sx-askubuntu,verified,Endpoints then time,964437,159316,159316,1,all events matched
+snap:sx-mathoverflow,verified,Endpoints then time,506550,24818,24818,1,all events matched
+snap:sx-stackoverflow,verified,Endpoints then time,63497050,2601977,2601977,1,all events matched
+snap:sx-superuser,verified,Endpoints then time,1443339,194085,194085,1,all events matched
+snap:wiki-talk-temporal,verified,Endpoints then time,7833140,1140149,1140149,1,all events matched
+sociopatterns:baboons-interactions,verified,Named time and participant columns,63095,13,13,1,all events matched
+sociopatterns:contact-patterns-in-a-village-in-rural-malawi,verified,Named time and participant columns,102293,86,86,1,all events matched

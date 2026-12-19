@@ -1,0 +1,6 @@
+source,entry,exit_rule,confirmation,width,window_unit,events,occupied,repeats,result_file
+fish,5 cm,6 cm for 0.2 s,0.5 s,120,seconds,364589,25415,339174,results/fish/sensitivity.csv
+cells,25 µm,30 µm for two samples,Two samples,120,minutes,586,580,6,results/cells/sensitivity.csv
+particles,40 µm,48 µm for two samples,Two samples,50,frames,897926,891319,6607,particles/results/sensitivity.csv
+prc,25 km and 2000 ft vertical,See proximity protocol,30 s elapsed,3600,seconds,591,565,26,proximity/results/sensitivity.csv
+flights,First reception,Single event,Distinct airports and positive span,3600,seconds,54155,49661,4494,results/flights/sensitivity.csv

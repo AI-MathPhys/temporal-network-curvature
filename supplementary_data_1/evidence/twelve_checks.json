@@ -1,0 +1,148 @@
+{
+  "doi": "10.5281/zenodo.25033850",
+  "checked": "2026-12-19",
+  "files": {
+    "atlas_v1_shards_cc0_public_domain.zip": {
+      "notice_sha256": {
+        "LICENSE.txt": "06fc761d30890cdfb9675ae40ed5ed096d8b7e817490b21fdad7df0cc79a62de",
+        "ATTRIBUTION.md": "07acb43337764683769e2cae4e51c977ceff2e59b58ee82e4af4005dd76d6fba",
+        "MANIFEST.json": "2efc99524b18d82cca0f6d595123174f30da7ff46cfafec57e6dc07e54d1980f"
+      },
+      "members": {
+        "github:pam2025-multi-carrier-5g": {
+          "sha256": "2f01ff3274e4c1af487819b06b7c01d1da2f83cf8c23d71a55839a7f7ef8071a",
+          "n_events": 11529,
+          "n_nodes": 19,
+          "license_spdx": "CC0-1.0",
+          "relpath": "shards/Infrastructure_and_transport/github-pam2025-multi-carrier-5g.npz"
+        },
+        "ivs:vlbi-2025": {
+          "sha256": "cbfab740ff1c3186834427c075b3cad9098ee3c6f1594a299bec9a1c33bf8cca",
+          "n_events": 228,
+          "n_nodes": 49,
+          "license_spdx": "USGov-PD",
+          "relpath": "shards/Physical_and_chemical_systems/ivs-vlbi-2025.npz"
+        },
+        "usgs:gccel-arrivals": {
+          "sha256": "ce1782bb3ffc2201e63f1e9a7922b251a77a5dbbd215f6082a1c5ffd7e604539",
+          "n_events": 39779,
+          "n_nodes": 24086,
+          "license_spdx": "USGov-PD",
+          "relpath": "shards/Physical_and_chemical_systems/usgs-gccel-arrivals.npz"
+        }
+      }
+    },
+    "atlas_v1_shards_cc_by_4.zip": {
+      "notice_sha256": {
+        "LICENSE.txt": "9a4f69568409d0b2e7e1a7d2f1c36aa0f2bc2da99b034907a45568a1789f2286",
+        "ATTRIBUTION.md": "8885c804722dc069a5d9e661c118d9038eec27555e3fa9e244f8411ea99da433",
+        "MANIFEST.json": "c6a3d6fc6fda34122df5b4e3f5795df4ff86ef26b98119f59f1b51e6a8de7e99"
+      },
+      "members": {
+        "rescan:euppollnet": {
+          "sha256": "254415f72d47a07c6199049ae14a93b1eb4e5cc8c286e6b0b446708543bd9f0e",
+          "n_events": 147494,
+          "n_nodes": 6476,
+          "license_spdx": "CC-BY-4.0",
+          "relpath": "shards/Animals_and_cells/rescan-euppollnet.npz",
+          "matched_input_sha256": [
+            "dab3ae4db2e17e653f2b5579e7f872f14e285eda50e8d5309d490b2ace6a6d1f"
+          ]
+        }
+      }
+    },
+    "atlas_v1_shards_cc_by_nc_sa_3_noncommercial.zip": {
+      "notice_sha256": {
+        "LICENSE.txt": "948f7e54b5cd2e0d042c3f81841bb9754003623970edb0416d08b987d3c05038",
+        "ATTRIBUTION.md": "55ca2a2347c755c0032316e6c9f3dad0c9f9cc74130a4f7f41bd8793327dcd34",
+        "MANIFEST.json": "ac56114c7f45a468473e9282fdfb4e9d85b433e467997d8804e1d30dd60509c1"
+      },
+      "members": {
+        "sociopatterns:baboons-interactions": {
+          "sha256": "ca2af64e17991320eed11d15b062e032ee6066e7ab8f4100564d82ea3e0bdd58",
+          "n_events": 63095,
+          "n_nodes": 13,
+          "license_spdx": "CC-BY-NC-SA-3.0",
+          "relpath": "shards/Animals_and_cells/sociopatterns-baboons-interactions.npz",
+          "matched_input_sha256": [
+            "f8776a87a2159dac7bd32a7226844c9483c3e5d63f97add9350aa228b17f8b0f",
+            "65fc7883adc97f8f79ab085bd07f41de0a5bc701c18494b11b47472a6454855a"
+          ]
+        },
+        "sociopatterns:co-location-data-for-several-sociopatterns-data-sets": {
+          "sha256": "2b71662b6f9079cf4d1b2e0be010a8a522e7a4cb4d37aa5aff5955b59c509ed1",
+          "n_events": 28452583,
+          "n_nodes": 1360,
+          "license_spdx": "CC-BY-NC-SA-3.0",
+          "relpath": "shards/Human_and_social/sociopatterns-co-location-data-for-several-sociopatterns-data-sets.npz",
+          "matched_input_sha256": [
+            "26df1877c62b39a9c87038b87cc67c90e5bf6e0cb01916674cbf09e570d2c4b0"
+          ]
+        },
+        "sociopatterns:contact-patterns-in-a-village-in-rural-malawi": {
+          "sha256": "a2adcb98bd61d71eb2d628d54e3a6d7e8003837c84f9ba32d82e2bb9287b09b6",
+          "n_events": 102293,
+          "n_nodes": 86,
+          "license_spdx": "CC-BY-NC-SA-3.0",
+          "relpath": "shards/Human_and_social/sociopatterns-contact-patterns-in-a-village-in-rural-malawi.npz",
+          "matched_input_sha256": [
+            "ea2d54884d9b1c19cfbff50955a004b0652b09a6c3002b362c343926f2ec23c2"
+          ]
+        },
+        "sociopatterns:contacts-in-a-workplace": {
+          "sha256": "929f318caf77775d5932129bbc2a4ec0f96bcf833f6887b06c2797e3b0eb354f",
+          "n_events": 9827,
+          "n_nodes": 7188,
+          "license_spdx": "CC-BY-NC-SA-3.0",
+          "relpath": "shards/Human_and_social/sociopatterns-contacts-in-a-workplace.npz",
+          "matched_input_sha256": [
+            "4a62b35fa54376b29425731e1a13e73138f09e3c8ff6b04823103e20a99af8f0",
+            "bf818f7e819864e134c90ed82f2cda6ca9d9548d43fe4d05002ac068c91258c0"
+          ]
+        },
+        "sociopatterns:kenyan-households-contact-network": {
+          "sha256": "86c5588fc26ed91e968f0b3ec54ca8920110bd1b8082db712f068f3fce813978",
+          "n_events": 32643,
+          "n_nodes": 75,
+          "license_spdx": "CC-BY-NC-SA-3.0",
+          "relpath": "shards/Human_and_social/sociopatterns-kenyan-households-contact-network.npz",
+          "matched_input_sha256": [
+            "1d6211ac1ddfeda4feb2285b1882cac5a7bde4ce96fdd04488d5abd2de1abadb",
+            "6d97a69c076d9b92cb8eef5bfc92a79bf22d9ec2afaec12dee469d1e35509c67"
+          ]
+        },
+        "sociopatterns:sfhh-conference-data-set": {
+          "sha256": "04071f165d35fe0cf77d0d8de374c6a8c86d10bd4d3bdecbef369d366750ad0e",
+          "n_events": 70261,
+          "n_nodes": 3906,
+          "license_spdx": "CC-BY-NC-SA-3.0",
+          "relpath": "shards/Human_and_social/sociopatterns-sfhh-conference-data-set.npz",
+          "matched_input_sha256": [
+            "77de2e3d490e0d2426f55c19bbd8d4255f1d3b39a20820474a88dd15d1aa1556"
+          ]
+        },
+        "sociopatterns:south-african-households-contact-networks": {
+          "sha256": "d8135b0fddd45d315cea3c5d94742aaf97892ca168c4dbb085fbe11c89240933",
+          "n_events": 140542,
+          "n_nodes": 340,
+          "license_spdx": "CC-BY-NC-SA-3.0",
+          "relpath": "shards/Human_and_social/sociopatterns-south-african-households-contact-networks.npz",
+          "matched_input_sha256": [
+            "44a5a82e82be9991dec67ff5008bc08c0ef8c4c5acc110f31192ddd904f9ac2e"
+          ]
+        },
+        "sociopatterns:test": {
+          "sha256": "73a305184f155774c5c67c2e420a2304c1646ecd13ff430de178057aaf925232",
+          "n_events": 78249,
+          "n_nodes": 18699,
+          "license_spdx": "CC-BY-NC-SA-3.0",
+          "relpath": "shards/Human_and_social/sociopatterns-test.npz",
+          "matched_input_sha256": [
+            "e78d9f582975d28f1d151dbb77d7f4479de143d29c372c95c83941d41d0d8b45",
+            "339eb090d506d750f38a2c1ac6aca76c00c55b462f9dea325933d8b7bc260871"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Temporal Network Curvature
 
-[Consolidated results](data/atlas_consolidated/) · [Data expansion](experiments/atlas_expansion/) · [OpenSky under the Atlas protocol](experiments/trajectory_robustness/AIRPORT_ATLAS.md)
+[Supplementary Data 1 and reproduction](supplementary_data_1/) · [Consolidated results](data/atlas_consolidated/) · [Data expansion](experiments/atlas_expansion/) · [OpenSky under the Atlas protocol](experiments/trajectory_robustness/AIRPORT_ATLAS.md)
 
 [Trajectory reconstruction supplement](experiments/trajectory_robustness/) · [Encounter definitions and findings](experiments/trajectory_robustness/FINDINGS.md)
 
@@ -17,10 +17,10 @@ Interactions in biological, social, neural, and technological networks unfold in
 **Temporal Network Curvature (`temporal_curvature`)** is a Python library, Lean 4 formalization, and reproducible research suite establishing a unifying geometric answer: spreading efficiency is governed by **response curvature**. Whenever repeated contacts with the same partner exhibit diminishing returns (concave single-hit contagion), concentrating interactions reduces reach; whenever activation requires reinforcement (convex multi-hit thresholds), concentration amplifies spreading. Alongside the mathematical framework and cross-domain **Temporal Network Atlas** (5.82 billion nonredundant elapsed-time events), this repository provides exact graph-level reachability operators, certified spreading bounds, biological and epidemiological validations, live Go communication testbeds, and machine-checked Lean 4 proofs.
 
 <p align="center">
-  <img src="data/atlas_consolidated/overview.png" width="94%" alt="Structural and timing summaries for the consolidated Temporal Network Atlas"/>
+  <img src="figures/fig1_temporal_atlas.png" width="94%" alt="Structural and timing summaries for the consolidated Temporal Network Atlas"/>
 </p>
 
-*The [updated Atlas](data/atlas_consolidated/) characterizes 387 networks in 174 families across ten domains. The [primary spreading comparison](data/atlas_expansion/expanded_primary.csv) includes 354 networks from 154 families. The earlier manuscript and atlas381 suite preserve the original analyses.*
+*The image shows the original figure design. The [updated Atlas](data/atlas_consolidated/) characterizes 387 networks in 174 families across ten domains. The [primary spreading comparison](data/atlas_expansion/expanded_primary.csv) includes 354 networks from 154 families. The earlier manuscript and atlas381 suite preserve the original analyses.*
 
 > **Accompanying Paper & Archival Data**  
 > **A curvature principle governs spreading in temporal networks** — Aurélien Pélissier (2026)  

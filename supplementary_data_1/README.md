@@ -1,0 +1,31 @@
+# Supplementary Data 1 — Temporal Network Atlas
+
+[Excel workbook](Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [Field definitions](data_dictionary.csv) · [Analysis tables](../data/atlas_consolidated/)
+
+The 1,537 resource records describe 286 source families at 136 archives. Four external benchmark records bring the crosswalk to 1,541 records, 289 families and 140 sources. The corrected elapsed-time inventory contains 5,818,463,046 nonredundant events. The slot-indexed Solana count is separate. Do not sum alternative representations or add encounter counts to this total.
+
+| Sheets | What to use |
+|---|---|
+| 00–03 | Overview, archives, records and family representatives. The 172 marginal fits include three families outside the structural sample. |
+| 04–05 | 387 observations and the 676-row eligibility crosswalk. Use network_id to distinguish school years. Both years share one record_id and one family. The analysis key is record_id except for the two school streams, where it is network_id. |
+| 06–10 | Permissions, dictionary, source reviews, importer checks and revised credit decisions. Read the revised decisions with the source-specific terms. The 22 importer checks found ten repairs. IVS 2025, baboon and Malawi event bundles remain withheld. |
+| 11–15 | The 41 recovered settings, new and corrected evaluations, observation definitions, predictive accuracy and inventory counts. |
+| 16–20 | Seven [source decisions](trajectory_sources.csv), five reconstruction rules, 144 alternative-view comparisons, 57 behavioural checks and five airport settings. The PRC sample has its own identifier and shares OpenSky provenance. |
+
+The primary spreading comparison has 354 observations in 154 families. Each eligible family contributes total weight one. The 331 trajectories with at least four horizons and the fixed 68-network sample answer different questions. Five genuinely new families are identified separately from computational recovery, corrected records and alternative views. The airport day was already explored under the directed design and remains a separate sensitivity check. These tables contain summaries only.
+
+## Reproduction
+
+From this directory, validate the supplied workbook with `python validate.py`. It checks all 20 tables against their CSVs, 8,207 hyperlink targets, family weights, eligibility and source joins.
+
+To rebuild, install pandas, NumPy and PyArrow, and provide a Node installation that resolves @oai/artifact-tool or set ARTIFACT_MODULE to its module URL. Run these commands from a clean checkout. They regenerate the publication tables and workbook in this directory.
+
+```sh
+python consolidate.py
+node workbook.mjs
+python validate.py
+```
+
+The [fixed input snapshot](inputs/review_tables.zip) provides the pre-consolidation versions of the tables that change. The script verifies its SHA-256 and reads the remaining inputs from this checkout, including [the expansion](../data/atlas_expansion/) and [the trajectory study](../experiments/trajectory_robustness/). No manuscript repository or private Git history is required.
+
+The older build.py, extend.py, validation reports and twelve-source review document earlier snapshots. For the current release use sheets 06, 08–10 and 16, and the source notices in the corrected release package. Data reuse is subject to each source's terms. None of the alternative figure renderers in the legacy directory is required for this workbook.

@@ -1,0 +1,434 @@
+sheet_name,column_name,definition,data_type,measurement_unit,allowed_values,missing,mathematical_definition,section
+00_Overview,topic,Subject of the overview row.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Methods
+00_Overview,detail,"Interpretation, source location or instructions for the reader.",Text,Not applicable,Text or identifier,Unreported or not applicable,,Methods
+01_Source_Archives,archive_id,Stable identifier for a repository label. A marks a resource archive and X an external source.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+01_Source_Archives,archive_name,Source label retained from the catalogue. Several labels can refer to one platform.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+01_Source_Archives,scope,Resource denotes the v1 inventory. External denotes a separately analysed corpus.,Text,Not applicable,External | Resource,Unreported or not applicable,,B1
+01_Source_Archives,record_count,Number of master records assigned to the label.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1
+01_Source_Archives,domains,Harmonized scientific domains represented by these entries.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+01_Source_Archives,coverage,Source subdomains represented in this collection.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+01_Source_Archives,host,Hosting organization identified from the provider or the deposit.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+01_Source_Archives,archive_url,Portal or common provider home page. Use the record links for individual deposits.,Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+01_Source_Archives,example_source,"One source page within this collection, for orientation.",Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+01_Source_Archives,example_title,Title of the example record.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+01_Source_Archives,associated_publication,Reference attached to a single deposit with a publication DOI.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+01_Source_Archives,publication_doi,"DOI link to an associated article, where distinguished from a data deposit.",Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+01_Source_Archives,dataset_doi,"DOI link to the source dataset, where identified.",Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+01_Source_Archives,recommended_citation,Source reference or direction to the specific record. Check contributor instructions before citing.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+01_Source_Archives,archive_terms,Scope of available archive guidance. Individual grants take precedence.,Text,Not applicable,CC BY-SA for the repository database. Check each constituent source. | CC0 policy for deposited data | Check the individual source | Project citation. Check the original source for data rights. | Terms vary by entry,Unreported or not applicable,,B1
+01_Source_Archives,archive_terms_url,Archive policy or catalogue of dataset-specific terms.,Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+01_Source_Archives,access_status,Access conditions documented here. Unverified means that the access route needs checking.,Text,Not applicable,API registration reported | Credentialed | Open | Open | Unverified | Unverified,Unreported or not applicable,,B1
+01_Source_Archives,dataset_terms,Whether distinct grants were found. A single observed grant does not establish uniform coverage.,Text,Not applicable,Check each entry | Mixed,Unreported or not applicable,,B1
+01_Source_Archives,event_bundle_records,Number of records located in the six public event archives.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1
+02_Complete_Catalogue,record_id,Catalogue key. In a family eligibility row it identifies the chosen primary record.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,title,Dataset name or title of the family representative.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,archive_id,Stable identifier for a repository label. A marks a resource archive and X an external source.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,family_id,Canonical study or platform key. The composite has no analytical family.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,domain,Harmonized scientific domain of the family.,Text,Not applicable,Biology & ecology | Clinical & health | Commerce & markets | Communication | Computing & cyber | Human social | Infrastructure & mobility | Physical & quantum | Politics & governance | Scientific & cultural,Unreported or not applicable,,B1
+02_Complete_Catalogue,scope,Resource denotes the v1 inventory. External denotes a separately analysed corpus.,Text,Not applicable,External | Resource,Unreported or not applicable,,B1
+02_Complete_Catalogue,description,"Source description, with the title used if no independent scientific description was available.",Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,citation,Original catalogue citation. A repository listing may lack a journal article.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,citation_status,Provenance of the citation. A repository record is a listing.,Text,Not applicable,repository_record,Unreported or not applicable,,B1
+02_Complete_Catalogue,source_page,Original retrieval page or related project landing page for external benchmarks.,Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+02_Complete_Catalogue,study_url,Study reference recorded by the source catalogue. May equal the retrieval page.,Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+02_Complete_Catalogue,source_doi,"DOI supplied by the catalogue, without inferring whether it identifies data or an article.",Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+02_Complete_Catalogue,publication_doi,"DOI link to an associated article, where distinguished from a data deposit.",Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+02_Complete_Catalogue,dataset_doi,"DOI link to the source dataset, where identified.",Text,Not applicable,HTTP or HTTPS link,Unreported or not applicable,,B1
+02_Complete_Catalogue,node_definition,Entity represented by a node when supported by the source description.,Text,Not applicable, | Computer or account as defined by the selected log | Editor and page | Experimental participant | Liquidity pool | Participant in the original data | Recorded neural unit | Student and learning resource | Tracked participant or animal,Unreported or not applicable,,B1
+02_Complete_Catalogue,event_definition,Meaning or recorded temporal representation of an interaction.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,group_status,"What the source reports about event membership, grouping or projection.",Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,representation_type,Availability and representation class in the harmonized inventory.,Text,Not applicable,archived_event_shard | credentialed_clinical | dyadic_stream | external_benchmark | metadata_only | native_csr_dyadic | native_higher_order | snapshot | trajectory_boundary,Unreported or not applicable,,B1
+02_Complete_Catalogue,directed,Direction indicator supplied by the harmonized catalogue.,Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,bipartite,Whether the recorded network distinguishes two sets of participants.,Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,attributes,Documented interpretation of a weight or other event attribute.,Text,Not applicable, | Daily click count | Published array has inconsistent time and node columns. Do not analyse before repair.,Unreported or not applicable,,B1
+02_Complete_Catalogue,weight_mean,Mean recorded event weight in the source convention.,Number,Source units,Finite number,Unreported or not applicable,,B1
+02_Complete_Catalogue,nodes,Catalogue node count before block sampling.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1
+02_Complete_Catalogue,events,"Number of events reported in the source inventory, before deduplication.",Integer,Count,Nonnegative integer,Unreported or not applicable,,B1
+02_Complete_Catalogue,duration,Catalogue time span in the recorded time unit.,Number,Record time unit,Finite number,Unreported or not applicable,,B1
+02_Complete_Catalogue,time_unit,Source clock unit or origin. Native units and indices are not converted to seconds.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,temporal_resolution,"Recorded timestamp increment, where documented. Distinct from a fitted waiting time.",Number,Record time unit,Finite number,Unreported or not applicable,,B1
+02_Complete_Catalogue,timestamp_status,Source assessment of the meaning or availability of time labels.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,group_order_mean,Mean recorded number of participants per event.,Number,Dimensionless,Finite number,Unreported or not applicable,,B1
+02_Complete_Catalogue,verified_k_max,Largest observed event cardinality in the verified stream.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1
+02_Complete_Catalogue,verified_k_ge3_frac,Fraction of verified events with three or more participants.,Number,Dimensionless,0 to 1,Unreported or not applicable,,B1
+02_Complete_Catalogue,mirror_id,Key grouping mirrors and redundant views before overlap deductions.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,provenance_label,"Original grouping key, retained even for the composite outside the family table.",Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,is_composite_bundle,Whether this record combines streams listed elsewhere.,Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,label_representative,"Chosen representative within the source label, including the excluded composite singleton.",Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,mirror_maximum,Selected resource record with the largest event count in a mirror group. Record ID breaks ties.,Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,in_event_inventory,Whether the record contributes a positive number of events to the strict inventory.,Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,event_contribution,"Events retained after removing composites, alternate views and overlapping slices. Family rows sum retained records.",Integer,Count,Nonnegative integer,Unreported or not applicable,,B1
+02_Complete_Catalogue,accounting_reason,Why the record contributes events or is excluded. A missing source count contributes zero.,Text,Not applicable,Composite bundle | Count unavailable | External corpus | Included | Mirror or alternative view | Overlapping platform slices,Unreported or not applicable,,B1
+02_Complete_Catalogue,in_processed_archive,"Event array listed in the processed inventory, regardless of release permissions.",Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,array_available,Local event data present at analysis time. This does not imply public access.,Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,license_id,Unique key for the record-specific rights review.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,declared_terms,Historical release label. Some labels are exclusion categories rather than legal grants.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1
+02_Complete_Catalogue,license_name,"Grant identified at the original provider, where sufficiently documented.",Text,Not applicable, | CC BY-NC-SA (version unspecified) | CC-BY-4.0 | CC-BY-NC-SA-3.0 | CC-BY-SA-4.0 | CC0-1.0 | Korea Credentialed Health Data License 1.0.0 | ODbL-1.0 | PDDL-1.0 | PhysioNet Credentialed Health Data License 1.5.0,Unreported or not applicable,,B1
+02_Complete_Catalogue,access_status,Access conditions documented here. Unverified means that the access route needs checking.,Text,Not applicable,API registration reported | Credentialed | Open | Unverified,Unreported or not applicable,,B1
+02_Complete_Catalogue,raw_data_redistribution,Screening result for sharing the source data in their original form.,Text,Not applicable,Conditional | Permitted | Prohibited | Unclear,Unreported or not applicable,,B1
+02_Complete_Catalogue,harmonized_data_redistribution,Screening result for sharing converted events under the identified grant.,Text,Not applicable,Conditional | Permitted | Prohibited | Unclear,Unreported or not applicable,,B1
+02_Complete_Catalogue,derived_statistics_redistribution,Clearance for publishing derived quantities. Unclear pending a use-specific assessment.,Text,Not applicable,Unclear,Unreported or not applicable,,B1
+02_Complete_Catalogue,included_in_public_event_bundle,"Record appears in a published Zenodo event ZIP, regardless of current review status.",Flag,Not applicable,False | True,Unreported or not applicable,,B1
+02_Complete_Catalogue,release_bundle,Short name of the event archive on Zenodo. Empty for unbundled records.,Text,Not applicable,cc0_lanl_cyber1 | cc0_public_domain | cc_by_4 | cc_by_nc_sa_3_noncommercial | cc_by_sa_4 | odbl_1,Unreported or not applicable,,B1
+02_Complete_Catalogue,interaction_order,Observed arity or a documented pairwise representation. Mixed means both smaller and higher orders.,Text,Not applicable,Higher order | Mixed orders | Pairwise | Pairwise or bipartite | Unspecified,Unreported or not applicable,,B1
+02_Complete_Catalogue,reviewed_events,Candidate count including successful Solana transfers indexed by slot.,Integer,Events,Integer,Unreported or not applicable,,Expansion review
+02_Complete_Catalogue,reviewed_nodes,Revised node count where available. School clocks separate.,Integer,Nodes,Integer,Unreported or not applicable,,Expansion review
+02_Complete_Catalogue,reviewed_domain,Reviewed source domain.,Text,Not applicable,Text,Unreported or not applicable,,Expansion review
+03_Source_Families,family_id,Canonical study or platform key. The composite has no analytical family.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1–B3
+03_Source_Families,title,Dataset name or title of the family representative.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1–B3
+03_Source_Families,domain,Harmonized scientific domain of the family.,Text,Not applicable,Biology & ecology | Clinical & health | Commerce & markets | Communication | Computing & cyber | Human social | Infrastructure & mobility | Physical & quantum | Politics & governance | Scientific & cultural,Unreported or not applicable,,B1–B3
+03_Source_Families,primary_dataset_id,Chosen record for canonical family analysis.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1–B3
+03_Source_Families,primary_representation,Representation of the chosen record.,Text,Not applicable,credentialed_clinical | dyadic_stream | external_benchmark | metadata_only | native_csr_dyadic | native_higher_order | snapshot | trajectory_boundary,Unreported or not applicable,,B1–B3
+03_Source_Families,n_catalogued_records,"Catalogue entries associated with the family, before mirror collapse.",Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,n_processed_shards,Number of processed arrays listed for the family.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,n_local_shards,Number of locally available constituent arrays before mirror collapse.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,repositories,Source collections represented in this family.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1–B3
+03_Source_Families,is_external_benchmark,Whether the family is a separate benchmark outside the resource inventory.,Flag,Not applicable,False | True,Unreported or not applicable,,B1–B3
+03_Source_Families,mirror_units,"Number of distinct mirror groups, including groups with no processed data.",Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,available_streams,Distinct mirror groups with locally available event arrays.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,characterized_networks,Number of observations retained for the Figure 1 geometry.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,availability,"Availability category at analysis time. A family may be restricted, unavailable, non-event or analysed separately.",Text,Not applicable,Text or identifier,Unreported or not applicable,,B1–B3
+03_Source_Families,structural_eligibility,Family represented among the 381 observations.,Flag,Not applicable,False | True,Unreported or not applicable,,B1–B3
+03_Source_Families,selection_rule,Representation preference from native groups through dyads to archived data and metadata. Larger verified streams break ties before alphabetical IDs.,Text,Not applicable,"Representation priority, then verified event count, then record ID",Unreported or not applicable,,B1–B3
+03_Source_Families,representative_reference,Catalogue reference for the primary record. See each record for other citations.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1–B3
+03_Source_Families,license_ids,List of rights keys for all constituent records. Filter the catalogue by family for the reverse lookup.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1–B3
+03_Source_Families,licensing,Summary of observed grants. Mixed includes combinations of identified and unresolved terms.,Text,Not applicable,CC BY-NC-SA (version unspecified) | CC-BY-4.0 | CC-BY-NC-SA-3.0 | CC-BY-SA-4.0 | CC0-1.0 | Korea Credentialed Health Data License 1.0.0 | Mixed | PDDL-1.0 | PhysioNet Credentialed Health Data License 1.5.0 | Unresolved,Unreported or not applicable,,B1–B3
+03_Source_Families,event_contribution,"Events retained after removing composites, alternate views and overlapping slices. Family rows sum retained records.",Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,marginal_fit,"Lowest-AIC law for pooled positive gaps in the primary record, including records outside the geometry.",Text,Not applicable,gamma | insufficient_data | lognormal | pareto | weibull,Unreported or not applicable,,B1–B3
+03_Source_Families,clock_record,Record used for the individual clock analysis of a family.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B1–B3
+03_Source_Families,clock_status,Outcome of entity fitting. A load failure differs from a lack of eligible entities.,Text,Not applicable,load_failed | no_eligible_entities | ok,Unreported or not applicable,,B1–B3
+03_Source_Families,n_fitted_entities,Entities fitted by maximum likelihood with at least 20 positive gaps. Up to 500 per family.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,kappa_node_mle_median,Median of individual maximum-likelihood Weibull shapes for the clock record.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,,B1–B3
+03_Source_Families,kappa_node_mle_q25,Lower quartile of individual maximum-likelihood Weibull shapes.,Number,Dimensionless,Finite number,Unreported or not applicable,,B1–B3
+03_Source_Families,kappa_node_mle_q75,Upper quartile of individual maximum-likelihood Weibull shapes.,Number,Dimensionless,Finite number,Unreported or not applicable,,B1–B3
+03_Source_Families,kappa_node_logstd_median,Median individual shape estimated from dispersion of log gaps in the clock analysis.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,,B1–B3
+03_Source_Families,kappa_pooled_raw_mle,Maximum-likelihood shape from pooled unnormalized gaps.,Number,Dimensionless,Finite number,Unreported or not applicable,,B1–B3
+03_Source_Families,resolved_scales,Distinct time scales with a finite contrast and at least 20 scored events.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B1–B3
+03_Source_Families,coarsening,Family has a resolved native contrast and at least one resolved coarser scale.,Flag,Not applicable,False | True,Unreported or not applicable,,B1–B3
+04_Characterized_Networks,network_id,Mirror key of the distinct observation used in Figure 1. Join to its selected record via record_id.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,record_id,Catalogue key. In a family eligibility row it identifies the chosen primary record.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,title,Dataset name or title of the family representative.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,family_id,Canonical study or platform key. The composite has no analytical family.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,domain,Harmonized scientific domain of the family.,Text,Not applicable,Biology & ecology | Clinical & health | Commerce & markets | Communication | Computing & cyber | Human social | Infrastructure & mobility | Physical & quantum | Politics & governance | Scientific & cultural,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,description,"Source description, with the title used if no independent scientific description was available.",Text,Not applicable,Text or identifier,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,mirror_id,Key grouping mirrors and redundant views before overlap deductions.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,license_id,Unique key for the record-specific rights review.,Text,Not applicable,Text or identifier,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,access_status,Access conditions documented here. Unverified means that the access route needs checking.,Text,Not applicable,API registration reported | Open | Unverified,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,time_unit,Source clock unit or origin. Native units and indices are not converted to seconds.,Text,Not applicable,controller_step | days | experimental_round | ordered_scan_opportunity | seconds | seconds_on_constructed_within_day_scan_clock | seconds_since_unix_epoch | selection_passage | source time step | source_index | source_native_unit,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,temporal_resolution,"Recorded timestamp increment, where documented. Distinct from a fitted waiting time.",Number,Record time unit,Finite number,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,verified_nodes,Nodes in the verified stream before block sampling.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,verified_events,Events in the verified stream before block sampling.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,verified_span,"Verified elapsed time from first to last event, where recorded.",Number,Record time unit,Finite number,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,verified_k_max,Largest observed event cardinality in the verified stream.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,verified_k_ge3_frac,Fraction of verified events with three or more participants.,Number,Dimensionless,0 to 1,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,native_representation,"Native higher order if more than 1% of events have at least three participants, otherwise native dyadic.",Text,Not applicable,native_dyadic | native_higher_order,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,descriptor_nodes,Nodes in the contiguous descriptor block.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,descriptor_events,Events in the contiguous descriptor block.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,descriptor_duration,Elapsed time in the descriptor block.,Number,Record time unit,Finite number,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,mu,Mean positive gap between successive events of the same node.,Number,Record time unit,Finite number,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,block_events,Event count in the spreading eligibility block.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,block_nodes,Node count in the spreading eligibility block.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,block_mu,Mean positive node gap in the spreading eligibility block. Sets the horizon scale.,Number,Record time unit,Finite number,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,block_mean_arity,Mean number of participants per event in the eligibility block.,Number,Dimensionless,Finite number,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,block_distinct_timestamps,Number of distinct time labels in the eligibility block.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,F1_simultaneity,Fraction of event times beyond the first occurrence of each timestamp.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,1 − distinct timestamps / events,B2–B4
+04_Characterized_Networks,F2_iet_burstiness,Burstiness of pooled positive node gaps with mean m and standard deviation s.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,(s − m) / (s + m),B2–B4
+04_Characterized_Networks,F3_weibull_kappa,Median log-gap dispersion estimate across nodes with ≥12 gaps. Distinct from fitted individual clocks.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,"median clip[π / (√6 SD(ln gap)), 0.12, 5]",B2–B4
+04_Characterized_Networks,F4_iet_cv,Log-transformed coefficient of variation of pooled positive gaps.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,ln(1 + SD(gap) / mean(gap)),B2–B4
+04_Characterized_Networks,F5_lag1_autocorr,Median node-level Spearman correlation between consecutive positive gaps.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,"median ρ(gapᵢ, gapᵢ₊₁)",B2–B4
+04_Characterized_Networks,F6_renewal_defect,Median two-sample Kolmogorov–Smirnov distance between next-gap distributions split at the median previous gap.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,median sup |CDF(short) − CDF(long)|,B2–B4
+04_Characterized_Networks,F7_partner_switch,"Fraction of consecutive dyadic contacts that change partner, using up to 80 active nodes, the first 50,000 events and ≥20 transitions.",Number,Dimensionless,Finite number,Insufficient support or undefined estimate,changes / transitions,B2–B4
+04_Characterized_Networks,F8_window_union_log_k,Log mean size of the participant union within recorded time bins with at least two participants.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,ln(mean union size),B2–B4
+04_Characterized_Networks,I1_macro_modulation,Variation of event counts across ten equal-duration bins.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,ln(1 + CV(bin counts)),B2–B4
+04_Characterized_Networks,I2_participation_entropy,Normalized entropy of node incidence shares p among N active nodes.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,−Σ p ln(p) / ln(N),B2–B4
+04_Characterized_Networks,I3_active_core_ratio,Normalized log effective core size based on squared node shares.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,−ln(Σ p²) / ln(N),B2–B4
+04_Characterized_Networks,I4_hub_dominance,"Largest incidence count relative to mean activity, on a log scale.",Number,Dimensionless,Finite number,Insufficient support or undefined estimate,ln(1 + N max(p)),B2–B4
+04_Characterized_Networks,I5_tie_recurrence,Fraction of events repeating a previously seen dyad or group.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,1 − distinct groups / events,B2–B4
+04_Characterized_Networks,I6_neighborhood_breadth,"Typical effective partner count d relative to other active nodes. For partner shares q, d = 1 / Σ q². Projection uses orders 2–25.",Number,Dimensionless,Finite number,Insufficient support or undefined estimate,ln(1 + median(d) / (N − 1)),B2–B4
+04_Characterized_Networks,I7_partner_heterogeneity,Variation in effective partner counts defined for I6.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,ln(1 + CV(d)),B2–B4
+04_Characterized_Networks,I8_native_log_arity,Log mean cardinality of native events.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,ln(mean group size),B2–B4
+04_Characterized_Networks,I9_native_order_entropy,Entropy of native event cardinalities with frequencies P(k).,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,−Σ P(k) ln P(k),B2–B4
+04_Characterized_Networks,best_iet_fit,Minimum-AIC distribution of pooled positive gaps in the network block. Insufficient data means no fit.,Text,Not applicable,gamma | insufficient_data | lognormal | pareto | weibull,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,umap_x,First coordinate in the descriptive structural embedding. No physical units.,Number,Embedding units,Finite number,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,umap_y,Second coordinate in the descriptive structural embedding. Orientation is arbitrary.,Number,Embedding units,Finite number,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,region_k9,Descriptive consensus region in the nine-region partition. Labels are unordered.,Integer,Label,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,region_k8,Alternative descriptive partition into eight regions.,Integer,Label,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,is_cohort_canonical_rep,Selected structural representative among observations of the family.,Flag,Not applicable,False | True,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,n_fitted_entities,Entities fitted by maximum likelihood with at least 20 positive gaps. Up to 500 per family.,Integer,Count,Nonnegative integer,No fitted clock on this record. See family row.,,B2–B4
+04_Characterized_Networks,kappa_node_mle_median,Median of individual maximum-likelihood Weibull shapes for the clock record.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,,B2–B4
+04_Characterized_Networks,kappa_node_mle_q25,Lower quartile of individual maximum-likelihood Weibull shapes.,Number,Dimensionless,Finite number,No fitted clock on this record. See family row.,,B2–B4
+04_Characterized_Networks,kappa_node_mle_q75,Upper quartile of individual maximum-likelihood Weibull shapes.,Number,Dimensionless,Finite number,No fitted clock on this record. See family row.,,B2–B4
+04_Characterized_Networks,kappa_node_logstd_median,Median individual shape estimated from dispersion of log gaps in the clock analysis.,Number,Dimensionless,Finite number,Insufficient support or undefined estimate,,B2–B4
+04_Characterized_Networks,kappa_pooled_raw_mle,Maximum-likelihood shape from pooled unnormalized gaps.,Number,Dimensionless,Finite number,No fitted clock on this record. See family row.,,B2–B4
+04_Characterized_Networks,sweep_type,Predetermined support budget used for the expanded propensity estimate.,Text,Not applicable,baseline_150k_K2000 | budget_1000k_K5000 | budget_400k_K5000 | cand_cap_5000,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,event_budget,Event limit for the selected propensity comparison.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,max_candidates,Maximum number of competing groups considered.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,candidate_coverage,Fraction of held-out events covered by eligible candidates.,Number,Dimensionless,0 to 1,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,events_scored,Held-out events scored in the expanded propensity analysis.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,timestamps_scored,Distinct scored held-out timestamps.,Integer,Count,Nonnegative integer,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,degk_tb_mean,Degree-matched log-likelihood contrast averaged by timestamp. Positive values favour multiplicative propensity.,Number,Log likelihood contrast,Finite number,Unreported or not applicable,mean by timestamp of log P(product) − log P(arithmetic mean),B2 and F2
+04_Characterized_Networks,degk_classification,Direction of evidence for the scored contrast. Filter on qualification before inference.,Text,Not applicable,additive | inconclusive | multiplicative,Unreported or not applicable,,B2 and F2
+04_Characterized_Networks,primary_propensity,"Candidate coverage ≥0.5%, ≥50 events and ≥20 scored timestamps.",Flag,Not applicable,False | True,Unreported or not applicable,,B2 and F2
+04_Characterized_Networks,strict_propensity,"Candidate coverage ≥2%, ≥100 events and ≥50 scored timestamps.",Flag,Not applicable,False | True,Unreported or not applicable,,B2 and F2
+04_Characterized_Networks,spreading,All primary strict-time spreading methods completed at D = 10μ and p = 0.2.,Flag,Not applicable,False | True,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,multiplicity,Matched source windows evaluated in the interaction rank analysis at D = 10μ.,Flag,Not applicable,False | True,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,four_horizons,At least four evaluated horizons at p = 0.2.,Flag,Not applicable,False | True,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,eight_horizons,All eight horizons evaluated at p = 0.2.,Flag,Not applicable,False | True,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,robustness,Included in observation robustness. Downstream support varies by operator.,Flag,Not applicable,False | True,Unreported or not applicable,,B2–B4
+04_Characterized_Networks,structural_weight,Share of one family for structural. Only eligible observations receive weight.,Number,Dimensionless,0 to 1,Outside eligible cohort,1 / number of eligible observations in this family,B2–B4
+04_Characterized_Networks,primary_propensity_weight,Share of one family for primary propensity. Only eligible observations receive weight.,Number,Dimensionless,0 to 1,Outside eligible cohort,1 / number of eligible observations in this family,B2 and F2
+04_Characterized_Networks,strict_propensity_weight,Share of one family for strict propensity. Only eligible observations receive weight.,Number,Dimensionless,0 to 1,Outside eligible cohort,1 / number of eligible observations in this family,B2 and F2
+04_Characterized_Networks,multiplicity_weight,Share of one family for multiplicity. Only eligible observations receive weight.,Number,Dimensionless,0 to 1,Outside eligible cohort,1 / number of eligible observations in this family,B2–B4
+04_Characterized_Networks,spreading_weight,Share of one family for spreading. Only eligible observations receive weight.,Number,Dimensionless,0 to 1,Outside eligible cohort,1 / number of eligible observations in this family,B2–B4
+04_Characterized_Networks,four_horizons_weight,Share of one family for four horizons. Only eligible observations receive weight.,Number,Dimensionless,0 to 1,Outside eligible cohort,1 / number of eligible observations in this family,B2–B4
+04_Characterized_Networks,eight_horizons_weight,Share of one family for eight horizons. Only eligible observations receive weight.,Number,Dimensionless,0 to 1,Outside eligible cohort,1 / number of eligible observations in this family,B2–B4
+04_Characterized_Networks,robustness_weight,Share of one family for robustness. Only eligible observations receive weight.,Number,Dimensionless,0 to 1,Outside eligible cohort,1 / number of eligible observations in this family,B2–B4
+05_Analysis_Eligibility,unit,Statistical unit of the row. Filter before counting.,Text,Not applicable,Family | Network,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,network_id,Mirror key of the distinct observation used in Figure 1. Join to its selected record via record_id.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,record_id,Catalogue key. In a family eligibility row it identifies the chosen primary record.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,family_id,Canonical study or platform key. The composite has no analytical family.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,structural,Included in the geometry at the stated statistical unit.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,primary_propensity,"Candidate coverage ≥0.5%, ≥50 events and ≥20 scored timestamps.",Flag,Not applicable,False | True,Outside this unit or unavailable,,B2 and F2
+05_Analysis_Eligibility,strict_propensity,"Candidate coverage ≥2%, ≥100 events and ≥50 scored timestamps.",Flag,Not applicable,False | True,Outside this unit or unavailable,,B2 and F2
+05_Analysis_Eligibility,multiplicity,Matched source windows evaluated in the interaction rank analysis at D = 10μ.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,spreading,All primary strict-time spreading methods completed at D = 10μ and p = 0.2.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,four_horizons,At least four evaluated horizons at p = 0.2.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,eight_horizons,All eight horizons evaluated at p = 0.2.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,robustness,Included in observation robustness. Downstream support varies by operator.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,availability,"Availability category at analysis time. A family may be restricted, unavailable, non-event or analysed separately.",Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,network_gap_fit,Pooled positive-gap fit available for the observation.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,propensity_status,Qualification level or reason why no contrast could be scored.,Text,Not applicable,Primary thresholds met | Scored below primary thresholds | Strict thresholds met | insufficient_fitted_candidates | insufficient_recurrent_groups | no_scored_events | too_few_distinct_timestamps | too_few_events,Outside this unit or unavailable,,B2 and F2
+05_Analysis_Eligibility,rank_status,Completion or ineligibility of the 10μ rank spectrum.,Text,Not applicable,evaluated | incompatible_event_representation | statistically_ineligible,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,rank_reason,Source support or representation check for multiplicity.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,spreading_status,Evaluation outcome. Computationally unresolved streams passed preliminary eligibility.,Text,Not applicable,computationally_unresolved | evaluated | incompatible_event_representation | statistically_ineligible,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,spreading_reason,"Execution or support reason, including timeouts and pair-operation limits.",Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,horizon_status,Outcome for the trajectory with four or more evaluated horizons.,Text,Not applicable,computationally_unresolved | evaluated | incompatible_event_representation | statistically_ineligible,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,horizon_reason,Limitation recorded during horizon evaluation.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,horizons_evaluated,"Number of completed distinct horizons, including partial ladders.",Integer,Count,Nonnegative integer,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,evaluated_multiples,Evaluated horizon durations expressed as multiples of the block mean gap.,Text,Not applicable,"1 | 1, 2 | 1, 2, 5 | 1, 2, 5, 10 | 1, 2, 5, 10, 20 | 1, 2, 5, 10, 20, 50 | 1, 2, 5, 10, 20, 50, 100 | 1, 2, 5, 10, 20, 50, 100, 200 | 10, 20, 50, 100, 200 | 2, 5, 10, 20",Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,robustness_reason,Sample or event representation limitation for observation perturbations.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,generalization_group,Prior benchmark membership by observation and canonical family.,Text,Not applicable,Additional observation of known family | Original matched observation | Previously unevaluated family,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,generalization_test,Completed spreading evaluation in a previously unevaluated canonical family.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,coarsening,Family has a resolved native contrast and at least one resolved coarser scale.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,clock_status,Outcome of entity fitting. A load failure differs from a lack of eligible entities.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,structural_reason,Geometry inclusion or reason for family exclusion.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,marginal_waiting,Positive-gap law selected on the primary family record.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,individual_clock,At least one qualifying individual clock fitted in the family comparison.,Flag,Not applicable,False | True,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,fit_status,Marginal gap law or support limitation for this family.,Text,Not applicable,Text or identifier,Outside this unit or unavailable,,B1–B4
+05_Analysis_Eligibility,coarsening_reason,Availability of qualifying native and coarse scales.,Text,Not applicable,Insufficient qualifying scales | Native plus coarser scale | No scale series supplied,Outside this unit or unavailable,,B1–B4
+06_Licences_and_Permissions,license_id,Unique key for the record-specific rights review.,Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,record_id,Catalogue key. In a family eligibility row it identifies the chosen primary record.,Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,archive_id,Stable identifier for a repository label. A marks a resource archive and X an external source.,Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,release_label,Original v1 rights or exclusion label. Never treat it alone as permission.,Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,license_name,"Grant identified at the original provider, where sufficiently documented.",Text,Not applicable, | CC BY-NC-SA (version unspecified) | CC-BY-4.0 | CC-BY-NC-SA-3.0 | CC-BY-SA-4.0 | CC0-1.0 | Korea Credentialed Health Data License 1.0.0 | ODbL-1.0 | PDDL-1.0 | PhysioNet Credentialed Health Data License 1.5.0,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,spdx_identifier,Standard short identifier when the applicable version was identified.,Text,Not applicable, | CC-BY-4.0 | CC-BY-NC-SA-3.0 | CC-BY-SA-4.0 | CC0-1.0 | ODbL-1.0 | PDDL-1.0,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,license_version,Version number established from the provider.,Text,Not applicable, | 1.0 | 1.0.0 | 1.5.0 | 3.0 | 4.0,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,license_url,Link to the identified legal instrument or dedication.,Text,Not applicable,HTTP or HTTPS link,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,terms_of_use_url,Provider terms or the deposit where reuse conditions are declared.,Text,Not applicable,HTTP or HTTPS link,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,rights_holder,Party explicitly documented as holding rights. Authors and hosts are not assumed to own rights.,Text,Not applicable,,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,license_scope,"Material addressed by the evidence. Software, metadata, documentation and outputs require separate review.",Text,Not applicable,Database contents and structure | Original data | Repository data and software to the extent controlled by the contributors | Repository database,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,access_status,Access conditions documented here. Unverified means that the access route needs checking.,Text,Not applicable,API registration reported | Credentialed | Open | Unverified,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,registration_required,Account registration condition. Unclear means not established.,Text,Not applicable,No | Unclear | Yes,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,data_use_agreement_required,Whether a separate agreement is documented.,Text,Not applicable,Unclear | Yes,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,institutional_approval_required,Institutional authorization condition where established.,Text,Not applicable,Unclear,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,original_access_url,Entry point to request or retrieve data directly from the source.,Text,Not applicable,HTTP or HTTPS link,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,raw_data_redistribution,Screening result for sharing the source data in their original form.,Text,Not applicable,Conditional | Permitted | Prohibited | Unclear,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,harmonized_data_redistribution,Screening result for sharing converted events under the identified grant.,Text,Not applicable,Conditional | Permitted | Prohibited | Unclear,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,derived_statistics_redistribution,Clearance for publishing derived quantities. Unclear pending a use-specific assessment.,Text,Not applicable,Unclear,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,modification_permitted,Whether the documented grant allows changes to covered material.,Text,Not applicable,Conditional | Permitted | Unclear,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,commercial_use_permitted,Whether commercial use of covered material is authorized.,Text,Not applicable,Conditional | Permitted | Prohibited | Unclear,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,attribution_required,"Attribution obligation under the identified terms, distinct from scholarly citation.",Text,Not applicable,No | Unclear | Yes,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,share_alike_required,Whether a reciprocal licence obligation may apply to covered adaptations.,Text,Not applicable,No | Unclear | Yes,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,additional_restrictions,"Access, scope or reuse limits requiring further attention.",Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,required_attribution,Credit direction for the applicable grant. Consult the original entry for names.,Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,recommended_citation,Source reference or direction to the specific record. Check contributor instructions before citing.,Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,required_license_notice,Notice to retain if redistributing covered material.,Text,Not applicable," | Retain copyright and licence notices and link to the applicable terms. | Retain database notices, attribution and share-alike terms.",Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,required_disclaimer,Source disclaimers to carry forward when applicable.,Text,Not applicable, | Preserve supplied disclaimers.,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,modification_notice_required,Whether a notice of changes may be required.,Text,Not applicable,Conditional | No | Unclear,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,redistribution_conditions,Conditions to check before releasing events or adaptations.,Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,license_evidence_url,"Specific declaration, agreement, DOI metadata or provider policy checked.",Text,Not applicable,HTTP or HTTPS link,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,license_evidence_excerpt,"Short normalized licence designation from the source, where identified.",Text,Not applicable, | CC BY-NC-SA (version unspecified) | CC BY-SA | CC-BY-4.0 | CC-BY-NC-SA-3.0 | CC-BY-SA-4.0 | CC0-1.0 | Korea Credentialed Health Data License 1.0.0 | ODbL-1.0 | PDDL-1.0 | PhysioNet Credentialed Health Data License 1.5.0,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,verification_date,"Date of provider evidence review, including unresolved checks.",Text,Not applicable,ISO date,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,verification_status,Verified identifies an explicit declaration. Policy only lacks data-specific scope. Version unresolved requires a version match. Unresolved lacks a verified grant.,Text,Not applicable,Policy only | Unresolved | Verified | Version unresolved,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,verification_notes,"Scope limitations, differences or reason to seek additional evidence.",Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,conflicting_license_information,Whether identified terms differ from the historical label. Unclear includes insufficient evidence.,Text,Not applicable,No | Unclear | Yes,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,included_in_public_event_bundle,"Record appears in a published Zenodo event ZIP, regardless of current review status.",Flag,Not applicable,False | True,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,included_in_public_metadata,Present in the Zenodo v1 public catalogue.,Flag,Not applicable,False | True,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,included_in_public_derived_statistics,A derived feature event count is recorded in the public v1 catalogue. Other analyses are separate.,Flag,Not applicable,False | True,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,retrieval_instructions_provided,A source or project page is supplied for follow-up. An exact extract may require contacting the authors.,Flag,Not applicable,False | True,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,distribution_decision,Review priority for public reuse. No new event data accompany this workbook.,Text,Not applicable,Check conditions | Review | Review published bundle | Withhold events,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,distribution_decision_rationale,"Evidence behind the recommendation, independent of actual previous distribution.",Text,Not applicable,Text or identifier,Not established or outside scope. No permission implied.,,Data availability
+06_Licences_and_Permissions,candidate_terms,Reviewed terms where available. Unreviewed records keep the historical designation.,Text,Not applicable,Text,Unreported or not applicable,,Expansion review
+06_Licences_and_Permissions,candidate_action,Candidate release treatment. See the review sheet for details.,Text,Not applicable,Text,Unreported or not applicable,,Expansion review
+06_Licences_and_Permissions,review_sheet,Sheet with the applicable decision and credit.,Text,Not applicable,Text,Unreported or not applicable,,Expansion review
+07_Data_Dictionary,sheet_name,Worksheet to which this variable belongs.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+07_Data_Dictionary,column_name,Exact column heading.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+07_Data_Dictionary,definition,Scientific meaning of the field.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+07_Data_Dictionary,data_type,Stored value type in the scientific tables.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+07_Data_Dictionary,measurement_unit,Unit or scale of the recorded value.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+07_Data_Dictionary,allowed_values,Observed codes or admissible value class. Categories reflect this release.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+07_Data_Dictionary,missing,Meaning of a blank field.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+07_Data_Dictionary,mathematical_definition,"Calculation or transformation, where applicable.",Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+07_Data_Dictionary,section,Relevant manuscript section or resource documentation.,Text,Not applicable,Text or identifier,Unreported or not applicable,,Resource guide
+08_Source_Review,record_id,Join to record_id in the frozen catalogue.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,archive,Source collection.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,release,Exact release or observation window.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,credit,Credit the provider and cited study.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,access,Retrieval page or DOI.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,terms,Provider terms checked during expansion.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,evidence,Source of the terms or technical evidence.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,decision,Conservative release decision and credit requirements.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,interpretation,Meaning of the measured records.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,license_id,Join to the complete licence register.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,archive_id,Source archive identifier.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,family_id,Unit used for family weighting and resampling.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+08_Source_Review,array_policy,Treatment of the new event-level data.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+09_Import_Audit,dataset_id,Join to record_id in the frozen catalogue.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+09_Import_Audit,action,Whether the common importer required repair.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+09_Import_Audit,source_rule,Interpretation checked against the upstream file.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+09_Import_Audit,events,Source events after applying selection rules.,Integer,Events,Integer,Not measured or not applicable,,Expansion review
+09_Import_Audit,old_nodes,Former identifier count.,Integer,Nodes,Integer,Not measured or not applicable,,Expansion review
+09_Import_Audit,nodes,Corrected nodes. School years contribute separately.,Integer,Nodes,Integer,Not measured or not applicable,,Expansion review
+09_Import_Audit,streams,Number of streams after correction.,Integer,Streams,Integer,Not measured or not applicable,,Expansion review
+09_Import_Audit,comparison,Independent sequence check.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+10_Credit_Changes,dataset_id,Join to record_id in the frozen catalogue.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+10_Credit_Changes,previous_tag,Previous release label.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+10_Credit_Changes,source_tag,Reviewed source terms.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+10_Credit_Changes,evidence,Supporting primary evidence.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+10_Credit_Changes,credit,Required or recommended attribution.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+10_Credit_Changes,license_url,Applicable licence text when identified.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+10_Credit_Changes,redistribution,Inclusion decision for the release candidate.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+10_Credit_Changes,reason,Reason for restriction where applicable.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+11_Recovery,dataset_id,Unique observation key. School years retain separate clocks.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+11_Recovery,canonical_family_id,Unit used for family weighting and resampling.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+11_Recovery,D_over_mu,Propagation horizon divided by the empirical clock.,Number,Dimensionless,Real,Not measured or not applicable,,Expansion review
+11_Recovery,p,Pairwise transmission probability.,Number,Probability,Real,Not measured or not applicable,,Expansion review
+11_Recovery,is_primary,Horizon 10 and probability 0.20.,Flag,Indicator,True or False,Not measured or not applicable,,Expansion review
+11_Recovery,status,Evaluation status.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+11_Recovery,delta_mc,Log of mean simulated reach after shuffling divided by native reach. Positive means native suppression.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+11_Recovery,delta_mc_se,Standard error propagated from the two simulation arms.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+11_Recovery,delta_2hop,Exact two-hop log prediction.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+11_Recovery,delta_midpoint,Centre of the deterministic log interval.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+11_Recovery,delta_dmp,Temporal dynamic message passing prediction.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+11_Recovery,certified_sign,"Minus one for acceleration, zero for unresolved and one for suppression.",Integer,Sign,Integer,Not measured or not applicable,,Expansion review
+11_Recovery,all_checks_pass,All original consistency checks passed.,Flag,Indicator,True or False,Not measured or not applicable,,Expansion review
+12_Expansion,panel,"New family, alternate observation or correction.",Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+12_Expansion,stream,Short observation label.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+12_Expansion,dataset_id,Unique observation key. School years retain separate clocks.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+12_Expansion,canonical_family_id,Unit used for family weighting and resampling.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+12_Expansion,D_over_mu,Propagation horizon divided by the empirical clock.,Number,Dimensionless,Real,Not measured or not applicable,,Expansion review
+12_Expansion,p,Pairwise transmission probability.,Number,Probability,Real,Not measured or not applicable,,Expansion review
+12_Expansion,is_primary,Horizon 10 and probability 0.20.,Flag,Indicator,True or False,Not measured or not applicable,,Expansion review
+12_Expansion,status,Evaluation status.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+12_Expansion,delta_mc,Log of mean simulated reach after shuffling divided by native reach. Positive means native suppression.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+12_Expansion,delta_mc_se,Standard error propagated from the two simulation arms.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+12_Expansion,delta_2hop,Exact two-hop log prediction.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+12_Expansion,delta_midpoint,Centre of the deterministic log interval.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+12_Expansion,delta_dmp,Temporal dynamic message passing prediction.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+12_Expansion,certified_sign,"Minus one for acceleration, zero for unresolved and one for suppression.",Integer,Sign,Integer,Not measured or not applicable,,Expansion review
+12_Expansion,all_checks_pass,All original consistency checks passed.,Flag,Indicator,True or False,Not measured or not applicable,,Expansion review
+12_Expansion,reason,Reason for an ineligible or missing condition.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+13_Observations,dataset_id,Unique observation key. School years retain separate clocks.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+13_Observations,canonical_family_id,Unit used for family weighting and resampling.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+13_Observations,canonical_domain,Domain for the analysis. MAWI measures Internet traffic.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+13_Observations,panel,"New family, alternate observation or correction.",Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+13_Observations,is_reference_view,Included once in the expanded comparison.,Flag,Indicator,True or False,Not measured or not applicable,,Expansion review
+13_Observations,source_events,Events in the reconstructed stream. Exclude alternate views when summing.,Integer,Events,Integer,Not measured or not applicable,,Expansion review
+13_Observations,block_events,Analysed events in the contiguous block.,Integer,Events,Integer,Not measured or not applicable,,Expansion review
+13_Observations,block_nodes,Active nodes in the block.,Integer,Nodes,Integer,Not measured or not applicable,,Expansion review
+13_Observations,block_frac_tied_events,Fraction of tied events in the block.,Number,Proportion,Real,Not measured or not applicable,,Expansion review
+13_Observations,n_horizons_eligible,Horizon count passing the span test.,Integer,Horizons,Integer,Not measured or not applicable,,Expansion review
+13_Observations,n_fitted_entities,Entities with a fitted individual clock.,Integer,Entities,Integer,Not measured or not applicable,,Expansion review
+13_Observations,kappa_node_mle_median,Median fitted Weibull shape.,Number,Dimensionless,Real,Not measured or not applicable,,Expansion review
+13_Observations,qual_primary_0p5_50_20,Baseline meets the primary propensity evidence threshold.,Flag,Indicator,True or False,Not measured or not applicable,,Expansion review
+13_Observations,degk_classification,Held-out 150k baseline propensity class.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+13_Observations,sweep_type,First available condition on the predetermined expanded ladder.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+13_Observations,priority_qualified,Priority condition meets the primary evidence threshold.,Flag,Indicator,True or False,Not measured or not applicable,,Expansion review
+13_Observations,priority_class,Held-out degree-matched priority classification.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+14_Accuracy,panel,Frozen and candidate cohorts are kept separate.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+14_Accuracy,predictor,Prediction method. Ridge baselines use training data only.,Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+14_Accuracy,networks,Number of scored observations.,Integer,Observations,Integer,Not measured or not applicable,,Expansion review
+14_Accuracy,families,Number of represented families.,Integer,Families,Integer,Not measured or not applicable,,Expansion review
+14_Accuracy,family_mae,Mean absolute prediction error with equal weight per family.,Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+14_Accuracy,mae_low,"Lower bootstrap percentile, shown for five or more families.",Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+14_Accuracy,mae_high,"Upper bootstrap percentile, shown for five or more families.",Number,Natural log ratio,Real,Not measured or not applicable,,Expansion review
+14_Accuracy,weighted_r,Family-weighted Pearson correlation.,Number,Correlation,Real,Not measured or not applicable,,Expansion review
+14_Accuracy,certified,Nonzero deterministic certificates.,Integer,Observations,Integer,Not measured or not applicable,,Expansion review
+14_Accuracy,family_coverage,Family-weighted share with certified direction.,Number,Proportion,Real,Not measured or not applicable,,Expansion review
+15_Inventory,panel,"Frozen first, then additional elapsed-time observations, then an optional separate slot-indexed inventory.",Text,Not applicable,Text or identifier,Not measured or not applicable,,Expansion review
+15_Inventory,records,Resource records including the composite. External benchmarks excluded.,Integer,Records,Integer,Not measured or not applicable,,Expansion review
+15_Inventory,with_counts,Resources with reported event counts.,Integer,Records,Integer,Not measured or not applicable,,Expansion review
+15_Inventory,raw_catalogue,Sum of available resource counts before mirror removal.,Integer,Events,Integer,Not measured or not applicable,,Expansion review
+15_Inventory,mirror_deduplicated,One largest observation per mirror identifier.,Integer,Events,Integer,Not measured or not applicable,,Expansion review
+15_Inventory,nonredundant,Mirror totals after consolidating overlapping Amazon and Stack Exchange slices.,Integer,Events,Integer,Not measured or not applicable,,Expansion review
+15_Inventory,contributing_records,Records contributing positive event counts.,Integer,Records,Integer,Not measured or not applicable,,Expansion review
+15_Inventory,contributing_families,Distinct families among contributors.,Integer,Families,Integer,Not measured or not applicable,,Expansion review
+16_Trajectory_Sources,source,Companion stream key linked to sheet 16.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,record_id,"Source identifier, including the separately released PRC sample.",Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,link_to_catalogue,Common provenance link to the resource catalogue.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,source_title,Source title for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,source_url,Source url for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,terms,Terms for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,unit,Unit for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,quantity,Source-specific count. Never summed across units.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,clock,Clock for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,atlas_role,Atlas role for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,public_material,Public material for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+16_Trajectory_Sources,reason,Reason for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,source,Companion stream key linked to sheet 16.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,entry,Primary entry criterion or event clock.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,exit_rule,Primary separation criterion.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,confirmation,Persistence required to accept an onset.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,width,Length of a complete analysis window.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,window_unit,Window unit for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,events,Onsets or route events in complete windows.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,occupied,Distinct occupied pair-windows.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,repeats,Events beyond the first within each occupied pair-window.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+17_Encounter_Reconstruction,result_file,Result file for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,source,Companion stream key linked to sheet 16.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,width,Length of a complete analysis window.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,window_unit,Window unit for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,view,Single rule change relative to primary. See source protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,units,Recordings or days contributing to this summary.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,events,Onsets or route events in complete windows.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,occupied,Distinct occupied pair-windows.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,order,Ordering of the rank-tail curves versus primary.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,distance,Maximum absolute difference in rank tails from primary.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,capacity,Clipping rank attaining the largest gap.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,capacity_gap,Signed change in clipped response at that rank.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,min_tail_gap,Min tail gap for this analysis. See the linked protocol.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,max_tail_gap,Max tail gap for this analysis. See the linked protocol.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,min_rank,Min rank for this analysis. See the linked protocol.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,max_rank,Max rank for this analysis. See the linked protocol.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,single_hit_total,Expected total single-hit response.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,efficiency,Mean response per event for a single hit at probability 0.2.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,capacity1_total,Capacity1 total for this analysis. See the linked protocol.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,capacity1_eff,Capacity1 eff for this analysis. See the linked protocol.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,mean_count,Mean count for this analysis. See the linked protocol.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,valid_draws,Valid draws for this analysis. See the linked protocol.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,p025,Lower endpoint of the 95% resampling interval.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+18_Observation_Sensitivity,p975,Upper endpoint of the 95% resampling interval.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,source,Companion stream key linked to sheet 16.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,model,Forecast with the indicated additional information.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,reference,Baseline predictor for this comparison.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,units,Recordings or days contributing to this summary.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,groups,Groups for this analysis. See the linked protocol.,Integer,See source and window units,Integer,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,examples,Examples for this analysis. See the linked protocol.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,mse,Mean held-out squared prediction error.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,reference_mse,Reference prediction error.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,relative_reduction,One minus the model error divided by reference error. Positive favours the model.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,p025,Lower endpoint of the 95% resampling interval.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+19_Behavioural_Validation,p975,Upper endpoint of the 95% resampling interval.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,D_over_mu,Horizon in mean positive node gaps.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,p,Per-contact transmission probability.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,status,Status for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,reason,Reason for this analysis. See the linked protocol.,Text,See source and window units,Text,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,delta_mc,Log simulated reference reach divided by native reach.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,delta_mc_se,Monte Carlo standard error of the log contrast.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,delta_2hop,Delta 2hop for this analysis. See the linked protocol.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,delta_midpoint,Delta midpoint for this analysis. See the linked protocol.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,delta_dmp,Temporal dynamic message passing estimate.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,delta_lo,Lower endpoint of the model interval.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,delta_hi,Upper endpoint of the model interval.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,certified_sign,"1 or −1 for a guaranteed sign, zero if the interval includes zero.",Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
+20_Airport_Check,all_checks_pass,All checks pass for this analysis. See the linked protocol.,Flag,See source and window units,Flag,Unavailable or inapplicable,,Supplement F

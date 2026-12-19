@@ -1,0 +1,5 @@
+# Historical manuscript materials
+
+These earlier derived tables and figure exports are preserved for reference. Use the [current estimates](../../data/atlas_consolidated/) and [Supplementary Data 1](../../supplementary_data_1/) for current counts. The original study scripts and configuration are maintained in [experiments](../../experiments/) and [configs](../../configs/). Where both checkouts already had the same input, the renderers use the public copy.
+
+The old rendering scripts write under output/legacy, outside the manuscript and the figure archive. The two older generators rely on the historical figure inputs and may need the external audit_panel_alignment module via NATURE_FIGURE_SCRIPTS. The alternative atlas_figures.py layout is superseded. It uses the three original diagrams in templates with Poppler, NumPy, Matplotlib and pandas. It is not part of manuscript compilation. None of these rendered plots should be used as an authoritative estimate without checking the population and vintage.
