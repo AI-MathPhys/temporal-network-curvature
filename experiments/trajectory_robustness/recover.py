@@ -8,6 +8,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+PARTICLE_MIRROR = "https://zenodo.org/api/records/5025779/files"
+
+
+def download_url(row):
+    """Keep the original Dryad file IDs in the manifest and verify identical bytes."""
+    if row["source"] == "particles":
+        return f"{PARTICLE_MIRROR}/{Path(row['local_path']).name}/content"
+    return row["url"]
 
 
 def digest(path):
@@ -41,7 +49,7 @@ def restore(row):
                     "90",
                     "-o",
                     str(temp),
-                    row["url"],
+                    download_url(row),
                 ],
                 check=True,
             )

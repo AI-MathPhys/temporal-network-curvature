@@ -48,3 +48,7 @@ Near-day windows overlap heavily and are sensitive to day boundaries. These chec
 ## Proximity between flights
 
 An independent reconstruction on the [EUROCONTROL PRC selection](proximity/README.md) used 1,705 same-day flights from OpenSky. The primary rule yielded 591 observed starts in 553 pairs. Removing the exit margin yielded 640 in 556 pairs. Although the number of distinct pairs changed little, the number of repeat onsets within pair-hours rose from 26 to 70. The resulting gap of 0.06538 exceeded the change from either alternative radius. This is a sensitivity result for a selected sample, with no proximity inference from airport edges or incomplete archive fragments.
+
+## Light-driven swimmers
+
+The [recovered *Euglena* recordings](particles/README.md) show how an exit rule changes the number of apparent returns. Removing the 8 µm exit margin raised the repeat share in 50-frame windows from 0.74% to 3.27%. Much of the observed increase in heading alignment also occurred after reflecting one member of each pair across the transverse midline. The residual depended on the displacement cutoff. In 557,998 held-out forecasts, adding counts and a saturating transform beyond any recent encounter reduced mean squared error by 0.0068% (paired 95% interval −0.0036% to 0.0167%). These tracks provide little evidence for a repeat-specific predictive gain.
