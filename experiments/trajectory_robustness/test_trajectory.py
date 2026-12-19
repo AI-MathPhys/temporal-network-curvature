@@ -1,12 +1,15 @@
 """Small deterministic checks independent of downloaded data."""
 
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
 from episodes import episodes, examples
 from flights import bounds, cascade
 from metrics import boot_tail, comparison, count_hist, rank_tail_spectrum
+from verify import check_reproduction, flight_counts
 
 
 def run(d, dwell=2, gap=2, stride=1, facing=None):
@@ -93,6 +96,44 @@ class EpisodeTests(unittest.TestCase):
             )
             self.assertEqual(cascade(*args, 17), expected)
             self.assertAlmostEqual(bounds(*args)[5], expected, places=10)
+
+
+class ReconstructionTests(unittest.TestCase):
+    def test_route_direction_and_clock_boundaries(self):
+        legs = {
+            "utc_day": np.array("2022-06-27"),
+            "first": np.array([0, 1799, 1800, 3599]),
+            "last": np.array([100, 1801, 2000, 3600]),
+            "a": np.array([0, 0, 1, 0]),
+            "b": np.array([1, 1, 0, 1]),
+            "airports": np.array(["AAAA", "BBBB"]),
+        }
+        audit = {"unique_legs": 4, "airports": 2}
+        counts = flight_counts(legs, audit)
+        np.testing.assert_array_equal(counts[3600, "primary"], [3, 1])
+        np.testing.assert_array_equal(counts[3600, "floor300"], [3, 1])
+        np.testing.assert_array_equal(counts[3600, "last"], [2, 1, 1])
+        np.testing.assert_array_equal(counts[1800, "primary"], [2, 1, 1])
+        for field, value in [("last", 0), ("last", 86400), ("a", 1), ("b", 2)]:
+            bad = dict(legs)
+            bad[field] = legs[field].copy()
+            bad[field][0] = value
+            with self.assertRaises(AssertionError):
+                flight_counts(bad, audit)
+
+    def test_reproduction_rejects_missing_or_changed_results(self):
+        with TemporaryDirectory() as directory:
+            work = Path(directory)
+            public = work / "published"
+            rel = Path("fish/motion.csv")
+            for root in (public, work / "results"):
+                (root / rel).parent.mkdir(parents=True)
+            (public / rel).write_text("model,mse\nprimary,0.25\n")
+            with self.assertRaises(AssertionError):
+                check_reproduction(work, public)
+            (work / "results" / rel).write_text("model,mse\nprimary,0.26\n")
+            with self.assertRaises(AssertionError):
+                check_reproduction(work, public)
 
 
 if __name__ == "__main__":

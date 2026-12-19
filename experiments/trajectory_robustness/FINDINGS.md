@@ -37,7 +37,7 @@ A separate exploratory coordination check matched recordings with measurable eve
 
 ## Directed airport events
 
-Data from [The OpenSky Network](https://www.opensky-network.org), [June 2022 flight list](https://doi.org/10.5281/zenodo.6797232). First and last messages bracket observations. The 54,155 distinct legs retained for 27 June use inferred airport codes. The separate raw state vectors are missing. No physical travel, communication or proximity claim follows from instantaneous SI on these edges.
+Data from [The OpenSky Network](https://www.opensky-network.org), [June 2022 flight list](https://doi.org/10.5281/zenodo.6797232). First and last messages bracket observations. The 54,155 distinct legs retained for 27 June use inferred airport codes. Only [isolated fragments](VALIDATION.md#opensky-coverage) of the separate state-vector series survived. We excluded them from the analysis. No physical travel, communication or proximity claim follows from instantaneous SI on these edges.
 
 * **Fixed bins.** Flooring first reception to five minutes leaves every midnight-aligned hourly route count unchanged. Last versus first reception yields a maximum gap of 0.000462. This equality under rounding follows from bin alignment.
 * **Matched source-windows.** Six horizons fit within a day. At 50 mean positive primary node gaps (84,964 s), last versus first gives a gap of 0.000833. Native simulated SI reach falls by 116.47 airports. Relative to five permutations, shifts are +16.71 at first reception and −98.29 at last reception. All five shuffles agree on each of those signs. Both analytical intervals straddle zero. At five mean gaps the point estimates also differ in sign but vary across shuffles.

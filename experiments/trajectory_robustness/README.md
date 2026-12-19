@@ -19,6 +19,8 @@ python verify.py --work work
 python figure.py work/results encounters.pdf
 ```
 
+The full check recounts directed routes from local timestamps and compares every regenerated CSV and JSON result with the published tables. Use a separate work directory so the published files remain an independent reference. For an optional catalogue check, install h5py and run `python verify.py --chemistry inputs/raw/Chemical_reaction_systems/transition1x/Transition1x.h5`. This checks configuration shapes and split membership without treating optimization steps as a clock.
+
 The `--include particles states` options identify the historical sources in [sources.csv](sources.csv). Those downloads were unavailable at analysis time. To check original files obtained separately, put them under their listed paths and run `recover.py inputs --check --include particles states`. Failed downloads never qualify as restored inputs. The historical states are **not** the source of the flight analysis.
 
 For a small offline check without raw data, run `python verify.py` against the tables committed here. The figure can also be rebuilt with `python figure.py results encounters.pdf`. The environment used NumPy 2.5.1, pandas 3.0.5, SciPy 1.18.1, Numba 0.67.0, scikit-learn 1.9.0 and Matplotlib 3.11.1.
