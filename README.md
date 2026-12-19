@@ -1,5 +1,7 @@
 # Temporal Network Curvature
 
+[Trajectory reconstruction supplement](experiments/trajectory_robustness/) · [Encounter definitions and findings](experiments/trajectory_robustness/FINDINGS.md)
+
 [Field experiments and results](docs/field-experiments.md) · [Wide-area GossipSub data and reproducibility guide](experiments/distributed_gossipsub/wan_2026/)
 
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25033849.svg)](https://doi.org/10.5281/zenodo.25033849)

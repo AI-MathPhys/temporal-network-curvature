@@ -1,0 +1,8 @@
+{
+  "first_seen_in_day": 103546,
+  "within_day_positive": 97109,
+  "two_codes": 62079,
+  "nonloop": 54162,
+  "unique_legs": 54155,
+  "airports": 6403
+}
