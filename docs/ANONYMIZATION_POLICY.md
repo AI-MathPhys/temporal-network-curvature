@@ -1,3 +1,5 @@
+> **Historical v1.0 document.** For the corrected Atlas, use the [v1.1 guidance](atlas_v1.1/ANONYMIZATION_POLICY.md), [corrections](atlas_v1.1/CORRECTIONS.md) and [credits](atlas_v1.1/SOURCE_CREDITS.csv). The original release remains available for comparison.
+
 # Anonymization & Privacy Sanitization Policy — Temporal Network Atlas v1.0
 
 To protect individual privacy across human, clinical, educational, communication, financial, and cybersecurity temporal networks, **Temporal Network Atlas v1.0** enforces strict, automated, programmatically verified anonymization across all published files:

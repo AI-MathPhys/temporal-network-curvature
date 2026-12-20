@@ -1,64 +1,50 @@
-# Reproducibility Guide &amp; Artifact-to-Paper Map
+# Reproducing the paper
 
-This document maps every main claim, theorem, publication figure (**5 main + 23 supplementary vector PDFs**), supplementary table, live experiment, and Lean 4 module in *"A curvature principle governs spreading in temporal networks"* to its executable script under `experiments/` and its versioned source data under `data/`.
+[Paper and supplement](../manuscript/) · [All 24 figures](../figures/) · [Supplementary Data 1](../supplementary_data_1/) · [Source terms](atlas_v1.1/DATA_LICENSES.md)
 
----
+## 1. Check the published data
 
-## 1. Fast Verification Without External Downloads (`<10 s`)
+Run from the repository root. The following checks use the included summaries and workbook. They do not require provider credentials, hardware reservations or cloud resources.
 
-```bash
-# 1. Core library analytical self-check (6-contact schematic, Abel identity, 0.375 two-hop counterexample)
-tnc-info --check
+~~~bash
+python -m pip install pandas numpy scipy pyarrow scikit-learn
+cd supplementary_data_1
+python validate.py
+cd ..
+python experiments/atlas_coverage/validate_public.py
+~~~
 
-# 2. Independent raw-to-result reproduction of the 3 central findings + 46-check SHA-256 audit
-python -m experiments.run_suite --group verify
+The first check compares the workbook to the CSV tables and checks cohort weights and links. The second verifies the recovery against the historic inputs and checks the consolidated trajectories, regime frequencies, crossing matches and figure counts.
 
-# 3. Complete automated pytest suite
-pytest -q
-```
+## 2. Find and reproduce a result
 
-`experiments/theory_benchmarks/reproduce_core_from_raw.py` independently recomputes from primitive inputs (without reading summary tables):
-1. The 6-contact single-hit (`3.00 → 1.75`) vs. two-hit (`0.00 → 1.00`) reversal, rank-tail identity $L_X(m) = \mathbb{P}(R_X > m)$ to `< 1e-15`, and capacity-clipping $\Psi_K$ sign flip on crossing spectra.
-2. The exact two-hop 3-node counterexample ($T_{12} = 0.375$ vs. flawed marginal sweep $0.4375$) and the Boole-monotone certified sandwich $N_2 \le \mathbb{E}[N_{\mathrm{SI}}] \le N_{\mathrm{UB}}$ against `50,000` Monte Carlo paths on a cyclic 6-node temporal graph.
-3. The Stroeymeyt *et al.* (2018) biological pathogen-transfer correlations (`r = 0.801` vs. distinct seeds `0.493` vs. linear `0.267`) and bidirectional cohort holdouts (`main → age`: `r = 0.918, R²_OOS = +0.443`; `age → main`: `r = 0.782, R²_OOS = +0.100`) directly from `data/stroeymeyt2018_ant_level_qpcr.csv` (`2,061` untreated workers across `22` colonies).
+| Evidence | Files and instructions |
+| --- | --- |
+| Figures 1–5 and S1–S19 | [Printed figure numbers, PDF pages, graphics and evidence](../figures/) |
+| Census and observation units | [Workbook guide](../supplementary_data_1/) and [analysis populations](../supplementary_data_1/analysis_coverage.csv) |
+| Corrected inputs and new sources | [Correction log](atlas_v1.1/CORRECTIONS.md), [source reconstruction](atlas_v1.1/DATA_ACCESS_AND_RECONSTRUCTION.md) and [expansion protocol](../experiments/atlas_expansion/) |
+| Selection and common-sample analysis | [Coverage audit](../data/atlas_coverage/), [source tables](../data/atlas_coverage/matched_results.csv) and [rebuild instructions](../experiments/atlas_coverage/) |
+| Geometry, spreading and prediction | [Consolidated tables](../data/atlas_consolidated/) and [plot inputs](../data/atlas_consolidated/figure_inputs/) |
+| From 331 to 354 trajectories | [23 resumed calculations](../data/atlas_coverage/horizon_recovery.csv) and [all 184 settings](../data/atlas_coverage/attempts.csv) |
+| Encounter reconstruction | [Source registry and analysis](../experiments/trajectory_robustness/) |
+| Robot, wireless and communication experiments | [Per-platform records](field-experiments.md) and [wide-area studies](../experiments/distributed_gossipsub/wan_2026/) |
 
----
+### Rebuild the summary tables
 
-## 2. Main &amp; Supplementary Figures (`figures/`)
+Use fresh output directories. The public tables retain the original benchmark inputs and apply the corrected, expanded and recovered measurements separately.
 
-| Manuscript Figure | File (`figures/...`) | Source Data (`data/...`) | Generating / Benchmark Scripts |
-| :--- | :--- | :--- | :--- |
-| **Fig. 1** (Atlas diversity &amp; organization) | `fig1_temporal_atlas.pdf` | `universality_iet_fits.csv`, `node_level_tests.json`, `node_clock_subsample.csv`, `feature_invariance_benchmark.csv`, `group_product_additive_classified.csv`, `atlas_embedding_consensus.csv` | `exp_atlas_geometry.py`, `experiments/theory_benchmarks/exp_epi_cluster_prospective_audit.py` |
-| **Fig. 2** (Curvature principle &amp; ordering) | `fig2_curvature_principle.pdf` | `multiplicity_ordering_dominance.csv`, `multiplicity_ordering_bootstrap_stability.csv`, `same_vs_distinct_partner_contagion.csv`, `multiplicity_spectrum_phase_diagram.csv` | `exp_multiplicity_spectrum_and_phase.py`, `exp_ordering_certified_and_crossovers.py`, `exp_final_precision_audits.py` |
-| **Fig. 3** (Branching–saturation &amp; crossovers) | `fig3_spreading_crossovers.pdf` | `two_step_exact_dmp_collapse.csv`, `certified_bounds_atlas.csv`, `horizon_ladder_fixed8_cohort.csv`, `horizon_ladder_curves.csv`, `horizon_crossover_failure_audit.csv` | `exp_exact_twohop_and_dmp.py`, `exp_ordering_certified_and_crossovers.py`, `exp_horizon_ladder_dstar.py` |
-| **Fig. 4** (Biological transfer &amp; observation) | `fig4_biology_observation.pdf` | `stroeymeyt2018_baselines_comparison.csv`, `stroeymeyt2018_cross_cohort_holdout.csv`, `contact_matrix_ground_truth.csv`, `epi_realistic_beta_and_duration.csv`, `neural_coarsening_curves.csv`, `neural_shift_sessions.csv` | `exp_stroeymeyt_bio_pathogen.py`, `exp_stroeymeyt_baselines_holdout.py`, `exp_epi_cluster_prospective_audit.py` |
-| **Fig. 5** (Prediction &amp; live control) | `fig5_prediction_control.pdf` | `diurnal_24h/diurnal_hourly_tokens.csv`, `prospective_multiday_replication.csv`, `prospective_forecast_baselines.csv`, `live_testnet_grid_summary.csv`, `live_testnet_perturbation_summary.csv`, `live_testnet_runs.csv`, `wild_libp2p_gossipsub_runs.csv` | `experiments/live_testnet/run_and_analyze_live_testnet.py`, `experiments/prospective_wild/pillar{1,2,3}_*.py`, `exp_final_precision_audits.py` |
-| **SI Fig. S1** (Descriptor robustness) | `figS1_descriptor_robustness.pdf` | `feature_invariance_benchmark.csv`, `atlas_invariance_116_extended.csv`, `group_product_additive_classified.csv`, `node_clock_subsample.csv` | `exp_atlas_geometry.py`, `scripts/generate_supp_legacy_figures.py` |
-| **SI Fig. S2** (481-system structural geometry) | `figB2_atlas_structural_geometry.pdf` | `atlas_embedding_consensus.csv`, `atlas_region_summary.csv`, `atlas_region_domain_composition.csv` | `exp_atlas_geometry.py`, `exp_atlas_geometry_stability.py` |
-| **SI Fig. S3** (Atlas timing &amp; dynamics) | `figB3_atlas_timing_and_dynamics.pdf` | `atlas_embedding_consensus.csv`, `atlas_region_dynamical_prediction.csv`, `universality_iet_fits.csv` | `exp_atlas_geometry.py`, `exp_atlas_region_dynamics.py` |
-| **Geometry Diagnostics** (8-panel Atlas audit) | `atlas_geometry_diagnostics.pdf` | `atlas_embedding_consensus.csv`, `atlas_region_summary.csv`, `atlas_consensus_matrix.npz`, `atlas_clustering_sensitivity.csv` | `experiments/theory_benchmarks/exp_atlas_geometry.py` |
-| **SI Fig. S4** (Response curvature &amp; phase diagram) | `figS4_response_curvature.pdf` | `multiplicity_spectrum_phase_diagram.csv`, `same_vs_distinct_partner_contagion.csv`, `multiplicity_ordering_dominance.csv` | `exp_multiplicity_spectrum_and_phase.py`, `scripts/generate_supp_v2_figures.py` |
-| **SI Fig. S5** (Spreading robustness &amp; $D^*$) | `figS5_spreading_robustness.pdf` | `two_step_exact_dmp_collapse.csv`, `atlas_domain_holdout_benchmark.csv`, `horizon_ladder_curves.csv`, `horizon_dstar_predictions.csv` | `exp_exact_twohop_and_dmp.py`, `exp_horizon_ladder_dstar.py` |
-| **SI Fig. S6** (Biological validation) | `figS6_biological_validation.pdf` | `stroeymeyt2018_colony_pathogen_validation.csv`, `stroeymeyt2018_baselines_comparison.csv`, `stroeymeyt2018_cross_cohort_holdout.csv` | `exp_stroeymeyt_bio_pathogen.py`, `exp_stroeymeyt_baselines_holdout.py` |
-| **SI Fig. S7** (Retrospective perturbations) | `figS7_retrospective_perturbations.pdf` | `perturbation_exact_dmp_benchmark.csv`, `certified_bounds_perturbations.csv` | `exp_exact_twohop_and_dmp.py`, `exp_ordering_certified_and_crossovers.py` |
-| **SI Fig. S8** (Live communication testbeds) | `figS8_live_communication.pdf` | `live_testnet_grid_summary.csv`, `live_testnet_perturbation_summary.csv`, `live_testnet_runs.csv`, `wild_libp2p_gossipsub_summary.csv` | `experiments/live_testnet/run_and_analyze_live_testnet.py` |
-| **SI Fig. S9** (Prospective validation) | `figS9_prospective_validation.pdf` | `wild_mainnet_token_shifts.csv`, `wild_bluesky_burst_strata.csv`, `wild_eth_mempool_blocks.csv`, `prospective_multiday_replication.csv` | `experiments/prospective_wild/pillar{1,2,3}_*.py` |
-| **SI Fig. S10** (Observation &amp; neural null) | `figS10_observation_effects.pdf` | `contact_matrix_ground_truth.csv`, `epi_realistic_beta_and_duration.csv`, `rg_microscopic_weibull_theory.csv`, `neural_coarsening_curves.csv` | `exp_rg_exponent_derivation.py`, `exp_epi_cluster_prospective_audit.py` |
-| **SI Fig. S11** (Domain extensions &amp; compression) | `figS11_domain_extensions.pdf` | `defi_wave_theory_curve.csv`, `decision_hardware_curves.csv`, `blinded_recovery.csv` | `scripts/generate_supp_v2_figures.py` |
-| **SI Fig. S12** (Alternative reference models &amp; partner redistribution) | `figS12_alt_reference_models.pdf` | `exp1_alt_reference_models.csv`, `exp1_alt_reference_benchmarks.csv`, `exp1_alt_reference_dominance.csv`, `exp1_alt_reference_manifest.json` | `exp_alt_reference_models.py`, `scripts/generate_supp_three_programmes_figures.py` |
-| **SI Fig. S13** (Wild songbird information diffusion) | `figS13_songbird_information_diffusion.pdf` | `exp2_songbird_nbda_summary.csv`, `exp2_songbird_nbda_patches.csv`, `exp2_songbird_nbda_paired_tests.csv`, `exp2_songbird_manifest.json` | `exp_songbird_information_diffusion.py`, `scripts/generate_supp_three_programmes_figures.py` |
-| **SI Fig. S14** (Capacity-limited GossipSub v1.1 &amp; `tc netem`) | `figS14_gossipsub_capacity_scaling.pdf` | `exp3_gossipsub_capacity_runs.csv`, `exp3_gossipsub_capacity_summary.csv`, `exp3_gossipsub_stage_b_benchmarks.csv`, `exp3_gossipsub_manifest.json` | `exp_gossipsub_capacity_sweep.py`, `scripts/generate_supp_three_programmes_figures.py` |
-| **SI Fig. S17** (Final Atlas consolidation controls: 3 operators, propensity, matched UMAP A–E &amp; 12-model LODO) | `figS17_atlas_consolidation_controls.pdf` | `val5_propensity_sensitivity_grid.csv`, `val6_structural_controls_full.json`, `val7_matched_umap_comparison.csv`, `val8_12model_dynamical_benchmark.csv` | `exp_val5_6_*.py`, `exp_val7_8_*.py`, `scripts/generate_supp_consolidation_figures.py` |
-| **SI Fig. S18** (Reconciled individual clocks, degree-$k$ coarsening CV &amp; animal-clustered Neuropixels max-$t$ bands) | `figS18_corrected_clocks_coarsening_neuropixels.pdf` | `val4_clocks_and_kappa_estimands.json`, `val9_coarsening_confirmatory.json`, `val9_neuropixels_confirmatory.json` | `exp_val3_4_*.py`, `exp_val9_*.py`, `scripts/generate_supp_consolidation_figures.py` |
-| **SI Fig. S19** (Full 381-network Atlas dynamical expansion: strict-time spreading, certified bounds, universal ordering &amp; balanced 8-horizon crossovers) | `figS19_atlas381_spreading_crossovers.pdf` | `atlas381_eligibility.csv`, `atlas381_spreading.csv`, `atlas381_certified_bounds.csv`, `atlas381_multiplicity.csv`, `atlas381_ordering_bootstrap.csv`, `atlas381_crossovers.csv`, `atlas381_summary.json` | `exp_atlas381_stage{1,2,3,5}_*.py`, `scripts/generate_supp_atlas381_figures.py` |
-| **SI Fig. S20** (Mechanistic residual analysis, learned structural regime of validity, freeze-and-test generalization &amp; 5-family observation robustness) | `figS20_atlas381_residuals_regime_robustness.pdf` | `atlas381_residual_mechanisms.csv`, `atlas381_residual_cv_benchmark.csv`, `atlas381_observation_robustness.csv`, `atlas381_family_summary.csv`, `atlas381_runtime_convergence.csv`, `atlas381_summary.json` | `exp_atlas381_stage{4,6,7}_*.py`, `scripts/generate_supp_atlas381_figures.py` |
-| **SI Fig. S21** (Independent biological response learning, state-dependent ant trophallaxis &amp; wild great-tit partner diversity vs.\ conformity) | `figS21_bio_curvature_and_reinforcement.pdf` | `fig45_exp1_ant_response_learning.{csv,json}`, `fig45_exp2_trophallaxis.{csv,json}`, `fig45_exp3_bird_reinforcement.{csv,json}` | `exp_fig45_exp1_ant_curvature_learning.py`, `exp_fig45_exp2_ant_trophallaxis.py`, `exp_fig45_exp3_bird_reinforcement.py`, `scripts/generate_supp_fig45_programme_figures.py` |
-| **SI Fig. S22** (Six-tier IBL neural surrogate hierarchy across 60 mice/12 labs, V1 holographic optogenetics &amp; strict-time 47-perturbation upgrade) | `figS22_ibl_surrogates_and_optogenetics.pdf` | `fig45_exp4_ibl_surrogates.{csv,json}`, `fig45_exp5_optogenetics.{csv,json}`, `fig45_perturbations_strict_upgrade.{csv,json}` | `exp_fig45_exp4_ibl_surrogates_af.py`, `exp_fig45_exp5_optogenetics.py`, `exp_fig45_sec3_perturbations_upgrade.py`, `scripts/generate_supp_fig45_programme_figures.py` |
-| **SI Fig. S23** (Heterogeneous-$p_e$ wireless bounds &amp; certified control, live UDP / threshold-free Robotarium reversal boundaries &amp; adaptive GossipSub) | `figS23_certified_control_reversal_gossipsub.pdf` | `fig45_exp6_wireless_multihop.{csv,json}`, `fig45_exp7_certified_control.{csv,json}`, `fig45_exp8_reversal_boundary.{csv,json}`, `fig45_exp8_robotarium_boundary.csv`, `fig45_exp9_hetero_gossipsub.{csv,json}` | `experiments/physical_wireless/exp_fig45_exp6_7_multihop_certified.py`, `exp_fig45_exp8_reversal_boundary.py`, `experiments/prospective_wild/exp_fig45_exp9_hetero_gossipsub.py`, `scripts/generate_supp_fig45_programme_figures.py` |
+~~~bash
+python experiments/atlas_expansion/paper_tables.py data build/consolidated
+python experiments/atlas_coverage/summarize.py data/atlas_coverage build/coverage
+~~~
 
----
+The first command rebuilds the consolidated estimates. The second reconstructs the 19 population and propensity tables from published scores, folds and source summaries. To produce the original scores and new horizon measurements from arrays, follow the [separate source-data workflow](../experiments/atlas_coverage/). Each provider's access conditions apply.
 
-## 3. Experiment Scripts → Source Data Mapping
+### Earlier experiments
+
+The simulation runners below also support earlier analyses. In particular, the original geometry runs and the `atlas381` group use historical populations. For comparison with the paper, use the consolidated estimates above. Historical filenames and the [previous mapping](https://github.com/AI-MathPhys/temporal-network-curvature/blob/2775880310405ba99c44514e339600a005185120/docs/REPRODUCIBILITY.md) remain available.
+
+## 3. Historical experiments and source files
 
 | Group | Executable Script | Primary Outputs (`data/...`) | Data Prerequisites |
 | :--- | :--- | :--- | :--- |
@@ -106,12 +92,9 @@ pytest -q
 
 ---
 
-## 4. Lean 4 / Mathlib Formalization ([`lean/README.md`](lean/README.md))
+## 4. Formal verification
 
-Self-contained library pinned to `leanprover/lean4:v4.30.0` and Mathlib `v4.30.0` (`12` library `.lean` files + `Audit/CurvatureAxiomAudit.lean`, `4,455` lines, `212` declarations, `0 sorry`, `0 custom axioms`):
-
-- **Reusable foundations (`lean/Curvature/MathlibExt/`, `4` files, `1,015` lines):** `DiscreteCalculus`, `BinomialPMF`, `ProductBernoulli`, `LogSumExp`.
-- **Paper theorem modules (`lean/Curvature/`, `7` files, `3,399` lines):** Proves **all 10 formal manuscript statements** end-to-end on raw models plus **all 4 Supplementary Part G analytical derivations** (`52/52` audited theorems verified strictly on `[propext, Classical.choice, Quot.sound]`). See [`lean/README.md`](lean/README.md).
+The [Lean project](../lean/) supplies the mechanized core results and the audit. The Supplementary Information specifies their scope. The response-equivalence and sharp-sensitivity corollary in A4 and the midpoint, residual and heterogeneous-link corollaries in C5 are proved directly in the paper.
 
 To verify locally (requires `elan`):
 

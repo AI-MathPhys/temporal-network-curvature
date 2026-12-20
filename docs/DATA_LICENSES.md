@@ -1,3 +1,5 @@
+> **Historical v1.0 document.** For the corrected Atlas, use the [v1.1 guidance](atlas_v1.1/DATA_LICENSES.md), [corrections](atlas_v1.1/CORRECTIONS.md) and [credits](atlas_v1.1/SOURCE_CREDITS.csv). The original release remains available for comparison.
+
 # Temporal Network Atlas v1.0 — Dataset Provenance, Licensing & Multi-Tier Release Policy
 
 Accompanying: **Aurélien Pélissier**, *"A curvature principle governs spreading in temporal networks"* (2026).  
