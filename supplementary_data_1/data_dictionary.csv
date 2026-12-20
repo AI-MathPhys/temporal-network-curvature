@@ -432,3 +432,68 @@ sheet_name,column_name,definition,data_type,measurement_unit,allowed_values,miss
 20_Airport_Check,delta_hi,Upper endpoint of the model interval.,Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
 20_Airport_Check,certified_sign,"1 or −1 for a guaranteed sign, zero if the interval includes zero.",Number,See source and window units,Number,Unavailable or inapplicable,,Supplement F
 20_Airport_Check,all_checks_pass,All checks pass for this analysis. See the linked protocol.,Flag,See source and window units,Flag,Unavailable or inapplicable,,Supplement F
+21_Analysis_Coverage,analysis,Analysis name. Primary and rolling propensity use different eligibility rules.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+21_Analysis_Coverage,networks,Number of eligible networks. Blank for family analyses.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+21_Analysis_Coverage,families,Number of represented source families.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+21_Analysis_Coverage,unit,Unit that qualifies. Family analyses can include three timing sources outside the characterized networks.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+22_Propensity_Audit,network_id,Stable observation key from sheet 04.,Text,Label or key,Text,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,family_id,Source family used for weighting.,Text,Label or key,Text,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,primary_propensity,Passes the original propensity rule. Filter false to inspect the 210 original exclusions.,Flag,Not applicable,False | True,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,reason,Original qualification or failure. Joined terms identify every missed threshold.,Text,Label or key,Text,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_conservative,Passes pooled thresholds and has at least ten scored times in each of at least two periods.,Flag,Not applicable,False | True,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_reason,First unavailable prerequisite or all missed rolling thresholds. Periods refers to the two-period rule.,Text,Label or key,Text,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_conservative_strict,"Repeated support plus 2% coverage, 100 eligible events and 50 scored times.",Flag,Not applicable,False | True,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,single5_pass,"Single chronological 60/20/20 split with up to 5,000 candidate groups. Original thresholds.",Flag,Not applicable,False | True,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,single20_pass,"Same split and thresholds with up to 20,000 candidate groups.",Flag,Not applicable,False | True,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_test,Total test events in five disjoint periods. Periods without qualifying groups still count.,Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_eligible,Test events whose groups have fitted competitors of the same size.,Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_coverage,Eligible events divided by all test events. Blank when the denominator is zero.,Number,Fraction,Number,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_timestamps,Distinct scored test timestamps across all five periods.,Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_periods,Number of periods with at least ten scored timestamps.,Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_pass,"Pooled support of at least 0.5% coverage, 50 eligible events and 20 distinct scored times.",Flag,Not applicable,False | True,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_mean,"Mean timestamp log score difference, multiplicative minus additive. Only repeated-support estimates are shown.",Number,Natural log units,Number,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_lo,Lower endpoint of the 95% timestamp bootstrap interval on the score difference.,Number,Natural log units,Number,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_hi,Upper endpoint of the 95% timestamp bootstrap interval on the score difference.,Number,Natural log units,Number,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_label,Classification from the timestamp bootstrap. A positive lower limit favors multiplication.,Text,Label or key,Text,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_block_label,Classification with contiguous block resampling to assess temporal dependence.,Text,Label or key,Text,Unavailable or inapplicable,,B2–B4
+22_Propensity_Audit,rolling_weight,Reciprocal of the number of eligible networks in this family under the repeated-support rule.,Number,Fraction,Number,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,panel,Original is primary. Rolling requires repeated support. Basic pools only. Added contains new qualifiers. Hybrid retains original labels. Overlap uses shared networks. No wiki omits Wikimedia.,Text,Label or key,Text,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,uncertainty,Resampling unit used to classify each observation. Block resamples up to 20 chronological chunks.,Text,Label or key,Text,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,n,"Number of classified networks, including inconclusive classifications.",Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,families,Number of represented source families.,Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,multiplicative,Family-weighted share classified as multiplicative. Each represented family has total weight one.,Number,Fraction,Number,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,additive,Family-weighted share classified as additive. Each represented family has total weight one.,Number,Fraction,Number,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,inconclusive,Family-weighted share classified as inconclusive. Each represented family has total weight one.,Number,Fraction,Number,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,lo,Lower endpoint of the 95% family bootstrap interval for the multiplicative share.,Number,Fraction,Number,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,hi,Upper endpoint of the 95% family bootstrap interval for the multiplicative share.,Number,Fraction,Number,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,multiplicative_n,Unweighted network count classified as multiplicative.,Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,additive_n,Unweighted network count classified as additive.,Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+23_Propensity_Results,inconclusive_n,Unweighted network count classified as inconclusive.,Integer,Count,Integer,Unavailable or inapplicable,,B2–B4
+24_Horizon_Recovery,network_id,Stable observation key from sheet 04.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,family_id,Source family used for weighting.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,before,Horizon settings retained from the original partial calculation.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,added,Additional horizon settings evaluated after the original calculation timed out.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,after,Total evaluated settings after recovery. Four or more define the trajectory cohort.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,evaluated_multiples,"Evaluated values of D divided by the mean positive node gap, in increasing order.",Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,eight_horizons,All eight horizon settings are available.,Flag,Not applicable,False | True,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,obs_regime,Observed trajectory classification from the original crossing rule.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,obs_Dstar,First estimated crossing according to the original rule. Blank when absent.,Number,Mean gaps,Number,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,block_mu,Mean positive node gap in the trajectory block. Units follow the source clock on sheet 04.,Number,Source time units,Number,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,span_over_mu,Observation span divided by the mean positive node gap.,Number,Mean gaps,Number,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,event_budget,Maximum events in the original trajectory block.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,block_nodes,Nodes in the selected block.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+24_Horizon_Recovery,block_events,Events retained in the selected block.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,network_id,Stable observation key from sheet 04.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,D_over_mu,Horizon duration divided by the mean positive node gap. Transmission probability is 0.2.,Integer,Mean gaps,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,outcome,Retained measurements are original. Evaluated measurements are new. Other settings lack span or matched windows.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,detail,Reason for the setting outcome. The span threshold is 1.02 times the horizon.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,delta_mc,Natural log of shuffled mean reach divided by native mean reach in strict-time simulation.,Number,Natural log units,Number,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,delta_mc_se,Monte Carlo standard error of the log contrast.,Number,Natural log units,Number,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,delta_2hop,Log reach contrast from exact two-hop propagation.,Number,Natural log units,Number,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,delta_cap4,Log reach contrast from the capped finite-size prediction.,Number,Natural log units,Number,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,delta_dmp,Log reach contrast from temporal dynamic message passing.,Number,Natural log units,Number,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,certified_sign,"Guaranteed direction. Positive indicates suppression, negative acceleration, zero uncertified.",Integer,Direction,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,all_checks_pass,All numerical checks passed for the evaluated setting.,Flag,Not applicable,False | True,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,cert_outcome,Comparison between certified direction and measured sign.,Text,Label or key,Text,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,n_windows_matched,Matched windows used in a newly evaluated setting.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit
+25_Horizon_Settings,mc_total_cascades,Total native and shuffled simulated cascades in a newly evaluated setting.,Integer,Count,Integer,Unavailable or inapplicable,,Horizon and coverage audit

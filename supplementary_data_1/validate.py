@@ -74,13 +74,48 @@ assert e.individual_clock.eq(True).sum()==158 and e.marginal_waiting.eq(True).su
 assert e.spreading_status.value_counts().to_dict()=={'evaluated':354,'statistically_ineligible':22,'incompatible_event_representation':11}
 assert n[n.record_id.duplicated()].record_id.tolist()==['sociopatterns:high-school-dynamic-contact-networks']
 z=e.query("unit=='Network'").set_index('network_id').loc[n.network_id]
-for col,total,nfamily in [('structural',387,174),('primary_propensity',177,103),('strict_propensity',125,88),('multiplicity',354,154),('spreading',354,154),('four_horizons',331,145),('eight_horizons',68,64),('robustness',353,163)]:
+cover=read('analysis_coverage').set_index('analysis')
+for col,total,nfamily in [('structural',387,174),('primary_propensity',177,103),('strict_propensity',125,88),('multiplicity',354,154),('spreading',354,154),('four_horizons',354,154),('eight_horizons',73,68),('robustness',353,163)]:
     key=col+'_weight'
     ok=n[key].notna()
     assert np.array_equal(z[col].eq(True),ok)
     if col!='structural':assert np.array_equal(n[col],ok)
     g=n[ok].groupby('family_id')[key].sum()
     assert ok.sum()==total and len(g)==nfamily and np.allclose(g,1),col
+    if col in cover.index:
+        assert tuple(cover.loc[col,['networks','families']])==(total,nfamily)
+assert n.four_horizons.eq(n.spreading).all()
+assert not z.horizon_reason.eq('timeout_during_ladder').any()
+audit=read('propensity_audit').set_index('network_id').loc[n.network_id]
+models=read('propensity_results')
+assert len(audit)==387 and audit.index.is_unique and np.array_equal(n.primary_propensity,audit.primary_propensity)
+eligible=audit.rolling_conservative
+assert eligible.eq((audit.rolling_periods>=2)&(audit.rolling_coverage>=.005)&(audit.rolling_eligible>=50)&(audit.rolling_timestamps>=20)).all()
+assert eligible.sum()==220 and (eligible&~audit.primary_propensity).sum()==46 and (~eligible&audit.primary_propensity).sum()==3
+assert audit.rolling_weight.notna().equals(eligible)
+assert np.allclose(audit[eligible].groupby('family_id').rolling_weight.sum(),1)
+assert audit[eligible].family_id.nunique()==106
+assert np.allclose(models[['multiplicative','additive','inconclusive']].sum(axis=1),1)
+assert models[['multiplicative_n','additive_n','inconclusive_n']].sum(axis=1).eq(models.n).all()
+for unit,col in [('timestamp','rolling_label'),('block','rolling_block_label')]:
+    row=models.query("panel=='rolling' and uncertainty==@unit").iloc[0]
+    for label in ['multiplicative','additive','inconclusive']:
+        assert np.isclose(row[label],audit[eligible][col].eq(label).groupby(audit.family_id).mean().mean())
+recovery=read('horizon_recovery').set_index('network_id')
+cells=read('horizon_settings')
+assert len(recovery)==23 and recovery.after.ge(4).all()
+assert recovery.index.is_unique and len(cells)==184 and not cells.duplicated(['network_id','D_over_mu']).any()
+assert cells.outcome.value_counts().to_dict()==dict(evaluated=86,retained=50,insufficient_span=41,statistically_ineligible=7)
+assert np.array_equal(recovery.after, z.loc[recovery.index,'horizons_evaluated'])
+assert np.array_equal(recovery.evaluated_multiples,z.loc[recovery.index,'evaluated_multiples'])
+assert recovery.before.add(recovery.added).eq(recovery.after).all()
+assert cells.groupby('network_id').delta_mc.count().eq(recovery.after).all()
+assert cells.delta_mc.notna().eq(cells.outcome.isin(['evaluated','retained'])).all()
+grid=pd.read_csv('../data/atlas_consolidated/trajectory_grid.csv')
+assert grid.dataset_id.nunique()==354 and grid.has_all_8_horizons.sum()==73*8
+key=n.record_id.mask(n.record_id.eq('sociopatterns:high-school-dynamic-contact-networks'),n.network_id)
+counts=pd.Series(z.horizons_evaluated.to_numpy(),index=key)
+assert grid.groupby('dataset_id').size().eq(counts.loc[key[n.four_horizons]]).all()
 sources=read('trajectory_sources')
 assert len(sources)==7 and set(sources.link_to_catalogue)<=set(c.record_id)
 assert len(read('encounter_reconstruction'))==5 and len(read('observation_sensitivity'))==144
@@ -91,5 +126,5 @@ assert links==8207
 for filename in Path('.').glob('*.csv'):
     raw=filename.read_text(encoding='utf8')
     assert not re.search(r'(?i)(?:[A-Z]:\\Users\\|/home/|/Users/|[?&](?:token|api_key|password)=|BEGIN .*PRIVATE KEY)',raw)
-print("All 20 tables, cohort weights and",links,"hyperlink targets verified.")
+print("All 25 tables, cohort weights and",links,"hyperlink targets verified.")
 print("SHA-256",hashlib.sha256(book.read_bytes()).hexdigest())

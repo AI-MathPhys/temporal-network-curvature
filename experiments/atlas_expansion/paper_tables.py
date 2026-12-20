@@ -68,12 +68,30 @@ for label,z in [('all',m),('concentrated',m[m.dL_m1>.02])]:
 write("responses",pd.DataFrame(rows,columns="cohort hits p n positive median".split()))
 print("concentrated",sum(m.dL_m1>.02))
 x=join("crossovers")
+before_recovery=x[x.n_horizons_evaluated>=4].copy()
+recovery=data/'atlas_coverage'
+repaired=pd.read_parquet(recovery/'recovered_crossovers.parquet')
+assert set(x.loc[x.reason.eq('timeout_during_ladder'),ID])==set(repaired[ID]) and len(repaired)==23
+x=pd.concat([x[~x[ID].isin(repaired[ID])],repaired],ignore_index=True)
+h=pd.concat([join("horizon_ladder_curves"),pd.read_parquet(recovery/'additional_curves.parquet')],ignore_index=True)
+assert not h.duplicated([ID,'D_over_mu']).any()
+assert x.set_index(ID).n_horizons_evaluated.eq(h.groupby(ID).size().reindex(x[ID],fill_value=0)).all()
 x=x[x.n_horizons_evaluated>=4]
-assert len(x)==331 and x.has_all_8_horizons.sum()==68
-h=join("horizon_ladder_curves")
+assert len(x)==354 and set(x[ID])==set(p[ID])
+assert x.has_all_8_horizons.sum()==73
 h=h[h[ID].isin(x[ID])]
 write('trajectory_grid',h[[ID,F,'D_over_mu','delta_mc','delta_dmp','delta_2hop','delta_cap4']].merge(x[[ID,'has_all_8_horizons','obs_regime']],on=ID,validate="many_to_one"))
-assert len(h[h[ID].isin(x[x.has_all_8_horizons][ID])])==68*8
+assert len(h[h[ID].isin(x[x.has_all_8_horizons][ID])])==73*8
+# Keep the historical denominator and the newly recovered trajectories visible.
+regime_rows=[]
+for stage,frame in [('before_recovery',before_recovery),('recovered_only',repaired),('updated',x)]:
+    for panel,z in [('at_least_four',frame),('all_eight',frame[frame.has_all_8_horizons])]:
+        w=weights(z)
+        for regime,group in z.groupby('obs_regime'):
+            regime_rows.append([stage,panel,regime,len(group),len(z),z[F].nunique(),len(group)/len(z),w.loc[group.index].sum()/w.sum()])
+write('trajectory_regimes',pd.DataFrame(regime_rows,columns='stage panel regime count networks families share family_share'.split()))
+write('trajectory_classifications',x[[ID,F,'n_horizons_evaluated','has_all_8_horizons','obs_regime','obs_has_forward',
+    'obs_has_reverse','obs_Dstar','obs_Dstar_ci_lo','obs_Dstar_ci_hi','exact2hop_Dstar','cap4_Dstar','dmp_Dstar']])
 mech=read('refit_residual_mechanisms')
 rows=[]
 for name,z in mech.groupby('learned_validity_regime'):
@@ -110,7 +128,7 @@ write("clock_groups",c)
 print(c.round(3).to_string(index=False))
 geometry=read('refit_geometry')
 print("ARI",adjusted_rand_score(geometry.leiden_k9,geometry.louvain_k9))
-assert x[ID].is_unique and x[F].nunique()==145
+assert x[ID].is_unique and x[F].nunique()==154
 common=x[['obs_Dstar','exact2hop_Dstar','cap4_Dstar','dmp_Dstar']].gt(0).all(axis=1)
 common &= x.filter(regex='_has_forward$').eq(1).all(axis=1)
 rows=[]

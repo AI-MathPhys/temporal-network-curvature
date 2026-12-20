@@ -38,8 +38,10 @@ for(const [name,rows] of Object.entries(tables)){
    rg.formulas=formulas;
    rg.format.font={...pencil,color:'#075E9C',underline:'single'};
   }else if(nums){
-   rg.setNumberFormat(values.every(v=>v==null||Number.isInteger(v))?'#,##0':'0.0000');
+   const share=(name.startsWith('23_')&&['multiplicative','additive','inconclusive','lo','hi'].includes(k))||k==='rolling_coverage';
+   rg.setNumberFormat(share?'0.00%':values.every(v=>v==null||Number.isInteger(v))?'#,##0':name.startsWith('22_')?'0.000000':'0.0000');
   }else if(flags){rg.format.horizontalAlignment='center';}
+  if(Number(name.slice(0,2))>=21&&['unit','evaluated_multiples','outcome','obs_regime','cert_outcome'].includes(k))rg.format.horizontalAlignment='center';
   if(j===0||k==='unit')rg.format.font={...pencil,bold:true,color:teal};
   if(k==='distribution_decision'||k==='spreading_status'||k==='accounting_reason')rg.format.font={...pencil,bold:true,color:amber};
   values.forEach((v,i)=>{
@@ -96,7 +98,13 @@ const info=[
  ['17    Encounter rules','Entry, confirmation and separation rules. Repeats count events beyond the first in each occupied pair-window.'],
  ['18    Sensitivity','144 rule and window comparisons. Window lengths are expressed in seconds, minutes or frames as specified.'],
  ['19    Motion forecasts','Grouped held-out comparisons. Positive reductions mean lower prediction error. Estimates and intervals are fractions.'],
- ['20    Airport check','First-reception timestamps with standard Atlas pair spreading. Four settings have support. No direction is certified.']
+ ['20    Airport check','First-reception timestamps with standard Atlas pair spreading. Four settings have support. No direction is certified.'],
+ ['06    Coverage audit','The original propensity analysis remains primary. The rolling tests assess how the result changes with additional time periods.'],
+ ['21    Coverage','Compare counts by analysis unit. The timing analyses include three families outside the structural sample.'],
+ ['22    Propensity audit','Filter primary_propensity to FALSE for the 210 exclusions. The rolling rule requires at least two periods with ten scored times each. Blank classifications indicate insufficient support.'],
+ ['23    Model comparison','Each family receives equal total weight. The hybrid row keeps the original classifications and adds the rolling results for newly eligible observations.'],
+ ['24    Horizon recovery','The original calculation timed out on 23 networks. Each retained its observed horizons and the same event budget.'],
+ ['25    Horizon settings','Each of the 23 networks has eight rows. Only retained and evaluated settings have measurements. Unsupported settings remain blank.']
 ];
 const o=overview,all=o.getRange('A1:B'+info.length);
 o.showGridLines=false;
@@ -118,7 +126,7 @@ info.forEach(([label,v],i)=>{
     row.format.fill='#E7F5F3';
   }else cell.format.font={...pencil,size:12,color:'#075E9C',underline:'single'};
  }
- if([0,3,10,18,25,31].includes(i)){
+ if([0,3,10,18,25,31].includes(i)||label==='06    Coverage audit'){
   row.format.fill=i===0?navy:i===18?amber:teal;
   row.format.font={...pencil,bold:true,size:i===0?16:12,color:'#FFFFFF'};
   row.format.rowHeight=i===0?52:43;
@@ -133,6 +141,11 @@ if(process.env.ATLAS_PREVIEW){
  const extra=await book.render({sheetName:'17_Encounter_Reconstruction',range:'A1:I6',format:'png',scale:.8});
  await writeFile(process.env.ATLAS_PREVIEW+'.grid.png',new Uint8Array(await extra.arrayBuffer()));
  await writeFile(process.env.ATLAS_PREVIEW,new Uint8Array(await preview.arrayBuffer()));
+ for (const [sheetName,rows] of Object.entries(tables)){
+  if(Number(sheetName.slice(0,2))<21)continue;
+  const render=await book.render({sheetName,range:'A1:'+letter(Math.min(rows[0].length-1,7))+'6',format:'png',scale:1});
+  await writeFile(process.env.ATLAS_PREVIEW+'.'+sheetName+'.png',new Uint8Array(await render.arrayBuffer()));
+ }
 }
 const target='Supplementary_Data_1_Temporal_Network_Atlas.xlsx';
 const temp=join(tmpdir(),'atlas-'+process.pid+'.xlsx');

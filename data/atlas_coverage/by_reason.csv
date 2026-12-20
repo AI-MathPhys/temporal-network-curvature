@@ -1,0 +1,14 @@
+reason,n,families,original,excluded,added,lost,rolling,hybrid,original_rate,rolling_rate
+coverage,37,9,0,37,22,0,22,22,0.0,0.5945945945945946
+coverage+events,9,3,0,9,3,0,3,3,0.0,0.3333333333333333
+coverage+events+timestamps,22,10,0,22,8,0,8,8,0.0,0.36363636363636365
+coverage+timestamps,2,2,0,2,0,0,0,0,0.0,0.0
+events,8,1,0,8,8,0,8,8,0.0,1.0
+events+timestamps,5,1,0,5,1,0,1,1,0.0,0.2
+insufficient_fitted_candidates,7,6,0,7,0,0,0,0,0.0,0.0
+insufficient_recurrent_groups,39,16,0,39,0,0,0,0,0.0,0.0
+no_scored_events,38,19,0,38,3,0,3,3,0.0,0.07894736842105263
+qualified,177,103,177,0,0,3,174,177,1.0,0.9830508474576272
+timestamps,12,8,0,12,1,0,1,1,0.0,0.08333333333333333
+too_few_distinct_timestamps,12,10,0,12,0,0,0,0,0.0,0.0
+too_few_events,19,3,0,19,0,0,0,0,0.0,0.0

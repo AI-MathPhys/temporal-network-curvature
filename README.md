@@ -2,6 +2,8 @@
 
 [Supplementary Data 1 and reproduction](supplementary_data_1/) · [Consolidated results](data/atlas_consolidated/) · [Data expansion](experiments/atlas_expansion/) · [OpenSky under the Atlas protocol](experiments/trajectory_robustness/AIRPORT_ATLAS.md)
 
+[Coverage audit and horizon recovery](data/atlas_coverage/) · [Reproducible analysis](experiments/atlas_coverage/)
+
 [Trajectory reconstruction supplement](experiments/trajectory_robustness/) · [Encounter definitions and findings](experiments/trajectory_robustness/FINDINGS.md)
 
 [Field experiments and results](docs/field-experiments.md) · [Wide-area GossipSub data and reproducibility guide](experiments/distributed_gossipsub/wan_2026/)

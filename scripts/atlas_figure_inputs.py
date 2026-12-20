@@ -72,7 +72,7 @@ def main():
     rows = []
     for horizon, part in grid.groupby("D_over_mu"):
         bal = part[part.has_all_8_horizons]
-        assert len(bal) == 68
+        assert len(bal) == 73 and bal.canonical_family_id.nunique() == 68
         rows.append([horizon, len(part), part.delta_mc.gt(0).sum(), len(bal), bal.delta_mc.gt(0).sum()])
     save(pd.DataFrame(rows, columns=["D_over_mu","available","suppressed","balanced","balanced_suppressed"]), "ladder")
     m = corrected("multiplicity").query("D_over_mu==10 and status=='evaluated'")

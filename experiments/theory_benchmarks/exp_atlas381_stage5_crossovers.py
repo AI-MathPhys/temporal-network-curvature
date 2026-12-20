@@ -46,7 +46,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts" / "atlas_toolkit"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from exp_atlas_reconcile_stage2a_characterization import (  # noqa: E402
+from atlas_contiguous import (  # noqa: E402
     load_fast_contiguous_csr,
 )
 from exp_atlas381_stage2_spreading import (  # noqa: E402
@@ -286,6 +286,11 @@ def _worker_network_ladder(task: dict[str, Any]) -> tuple[dict[str, Any], list[d
             any_timeout = True
             break
 
+    return summarize_ladder(base_meta, e_budget, curve_rows, any_timeout)
+
+
+def summarize_ladder(base_meta, e_budget, curve_rows, any_timeout=False):
+    """Apply the same four-point rule to original and resumed curves."""
     if len(curve_rows) < 4:
         return {
             **base_meta,

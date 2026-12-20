@@ -123,7 +123,7 @@ assert net.network_id.is_unique and len(net)==387
 for col in cohorts:
     d=net.loc[net[col].eq(True)]
     net[col+'_weight']=1/d.groupby('family_id').network_id.transform('size')
-    print(col,len(d),d.family_id.nunique())
+    if col not in ('four_horizons','eight_horizons'):print(col,len(d),d.family_id.nunique())
 for fid in fam.index:
     num=int((net.family_id==fid).sum())
     setrow(fam,fid,characterized_networks=num,structural_eligibility=num>0,event_contribution=int(cat.loc[cat.family_id==fid,"event_contribution"].sum()))
@@ -165,6 +165,10 @@ for title,table in sheets.items():
         kind='Flag' if t.dropna().isin([True,False]).all() and col=='all_checks_pass' else 'Integer' if pd.api.types.is_integer_dtype(t) else 'Number' if pd.api.types.is_numeric_dtype(t) else 'Text'
         rows.append([title,col,defs.get(col,col.replace('_',' ').capitalize()+" for this analysis. See the linked protocol."),kind,'See source and window units',kind,'Unavailable or inapplicable','','Supplement F'])
 dictionary=pd.concat([dictionary,pd.DataFrame(rows,columns=dictionary.columns)],ignore_index=True)
+from coverage_tables import integrate, describe
+coverage=integrate(pub.parent/'atlas_coverage',net,el)
+dictionary=pd.concat([dictionary,describe(coverage,dictionary.columns)],ignore_index=True)
+sheets.update(coverage)
 for prefix,data in [(1,archives),(2,cat),(3,fam),(4,net[nt.columns]),(5,el),(6,lic),(7,dictionary)]:
     sheets[next(k for k in dictionary.sheet_name if k.startswith(f"{prefix:02}_"))]=data
 for title,table in sheets.items():

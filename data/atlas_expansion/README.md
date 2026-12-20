@@ -1,5 +1,7 @@
 # Temporal Network Atlas | Completion and expansion
 
+This directory records the expansion before [horizon recovery](../atlas_coverage/). Use the [consolidated trajectory tables](../atlas_consolidated/) for the updated horizon and crossing estimates. The primary spreading measurements here are unchanged.
+
 **Research candidate, 19 December 2026.** The historical 381-network inputs and all previously computed results remain in their original files. Recovery fills computational gaps in a separate table. The expansion also corrects two historical records, so a difference between the completed and expanded panels can reflect both new systems and corrected inputs.
 
 [Methods and rerun instructions](../../experiments/atlas_expansion/README.md) · [Source and rights review](sources.csv) · [Inventory](inventory.csv) · [Data checks](VALIDATION.md)

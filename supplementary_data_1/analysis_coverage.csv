@@ -1,0 +1,12 @@
+analysis,networks,families,unit
+characterized,387,174,Network
+primary_propensity,177,103,Network
+rolling_propensity,220,106,Network
+spreading,354,154,Network
+multiplicity,354,154,Network
+four_horizons,354,154,Network
+eight_horizons,73,68,Network
+robustness,353,163,Network
+marginal_waiting,,172,Family
+individual_clock,,158,Family
+coarsening,,86,Family

@@ -1,0 +1,24 @@
+network_id,family_id,before,added,after,evaluated_multiples,eight_horizons,obs_regime,obs_Dstar,block_mu,span_over_mu,event_budget,block_nodes,block_events
+mirror:threads-stack-overflow,canonical:stackexchange,3,2,5,"1, 2, 5, 10, 20",False,accel_to_supp,17.925574974775465,730557487.763153,50.267971918872206,150000,43043,150000
+isc:ehb-arrivals,isc:ehb-arrivals,0,8,8,"1, 2, 5, 10, 20, 50, 100, 200",True,persistent_supp,,163272.5054211504,9599.519602747314,150000,14396,150000
+canonical:arxiv-hepph,canonical:arxiv-hepph,3,4,7,"1, 2, 5, 10, 20, 50, 100",False,supp_to_accel,29.96650342267431,4742295.489803135,178.28986022022406,400000,7386,400000
+konect:edit-elwiktionary,canonical:wikimedia,3,2,5,"1, 2, 5, 10, 20",False,persistent_accel,,2284385.219067855,62.636289101181504,400000,150329,400000
+konect:edit-idwiktionary,canonical:wikimedia,3,2,5,"1, 2, 5, 10, 20",False,accel_to_supp,11.835799362812008,4870078.880111695,33.71957067689912,150000,36113,150000
+konect:edit-iowiktionary,canonical:wikimedia,3,2,5,"1, 2, 5, 10, 20",False,accel_to_supp,10.329690687707602,2903925.719972746,21.340141579303758,150000,48579,150000
+konect:edit-itwiktionary,canonical:wikimedia,3,2,5,"1, 2, 5, 10, 20",False,multiple_crossovers,1.8232893900279206,2791558.231724897,43.21682121080291,150000,41057,150000
+konect:edit-knwiktionary,canonical:wikimedia,3,3,6,"1, 2, 5, 10, 20, 50",False,accel_to_supp,32.085409029869076,2169716.970016796,100.47884448187375,150000,74210,150000
+konect:edit-lowiktionary,canonical:wikimedia,2,3,5,"1, 2, 5, 10, 20",False,accel_to_supp,5.68450795031464,12583970.607320482,32.73781136776841,400000,62482,400000
+konect:edit-ltwiktionary,canonical:wikimedia,2,3,5,"1, 2, 5, 10, 20",False,persistent_accel,,2234494.687038931,76.75426797602937,400000,183602,400000
+konect:edit-plwiktionary,canonical:wikimedia,3,1,4,"1, 2, 5, 10",False,persistent_accel,,4467632.780900526,23.17292312890859,150000,39461,150000
+konect:edit-ptwiktionary,canonical:wikimedia,2,3,5,"1, 2, 5, 10, 20",False,persistent_accel,,4382245.59963382,39.972015720578725,400000,83739,400000
+konect:edit-svwiktionary,canonical:wikimedia,3,2,5,"1, 2, 5, 10, 20",False,persistent_accel,,3441765.814849317,46.00657206740616,400000,71991,400000
+konect:edit-tawiktionary,canonical:wikimedia,2,3,5,"1, 2, 5, 10, 20",False,persistent_accel,,7185967.710325371,26.847606582310203,400000,114516,400000
+konect:edit-trwiktionary,canonical:wikimedia,3,3,6,"1, 2, 5, 10, 20, 50",False,multiple_crossovers,17.800998344142997,1703881.052805683,81.70378722784966,400000,221979,400000
+konect:edit-viwiktionary,canonical:wikimedia,3,5,8,"1, 2, 5, 10, 20, 50, 100, 200",True,supp_to_accel,24.361331124032436,324917.4455772874,262.074450476821,150000,85418,150000
+konect:webuni,konect:webuni,3,2,5,"1, 2, 5, 10, 20",False,accel_to_supp,8.517348007989774,656039.380366538,31.23655319067983,400000,56242,400000
+ocel:angular-github-commits,ocel:angular-github-commits,1,7,8,"1, 2, 5, 10, 20, 50, 100, 200",True,persistent_supp,,407700.42222571466,694.4569310336669,150000,28317,27842
+source-family:enron,source-family:enron,3,5,8,"1, 2, 5, 10, 20, 50, 100, 200",True,persistent_supp,,2044629.1518122358,321.82148993463363,150000,77978,150000
+relbench:sap-salt-erp,relbench:sap-salt-erp,1,6,7,"1, 2, 5, 10, 20, 50, 100",False,persistent_supp,,678070.1826528119,113.15160578191195,400000,179436,400000
+rescan:somar-blue-start,rescan:somar-blue-start,0,4,4,"1, 2, 5, 10",False,multiple_crossovers,3.6604378774982225,811543.1830867071,2134.1740477844073,150000,1163687,150000
+uci:online-retail-ii,uci:online-retail-ii,1,6,7,"1, 2, 5, 10, 20, 50, 100",False,persistent_supp,,329231.2402091754,193.7285780033412,150000,11246,53711
+usgs:gccel-arrivals,usgs:gccel-arrivals,0,8,8,"1, 2, 5, 10, 20, 50, 100, 200",True,persistent_supp,,1497617.2866929222,2168.6872338807048,150000,24086,39779
