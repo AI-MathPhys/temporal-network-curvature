@@ -83,4 +83,4 @@ Please cite the paper, the dataset version you used and the original data provid
 
 > Pélissier, A. (2026). *A curvature principle governs spreading in temporal networks*. [Manuscript and Supplementary Information](manuscript/Temporal_Network_Curvature_manuscript.pdf).
 >
-> Pélissier, A. (2026). *Temporal Network Atlas*. Zenodo. [All versions](https://doi.org/10.5281/zenodo.25033849) · [Original release](https://doi.org/10.5281/zenodo.25033850).
+> Pélissier, A. (2026). *Temporal Network Atlas*. Zenodo. [https://doi.org/10.5281/zenodo.25033849](https://doi.org/10.5281/zenodo.25033849).
