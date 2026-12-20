@@ -2145,11 +2145,11 @@ rescan:globi-repository,budget_40k,scored,40000,2000,densest,0.003,24.0,5.0,Fals
 rescan:globi-repository,cand_cap_10000,scored,150000,10000,densest,0.0030333333333333,91.0,48.0,False
 rescan:globi-repository,cand_cap_500,scored,150000,500,densest,3.3333333333333335e-05,1.0,1.0,False
 rescan:globi-repository,cand_cap_5000,scored,150000,5000,densest,0.0030333333333333,91.0,48.0,False
-rescan:mangal-repository,baseline_150k_K2000,scored,150000,2000,densest,0.0130833419182033,381.0,92.0,True
-rescan:mangal-repository,budget_40k,no_scored_events,40000,2000,densest,0.0,,,False
-rescan:mangal-repository,cand_cap_10000,scored,150000,10000,densest,0.0155901239655231,454.0,94.0,True
-rescan:mangal-repository,cand_cap_500,scored,150000,500,densest,0.0103018440300813,300.0,81.0,True
-rescan:mangal-repository,cand_cap_5000,scored,150000,5000,densest,0.0143882421620136,419.0,93.0,True
+rescan:mangal-repository,baseline_150k_K2000,scored,150000,2000,densest,0.0137298900848134,361.0,84.0,True
+rescan:mangal-repository,budget_40k,scored,40000,2000,densest,0.01725,138.0,23.0,True
+rescan:mangal-repository,cand_cap_10000,scored,150000,10000,densest,0.0154413722283497,406.0,85.0,True
+rescan:mangal-repository,cand_cap_500,scored,150000,500,densest,0.0108013539725402,284.0,75.0,True
+rescan:mangal-repository,cand_cap_5000,scored,150000,5000,densest,0.0152892404822576,402.0,84.0,True
 rescan:somar-blue-start,baseline_150k_K2000,no_scored_events,150000,2000,densest,0.0,,,False
 rescan:somar-blue-start,block_early,no_scored_events,150000,2000,early,0.0,,,False
 rescan:somar-blue-start,block_late,no_scored_events,150000,2000,late,0.0,,,False

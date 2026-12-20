@@ -110,8 +110,8 @@ rescan:bitcoin-entity-network,rescan:bitcoin-entity-network,Automated_cyber_IoT_
 rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Animals,29.0,0.3518135002615308,0.2868901642836454
 rescan:euppollnet,rescan:euppollnet,Animals,495.0,0.4325274429421523,0.2385752863981303
 rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure_and_mobility,273.0,0.581408662321946,0.571768713435161
-rescan:globi-repository,rescan:globi-repository,Automated_cyber_IoT_robotic,310.0,0.3811101613910647,0.3733277625397904
-rescan:mangal-repository,rescan:mangal-repository,Animals,101.0,0.395387220320155,0.2669232108941199
+rescan:globi-repository,rescan:globi-repository,Ecological_compilations,310.0,0.3811101613910647,0.3733277625397904
+rescan:mangal-repository,rescan:mangal-repository,Ecological_compilations,101.0,0.3992058470249774,0.2855473858333008
 rescan:somar-blue-start,rescan:somar-blue-start,Humans,500.0,0.9163175377828164,0.869833690964042
 rescan:tgs-erc20-84,rescan:tgs-erc20-84,Automated_cyber_IoT_robotic,500.0,0.3695104422148911,0.3747360996080383
 rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Humans,386.0,0.6892580410916531,0.5869612321581332

@@ -2,6 +2,8 @@
 
 [Processing and refit protocol](../../experiments/atlas_expansion/) · [Expansion inputs](../atlas_expansion/) · [Trajectory provenance](../../experiments/trajectory_robustness/atlas_registry.csv) · [Airport analysis](../../experiments/trajectory_robustness/AIRPORT_ATLAS.md)
 
+The [clock revision](../../docs/atlas_v1.3/) changes five inputs. Use these tables, the revised workbook and the CSVs in figure_inputs for current numerical results. Archived graphics are unchanged.
+
 The original 341 primary observations plus seven recovered computations give 348. Replacing the MOOC and school records with corrected MOOC and two independently timed school years adds one observation. Five new elapsed-time families give **354 observations in 154 families**. Only the packet view of MAWI is in the primary cohort. The 387-observation geometry includes another 33 streams with insufficient support or incompatible representations. Slot-indexed transactions and separate trajectory analyses do not enter those counts.
 
 Run from the repository root with Python, NumPy, pandas, PyArrow, SciPy and scikit-learn installed.

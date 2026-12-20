@@ -688,10 +688,13 @@ def _neural_clock_worker(args_tuple: tuple[str, str]) -> dict[str, Any]:
 
 
 def _assign_clock_group(cf: str, did: str, dom: str, title: str) -> str:
+    import re
+    if did in {"rescan:mangal-repository", "rescan:globi-repository"}:
+        return "Ecological_compilations"
     low = f"{cf} {did} {title}".lower()
     if cf == "canonical:wikimedia" or "wiki" in low:
         return "Automated_Wikimedia_single_platform"
-    if any(k in low for k in ["robot", "iot", "bot-iot", "ton-iot", "iotraffic", "cyber", "bgp", "gossip", "p2p", "caida", "router", "autonomous-system", "bitcoin", "ethereum", "mempool", "blockchain", "dex", "erc20", "github"]):
+    if re.search(r"\biot\b", low) or any(k in low for k in ["robot", "bot-iot", "ton-iot", "iotraffic", "cyber", "bgp", "gossip", "p2p", "caida", "router", "autonomous-system", "bitcoin", "ethereum", "mempool", "blockchain", "dex", "erc20", "github"]):
         return "Automated_cyber_IoT_robotic"
     if dom == "Biology & ecology":
         if any(k in low for k in ["ant", "bee", "bird", "bat", "monkey", "baboon", "macaque", "hyrax", "vole", "mouse", "mice", "sheep", "dolphin", "whale", "zebra", "badger", "lizard", "shark", "fish", "tortoise", "sparrow", "tit", "cowbird", "weaver", "kangaroo", "bison", "racoon", "raccoon", "squirrel", "primate", "animal", "insect", "mammal", "colony", "flock", "grooming", "trophallaxis", "forag"]):

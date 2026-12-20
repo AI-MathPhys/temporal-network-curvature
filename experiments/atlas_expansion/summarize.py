@@ -42,6 +42,11 @@ def supplement(base,out,partial):
     save(pd.read_parquet(base/"quantum/tags.parquet").drop(columns="file").rename_axis("file_index").reset_index(),out,"quantum_detectors")
     sol=[load(p) for p in base.glob("sol_*/validation.json")]
     if sol:save(pd.DataFrame(sol),out,"solana_instructions")
+    refresh(out)
+
+
+def refresh(out):
+    """Recalculate pooled summaries from the current component tables."""
     def get(k):
         return pd.read_parquet(out/(k+".parquet"))
     new=get("new_eligibility")

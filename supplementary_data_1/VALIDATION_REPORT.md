@@ -1,6 +1,12 @@
-# Validation of Supplementary Data 1
+# Supplementary Data 1 validation
 
-> Historical review of the archived input tables. For the corrected inventory, see [sheet 15 source data](inventory.csv). The Dryad swarm correction reduces each inventory total below by 92,613 events.
+The revised workbook passed all 25 table comparisons, cohort and family weight checks, source joins and 8,207 hyperlink target checks. Run python validate.py in this directory. The workbook SHA-256 is 64eca9de9fee0dbd2686f4e13f6140bb5c40dd2cb72536bcfcdff81c04a7d409.
+
+The current inventory contains 5,818,356,287 nonredundant elapsed-time events. It includes 131,843 dated Mangal records. The 14,146 undated rows remain in the raw resource inventory. The earlier Dryad swarm correction removed 92,613 duplicated counts. The 387 structural observations, 354 primary spreading observations, 177 primary propensity observations and 220 rolling observations remain the same.
+
+## Historical review
+
+The material below records the earlier validation snapshot and its known issues. Its values and outstanding issues apply only to that snapshot. For the current release use [the correction report](../docs/atlas_v1.3/) and the CSVs alongside the workbook.
 
 The published counts below agree with the reconstruction. Each workbook table was compared cell by cell to its UTF-8 source, including 8,125 external link targets. Eight frozen headers, seven filtered tables, sheet order, first sheet, overview totals, error cells, row keys, joins, eligibility masks and family weight sums were checked. The dictionary describes 265 fields. No scientific experiment was rerun.
 

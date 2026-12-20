@@ -40,7 +40,7 @@ for (D,prob),grp in g.groupby(['D_over_mu','p']):
     cs.append([D,prob,len(s),s.ne(0).sum(),((s*grp.delta_mc<0)).sum(),(~grp.all_checks_pass.astype(bool)).sum()])
 family=p.groupby(F).mean(numeric_only=True)
 s=cert(family)
-assert ((family.N_mc_shuf-family.N_mc_orig)*s<0).sum()==0 and s.ne(0).sum()==37
+assert ((family.N_mc_shuf-family.N_mc_orig)*s<0).sum()==0 and s.ne(0).sum()==36
 certs=pd.DataFrame(cs,columns='D p n certified opposite flags'.split())
 write('certificates',certs)
 print(certs.to_string(index=False))
@@ -152,7 +152,7 @@ for k,part in st.groupby('condition'):
 st=st.groupby(['condition',st.measure.str[0].rename('class')]).rho_of_family_means.median().unstack()
 write('stability_medians',st.reset_index())
 print(st.round(4))
-print("saturation split",mech.loc[mech.mech_ho_frontier_max>3.3138357,'mech_finite_sat_2hop'].median())
+print("saturation split",mech.loc[mech.mech_ho_frontier_max>3.206490480096229,'mech_finite_sat_2hop'].median())
 print("primary signs",p.certified_sign.value_counts().to_dict())
 rob=join('observation_robustness')
 nat=rob.query("condition=='native'").set_index(ID)

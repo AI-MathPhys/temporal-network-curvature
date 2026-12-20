@@ -46,8 +46,16 @@ def materialize(record, path, packed):
         if x is None:
             raise ValueError("Atlas loader rejected this source")
         t, ptr, flat = x["time"], x["ptr"], x["flat"]
-        removed = 0
-        if k == "rescan:mangal-repository":
+        with np.load(f, allow_pickle=False) as data:
+            metadata = json.loads(str(data["metadata_json"])) if "metadata_json" in data else {}
+        revised = metadata.get("atlas_clock_revision") == "1.3.0"
+        if revised and (metadata["dataset_id"] != k or metadata["time_unit"] != "seconds"):
+            raise ValueError("Inconsistent corrected clock")
+        removed = upstream = 0
+        if k == "rescan:mangal-repository" and revised:
+            assert len(t) == 131462 and metadata["undated_excluded"] == 14146
+            upstream = 14141  # undated non-self events in the historical reference
+        if k == "rescan:mangal-repository" and not revised:
             # The original drop-self step removes 386 events including five missing dates.
             assert (
                 len(t) == 145603
@@ -59,7 +67,7 @@ def materialize(record, path, packed):
             flat = flat[ptr[removed] :]
             ptr = ptr[removed:] - ptr[removed]
             flat = np.unique(flat, return_inverse=True)[1]
-        t = (t - t[0]) * record.seconds_factor
+        t = (t - t[0]) * (1 if revised else record.seconds_factor)
         mu = compute_mu(t, ptr, flat)
         assert np.all(t[1:] >= t[:-1]) and np.isfinite(mu) and mu > 0
         n = int(flat.max()) + 1
@@ -71,6 +79,7 @@ def materialize(record, path, packed):
             span_over_mu=float(np.ptp(t) / mu),
             max_members=int(np.diff(ptr).max()),
             removed=removed,
+            excluded_upstream=upstream,
         )
 
 
@@ -90,7 +99,10 @@ def run(manifest, paths):
             stats = materialize(row, p, packed)
             stats["source_match"] = bool(
                 not row.ref_events
-                or int(row.ref_events) == stats["events"] + stats["removed"]
+                or int(row.ref_events) in (
+                    stats["events"] + stats["removed"],
+                    stats["events"] + stats["removed"] + stats["excluded_upstream"],
+                )
             )
             stats.update(id=row.id, dataset_id=row.dataset_id)
             s.write_text(json.dumps(stats))

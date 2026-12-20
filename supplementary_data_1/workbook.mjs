@@ -71,7 +71,7 @@ const info=[
  ['Canonical families',"=COUNTA('03_Source_Families'!A2:A"+tables['03_Source_Families'].length+")"],
  ['Observation units','A record is one catalogue entry. Mirrors and projections can describe the same observation. A family groups observations from one study or platform, including language editions and experimental replicates.'],
  ['Nonredundant events',"=SUM('02_Complete_Catalogue'!"+ec+"2:"+ec+t.length+")"],
- ['Accounting','Exclude the composite, take the largest count per mirror group, then retain only the largest group for Amazon reviews and Stack Exchange separately. External corpora do not contribute. Missing counts add zero.'],
+ ['Accounting','Count dated interactions once after mirror and overlap checks. Exclude composites, external benchmarks and 14,146 undated Mangal rows. Columns prefixed v13 show current release access.'],
  ['02    Reading the tables','Use the filters in the first row of each table. Blank values are never evidence of permission.'],
  ['01   /   02    Sources','Join the archive and complete catalogue tables by archive_id. Use record_id to trace a result to the source URL, reference and licence entry.'],
  ['03    Families','Use family_id for the study representative, waiting-time law and individual clock estimates. The composite is kept only in the catalogue and rights registry.'],
@@ -84,9 +84,9 @@ const info=[
  ['Rights review','No event arrays accompany this supplement. Check the licensing audit before public distribution. Conditional grants may require attribution, noncommercial use or sharing adaptations under the same terms.'],
  ['Citation','Cite Pélissier, the manuscript and the versioned Temporal Network Atlas. Credit each original dataset and its associated publications and retain required notices.'],
  ['Atlas concept DOI',hyperlink('https://doi.org/10.5281/zenodo.25033849','10.5281/zenodo.25033849')],
- ['Release guide',hyperlink('https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/docs/atlas_v1.1','Temporal Network Atlas v1.1.0   /   files, credits and access')],
+ ['Release guide',hyperlink('https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/docs/atlas_v1.3','Temporal Network Atlas v1.3.0   /   files, credits and access')],
  ['Analysis repository',hyperlink('https://github.com/AI-MathPhys/temporal-network-curvature','AI-MathPhys / temporal-network-curvature')],
- ['Evidence reviewed','19 December 2026'],
+ ['Evidence reviewed','20 December 2026'],
  ['04    Expansion review','Use record_id and license_id to join the new evidence to sheet 06. Consult the release coverage and credits files before reusing event data.'],
  ['08–10    Sources','Ten source records across seven archives. Check 09 for importer repairs and 10 for revised terms and exclusions.'],
  ['11    Recovery','Computational gaps in the original cohort. All settings keep the original sample, event budget and transmission model.'],
@@ -135,7 +135,7 @@ info.forEach(([label,v],i)=>{
 o.freezePanes.freezeRows(1);
 book.recalculate();
 console.log('links',countLinks, o.getRange('B9').values);
-if(o.getRange('B9').values[0][0]!==5818370433)throw Error('Unexpected inventory total');
+if(o.getRange('B9').values[0][0]!==5818356287)throw Error('Unexpected inventory total');
 if(process.env.ATLAS_PREVIEW){
  const preview=await book.render({sheetName:'00_Overview',range:'A1:B'+info.length,format:'png',scale:.85});
  const extra=await book.render({sheetName:'17_Encounter_Reconstruction',range:'A1:I6',format:'png',scale:.8});

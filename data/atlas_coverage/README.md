@@ -1,6 +1,6 @@
 # Temporal Network Atlas coverage audit
 
-19 December 2026  ·  Original Atlas revision `58513d338bc3c6d5a379e0f8608331ff2f7e7d4c`
+Atlas v1.3 · Revised 20 December 2026
 
 [Supplementary Data 1](../../supplementary_data_1/) · [Reproduction instructions](../../experiments/atlas_coverage/) · [Updated trajectory results](../atlas_consolidated/)
 
@@ -10,14 +10,14 @@
 
 | Panel | Networks | Families | Gained vs original | Lost vs original | Multiplicative | Additive | Inconclusive |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Original | 177 | 103 | 0 | 0 | 65.35% | 16.99% | 17.66% |
+| Original | 177 | 103 | 0 | 0 | 66.32% | 16.02% | 17.66% |
 | Original strict | 125 | 88 | 0 | 52 | 67.32% | 18.86% | 13.82% |
 | Single chronological test, cap 5,000 | 174 | 104 | 6 | 9 | — | — | — |
 | Single chronological test, cap 20,000 | 191 | 105 | 18 | 4 | — | — | — |
-| Five tests, pooled thresholds alone | 231 | 111 | 56 | 2 | 73.30% | 18.44% | 8.26% |
-| **Five tests with repeated support** | **220** | **106** | **46** | **3** | **72.99%** | **18.37%** | **8.64%** |
+| Five tests, pooled thresholds alone | 231 | 111 | 56 | 2 | 74.21% | 17.54% | 8.26% |
+| **Five tests with repeated support** | **220** | **106** | **46** | **3** | **73.94%** | **17.42%** | **8.64%** |
 | Five tests with repeated support, strict | 158 | 93 | 10 | 29 | 75.55% | 18.94% | 5.51% |
-| Original labels plus qualifying additions | 223 | 108 | 46 | 0 | 64.68% | 17.08% | 18.23% |
+| Original labels plus qualifying additions | 223 | 108 | 46 | 0 | 65.61% | 16.15% | 18.23% |
 
 Shares give each represented family equal total weight, divided among its eligible networks. The single-test rows measure support. Only their additions were rescored. The last row mixes methods and illustrates composition alone. Use neither the union nor an individually chosen best window as a uniform result.
 
@@ -47,10 +47,10 @@ Of the 210 exclusions, 37 passed some previously archived sensitivity setting. T
 
 ## How stable is the claim?
 
-- On the **same 174 networks from 101 families**, the multiplicative share changes from 65.66% to 74.58%. The rise reflects changes in the comparison itself. Adding the 46 while keeping original labels yields only 64.68%.
+- On the **same 174 networks from 101 families**, the multiplicative share changes from 66.65% to 75.57%. The rise reflects changes in the comparison itself. Adding the 46 while keeping original labels yields only 65.61%.
 - Of those 174, 134 keep their classification, 32 move into or out of inconclusive and 8 switch directly between models. The eight are Korean, Kurdish, Malay, Swedish, Thai and Ukrainian Wiktionary, NYC taxi trips and OULAD FFF 2014J. See [transitions](overlap_transitions.csv). The direction of the mean score changes in 24 cases including inconclusive ones.
-- With a chronological block bootstrap, the family-weighted multiplicative share is 64.35% originally and 69.17% under rolling tests. Removing Wikimedia entirely gives 65.69% and 73.33% under timestamp resampling. Family bootstrap intervals for the original and rolling timestamp-based shares are 55.6–74.1% and 64.2–81.2%. These describe between-family uncertainty conditional on estimated labels. They do not test a paired difference.
-- Under the rolling rule **121 of 220** networks favor multiplication, 72 favor addition and 27 are inconclusive. The family-weighted share of 72.99% is different from the raw network share of 55.0%. Use the weighting explicitly in any caption.
+- With a chronological block bootstrap, the family-weighted multiplicative share is 65.32% in the primary analysis and 70.11% under rolling tests. Removing Wikimedia gives 66.7% and 74.3% under timestamp resampling. Family bootstrap intervals for the primary and rolling timestamp-based shares are 56.9–75.1% and 65.4–82.4%. These describe between-family uncertainty conditional on estimated labels.
+- Under the rolling rule **122 of 220** networks favor multiplication, 71 favor addition and 27 are inconclusive. Giving each family equal weight yields 73.94%. Giving each network equal weight yields 55.5%.
 
 ## Recovery of interrupted horizon calculations
 
@@ -72,7 +72,7 @@ All 86 new estimates passed the numerical checks. The bounds certified suppressi
 
 On the [fixed eight-horizon panel](../atlas_consolidated/trajectory_regimes.csv), four of the five additions show persistent suppression and one switches from suppression to acceleration. A single transition from acceleration to suppression remains the most frequent pattern, falling from 36 of 68 (52.9%) to 36 of 73 (49.3%). It is now below half by both network count and family weighting (49.1%). The other classifications are 19 persistently suppressed, eight persistently accelerated, eight with multiple crossings and two with a single reverse transition.
 
-For those same 73 networks, [suppression](../atlas_consolidated/figure_inputs/ladder.csv) rises from 23 of 73 (31.5%) at one mean gap to 58 of 73 (79.5%) at 200 mean gaps. This comparison holds network composition fixed. Long observation spans and matched windows select which networks can enter. The larger 354-network analysis uses all available horizons and its composition varies with horizon. The number with forward crossings shared by the simulation and all three models increases from 109 to 113 in the [timing comparison](../atlas_consolidated/crossing_detection.csv).
+For those same 73 networks, [suppression](../atlas_consolidated/figure_inputs/ladder.csv) rises from 23 of 73 (31.5%) at one mean gap to 58 of 73 (79.5%) at 200 mean gaps. This comparison holds network composition fixed. Long observation spans and matched windows select which networks can enter. The larger 354-network analysis uses all available horizons and its composition varies with horizon. The number with forward crossings shared by the simulation and all three models increases from 109 to 114 in the [timing comparison](../atlas_consolidated/crossing_detection.csv).
 
 | Public table | Contents |
 |---|---|
@@ -93,12 +93,12 @@ For a common sample require network eligibility for robustness, spreading, multi
 
 | Sample | Networks / families | Timing stability | Structural stability | Two-hop r | Sandwich midpoint r | DMP r |
 |---|---|---:|---:|---:|---:|---:|
-| Full eligible panels | Varies | 0.436 | 0.938 | 0.810 | 0.975 | 0.979 |
-| Original common sample | 171 / 97 | 0.527 | 0.911 | 0.792 | 0.961 | 0.976 |
-| Rolling common sample | 215 / 101 | 0.483 | 0.905 | 0.807 | 0.963 | 0.972 |
-| Eligible under both | 169 / 96 | 0.525 | 0.908 | 0.800 | 0.962 | 0.976 |
+| Full eligible panels | Varies | 0.431 | 0.938 | 0.808 | 0.975 | 0.978 |
+| Original common sample | 171 / 97 | 0.517 | 0.911 | 0.772 | 0.958 | 0.973 |
+| Rolling common sample | 215 / 101 | 0.474 | 0.905 | 0.794 | 0.961 | 0.969 |
+| Eligible under both | 169 / 96 | 0.515 | 0.908 | 0.782 | 0.959 | 0.973 |
 
-Stability uses median family-weighted Spearman correlations over eight timing and nine structural descriptors after rounding and duplicate clipping at twice the mean positive node gap. Size adjustment is refitted within each sample. The last three columns compare predictions against the Monte Carlo contrast with family-weighted Pearson correlations. Structural stability exceeds timing stability in every comparison. Both refined spreading predictions retain correlations above 0.96. On the 96-family intersection the marginal wins are 50 lognormal, 41 Pareto, two gamma and three Weibull. Restriction loses nearly half the marginal-fit families and changes their composition.
+Stability uses median family-weighted Spearman correlations over eight timing and nine structural descriptors after rounding and duplicate clipping at twice the mean positive node gap. Size adjustment is refitted within each sample. The last three columns compare predictions against the Monte Carlo contrast with family-weighted Pearson correlations. Structural stability exceeds timing stability in every comparison. Both refined spreading predictions retain correlations above 0.957. On the 96-family intersection the marginal wins are 50 lognormal, 41 Pareto, two gamma and three Weibull. Restriction loses nearly half the marginal-fit families and changes their composition.
 
 ## Protocol and limitations
 

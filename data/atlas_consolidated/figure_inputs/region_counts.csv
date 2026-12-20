@@ -1,5 +1,5 @@
 domain,1,2,3,4,5,6,7,8,9,All
-Biology & ecology,9,14,1,0,0,4,0,13,3,44
+Biology & ecology,9,15,0,0,0,4,0,13,3,44
 Clinical & health,0,0,0,0,0,0,2,1,1,4
 Commerce & markets,0,0,33,0,5,3,4,1,0,46
 Communication,0,1,4,0,0,3,4,3,3,18
@@ -9,4 +9,4 @@ Infrastructure & mobility,0,0,0,0,0,0,4,3,1,8
 Physical & quantum,1,1,0,0,0,5,0,0,0,7
 Politics & governance,2,1,0,0,0,1,4,1,0,9
 Scientific & cultural,0,0,9,0,0,0,0,0,0,9
-All,15,38,59,23,88,22,61,47,34,387
+All,15,39,58,23,88,22,61,47,34,387

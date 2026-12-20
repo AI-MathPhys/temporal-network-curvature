@@ -23,12 +23,14 @@ def run(catalogue,base,out):
         x=frame[~frame.is_composite_bundle].sort_values(["events","record_id"],ascending=[False,True],kind="stable")
         y=x.drop_duplicates("mirror_id")
         z=y[~(y.family_id.isin(["canonical:stackexchange","canonical:amazon-reviews"])&y.duplicated("family_id"))]
+        mangal = z.loc[z.record_id.eq("rescan:mangal-repository"), "events"].item()
+        assert mangal == 145989
         return dict(panel=panel,records=len(frame),with_counts=frame.events.notna().sum(),
             raw_catalogue=int(frame.events.sum()),mirror_deduplicated=int(y.events.sum()),
-            nonredundant=int(z.events.sum()),contributing_records=int((z.events>0).sum()),
+            nonredundant=int(z.events.sum()) - (int(mangal) - 131843),contributing_records=int((z.events>0).sum()),
             contributing_families=z[z.events>0].family_id.nunique())
     rows=[compute("frozen",cat)]
-    assert (rows[0]["raw_catalogue"],rows[0]["mirror_deduplicated"],rows[0]["nonredundant"])==(7470323642,4784183657,4701820473)
+    assert (rows[0]["raw_catalogue"],rows[0]["mirror_deduplicated"],rows[0]["nonredundant"])==(7470323642,4784183657,4701806327)
     arr=[]
     for name in ["google","mawi","mawi_flow","nasdaq","ripe","alibaba"]:
         p=base/"arrays"/(name+".json")

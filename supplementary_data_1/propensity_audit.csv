@@ -324,7 +324,7 @@ network-repository:sms-a,network-repository:sms-a,True,qualified,True,eligible,T
 network-repository:soc-bitcoin,network-repository:soc-bitcoin,False,coverage+events+timestamps,True,eligible,False,True,True,500216,5596,0.011187167143793881,607,5,True,0.2019988841088129,0.1745933968734483,0.2297201479295008,multiplicative,multiplicative,1.0
 nfl:big-data-bowl-2025,nfl:big-data-bowl-2025,False,no_scored_events,False,no_scored_events,False,False,False,7239,0,0.0,0,0,False,,,,,,
 noaa:goes-glm,noaa:goes-glm,True,qualified,True,eligible,True,True,True,29525,4757,0.16111769686706182,4753,5,True,-0.0447481823755082,-0.0526810128709532,-0.036826080472111,additive,additive,1.0
-nyctlc:trip-records,nyctlc:trip-records,True,qualified,True,eligible,True,True,True,475029,464723,0.9783044824631759,234147,5,True,0.0001847209343954,8.762003519837733e-05,0.0002764139156026,multiplicative,inconclusive,1.0
+nyctlc:trip-records,nyctlc:trip-records,True,qualified,True,eligible,True,True,True,475029,464723,0.9783044824631759,234147,5,True,0.000184720934395,8.762003519788801e-05,0.000276413915602,multiplicative,inconclusive,1.0
 ocel:age-of-empires-2,ocel:age-of-empires-2,False,coverage+events+timestamps,False,coverage+events+timestamps+periods,False,False,False,499999,4,8.000016000032e-06,4,0,False,,,,,,
 ocel:angular-github-commits,ocel:angular-github-commits,False,no_scored_events,False,no_scored_events,False,False,False,13918,0,0.0,0,0,False,,,,,,
 ocel:german-bundestag-period20,ocel:german-bundestag-period20,False,no_scored_events,False,no_scored_events,False,False,False,818,0,0.0,0,0,False,,,,,,
@@ -334,8 +334,8 @@ rescan:bitcoin-entity-network,rescan:bitcoin-entity-network,True,qualified,True,
 rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,True,qualified,True,eligible,True,True,True,40160,38321,0.9542081673306773,25397,5,True,0.6516607247005575,0.641909019455852,0.6616287164472141,multiplicative,multiplicative,1.0
 rescan:euppollnet,rescan:euppollnet,True,qualified,True,eligible,True,True,True,74106,13619,0.18377729198715353,385,5,True,-0.0563617212823571,-0.0680728176296644,-0.0457739873898965,additive,additive,1.0
 rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,True,qualified,True,eligible,True,True,True,99750,5824,0.0583859649122807,218,5,True,-0.3305299285993934,-0.4217883625694804,-0.2501980683338882,additive,additive,1.0
-rescan:globi-repository,rescan:globi-repository,False,coverage+events+timestamps,True,eligible,True,True,True,495924,143606,0.2895725958009695,5578,5,True,-0.0136777946897783,-0.017417349741694,-0.0100731623323787,additive,additive,1.0
-rescan:mangal-repository,rescan:mangal-repository,True,qualified,True,eligible,False,True,True,81116,454,0.00559692292519355,94,2,True,-0.092641729278631,-0.1186498407809087,-0.0657852116568062,additive,additive,1.0
+rescan:globi-repository,rescan:globi-repository,False,coverage+events+timestamps,True,eligible,True,True,True,495924,143606,0.2895725958009695,5578,5,True,-0.0136777946897784,-0.0174173497416941,-0.0100731623323789,additive,additive,1.0
+rescan:mangal-repository,rescan:mangal-repository,True,qualified,True,eligible,False,True,True,81116,454,0.00559692292519355,94,2,True,0.1996990602198117,0.1137011073889391,0.2858769747693767,multiplicative,multiplicative,1.0
 rescan:somar-blue-start,rescan:somar-blue-start,False,no_scored_events,False,no_scored_events,False,False,False,182924,0,0.0,0,0,False,,,,,,
 rescan:tgs-erc20-84,rescan:tgs-erc20-84,True,qualified,True,eligible,True,True,True,496977,22621,0.04551719697289814,18927,5,True,-0.0985582873461818,-0.1099066553606671,-0.0876258155925739,additive,additive,1.0
 rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,True,qualified,True,eligible,True,True,True,209000,124490,0.5956459330143541,3883,5,True,0.0265186707229324,0.0177523762834089,0.0348104663326914,multiplicative,inconclusive,1.0

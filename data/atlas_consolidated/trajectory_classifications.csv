@@ -287,7 +287,7 @@ rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,8,True,persistent_supp,0.0,0
 rescan:euppollnet,rescan:euppollnet,7,False,persistent_accel,0.0,0.0,,,,,,
 rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,5,False,multiple_crossovers,1.0,1.0,2.2858270129489675,2.0605624267633096,11.621880865904886,2.9986526845183605,,2.0611575183502464
 rescan:globi-repository,rescan:globi-repository,4,False,persistent_supp,0.0,0.0,,,,,,
-rescan:mangal-repository,rescan:mangal-repository,7,False,persistent_accel,0.0,0.0,,,,,,
+rescan:mangal-repository,rescan:mangal-repository,6,False,accel_to_supp,1.0,0.0,1.9484900847650075,1.551357342680875,4.2466948343954805,6.510029967741926,1.9117243449680448,1.945276974230964
 rescan:tgs-erc20-84,rescan:tgs-erc20-84,5,False,persistent_accel,0.0,0.0,,,,18.085458810939308,17.87928656514445,
 rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,8,True,accel_to_supp,1.0,0.0,2.0561835680689198,1.2435671535820525,4.095209568647326,2.7383738947035483,,1.4601378990974156
 rescan:unsw-bot-iot,rescan:unsw-bot-iot,8,True,supp_to_accel,0.0,1.0,31.12309574428714,25.479023289901438,39.69131121198004,30.162827125362867,32.998311415513434,42.61375116118989

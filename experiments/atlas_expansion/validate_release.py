@@ -50,7 +50,7 @@ assert links.calls==read("audit_arrays").set_index("stream").loc["alibaba","even
 assert len(read("kernel_parity"))==12
 assert read("quantum_detectors").backwards.sum()==0
 assert read("audit_arrays").events.sum()==read("event_streams").events.sum()
-assert read("inventory").nonredundant.tolist()==[4701820473,5818370433,6032937831]
+assert read("inventory").nonredundant.tolist()==[4701806327,5818356287,6032923685]
 assert len(read("solana_instructions"))==2
 assert len(read("large_stream_blocks"))==42
 assert len(read("refit_residual_mechanisms"))==354

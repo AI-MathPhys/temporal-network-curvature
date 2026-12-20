@@ -12,7 +12,9 @@ The paper connects this reversal to the curvature of the local response. It then
 
 [![Figure 1. The Temporal Network Atlas, activity patterns, structural map and six-contact example.](figures/fig1_temporal_atlas.png)](figures/fig1_temporal_atlas.pdf)
 
-*Figure 1 · The Atlas contains 5.82 billion nonredundant elapsed-time events (5,818,370,433). The structural map covers 387 networks from 174 source families across ten scientific domains.*
+> **Atlas v1.3** · [Revised results and checks](docs/atlas_v1.3/) · [Supplementary Data 1](supplementary_data_1/) · [Figure update instructions](docs/atlas_v1.3/FIGURE_UPDATES.md). The archived PDF and graphics retain their earlier values. Use the linked tables for the corrected estimates. The DOI will point to v1.3 after publication.
+
+*Figure 1 · The Atlas contains 5.82 billion nonredundant elapsed-time events (5,818,356,287). The structural map covers 387 networks from 174 source families across ten scientific domains.*
 
 ## Explore the evidence
 
@@ -38,7 +40,7 @@ Each analysis uses the observations that support its measurement. Networks from 
 | Fixed sample at all eight horizons | 73 | 68 |
 | Common sample across analyses | 171 | 97 |
 
-The family-weighted share favouring multiplicative propensity is **65.4%** in the primary analysis and **73.0%** under rolling validation. The [selection analysis](data/atlas_coverage/) explains why these estimates apply to qualified observations.
+The family-weighted share favouring multiplicative propensity is **66.3%** in the primary analysis and **73.9%** under rolling validation. The [selection analysis](data/atlas_coverage/) explains why these estimates apply to qualified observations.
 
 All 354 primary networks now have at least four measured horizons. Within the same 73 networks observed across the full range, native spreading is suppressed relative to a timestamp permutation in **23 of 73** at one mean gap and **58 of 73** at 200 mean gaps. See [Figure 3](figures/fig3_spreading_crossovers.pdf), [Figure S6](figures/figS5_spreading_robustness.pdf) and the [trajectory classifications](data/atlas_consolidated/trajectory_regimes.csv).
 
@@ -77,9 +79,9 @@ The original `atlas381` experiments are preserved for comparison. Use the [conso
 
 ## Data access and citation
 
-The [Atlas DOI](https://doi.org/10.5281/zenodo.25033849) resolves to the latest **published** dataset version. The [event inventory](data/atlas_expansion/inventory.csv) covers 370 records from 181 families. Zenodo provides 2,322,784,769 of the 5,818,370,433 elapsed-time events directly. The remaining 3,495,585,664 require provider access. See the [record-level coverage](docs/atlas_v1.1/EVENT_COVERAGE.csv) and [release guide](docs/atlas_v1.1/).
+The [permanent Atlas DOI](https://doi.org/10.5281/zenodo.25033849) resolves to the latest **published** version. The [v1.3 inventory](data/atlas_expansion/inventory.csv) covers 370 records from 181 families. Direct files and verified equivalents account for 2,577,453,259 of 5,818,356,287 elapsed-time events. The remaining 3,240,903,028 require provider access. See the [record-level coverage](docs/atlas_v1.3/EVENT_COVERAGE.csv) and [release guide](docs/atlas_v1.3/).
 
-For the corrected inputs, read [the correction notes](docs/atlas_v1.1/CORRECTIONS.md), [source credits](docs/atlas_v1.1/SOURCE_CREDITS.csv) and [file-specific terms](docs/atlas_v1.1/DATA_LICENSES.md). The [access guide](docs/atlas_v1.1/DATA_ACCESS_AND_RECONSTRUCTION.md) explains how to obtain restricted sources. The [MIT licence](LICENSE) covers the code.
+For the corrected inputs, read [the correction notes](docs/atlas_v1.3/CORRECTIONS.md), [source credits](docs/atlas_v1.1/SOURCE_CREDITS.csv), [additional credits](docs/atlas_v1.3/V1_2_CREDITS.csv) and [file-specific terms](docs/atlas_v1.3/DATA_LICENSES.md). The [access guide](docs/atlas_v1.3/DATA_ACCESS_AND_RECONSTRUCTION.md) explains how to obtain restricted sources. The [MIT licence](LICENSE) covers the code.
 
 Please cite the paper, the dataset version you used and the original data providers. [Citation metadata](CITATION.cff) is available for reference managers.
 

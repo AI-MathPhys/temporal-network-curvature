@@ -1658,13 +1658,6 @@ rescan:globi-repository,rescan:globi-repository,1.0,0.1647883595547078,0.5191429
 rescan:globi-repository,rescan:globi-repository,2.0,0.2589269886259263,0.538517704514093,0.2880808801114679,0.2875298184459813,False,persistent_supp
 rescan:globi-repository,rescan:globi-repository,5.0,0.0641874717049507,0.4816482263086177,0.1049738233499221,0.1052229446329239,False,persistent_supp
 rescan:globi-repository,rescan:globi-repository,10.0,0.0427609473084886,0.522239334513744,0.1705628942520418,0.1698481411592803,False,persistent_supp
-rescan:mangal-repository,rescan:mangal-repository,1.0,-1.7246821999265232,-1.7343898849437942,-1.734389884943794,-1.7338961234573436,False,persistent_accel
-rescan:mangal-repository,rescan:mangal-repository,2.0,-1.7246821999265232,-1.7343898849437942,-1.734389884943794,-1.7338961234573436,False,persistent_accel
-rescan:mangal-repository,rescan:mangal-repository,5.0,-1.7246821999265232,-1.7343898849437942,-1.734389884943794,-1.7338961234573436,False,persistent_accel
-rescan:mangal-repository,rescan:mangal-repository,10.0,-1.7246821999265232,-1.7343898849437942,-1.734389884943794,-1.7338961234573436,False,persistent_accel
-rescan:mangal-repository,rescan:mangal-repository,20.0,-1.7246821999265232,-1.7343898849437942,-1.734389884943794,-1.7338961234573436,False,persistent_accel
-rescan:mangal-repository,rescan:mangal-repository,50.0,-1.7246821999265232,-1.7343898849437942,-1.734389884943794,-1.7338961234573436,False,persistent_accel
-rescan:mangal-repository,rescan:mangal-repository,100.0,-1.7246821999265232,-1.7343898849437942,-1.734389884943794,-1.7338961234573436,False,persistent_accel
 rescan:tgs-erc20-84,rescan:tgs-erc20-84,1.0,-0.7637911071088997,-0.6907396017036203,-0.622013868244326,-0.7259070197094684,False,persistent_accel
 rescan:tgs-erc20-84,rescan:tgs-erc20-84,2.0,-0.9573347764671452,-1.1004954486189886,-0.8593059004005144,-0.9529399025463716,False,persistent_accel
 rescan:tgs-erc20-84,rescan:tgs-erc20-84,5.0,-0.9118750311778092,-0.9870288364105936,-0.4828619661096913,-0.4930616651300837,False,persistent_accel
@@ -1885,6 +1878,12 @@ zenodo:temporal-pollination-30-studies,zenodo:temporal-pollination-30-studies,20
 zenodo:temporal-pollination-30-studies,zenodo:temporal-pollination-30-studies,50.0,-0.871718729348018,-1.1593993535793945,-0.1249997330594932,-0.4932527851647484,True,multiple_crossovers
 zenodo:temporal-pollination-30-studies,zenodo:temporal-pollination-30-studies,100.0,-1.1359053669164456,-1.2160342471951422,-0.7296218682411781,-1.2985530409736998,True,multiple_crossovers
 zenodo:temporal-pollination-30-studies,zenodo:temporal-pollination-30-studies,200.0,-1.1359053669164456,-1.2160342471951422,-0.7296218682411781,-1.2985530409736998,True,multiple_crossovers
+rescan:mangal-repository,rescan:mangal-repository,10.0,0.8639910779373454,0.7179703916838712,0.4783704769229564,1.2059850313314,False,accel_to_supp
+rescan:mangal-repository,rescan:mangal-repository,1.0,-0.745743271010218,-0.7555728266087466,-1.0733779682714124,-0.6166075747569201,False,accel_to_supp
+rescan:mangal-repository,rescan:mangal-repository,20.0,2.851204816867231,2.976082658668294,1.750340318838615,3.067587711361213,False,accel_to_supp
+rescan:mangal-repository,rescan:mangal-repository,2.0,0.0291703926650408,0.0315022182467911,-0.5669180461779818,0.0429542871488017,False,accel_to_supp
+rescan:mangal-repository,rescan:mangal-repository,50.0,1.2371885831996297,1.2741156573771997,0.2666867393029047,1.042650038948044,False,accel_to_supp
+rescan:mangal-repository,rescan:mangal-repository,5.0,0.3531675518973082,0.2702655567864784,-0.2941119315773057,0.5779414871948249,False,accel_to_supp
 google:clusterdata-2011-scheduler-events,google:clusterdata-2011-scheduler-events,1.0,-0.09847975456560404,-0.1433555438425795,-0.06307789584110014,-0.08596883049640214,False,persistent_accel
 google:clusterdata-2011-scheduler-events,google:clusterdata-2011-scheduler-events,2.0,-0.5069977086316338,-0.5967100633879169,-0.05534684748043314,-0.026540712112422687,False,persistent_accel
 google:clusterdata-2011-scheduler-events,google:clusterdata-2011-scheduler-events,5.0,-0.6480285290014076,-1.1591544323254688,-0.20377612134854825,-0.4751617648355358,False,persistent_accel
