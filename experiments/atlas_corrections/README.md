@@ -9,7 +9,9 @@ From the repository root, with Python 3.12, NumPy, SciPy, pandas and PyArrow ins
 ```sh
 python experiments/atlas_corrections/validate.py
 python experiments/atlas_coverage/validate_public.py
-python supplementary_data_1/validate.py
+cd supplementary_data_1
+python validate.py
+cd ..
 ```
 
 The first two commands check the inventory, cohorts, family weights, prediction, joins, timing denominators and recovered horizons. The last checks the Excel workbook. To regenerate the seven CSV inputs for the figures, run `python scripts/atlas_figure_inputs.py`. This draws no graphics. Use the UMAP archive from the [Atlas deposit](https://doi.org/10.5281/zenodo.25033849) and its refit.py to check the embedding independently.

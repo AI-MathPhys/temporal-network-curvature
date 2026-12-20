@@ -98,3 +98,7 @@ Refresh a and b using the Figure 2c table, including the 100μ counts of 105 net
 ## Unaffected artwork
 
 Main Figures 4 and 5, the behavioural and biological figures, and the prospective, retrospective, wireless, WAN, Robotarium and encounter figures have no changes from this clock audit. After replacing the affected panels, export at their original dimensions, check label placement and rebuild the PDF. The current GitHub PDF and illustrations remain earlier snapshots.
+
+## Export check
+
+The text compiles to 106 pages. The existing PDF files for Figure 3, figS12_alt_reference_models and figS13_songbird_information_diffusion declare PDF 1.7, while this build targets PDF 1.5. This generates inclusion warnings. Choose PDF 1.5 compatibility when exporting updated panels, with fonts embedded. The songbird panel needs no scientific changes.
