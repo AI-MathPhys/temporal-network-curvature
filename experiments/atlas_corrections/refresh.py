@@ -32,6 +32,9 @@ def refresh(root):
     path=next(f.parent for f in root.glob('*/alt.csv'))
     for n,file,cols in [('exp1_alt_reference_models','alt',['ref_model','d_over_mu','p']),('multiplicity_spectrum_phase_diagram','phase',['r','p']),('same_vs_distinct_partner_contagion','partners',[])]:
         frame=splice(read(n),MANGAL,read(file,path).to_dict('records'),cols)
+        if file=='alt':
+            # Time-unit conversion for the separate 400,000-event reference blocks.
+            frame.loc[frame.dataset_id.isin(SCALE),'mu']*=1000
         write(frame,n)
         if file=='alt':
             bench,dom=alt.build_benchmark_tables(frame)

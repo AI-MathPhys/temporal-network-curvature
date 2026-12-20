@@ -1,6 +1,6 @@
 # Supplementary Data 1 validation
 
-The revised workbook passed all 25 table comparisons, cohort and family weight checks, source joins and 8,207 hyperlink target checks. Run python validate.py in this directory. The workbook SHA-256 is 64eca9de9fee0dbd2686f4e13f6140bb5c40dd2cb72536bcfcdff81c04a7d409.
+The revised workbook passed all 25 table comparisons, cohort and family weight checks, source joins and 8,207 hyperlink target checks. Run python validate.py in this directory. The workbook SHA-256 is 9710a6a0ba1637b88440af4c1c93e0b32cf765474c3c321ca235111a74a2fa80.
 
 The current inventory contains 5,818,356,287 nonredundant elapsed-time events. It includes 131,843 dated Mangal records. The 14,146 undated rows remain in the raw resource inventory. The earlier Dryad swarm correction removed 92,613 duplicated counts. The 387 structural observations, 354 primary spreading observations, 177 primary propensity observations and 220 rolling observations remain the same.
 

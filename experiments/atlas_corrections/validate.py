@@ -35,6 +35,9 @@ def main():
     net=read(S,"characterized_networks").set_index("network_id")
     assert len(net)==387 and net.family_id.nunique()==174
     assert net.spreading.sum()==354 and net.loc[net.spreading,"family_id"].nunique()==154
+    for record,resolution in [(k,60.),("nyctlc:trip-records",1.),("rescan:globi-repository",1.),
+                              ("citibike:trip-histories",.001),("rescan:zenodo-bluesky-v3",60.)]:
+        assert net.at[record,"temporal_resolution"]==cat.at[record,"temporal_resolution"]==resolution
     assert net.at[k,"verified_span"]==3665482200 and net.at[k,"block_events"]==131462
     assert net.at[k,"region_k9"]==2 and net.primary_propensity.sum()==177
     assert read(C,"ordering").n.sum()==2093

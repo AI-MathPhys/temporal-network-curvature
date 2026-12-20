@@ -1,0 +1,5 @@
+record_id,events,identical_event_members,order_and_ties_preserved,block_events,eligible_individuals,max_abs_normalized_gap_difference
+nyctlc:trip-records,3633030,True,True,142884,222,3.4740248455733536e-09
+rescan:globi-repository,14727918,True,True,149039,310,2.0902723996130135e-13
+citibike:trip-histories,44165579,True,True,147055,1524,1.4210854715202004e-14
+rescan:zenodo-bluesky-v3,250624500,True,True,130046,1583,5.632161403923419e-12

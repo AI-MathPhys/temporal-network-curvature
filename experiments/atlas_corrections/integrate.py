@@ -56,6 +56,7 @@ def run(root):
     assert cat.loc[MANGAL,'event_contribution']==145989
     spans={key:cat.loc[key,'duration']*1000 for key in SCALE}
     spans[MANGAL]=3665482200.
+    resolution=dict(zip(keys,[60.,1.,1.,.001,60.]))
     e=historical('eligibility')
     gp=historical('group_propensity')
     sweeps=historical('group_propensity_sensitivity')
@@ -146,6 +147,8 @@ def run(root):
             item.update({c:v for c,v in result(k,'clock').items() if c.startswith('kappa_')})
             update(fam,fam.family_id==k,{**{c:v for c,v in item.items() if c.startswith('kappa_')},'event_contribution':131843})
             update(el,el.network_id==k,dict(horizons_evaluated=6,evaluated_multiples='1, 2, 5, 10, 20, 50'))
+        item['temporal_resolution']=resolution[k]
+        cat.loc[k,'temporal_resolution']=resolution[k]
         update(net,net.network_id==k,item)
         cat.loc[k,'duration']=spans[k]
     cat.loc[MANGAL,['reviewed_events','reviewed_nodes','event_contribution','accounting_reason']]=[131843,8860,131843,'Dated subset only. Excludes 14,146 undated interactions.']
