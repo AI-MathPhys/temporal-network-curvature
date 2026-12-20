@@ -12,7 +12,7 @@ Examples:
     python -m experiments.fetch_data --list
     python -m experiments.fetch_data --licenses
     python -m experiments.fetch_data --restricted-summary
-    python -m experiments.fetch_data --zenodo-record 25033850 --only-permissive --skip-lanl --accept-licenses
+    python -m experiments.fetch_data --zenodo-record --only-permissive --skip-lanl --accept-licenses
     python -m experiments.fetch_data --env
 """
 from __future__ import annotations
@@ -28,19 +28,19 @@ from pathlib import Path
 
 from temporal_curvature.paths import get_paths
 
-DEFAULT_ZENODO_ATLAS_RECORD = "25033850"
-DEFAULT_ZENODO_ATLAS_DOI = "10.5281/zenodo.25033850"
+DEFAULT_ZENODO_ATLAS_RECORD = "25033849"
+DEFAULT_ZENODO_ATLAS_DOI = "10.5281/zenodo.25033849"
 
 DIRECT_UPSTREAM_SOURCES = {
     "temporal_network_atlas_v1": {
-        "name": "Temporal Network Atlas v1.0 (Tier 1 catalogue/metrics + 136 anonymized Tier 2 shards + toolkit)",
+        "name": "Temporal Network Atlas (catalogue, event projections, analyses and toolkit)",
         "host": "Zenodo",
         "doi": DEFAULT_ZENODO_ATLAS_DOI,
-        "url": f"https://zenodo.org/records/{DEFAULT_ZENODO_ATLAS_RECORD}",
+        "url": f"https://doi.org/{DEFAULT_ZENODO_ATLAS_DOI}",
         "license": "Multi-license (MIT / CC-BY-4.0 / CC0 / ODbL / NC-SA)",
         "permissive": True,
-        "size_approx": "~1.0 GB (excluding optional 4.7 GB LANL Cyber1); 5.7 GB total",
-        "note": "Use --zenodo-record 25033850 --only-permissive --skip-lanl --accept-licenses for commercially permissive bundles.",
+        "size_approx": "~11.2 GB for the full v1.1 release",
+        "note": "Use --zenodo-record --only-permissive --skip-lanl --accept-licenses to skip the designated noncommercial and LANL bundles. Check the terms for each source.",
     },
     "stroeymeyt2018": {
         "name": "Stroeymeyt et al. (2018) Ant Colony Pathogen Transmission (Science)",
@@ -54,7 +54,7 @@ DIRECT_UPSTREAM_SOURCES = {
     },
     "sociopatterns_epidemiology": {
         "name": "SocioPatterns Wearable Proximity Networks (Primary/High School, Hospital, Workplace, Conference, Malawi)",
-        "host": "SocioPatterns / Zenodo Atlas v1.0 NonCommercial bundle",
+        "host": "SocioPatterns / Zenodo Atlas NonCommercial bundle",
         "doi": "10.1371/journal.pone.0023176",
         "url": "http://www.sociopatterns.org/datasets/",
         "license": "CC-BY-NC-SA-3.0",
@@ -154,14 +154,16 @@ def cmd_download_zenodo(record_id: str, only_permissive: bool, skip_lanl: bool, 
     out_dir = p.atlas_dir / "zenodo_downloads"
     out_dir.mkdir(parents=True, exist_ok=True)
     api_url = f"https://zenodo.org/api/records/{record_id}"
+    if record_id == DEFAULT_ZENODO_ATLAS_RECORD:
+        api_url += "/versions/latest"
     req = urllib.request.Request(api_url, headers={"User-Agent": "temporal-network-curvature/1.0"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         meta = json.loads(resp.read().decode("utf-8"))
     files = meta.get("files", [])
-    print(f"Zenodo record {record_id}: {len(files)} files")
+    print(f"Zenodo record {meta.get('id', record_id)}: {len(files)} files")
     for finfo in files:
         key = finfo["key"]
-        if only_permissive and ("noncommercial" in key.lower() or "nc_sa" in key.lower()):
+        if only_permissive and ("noncommercial" in key.lower() or "nc_sa" in key.lower() or key == "atlas_v1_events_additional.zip"):
             print(f"  [SKIP non-commercial] {key}")
             continue
         if skip_lanl and "lanl_cyber1" in key.lower():
@@ -188,8 +190,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list", action="store_true", help="List datasets and Tier 1/2/3 counts")
     parser.add_argument("--licenses", action="store_true", help="Print DATA_LICENSES.md")
     parser.add_argument("--restricted-summary", action="store_true", help="Summarize excluded/restricted datasets")
-    parser.add_argument("--zenodo-record", type=str, help=f"Download Temporal Network Atlas bundles from a Zenodo record ID (default Atlas v1.0: {DEFAULT_ZENODO_ATLAS_RECORD})")
-    parser.add_argument("--only-permissive", action="store_true", help="Skip NonCommercial (CC BY-NC-SA) bundles")
+    parser.add_argument("--zenodo-record", type=str, nargs="?", const=DEFAULT_ZENODO_ATLAS_RECORD, help="Fetch the latest Atlas release via the permanent DOI, or specify a version record ID")
+    parser.add_argument("--only-permissive", action="store_true", help="Skip designated noncommercial bundles. Check source terms before reuse.")
     parser.add_argument("--skip-lanl", action="store_true", help="Skip optional 4.7 GB LANL Cyber1 bundle")
     parser.add_argument("--accept-licenses", action="store_true", help="Acknowledge upstream dataset licenses before downloading")
     parser.add_argument("--env", action="store_true", help="Print shell export lines for TNC_* paths")

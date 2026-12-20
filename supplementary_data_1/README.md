@@ -2,7 +2,7 @@
 
 [Excel workbook](Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [Field definitions](data_dictionary.csv) · [Analysis tables](../data/atlas_consolidated/)
 
-The 1,537 resource records describe 286 source families at 136 archives. Four external benchmark records bring the crosswalk to 1,541 records, 289 families and 140 sources. The corrected elapsed-time inventory contains 5,818,463,046 nonredundant events. The slot-indexed Solana count is separate. Do not sum alternative representations or add encounter counts to this total.
+The 1,537 resource records describe 286 source families at 136 archives. Four external benchmark records bring the crosswalk to 1,541 records, 289 families and 140 sources. The corrected elapsed-time inventory contains 5,818,370,433 nonredundant events. The Dryad robot swarm contributes 147,018 verified events on 840 nodes. Correcting this entry removes 92,613 events from the earlier count. The network analyses already used the corrected stream. The slot-indexed Solana count is separate. Do not sum alternative representations or add encounter counts to this total.
 
 | Sheets | What to use |
 |---|---|

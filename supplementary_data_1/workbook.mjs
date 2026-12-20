@@ -64,7 +64,7 @@ const t=tables['02_Complete_Catalogue'],ec=letter(t[0].indexOf('event_contributi
 const info=[
  ['Temporal Network Atlas','Supplementary Data 1   /   Aurélien Pélissier'],
  ['Manuscript','A curvature principle governs spreading in temporal networks'],
- ['Version guide','Original fields and counts remain frozen. The last three columns of 02 and 06 show candidate changes. Sheets 08–15 document the expansion.'],
+ ['Version guide','Sheets 02, 03 and 15 use the verified elapsed-time inventory. Sheets 08–15 document the corrections and expansion. See the release guide for access by source.'],
  ['01    Scope','Start with source records. Use families for comparisons across studies.'],
  ['Master records',"=COUNTA('02_Complete_Catalogue'!A2:A"+t.length+")"],
  ['Source archives','136 archive labels supply 1,537 resource records. Four additional sources supply separate benchmarks. An archive label identifies a collection and can share a host with other labels.'],
@@ -84,15 +84,15 @@ const info=[
  ['Rights review','No event arrays accompany this supplement. Check the licensing audit before public distribution. Conditional grants may require attribution, noncommercial use or sharing adaptations under the same terms.'],
  ['Citation','Cite Pélissier, the manuscript and the versioned Temporal Network Atlas. Credit each original dataset and its associated publications and retain required notices.'],
  ['Atlas concept DOI',hyperlink('https://doi.org/10.5281/zenodo.25033849','10.5281/zenodo.25033849')],
- ['Release inspected',hyperlink('https://zenodo.org/records/25033850','Temporal Network Atlas v1.0   /   10.5281/zenodo.25033850')],
+ ['Release guide',hyperlink('https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/docs/atlas_v1.1','Temporal Network Atlas v1.1.0   /   files, credits and access')],
  ['Analysis repository',hyperlink('https://github.com/AI-MathPhys/temporal-network-curvature','AI-MathPhys / temporal-network-curvature')],
  ['Evidence reviewed','19 December 2026'],
- ['04    Expansion review','Use record_id and license_id to join the new evidence to sheet 06. The public deposit remains at v1.0 until a new version is published.'],
+ ['04    Expansion review','Use record_id and license_id to join the new evidence to sheet 06. Consult the release coverage and credits files before reusing event data.'],
  ['08–10    Sources','Ten source records across seven archives. Check 09 for importer repairs and 10 for revised terms and exclusions.'],
  ['11    Recovery','Computational gaps in the original cohort. All settings keep the original sample, event budget and transmission model.'],
  ['12–13    Expansion','New sources, one alternate flow view and corrected observations. The two school years belong to one family. Of the MAWI views only packets enter totals.'],
  ['14    Accuracy','Each family has equal total weight. Compare the frozen baseline, the completed original cohort and the corrected expanded panel separately.'],
- ['15    Inventory','Compare the original inventory with new elapsed-time records. The final row includes successful SOL transfers on a slot clock.'],
+ ['15    Inventory','All rows use 147,018 verified Dryad swarm events. The final row also counts successful SOL transfers on a slot clock.'],
  ['05    Trajectory studies','The observations below are analysed separately. Do not add their event counts to the main inventory.'],
  ['16    Trajectory sources','Study identifiers, released observations, clocks, permissions and reasons for separate treatment. PRC and the airport study share OpenSky provenance.'],
  ['17    Encounter rules','Entry, confirmation and separation rules. Repeats count events beyond the first in each occupied pair-window.'],
@@ -135,14 +135,14 @@ info.forEach(([label,v],i)=>{
 o.freezePanes.freezeRows(1);
 book.recalculate();
 console.log('links',countLinks, o.getRange('B9').values);
-if(o.getRange('B9').values[0][0]!==5818463046)throw Error('Unexpected inventory total');
+if(o.getRange('B9').values[0][0]!==5818370433)throw Error('Unexpected inventory total');
 if(process.env.ATLAS_PREVIEW){
  const preview=await book.render({sheetName:'00_Overview',range:'A1:B'+info.length,format:'png',scale:.85});
  const extra=await book.render({sheetName:'17_Encounter_Reconstruction',range:'A1:I6',format:'png',scale:.8});
  await writeFile(process.env.ATLAS_PREVIEW+'.grid.png',new Uint8Array(await extra.arrayBuffer()));
  await writeFile(process.env.ATLAS_PREVIEW,new Uint8Array(await preview.arrayBuffer()));
  for (const [sheetName,rows] of Object.entries(tables)){
-  if(Number(sheetName.slice(0,2))<21)continue;
+  if(Number(sheetName.slice(0,2))<21 && sheetName!=='15_Inventory')continue;
   const render=await book.render({sheetName,range:'A1:'+letter(Math.min(rows[0].length-1,7))+'6',format:'png',scale:1});
   await writeFile(process.env.ATLAS_PREVIEW+'.'+sheetName+'.png',new Uint8Array(await render.arrayBuffer()));
  }

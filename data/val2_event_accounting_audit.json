@@ -24,11 +24,11 @@
     "non_event_trajectory_boundary": 2
   },
   "event_totals": {
-    "raw_catalogue_1537_sum": 7470416255,
+    "raw_catalogue_1537_sum": 7470323642,
     "composite_sociopatterns_bundle_excluded": 28452583,
-    "mirror_deduplicated_507_total": 4784276270,
-    "strict_non_overlapping_mirror_dedup_total": 4701913086,
-    "strict_non_overlapping_plus_disjoint_multishards": 4846248420,
+    "mirror_deduplicated_507_total": 4784183657,
+    "strict_non_overlapping_mirror_dedup_total": 4701820473,
+    "strict_non_overlapping_plus_disjoint_multishards": 4846155807,
     "canonical_primary_representatives_286_total": 3568340372
   },
   "reconciliation_7p47B_to_4p78B": {

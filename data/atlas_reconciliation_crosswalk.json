@@ -7,8 +7,8 @@
     "composite_bundle_records_excluded_from_independent_counts": 1,
     "processed_event_array_shards_in_archive": 1371,
     "local_verified_event_shards": 619,
-    "total_catalogued_events_raw_sum": 7470416255,
-    "total_mirror_deduplicated_events": 4784276270,
+    "total_catalogued_events_raw_sum": 7470323642,
+    "total_mirror_deduplicated_events": 4784183657,
     "total_primary_family_events_deduplicated": 3568340372,
     "total_repositories": 136,
     "total_canonical_domains": 10

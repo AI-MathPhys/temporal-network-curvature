@@ -30,7 +30,7 @@ def checkbook():
             assert not doc.findall('.//{*}c[@t="e"]')
             if i==1:
                 cells={address(x):x.findtext('{*}v') for x in doc.findall('.//{*}c')}
-                assert [int(cells[j]) for j in ['B5','B7','B9','B14']]==[1541,289,5818463046,387]
+                assert [int(cells[j]) for j in ['B5','B7','B9','B14']]==[1541,289,5818370433,387]
                 assert 'Aurélien Pélissier' in cells['B1']
                 continue
             tbl=ET.fromstring(z.read('xl/tables/table%d.xml'%(i-1)))
@@ -68,7 +68,22 @@ assert not d.duplicated(['sheet_name','column_name']).any()
 assert len(a)==140 and len(c)==1541 and len(f)==289 and len(n)==387 and len(e)==676
 assert set(a.archive_id)==set(c.archive_id) and set(l.record_id)==set(c.record_id)
 assert set(n.family_id)<=set(f.family_id) and set(n.record_id)<=set(c.record_id)
-assert c.event_contribution.sum()==f.event_contribution.sum()==5818463046
+assert c.event_contribution.sum()==f.event_contribution.sum()==5818370433
+assert read("inventory").nonredundant.tolist()==[4701820473,5818370433,6032937831]
+swarm="dryad:byzantine-robot-swarm"
+record=c.loc[c.record_id==swarm].squeeze()
+network=n.loc[n.record_id==swarm].squeeze()
+assert record.events==record.reviewed_events==record.event_contribution==network.verified_events==147018
+assert record.nodes==record.reviewed_nodes==network.verified_nodes==840
+assert f.loc[f.family_id==swarm,"event_contribution"].item()==147018
+assert c.event_contribution.gt(0).sum()==370
+coverage_path=Path("../docs/atlas_v1.1/EVENT_COVERAGE.csv")
+if coverage_path.exists():
+    event_access=pd.read_csv(coverage_path,low_memory=False).set_index("record_id")
+    assert event_access.index.is_unique
+    assert set(c.record_id)==set(event_access.index)
+    assert (event_access.loc[c.record_id,"verified_elapsed_contribution"].to_numpy()==c.event_contribution.fillna(0).to_numpy()).all()
+    assert (event_access.deposited_elapsed_contribution+event_access.provider_elapsed_contribution==event_access.verified_elapsed_contribution).all()
 assert f.available_streams.sum()==402 and f.available_streams.gt(0).sum()==181
 assert e.individual_clock.eq(True).sum()==158 and e.marginal_waiting.eq(True).sum()==172
 assert e.spreading_status.value_counts().to_dict()=={'evaluated':354,'statistically_ineligible':22,'incompatible_event_representation':11}

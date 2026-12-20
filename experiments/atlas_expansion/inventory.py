@@ -9,6 +9,16 @@ def run(catalogue,base,out):
     cat=pd.read_csv(catalogue,low_memory=False)
     cat=cat[cat.accounting_reason.ne("External corpus")].copy()
     assert cat.record_id.is_unique
+    # Reconcile the archived review snapshot and the updated catalogue to the same base.
+    swarm=cat.record_id.eq("dryad:byzantine-robot-swarm")
+    assert cat.loc[swarm,"events"].item() in (239631,147018)
+    cat.loc[swarm,"events"]=147018
+    for view in ["google","mawi","nasdaq","ripe","alibaba"]:
+        spec=json.loads((base/"arrays"/(view+".json")).read_bytes())
+        mask=cat.record_id.eq(spec["dataset_id"])
+        value=cat.loc[mask,"events"].item()
+        assert pd.isna(value) or value==spec["events"]
+        cat.loc[mask,"events"]=np.nan
     def compute(panel,frame):
         x=frame[~frame.is_composite_bundle].sort_values(["events","record_id"],ascending=[False,True],kind="stable")
         y=x.drop_duplicates("mirror_id")
@@ -18,7 +28,7 @@ def run(catalogue,base,out):
             nonredundant=int(z.events.sum()),contributing_records=int((z.events>0).sum()),
             contributing_families=z[z.events>0].family_id.nunique())
     rows=[compute("frozen",cat)]
-    assert (rows[0]["raw_catalogue"],rows[0]["mirror_deduplicated"],rows[0]["nonredundant"])==(7470416255,4784276270,4701913086)
+    assert (rows[0]["raw_catalogue"],rows[0]["mirror_deduplicated"],rows[0]["nonredundant"])==(7470323642,4784183657,4701820473)
     arr=[]
     for name in ["google","mawi","mawi_flow","nasdaq","ripe","alibaba"]:
         p=base/"arrays"/(name+".json")

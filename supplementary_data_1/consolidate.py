@@ -33,6 +33,14 @@ cat=old("complete_catalogue").set_index("record_id",drop=False).astype(object)
 fam=old("source_families").set_index("family_id",drop=False).astype(object)
 lic=old("licences_and_permissions").set_index("record_id",drop=False).astype(object)
 nt=old("characterized_networks")
+# The review snapshot predates the repaired swarm decoder. Use the verified analysis stream.
+swarm="dryad:byzantine-robot-swarm"
+row=nt.loc[nt.record_id==swarm].squeeze()
+assert row.verified_events==row.descriptor_events==147018 and row.verified_nodes==840
+setrow(cat,swarm,events=row.verified_events,nodes=row.verified_nodes,duration=row.descriptor_duration,
+    event_contribution=row.verified_events,reviewed_events=row.verified_events,reviewed_nodes=row.verified_nodes,
+    temporal_resolution=0.001,group_order_mean=368389/147018)
+nt.loc[nt.record_id==swarm,"temporal_resolution"]=0.001
 elig=old("analysis_eligibility")
 elo=elig[elig.unit=="Network"].set_index('record_id')
 ef=elig[elig.unit=="Family"].set_index('family_id',drop=False).astype(object)
@@ -67,7 +75,9 @@ for i,r in streams.iterrows():
         nodes=cat.at[i,'reviewed_nodes'],events=int(r.events),duration=r.duration_s,verified_k_max=2,verified_k_ge3_frac=0,
         event_definition=r.unit,event_contribution=int(r.events),accounting_reason="Included",in_event_inventory=True)
 setrow(cat,'rescan:figshare-solana',accounting_reason="Slot series only (sheet 15)",time_unit="slot",representation_type="Ordered SOL transfers")
-assert cat.event_contribution.sum()==5818463046
+inventory=read("inventory")
+assert cat.event_contribution.sum()==inventory.loc[inventory.panel=="elapsed_time_additions","nonredundant"].item()==5818370433
+inventory.to_csv("inventory.csv",index=False,lineterminator="\n")
 for i,g in cat.groupby("archive_id"):
     setrow(archives,i,event_bundle_records=int(g.included_in_public_event_bundle.sum()),domains=' | '.join(sorted(set(g.domain.dropna()))))
 geo=read('refit_geometry').set_index('dataset_id')

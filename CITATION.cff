@@ -8,9 +8,6 @@ license: MIT
 repository-code: "https://github.com/AI-MathPhys/temporal-network-curvature"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25033850"
-    description: "Temporal Network Atlas v1.0 (Zenodo dataset archive, version 1.0.0)"
-  - type: doi
     value: "10.5281/zenodo.25033849"
     description: "Temporal Network Atlas (Zenodo concept DOI, all versions)"
 authors:

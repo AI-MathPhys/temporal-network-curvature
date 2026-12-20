@@ -10,7 +10,7 @@ The paper connects this reversal to the curvature of the local response. It then
 
 [![Figure 1. The Temporal Network Atlas, activity patterns, structural map and six-contact example.](figures/fig1_temporal_atlas.png)](figures/fig1_temporal_atlas.pdf)
 
-*Figure 1 · The Atlas contains 5.82 billion nonredundant elapsed-time events. The structural map covers 387 networks from 174 source families across ten scientific domains.*
+*Figure 1 · The Atlas contains 5.82 billion nonredundant elapsed-time events (5,818,370,433). The structural map covers 387 networks from 174 source families across ten scientific domains.*
 
 ## Explore the evidence
 
@@ -75,7 +75,9 @@ The original `atlas381` experiments are preserved for comparison. Use the [conso
 
 ## Data access and citation
 
-The [Atlas DOI](https://doi.org/10.5281/zenodo.25033849) resolves to the latest **published** dataset version. For the corrected inputs, read [the correction notes](docs/atlas_v1.1/CORRECTIONS.md), [source credits](docs/atlas_v1.1/SOURCE_CREDITS.csv) and [file-specific terms](docs/atlas_v1.1/DATA_LICENSES.md). The [access guide](docs/atlas_v1.1/DATA_ACCESS_AND_RECONSTRUCTION.md) explains how to obtain restricted sources. The [MIT licence](LICENSE) covers the code.
+The [Atlas DOI](https://doi.org/10.5281/zenodo.25033849) resolves to the latest **published** dataset version. The [event inventory](data/atlas_expansion/inventory.csv) covers 370 records from 181 families. Zenodo provides 2,322,784,769 of the 5,818,370,433 elapsed-time events directly. The remaining 3,495,585,664 require provider access. See the [record-level coverage](docs/atlas_v1.1/EVENT_COVERAGE.csv) and [release guide](docs/atlas_v1.1/).
+
+For the corrected inputs, read [the correction notes](docs/atlas_v1.1/CORRECTIONS.md), [source credits](docs/atlas_v1.1/SOURCE_CREDITS.csv) and [file-specific terms](docs/atlas_v1.1/DATA_LICENSES.md). The [access guide](docs/atlas_v1.1/DATA_ACCESS_AND_RECONSTRUCTION.md) explains how to obtain restricted sources. The [MIT licence](LICENSE) covers the code.
 
 Please cite the paper, the dataset version you used and the original data providers. [Citation metadata](CITATION.cff) is available for reference managers.
 

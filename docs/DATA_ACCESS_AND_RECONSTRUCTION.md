@@ -1,4 +1,4 @@
-> **Historical v1.0 document.** For the corrected Atlas, use the [v1.1 guidance](atlas_v1.1/DATA_ACCESS_AND_RECONSTRUCTION.md), [corrections](atlas_v1.1/CORRECTIONS.md) and [credits](atlas_v1.1/SOURCE_CREDITS.csv). The original release remains available for comparison.
+> **Historical v1.0 document.** For the corrected Atlas, use the [v1.1 guidance](atlas_v1.1/DATA_ACCESS_AND_RECONSTRUCTION.md), [corrections](atlas_v1.1/CORRECTIONS.md) and [credits](atlas_v1.1/SOURCE_CREDITS.csv). See the [permanent Atlas DOI](https://doi.org/10.5281/zenodo.25033849) for the current release.
 
 # Data Access & Reconstruction Guide for Excluded / Restricted Datasets (Tier 3)
 

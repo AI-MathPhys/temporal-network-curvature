@@ -264,8 +264,8 @@ lf['clock_status']=lf.clock_status.fillna(lf.availability)
 lf['coarsening_reason']=np.select([lf.coarsening,lf.index.isin(r[F])],['Native plus coarser scale','Insufficient qualifying scales'],default='No scale series supplied')
 elig=pd.concat([ln,lf],ignore_index=True)
 assert int(base.loc[base.is_primary_family_rep,'verified_events'].sum())==3568340372
-assert int(base.events.sum()+c.loc[c.is_composite_bundle,'events'].sum())==7470416255
-assert int(winners.events.sum())==4784276270 and int(kept.events.sum())==4701913086
+assert int(base.events.sum()+c.loc[c.is_composite_bundle,'events'].sum())==7470323642
+assert int(winners.events.sum())==4784183657 and int(kept.events.sum())==4701820473
 assert set(c.loc[resource,F]) & set(c.loc[~resource,F])=={'ibl:neuropixels-brainwide'}
 assert all(q.index.is_unique for q in [c,e,f,g,m,v,t,k,sp,mu,x])
 assert e.loc[ln.generalization_test,'canonical_family_id'].nunique()==67

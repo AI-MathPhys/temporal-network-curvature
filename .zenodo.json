@@ -24,6 +24,11 @@
       "identifier": "https://github.com/AI-MathPhys/temporal-network-curvature",
       "relation": "isSupplementTo",
       "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25033849",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset"
     }
   ]
 }

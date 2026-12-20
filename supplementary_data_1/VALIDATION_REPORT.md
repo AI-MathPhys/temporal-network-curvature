@@ -1,5 +1,7 @@
 # Validation of Supplementary Data 1
 
+> Historical review of the archived input tables. For the corrected inventory, see [sheet 15 source data](inventory.csv). The Dryad swarm correction reduces each inventory total below by 92,613 events.
+
 The published counts below agree with the reconstruction. Each workbook table was compared cell by cell to its UTF-8 source, including 8,125 external link targets. Eight frozen headers, seven filtered tables, sheet order, first sheet, overview totals, error cells, row keys, joins, eligibility masks and family weight sums were checked. The dictionary describes 265 fields. No scientific experiment was rerun.
 
 | Population or measurement | Reconstructed | Reference |
