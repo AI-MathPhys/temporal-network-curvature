@@ -1,0 +1,23 @@
+# What the reduction adds
+
+This is a comparison with closely related results, not a priority claim or a systematic review. See [the derivations](THEORY.md) and [the analysis plan](PROTOCOL.md).
+
+## Response order and regret
+
+* [Shaked and Shanthikumar, Stochastic Orders](https://doi.org/10.1007/978-0-387-34675-5) and [Dentcheva and Ruszczyński, optimization with stochastic dominance constraints](https://doi.org/10.1137/S1052623402420528) give the relevant order and optimization context. A histogram of multiplicities normalized by *the number of ties* would compare a different measure. Here the capacity curve is the cumulative distribution of a contact's rank within its tie. Dominance for these ranks is ordinary first-order dominance, with preference for smaller ranks. Equivalently, the integrated tails of multiplicities encode the increasing-concave comparisons under the appropriate exposure scaling. The normalized hinge decomposition is elementary. The decision calculation keeps the size of an order violation and the maximizing physical threshold.
+* [Boutilier et al.](https://doi.org/10.1016/j.artint.2006.02.003) discuss uncertain utility, minimax decisions and elicitation. [Mastin, Jaillet and Chin](https://arxiv.org/abs/1401.7043) study randomized minmax regret as a zero-sum game. T1–T2 specialize these ideas to temporal interaction budgets. The contact model makes every column interpretable, removes intermediate ranks without error for the unrestricted game and identifies when there is nothing to gain from mixing. Restrictions on the response can invalidate a sparse threshold-only calculation.
+* [He and Kempe](https://arxiv.org/abs/1602.05240) and [Chen et al.](https://arxiv.org/abs/1601.06551) study robust influence maximization. Here the uncertain quantity is a normalized *local response function* and the decision concerns contact organization. The comparator is additive hindsight regret, with no guarantee that optimizing this objective solves a diffusion problem.
+
+## Collective processes and resources
+
+* [Centola and Macy](https://doi.org/10.1086/521848) distinguish reinforcement and simple transmission. [Centola](https://doi.org/10.1126/science.1185231) experimentally studies behavioural diffusion. [Block et al.](https://doi.org/10.1038/s41562-020-0898-6) examine social-contact strategies including repeated contacts. T3 asks for simultaneous signed gains over a fixed baseline. Repetition with one source and reinforcement by several sources require separate response coordinates. The constrained human-contact results are simulations.
+* [Li et al.](https://doi.org/10.1126/science.aai7488) consider control of temporal systems. [Erkol, Mazzilli and Radicchi](https://doi.org/10.1103/PhysRevE.102.042307) examine temporal influence maximization. [Lokhov and Saad](https://doi.org/10.1073/pnas.1614694114) use message passing for spreading interventions. [Koher et al.](https://doi.org/10.1103/PhysRevX.9.031017) provide temporal contact-based epidemic equations. The cascade benchmark fixes interventions and evaluates competing selectors on this common menu. The cavity score is an approximation, with a separate strict-time inequality for screening.
+* [Federgruen and Groenevelt](https://doi.org/10.1287/opre.34.6.909) characterize greedy resource allocation. T4 supplies the measured per-receiver marginal return, and identifies the additive, equal-price assumptions under which sorting suffices. [Alizadeh et al.](https://doi.org/10.1145/1851275.1851192) address congestion control in data centres. Static clipping is a limited admission model. The queue baseline has feedback, and neither it nor the local UDP test implements DCTCP.
+
+## Learning a decision
+
+[Elmachtoub and Grigas](https://doi.org/10.1287/mnsc.2020.3922) study prediction with downstream optimization loss. [Attia et al.](https://doi.org/10.1088/1361-6420/aad210) design observations for quantities of interest. Alongside regret elicitation, these motivate measuring uncertainty about a choice separately from uncertainty about the whole response. T5 supplies a common-outcome linear program for a continuous response polytope and exact bounded-noise interval partitions for a finite bank. A bandwidth or response outside these assumptions can invalidate the certificate. Information gain is a strong competitor here.
+
+## Evidence and scope
+
+The pre-existing dataset, analysis tables and field provenance are in the [Atlas v1.2 release](https://doi.org/10.5281/zenodo.25458490). The [permanent record](https://doi.org/10.5281/zenodo.25033849) follows newer Atlas versions. This extension postdates that release. The new test uses loopback UDP. No inference to a live wide-area protocol follows from it alone.

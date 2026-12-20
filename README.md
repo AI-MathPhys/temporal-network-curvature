@@ -4,6 +4,8 @@
 
 [**Read the paper and Supplementary Information**](manuscript/Temporal_Network_Curvature_manuscript.pdf) · [**Supplementary Data 1**](supplementary_data_1/Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [**Figures**](figures/) · [**Zenodo**](https://doi.org/10.5281/zenodo.25033849)
 
+[**Companion investigation · Response-selective and robust control**](experiments/response_control/) · [Decision results and figures](data/response_control/)
+
 If you have six opportunities to make contact, should you reach six people once or two people three times each? At a transmission probability of 0.5, concentrating the contacts reduces the expected number of people reached from **3 to 1.75** when a single success is enough. If each recipient needs two successes, the same change increases the expected number from **0 to 1**.
 
 The paper connects this reversal to the curvature of the local response. It then asks how repeated encounters and time-respecting paths shape spreading through an entire network.
