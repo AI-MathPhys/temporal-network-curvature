@@ -1,5 +1,7 @@
 # Response-control tables
 
+[**Follow-up study · Receiver service, decision certificates and robot allocations**](resources/)
+
 [Methods and reproduction](../../experiments/response_control/) · [Key counts](summary.json) · [Decision figure](response_control.pdf) · [Limits figure](response_limits.pdf)
 
 All regret, efficiency and effect fields are fractions unless stated. Multiply by 100 for percentage points. Raw SI reach includes the seed. Block IDs are local to a study. Use dataset_id and canonical family via sources.csv. The primary intervention comparison uses d = 10, budget = 0.20. Primary forward comparisons exclude IDs 0–2 used for the implementation pilot and the two application-only records. Exact comparisons use a numerical tolerance near zero. The primary practical threshold is 0.005.

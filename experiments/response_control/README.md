@@ -1,5 +1,7 @@
 # Response-selective and robust control
 
+[**Follow-up study · Resource requirements and the limits of mechanism-independent control**](resources/)
+
 **Which schedule should we choose before learning how a system responds to repeated contacts?** This companion investigation derives a finite decision problem, evaluates it on the Atlas and tests the limits of transfer to full cascades, physical systems and queues. It is separate from the frozen Atlas pipeline.
 
 [Analysis plan](PROTOCOL.md) · [Theory and proofs](THEORY.md) · [Literature](LITERATURE.md) · [Local transport protocol](LOOPBACK.md) · [Tables and dictionary](../../data/response_control/) · [Summary](../../data/response_control/summary.json)
