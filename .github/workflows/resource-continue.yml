@@ -1,5 +1,5 @@
-name: TNC resource continuation F2 F3
-run-name: TNC 384 remaining trials
+name: TNC Singapore continuation F2 F3
+run-name: TNC Singapore transfer 384 trials
 on:
   workflow_dispatch:
     inputs:

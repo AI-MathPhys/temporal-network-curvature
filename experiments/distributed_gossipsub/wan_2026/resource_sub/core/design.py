@@ -2,7 +2,7 @@ import hashlib
 import json
 import random
 
-HOSTS = {"resource": ["sfo2", "nyc1", "lon1", "ams3"]}
+HOSTS = {"resource": ["sfo2", "nyc1", "lon1", "sgp1"]}
 
 
 def schedule(cfg, row, phases):

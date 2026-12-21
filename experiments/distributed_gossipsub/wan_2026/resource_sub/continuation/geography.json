@@ -1,0 +1,23 @@
+{
+  "assignment_hash": "d07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261",
+  "training_sites": [
+    "sfo2",
+    "nyc1",
+    "lon1",
+    "ams3"
+  ],
+  "sites": [
+    "sfo2",
+    "nyc1",
+    "lon1",
+    "sgp1"
+  ],
+  "separate_analysis": true,
+  "deployments": [
+    2,
+    3
+  ],
+  "deadline_ms": 140,
+  "primary": "Report each Singapore fleet independently, with the original 7/8 block reliability and clock sensitivity. No pooled Amsterdam confirmation.",
+  "constraint": "Retain all frozen timings, allocations and labels from the original calibration. Report uncapped control failures."
+}

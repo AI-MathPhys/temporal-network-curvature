@@ -31,7 +31,6 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: fbd3b603d26a64f4a2bdbc49da07af99ba55ff84
           persist-credentials: false
           sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
@@ -65,9 +64,9 @@ jobs:
           test "$GITHUB_SHA" = "$RS_REVISION"
           test "$CONFIRM_FLEET" = 2 || test "$CONFIRM_FLEET" = 3
           code="$(git rev-parse HEAD)"
-          test "$code" = "fbd3b603d26a64f4a2bdbc49da07af99ba55ff84"
+          test "$code" = "$RS_REVISION"
           echo "Workflow $GITHUB_SHA / execution $code"
-          GITHUB_SHA="$code" RS_REVISION="$code" "$RUNNER_TEMP/env/bin/python" -u campaign.py measure
+          "$RUNNER_TEMP/env/bin/python" -u campaign.py measure
       - name: Encrypt logs including incomplete trials
         if: always() && steps.paid.outcome != 'skipped'
         run: |
@@ -97,14 +96,8 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: fbd3b603d26a64f4a2bdbc49da07af99ba55ff84
           persist-credentials: false
           sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-        with:
-          path: launcher
-          persist-credentials: false
-          sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub/continuation
       - name: Verify resource deletion and retain OAuth authorization
         id: done
         env:
@@ -118,10 +111,10 @@ jobs:
           test "$GITHUB_SHA" = "$RS_REVISION"
           test "$CONFIRM_FLEET" = 2 || test "$CONFIRM_FLEET" = 3
           code="$(git rev-parse HEAD)"
-          test "$code" = "fbd3b603d26a64f4a2bdbc49da07af99ba55ff84"
+          test "$code" = "$RS_REVISION"
           echo "Workflow $GITHUB_SHA / execution $code"
-          helper="$GITHUB_WORKSPACE/launcher/experiments/distributed_gossipsub/wan_2026/resource_sub/continuation/retained.py"
-          GITHUB_SHA="$code" RS_REVISION="$code" PYTHONPATH="$PWD" /usr/bin/python3 -u "$helper"
+          helper="$PWD/continuation/retained.py"
+          PYTHONPATH="$PWD" /usr/bin/python3 -u "$helper"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: teardown-${{ inputs.number }}

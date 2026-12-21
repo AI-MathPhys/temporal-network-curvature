@@ -26,6 +26,16 @@ def prepare(f, h):
     require(f in (1, 2, 3) and digest(p.read_bytes()) == h, "missing confirmation lock")
     plan = read(p)
     require(plan["source"]["binary"] == WORKER, "worker hash mismatch")
+    geo = read(Path("continuation/geography.json"))
+    require(
+        f in (2, 3)
+        and geo["assignment_hash"] == h
+        and geo["deployments"] == [2, 3]
+        and geo["sites"] == cloud.SITES == ["sfo2", "nyc1", "lon1", "sgp1"]
+        and geo["deadline_ms"] == plan["grid"]["cfg"]["deadline_ms"] == 140
+        and geo["separate_analysis"] is True,
+        "transfer scope",
+    )
     grid = plan["grid"]
     require(
         h == read(Path("confirmation/review.json"))["sha256"]
@@ -36,7 +46,7 @@ def prepare(f, h):
         ]
         and grid["rates"] == {"low": 40.0, "mid": 41.0, "high": 46.0}
         and grid["budgets"] == {"low": 35, "mid": 43, "high": 64}
-        and plan["source"]["regions"] == cloud.SITES,
+        and plan["source"]["regions"] == geo["training_sites"],
         "unreviewed calibration",
     )
     require(plan["source"]["machine"] == "c-4", "machine class changed")
@@ -77,6 +87,7 @@ def setup(prefix, f, h):
             "prefix": prefix,
             "fleet": f,
             "regions": cloud.SITES,
+            "analysis_group": "Singapore transfer" if f else "pilot",
             "machine": cloud.machine(prefix)[0],
             "created": start,
             "commit": os.environ["GITHUB_SHA"],

@@ -11,8 +11,6 @@ import campaign as ctrl
 import fleet
 from continuation.retained import newest
 
-SOURCE = "fbd3b603d26a64f4a2bdbc49da07af99ba55ff84"
-
 
 def ready():
     rows = fleet.listing("sizes", "sizes")
@@ -61,9 +59,6 @@ def main():
         "unapproved launch",
     )
     key = ctrl.cipher()
-    # The relay context is bound to the actual pinned measurement checkout.
-    # The workflow revision is separately verified and recorded in the run artifacts.
-    os.environ["GITHUB_SHA"] = SOURCE
     if f == 2:
         grant = json.loads(env.pop("RS_START"))
     else:
