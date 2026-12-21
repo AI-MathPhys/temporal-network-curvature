@@ -273,7 +273,149 @@ def plot_contact_prioritization():
     export(f, "contact_prioritization")
 
 
+def plot_contact_operational():
+    f, (a, b, c, d) = sheet(6.6)
+    react = pd.read_csv(DATA / "reactive_tracing.csv")
+    roll = pd.read_csv(DATA / "multiday_rolling.csv")
+    bsub = pd.read_csv(DATA / "budget_substitution.csv")
+    audit = pd.read_csv(DATA / "facility_audit.csv")
+
+    # Panel a: Reactive post-exposure tracing (m=10 index cases, B=20% exposed, 6-site mean)
+    title(a, "a", "Reactive contact tracing ($m=10$, $B=20\\%$)")
+    r_sub = (
+        react.query("m_cases == 10 and budget_frac == 0.20")
+        .groupby(["beta", "site", "method"])[["recall_oracle_pct", "worst_regret_pct"]]
+        .mean()
+        .groupby(["beta", "method"])
+        .mean()
+        .reset_index()
+    )
+    betas = [0.02, 0.05, 0.10, 0.20]
+    for col_k, col_c, sty, lbl in [
+        ("linear", grey, "o-", "Linear (regret 24.5%)"),
+        ("degree", blue, "^-", "Degree (regret 47.7%)"),
+        ("minimax_k", gold, "s--", "Minimax $k^*$ (17.0%)"),
+        ("minimax_milp", teal, "D-", "Minimax LP (12.0%)"),
+    ]:
+        sub = r_sub[r_sub.method == col_k].set_index("beta").loc[betas]
+        a.plot(betas, sub["recall_oracle_pct"], sty, ms=4.4, lw=1.65, color=col_c, label=lbl)
+    a.set_xscale("log")
+    a.set_xticks(betas, ["0.02", "0.05", "0.10", "0.20"], fontsize=7.8)
+    a.minorticks_off()
+    a.set(xlabel="Per-contact transmission probability $\\beta$", ylabel="Infected contacts caught (% oracle)", ylim=(60, 102.5))
+    a.legend(loc="lower right", fontsize=6.9, handlelength=1.3)
+
+    # Panel b: Multi-day rolling contact history (Malawi Days 7-13 & Workplace Days 5-9, B=10%, beta=0.10)
+    title(b, "b", "Multi-day pooling cures prospective drift")
+    m_mal = (
+        roll.query("site == 'Malawi village' and budget_frac == 0.10 and beta == 0.10")
+        .groupby(["n_hist", "method"])["reduction_pct"]
+        .mean()
+        .unstack()
+    )
+    m_wrk = (
+        roll.query("site == 'Workplace' and budget_frac == 0.10 and beta == 0.10")
+        .groupby(["n_hist", "method"])["reduction_pct"]
+        .mean()
+        .unstack()
+    )
+    b.plot(m_mal.index, m_mal["minimax_milp"], "D-", ms=4.5, lw=1.8, color=teal, label="Malawi: Exact MILP")
+    b.plot(m_mal.index, m_mal["linear"], "o--", ms=4.0, lw=1.5, color=grey, label="Malawi: Linear")
+    b.plot(m_wrk.index, m_wrk["minimax_milp"], "s-", ms=4.2, lw=1.6, color=blue, label="Office: Exact MILP")
+    b.plot(m_wrk.index, m_wrk["linear"], "^--", ms=3.8, lw=1.4, color=rust, label="Office: Linear")
+    b.annotate(
+        "+11.8 pp", xy=(7, m_mal.loc[7, "minimax_milp"]), xytext=(5.55, 46.8),
+        fontsize=7.3, color=teal, weight="bold",
+    )
+    b.set_xticks([1, 2, 3, 5, 7])
+    b.set(xlabel="Prior active days pooled ($n$)", ylabel="Next-day SIR reduction (%)", ylim=(21, 50.5))
+    b.legend(loc="lower right", ncol=2, fontsize=6.7, handlelength=1.3, columnspacing=0.7)
+
+    # Panel c: Isolation budget-substitution curve in Malawi (beta=0.10)
+    title(c, "c", "Isolation headcount saved in Malawi ($\\beta=0.10$)")
+    bm = (
+        bsub.query("site == 'Malawi village'")
+        .groupby(["budget_frac", "method"])["sir_red_10_pct"]
+        .mean()
+        .unstack()
+    )
+    xs = bm.index.to_numpy() * 100.0
+    for col_k, col_c, sty, lbl in [
+        ("linear", grey, "o-", "Linear volume"),
+        ("degree", blue, "^:", "Degree ($k=1$)"),
+        ("minimax_k", gold, "s--", "Minimax $k^*$"),
+        ("minimax_milp", teal, "D-", "Exact MILP"),
+    ]:
+        c.plot(xs, bm[col_k], sty, ms=3.6, lw=1.6, color=col_c, label=lbl)
+    # Annotate exact 20% linear -> 9.0% MILP substitution (55% headcount saved!)
+    y_lin20 = float(bm.loc[0.20, "linear"])
+    c.annotate(
+        "", xy=(9.02, y_lin20), xytext=(20.0, y_lin20),
+        arrowprops=dict(arrowstyle="->", color=rust, lw=1.6),
+    )
+    c.plot([9.02, 9.02], [0, y_lin20], ":", color=rust, lw=0.9)
+    c.plot([20.0, 20.0], [0, y_lin20], ":", color=grey, lw=0.9)
+    c.text(
+        14.6, y_lin20 - 2.2, "55% fewer\nisolated",
+        ha="center", va="top", fontsize=7.3, color=rust, weight="bold",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.0),
+    )
+    c.set(xlabel="Isolation budget $B$ (% of active villagers)", ylabel="Outbreak reduction (%)", xlim=(1, 31), ylim=(0, 74))
+    c.legend(loc="lower right", fontsize=7.0, handlelength=1.3)
+
+    # Panel d: Pre-outbreak facility audit (38 facility-days + 6 site means)
+    title(d, "d", "Pre-outbreak facility audit ($B=10\\%$)")
+    d.scatter(audit["rank_div"], audit["linear_regret10_pct"], s=18, color=light_grey, edgecolors=grey, lw=0.5, alpha=0.85, label="Individual days ($n=38$)")
+    site_m = audit.groupby("site")[["rank_div", "linear_regret10_pct"]].mean()
+    site_colors = {
+        "Malawi village": rust,
+        "High school": gold,
+        "Workplace": blue,
+        "Primary school": teal,
+        "Conference": grey,
+        "Hospital ward": ink,
+    }
+    offsets = {
+        "Malawi village": (-0.11, 2.5),
+        "High school": (0.02, 1.8),
+        "Workplace": (-0.065, -4.5),
+        "Primary school": (0.02, 1.5),
+        "Conference": (0.02, -3.2),
+        "Hospital ward": (0.02, 1.6),
+    }
+    short_names = {
+        "Malawi village": "Malawi",
+        "High school": "High sch.",
+        "Workplace": "Office",
+        "Primary school": "Prim. sch.",
+        "Conference": "Conf.",
+        "Hospital ward": "Hospital",
+    }
+    for sname, row in site_m.iterrows():
+        d.scatter(row["rank_div"], row["linear_regret10_pct"], s=58, color=site_colors[sname], edgecolors="white", lw=0.8, zorder=4)
+        dx, dy = offsets[sname]
+        d.text(row["rank_div"] + dx, row["linear_regret10_pct"] + dy, short_names[sname], fontsize=7.4, color=ink, weight="bold")
+    # Linear trend line over site means
+    z = np.polyfit(site_m["rank_div"], site_m["linear_regret10_pct"], 1)
+    xr = np.linspace(0.05, 0.68, 50)
+    d.plot(xr, np.polyval(z, xr), "--", color=ink, lw=1.0, alpha=0.6)
+    r_day = audit["rank_div"].corr(audit["linear_regret10_pct"])
+    r_site = site_m["rank_div"].corr(site_m["linear_regret10_pct"])
+    d.text(
+        0.04, 0.85,
+        f"Day $r={r_day:.2f}$, site $r={r_site:.2f}$",
+        transform=d.transAxes, fontsize=7.5, color=ink,
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5),
+    )
+    d.axhline(10, color=teal, ls=":", lw=0.85, alpha=0.8)
+    d.text(0.67, 11.2, "10% safe zone", ha="right", fontsize=6.7, color=teal)
+    d.set(xlabel="Pre-outbreak rank divergence $1-\\rho_{\\mathrm{S}}(\\mathrm{lin},\\mathrm{deg})$", ylabel="Linear worst concave regret (%)", xlim=(0.0, 0.72), ylim=(0, 56))
+
+    export(f, "contact_tracing_operational")
+
+
 if __name__ == "__main__":
     plot_triage_and_drift()
     plot_contact_prioritization()
-    print("Generated practical_triage_drift.{pdf,png} and contact_prioritization.{pdf,png}")
+    plot_contact_operational()
+    print("Generated practical_triage_drift, contact_prioritization, and contact_tracing_operational.{pdf,png}")

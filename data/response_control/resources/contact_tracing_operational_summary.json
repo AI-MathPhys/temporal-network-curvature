@@ -1,0 +1,238 @@
+{
+  "reactive_m10_b20": [
+    {
+      "beta": 0.02,
+      "method": "degree",
+      "worst_regret_pct": 47.7,
+      "recall_oracle_pct": 64.25,
+      "prevented_day2_new": 14.69
+    },
+    {
+      "beta": 0.02,
+      "method": "linear",
+      "worst_regret_pct": 24.52,
+      "recall_oracle_pct": 99.59,
+      "prevented_day2_new": 15.76
+    },
+    {
+      "beta": 0.02,
+      "method": "minimax_k",
+      "worst_regret_pct": 16.95,
+      "recall_oracle_pct": 93.24,
+      "prevented_day2_new": 16.06
+    },
+    {
+      "beta": 0.02,
+      "method": "minimax_milp",
+      "worst_regret_pct": 11.96,
+      "recall_oracle_pct": 93.83,
+      "prevented_day2_new": 16.07
+    },
+    {
+      "beta": 0.05,
+      "method": "degree",
+      "worst_regret_pct": 47.7,
+      "recall_oracle_pct": 73.02,
+      "prevented_day2_new": 15.53
+    },
+    {
+      "beta": 0.05,
+      "method": "linear",
+      "worst_regret_pct": 24.52,
+      "recall_oracle_pct": 98.48,
+      "prevented_day2_new": 14.81
+    },
+    {
+      "beta": 0.05,
+      "method": "minimax_k",
+      "worst_regret_pct": 16.95,
+      "recall_oracle_pct": 96.24,
+      "prevented_day2_new": 15.4
+    },
+    {
+      "beta": 0.05,
+      "method": "minimax_milp",
+      "worst_regret_pct": 11.96,
+      "recall_oracle_pct": 95.34,
+      "prevented_day2_new": 15.51
+    },
+    {
+      "beta": 0.1,
+      "method": "degree",
+      "worst_regret_pct": 47.7,
+      "recall_oracle_pct": 81.02,
+      "prevented_day2_new": 11.8
+    },
+    {
+      "beta": 0.1,
+      "method": "linear",
+      "worst_regret_pct": 24.52,
+      "recall_oracle_pct": 96.73,
+      "prevented_day2_new": 10.14
+    },
+    {
+      "beta": 0.1,
+      "method": "minimax_k",
+      "worst_regret_pct": 16.95,
+      "recall_oracle_pct": 97.76,
+      "prevented_day2_new": 10.21
+    },
+    {
+      "beta": 0.1,
+      "method": "minimax_milp",
+      "worst_regret_pct": 11.96,
+      "recall_oracle_pct": 96.59,
+      "prevented_day2_new": 10.69
+    },
+    {
+      "beta": 0.2,
+      "method": "degree",
+      "worst_regret_pct": 47.7,
+      "recall_oracle_pct": 88.99,
+      "prevented_day2_new": 8.8
+    },
+    {
+      "beta": 0.2,
+      "method": "linear",
+      "worst_regret_pct": 24.52,
+      "recall_oracle_pct": 94.19,
+      "prevented_day2_new": 7.45
+    },
+    {
+      "beta": 0.2,
+      "method": "minimax_k",
+      "worst_regret_pct": 16.95,
+      "recall_oracle_pct": 97.67,
+      "prevented_day2_new": 7.48
+    },
+    {
+      "beta": 0.2,
+      "method": "minimax_milp",
+      "worst_regret_pct": 11.96,
+      "recall_oracle_pct": 97.27,
+      "prevented_day2_new": 7.58
+    }
+  ],
+  "budget_saved_b20_milp": {
+    "g1_share_02_pct": {
+      "Conference": 1.73,
+      "High school": 8.07,
+      "Hospital ward": 0.7,
+      "Malawi village": 14.27,
+      "Primary school": 2.28,
+      "Workplace": -7.93
+    },
+    "g1_share_10_pct": {
+      "Conference": 9.14,
+      "High school": 12.52,
+      "Hospital ward": 2.9,
+      "Malawi village": 26.48,
+      "Primary school": 4.84,
+      "Workplace": 5.14
+    },
+    "sir_red_02_pct": {
+      "Conference": 11.2,
+      "High school": 5.83,
+      "Hospital ward": -6.44,
+      "Malawi village": 32.73,
+      "Primary school": 8.35,
+      "Workplace": -4.98
+    },
+    "sir_red_10_pct": {
+      "Conference": 14.6,
+      "High school": 13.58,
+      "Hospital ward": 4.83,
+      "Malawi village": 54.88,
+      "Primary school": 4.9,
+      "Workplace": 3.36
+    }
+  },
+  "audit_site_means": [
+    {
+      "site": "Malawi village",
+      "L1": 0.9847,
+      "L5": 0.9353,
+      "L10": 0.8849,
+      "gini_mult": 0.6805,
+      "rank_div": 0.6144,
+      "linear_regret10_pct": 41.914,
+      "minimax_k_regret10_pct": 21.6772
+    },
+    {
+      "site": "High school",
+      "L1": 0.9342,
+      "L5": 0.8125,
+      "L10": 0.725,
+      "gini_mult": 0.7988,
+      "rank_div": 0.38,
+      "linear_regret10_pct": 31.0475,
+      "minimax_k_regret10_pct": 17.4245
+    },
+    {
+      "site": "Workplace",
+      "L1": 0.8506,
+      "L5": 0.6068,
+      "L10": 0.4463,
+      "gini_mult": 0.6807,
+      "rank_div": 0.335,
+      "linear_regret10_pct": 29.748,
+      "minimax_k_regret10_pct": 18.3952
+    },
+    {
+      "site": "Primary school",
+      "L1": 0.9088,
+      "L5": 0.722,
+      "L10": 0.5849,
+      "gini_mult": 0.7124,
+      "rank_div": 0.208,
+      "linear_regret10_pct": 14.9724,
+      "minimax_k_regret10_pct": 7.8406
+    },
+    {
+      "site": "Conference",
+      "L1": 0.8591,
+      "L5": 0.6517,
+      "L10": 0.5253,
+      "gini_mult": 0.7262,
+      "rank_div": 0.2515,
+      "linear_regret10_pct": 13.2555,
+      "minimax_k_regret10_pct": 10.8383
+    },
+    {
+      "site": "Hospital ward",
+      "L1": 0.9423,
+      "L5": 0.788,
+      "L10": 0.6644,
+      "gini_mult": 0.7,
+      "rank_div": 0.1179,
+      "linear_regret10_pct": 8.6243,
+      "minimax_k_regret10_pct": 5.5497
+    }
+  ],
+  "audit_correlations": {
+    "L1": {
+      "day_r": 0.368,
+      "site_r": 0.374
+    },
+    "L5": {
+      "day_r": 0.417,
+      "site_r": 0.479
+    },
+    "L10": {
+      "day_r": 0.436,
+      "site_r": 0.519
+    },
+    "gini_mult": {
+      "day_r": -0.117,
+      "site_r": -0.03
+    },
+    "rank_div": {
+      "day_r": 0.814,
+      "site_r": 0.955
+    },
+    "mean_mult": {
+      "day_r": 0.52,
+      "site_r": null
+    }
+  }
+}

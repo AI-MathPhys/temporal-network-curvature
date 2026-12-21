@@ -52,3 +52,22 @@ def test_idle_workstation_replication_clean_qc():
     assert float(idle.rate_feedback) == 155.0
     assert float(idle.rate_delay) == 180.0
     assert float(idle.gf_ci_lo_pp) > 0.0
+
+
+def test_operational_contact_tracing_extensions():
+    react = pd.read_csv(DATA / "reactive_tracing.csv")
+    r20 = react.query("m_cases == 10 and budget_frac == 0.20").groupby("method")["worst_regret_pct"].mean()
+    assert r20["minimax_milp"] < r20["linear"] < r20["degree"]
+
+    roll = pd.read_csv(DATA / "multiday_rolling.csv")
+    mal7 = roll.query("site == 'Malawi village' and n_hist == 7 and budget_frac == 0.10 and beta == 0.10").groupby("method")["reduction_pct"].mean()
+    assert mal7["minimax_milp"] > mal7["linear"] + 10.0
+
+    bsav = pd.read_csv(DATA / "budget_savings.csv")
+    ms = bsav.query("site == 'Malawi village' and method == 'minimax_milp' and linear_budget_pct == 20.0 and metric == 'sir_red_10_pct'").iloc[0]
+    assert ms["budget_saved_pct"] > 50.0
+
+    audit = pd.read_csv(DATA / "facility_audit.csv")
+    site_m = audit.groupby("site")[["rank_div", "linear_regret10_pct"]].mean()
+    assert audit["rank_div"].corr(audit["linear_regret10_pct"]) > 0.75
+    assert site_m["rank_div"].corr(site_m["linear_regret10_pct"]) > 0.90
