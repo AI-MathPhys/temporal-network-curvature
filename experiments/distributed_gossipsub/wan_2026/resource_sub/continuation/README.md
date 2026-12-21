@@ -1,0 +1,9 @@
+# Resume F2 and F3 only
+
+[The original campaign](https://github.com/AI-MathPhys/temporal-network-curvature/actions/runs/50738060396) completed all 192 F1 trials and verified removal. The F2 capacity check timed out before provisioning. No F2 manifest exists and F3 was never started. The original grant was revoked. The two remaining fleets have exactly 384 untouched measurements.
+
+The manual resource-continue.yml workflow checks the original run, the exact lock and the latest reviewed launcher revision. It has no F1 path. Before each fleet, an unbilled capacity check waits for two consecutive matches across SFO2, NYC1, LON1 and AMS3. It can wait five hours on a hosted runner and renew scoped access during that time. Droplets are requested only after the subsequent original preflight. Regional availability can change between a successful catalog check and actual allocation.
+
+The continuation changes orchestration only. Both the runner and the deletion job check out [the identical study commit used for F1](https://github.com/AI-MathPhys/temporal-network-curvature/commit/fbd3b603d26a64f4a2bdbc49da07af99ba55ff84). The archive's commit field and encrypted job handoff are bound to that verified Git checkout. workflow-commit.txt separately identifies the launch workflow version. Always preserve both, together with independent teardown receipts. The frozen assignment SHA-256 is d07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261.
+
+Use only a fresh run-scoped DigitalOcean grant, a new random handoff key and an offline encryption recipient. Never commit account material. After verified cleanup and revocation remove all run-specific GitHub secrets and variables and the local temporary CLI context. Verify both additional fleets with the original audit before reporting a final result.

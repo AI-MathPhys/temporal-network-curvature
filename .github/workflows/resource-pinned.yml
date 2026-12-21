@@ -1,0 +1,122 @@
+name: TNC pinned continuation fleet
+on:
+  workflow_call:
+    inputs:
+      number:
+        type: string
+        required: true
+      handoff:
+        type: string
+        required: false
+        default: ''
+    outputs:
+      handoff:
+        value: ${{ jobs.remove.outputs.handoff }}
+permissions:
+  contents: read
+env:
+  PILOT_RUN: ${{ github.run_id }}
+  PILOT_ATTEMPT: ${{ github.run_attempt }}
+  CONFIRM_FLEET: ${{ inputs.number }}
+  CONSENT: RUN-F${{ inputs.number }}
+  OPENBLAS_NUM_THREADS: "1"
+  CGO_ENABLED: "0"
+defaults:
+  run:
+    working-directory: experiments/distributed_gossipsub/wan_2026/resource_sub
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 352
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: fbd3b603d26a64f4a2bdbc49da07af99ba55ff84
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Test and verify frozen plan and binary
+        env:
+          CERT: ${{ vars.TNC_RS_F0_PUBLIC_CERT }}
+        run: |
+          /usr/bin/python3 -c "from cryptography.hazmat.primitives.ciphers.aead import AESGCM"
+          python3 -m venv "$RUNNER_TEMP/env"
+          "$RUNNER_TEMP/env/bin/pip" install --only-binary=:all: numpy==2.5.1 cryptography==46.0.5
+          mkdir -p build
+          go -C worker build -mod=readonly -buildvcs=false -trimpath -o ../build/wan ./cmd/wan
+          echo 'f759426af2ff30e0c22ceb5350eb103458ce1145652b932a08427e5cca290aa7  build/wan' | sha256sum -c -
+          echo 'd07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261  confirmation/plan.json' | sha256sum -c -
+          "$RUNNER_TEMP/env/bin/python" -m unittest -q
+          printf '%s\n' "$CERT" > "$RUNNER_TEMP/receiver.pem"
+          openssl x509 -in "$RUNNER_TEMP/receiver.pem" -checkend 86400 -noout
+          openssl cms -encrypt -binary -aes256 -outform DER -in protocol.py -out "$RUNNER_TEMP/test.der" "$RUNNER_TEMP/receiver.pem"
+      - name: Run 192 assignments
+        id: paid
+        timeout-minutes: 339
+        env:
+          RS_TRANSPORT: ${{ secrets.TNC_RS_TRANSPORT }}
+          RS_HANDOFF: ${{ inputs.handoff }}
+          RS_TEAM: ${{ secrets.TNC_RS_TEAM }}
+          RS_REVISION: ${{ vars.TNC_RS_REVISION }}
+        run: |
+          test "$GITHUB_SHA" = "$RS_REVISION"
+          test "$CONFIRM_FLEET" = 2 || test "$CONFIRM_FLEET" = 3
+          code="$(git rev-parse HEAD)"
+          test "$code" = "fbd3b603d26a64f4a2bdbc49da07af99ba55ff84"
+          echo "Workflow $GITHUB_SHA / execution $code"
+          GITHUB_SHA="$code" RS_REVISION="$code" "$RUNNER_TEMP/env/bin/python" -u campaign.py measure
+      - name: Encrypt logs including incomplete trials
+        if: always() && steps.paid.outcome != 'skipped'
+        run: |
+          set -eo pipefail
+          if test -d runs/live; then echo "$GITHUB_SHA" > runs/live/workflow-commit.txt; fi
+          if test -d runs/live; then
+            tar -czf - -C runs . | openssl cms -encrypt -binary -aes256 -outform DER -out "$RUNNER_TEMP/result.der" "$RUNNER_TEMP/receiver.pem"
+          elif test -f "$RUNNER_TEMP/snapshot.der"; then
+            cp "$RUNNER_TEMP/snapshot.der" "$RUNNER_TEMP/result.der"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.paid.outcome != 'skipped'
+        with:
+          name: fleet-${{ inputs.number }}
+          path: ${{ runner.temp }}/result.der
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+  remove:
+    if: always()
+    needs: measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      handoff: ${{ steps.done.outputs.handoff }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: fbd3b603d26a64f4a2bdbc49da07af99ba55ff84
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
+      - name: Delete fleet and key, verify empty, then release next fleet or revoke
+        id: done
+        env:
+          MEASURED: ${{ needs.measure.result }}
+          RS_TRANSPORT: ${{ secrets.TNC_RS_TRANSPORT }}
+          RS_HANDOFF: ${{ inputs.handoff }}
+          RS_TEAM: ${{ secrets.TNC_RS_TEAM }}
+          RS_REVISION: ${{ vars.TNC_RS_REVISION }}
+        run: |
+          test "$GITHUB_SHA" = "$RS_REVISION"
+          test "$CONFIRM_FLEET" = 2 || test "$CONFIRM_FLEET" = 3
+          code="$(git rev-parse HEAD)"
+          test "$code" = "fbd3b603d26a64f4a2bdbc49da07af99ba55ff84"
+          echo "Workflow $GITHUB_SHA / execution $code"
+          GITHUB_SHA="$code" RS_REVISION="$code" /usr/bin/python3 -u campaign.py settle
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: teardown-${{ inputs.number }}
+          path: experiments/distributed_gossipsub/wan_2026/resource_sub/cleanup.json
+          retention-days: 14
+          if-no-files-found: error
