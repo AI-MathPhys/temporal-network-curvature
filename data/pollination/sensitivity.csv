@@ -1,0 +1,9 @@
+dataset,split,model,n,groups,folds,measure,score,mae
+supplement,plant,class_only,1304,194,8,Brier,0.153608564,0.305836156
+supplement,plant,plant_dose,1304,194,8,Brier,0.145880832,0.285666594
+unordered,plant,forest,1304,194,8,Brier,0.129097019,0.244319123
+with_order,plant,forest,1304,194,8,Brier,0.128169807,0.24179921
+supplement,future,class_only,668,69,1,Brier,0.215306701,0.270026089
+supplement,future,plant_dose,668,69,1,Brier,0.210145476,0.274881319
+unordered,future,forest,668,69,1,Brier,0.20936175,0.255359506
+with_order,future,forest,668,69,1,Brier,0.209269017,0.255004841

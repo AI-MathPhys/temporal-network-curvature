@@ -1,0 +1,65 @@
+status,site,month,network,plants,pollinators,visits,links,frequency,mean_plant_rate,unvisited
+Restored,Bernica,1,Ber_1,6,19,123,31,6.32325,4.33297619,0
+Restored,Bernica,2,Ber_2,7,23,148,31,11.9997228,2.91895901,0
+Restored,Bernica,3,Ber_3,7,11,95,22,13.571622,3.44853742,0
+Restored,Bernica,4,Ber_4,10,22,192,39,30.2403233,4.52173741,0.1
+Restored,Bernica,5,Ber_5,8,21,196,41,20.4811887,5.29246032,0
+Restored,Bernica,6,Ber_6,7,15,198,28,12.058362,5.48609367,0
+Restored,Bernica,7,Ber_7,10,19,230,37,27.2165438,5.48617489,0.2
+Restored,Bernica,8,Ber_8,8,15,186,27,40.8827188,3.65948163,0.25
+Restored,Salazie,1,Sal_1,7,23,153,33,12.8370185,3.47733066,0.142857143
+Restored,Salazie,2,Sal_2,6,17,184,31,27.9100195,5.5507411,0
+Restored,Salazie,3,Sal_3,7,18,120,29,14.9263864,3.10032098,0.142857143
+Restored,Salazie,4,Sal_4,7,24,280,46,19.0717487,9.35556762,0
+Restored,Salazie,5,Sal_5,9,25,272,42,14.4599663,6.04518202,0.111111111
+Restored,Salazie,6,Sal_6,6,23,304,36,41.1520918,11.7125,0
+Restored,Salazie,7,Sal_7,9,19,264,32,22.9022488,4.28900234,0.111111111
+Restored,Salazie,8,Sal_8,4,11,128,14,33.4449598,9.61277056,0.25
+Restored,Tea Plantation,1,Tea_1,7,18,126,33,9.9613125,5.24173469,0
+Restored,Tea Plantation,2,Tea_2,8,19,159,33,11.6300574,5.46079783,0
+Restored,Tea Plantation,3,Tea_3,9,34,263,60,19.9646332,7.55298473,0
+Restored,Tea Plantation,4,Tea_4,9,22,193,42,25.82657,4.94655786,0
+Restored,Tea Plantation,5,Tea_5,9,17,262,31,11.3085259,6.10943911,0.111111111
+Restored,Tea Plantation,6,Tea_6,9,27,357,55,33.5991879,8.46237861,0.111111111
+Restored,Tea Plantation,7,Tea_7,8,25,320,45,13.7940103,7.43927139,0
+Restored,Tea Plantation,8,Tea_8,9,23,200,43,16.138306,4.83827824,0
+Restored,Trois Freres,1,Tro_1,8,11,111,18,6.56279541,4.77748017,0.125
+Restored,Trois Freres,2,Tro_2,7,21,155,35,13.9684676,5.19877027,0
+Restored,Trois Freres,3,Tro_3,9,21,146,37,11.4497809,4.27954918,0
+Restored,Trois Freres,4,Tro_4,8,21,201,40,36.1465204,4.79274384,0
+Restored,Trois Freres,5,Tro_5,11,34,394,71,16.9870267,6.49249777,0
+Restored,Trois Freres,6,Tro_6,9,19,376,38,52.7561291,7.77160001,0
+Restored,Trois Freres,7,Tro_7,9,25,276,46,39.2064235,7.97195603,0
+Restored,Trois Freres,8,Tro_8,6,11,133,21,39.937885,4.42524491,0
+Unrestored,Casse Dent,1,Cas_1,5,20,140,29,26.1442288,10.6553293,0.2
+Unrestored,Casse Dent,2,Cas_2,7,23,228,42,20.4274431,6.25112415,0
+Unrestored,Casse Dent,3,Cas_3,5,9,54,14,6.0026015,2.43371763,0
+Unrestored,Casse Dent,4,Cas_4,8,19,194,30,47.9494855,5.88298845,0.125
+Unrestored,Casse Dent,5,Cas_5,9,12,180,24,12.7740342,7.56495308,0
+Unrestored,Casse Dent,6,Cas_6,7,21,230,35,67.0432496,12.9558785,0
+Unrestored,Casse Dent,7,Cas_7,8,18,281,29,64.6995238,9.55882936,0.25
+Unrestored,Casse Dent,8,Cas_8,7,15,167,22,25.3192505,4.71737626,0.142857143
+Unrestored,Copolia,1,Cop_1,7,18,120,30,4.50832546,3.67342793,0
+Unrestored,Copolia,2,Cop_2,7,18,69,30,3.97275812,2.08504355,0.142857143
+Unrestored,Copolia,3,Cop_3,10,22,181,40,28.0477917,3.625311,0
+Unrestored,Copolia,4,Cop_4,13,18,103,33,3.32617523,2.28766299,0.307692308
+Unrestored,Copolia,5,Cop_5,11,13,94,28,9.60301948,2.42320937,0
+Unrestored,Copolia,6,Cop_6,8,21,170,42,10.6477313,4.96459529,0
+Unrestored,Copolia,7,Cop_7,11,20,216,40,8.99604744,5.44395235,0.181818182
+Unrestored,Copolia,8,Cop_8,8,13,104,24,4.45785714,2.91613095,0.125
+Unrestored,"Reserve, La",1,Res_1,8,21,349,40,23.3519984,7.09516166,0
+Unrestored,"Reserve, La",2,Res_2,8,28,316,50,30.9560115,7.13332021,0
+Unrestored,"Reserve, La",3,Res_3,6,20,295,34,27.4687771,5.66188307,0
+Unrestored,"Reserve, La",4,Res_4,8,23,228,41,34.1081604,10.2387051,0
+Unrestored,"Reserve, La",5,Res_5,4,14,163,20,53.9586905,10.2640151,0
+Unrestored,"Reserve, La",6,Res_6,5,20,283,33,152.077811,19.0502808,0
+Unrestored,"Reserve, La",7,Res_7,10,27,356,52,57.0650876,6.67800116,0.1
+Unrestored,"Reserve, La",8,Res_8,9,23,299,44,71.3753759,9.15599087,0
+Unrestored,Rosebelle,1,Ros_1,7,15,51,23,3.99055315,1.95053597,0.142857143
+Unrestored,Rosebelle,2,Ros_2,7,18,59,22,7.51748083,2.13438224,0.285714286
+Unrestored,Rosebelle,3,Ros_3,11,20,151,36,48.1799436,2.62039307,0.181818182
+Unrestored,Rosebelle,4,Ros_4,8,19,145,30,20.5318289,4.09827736,0
+Unrestored,Rosebelle,5,Ros_5,8,15,45,20,7.44856095,1.23138742,0.25
+Unrestored,Rosebelle,6,Ros_6,8,11,57,19,5.69410562,1.52195513,0.25
+Unrestored,Rosebelle,7,Ros_7,7,13,65,13,8.54519002,1.48235871,0.428571429
+Unrestored,Rosebelle,8,Ros_8,5,16,97,22,7.59452381,3.47880953,0

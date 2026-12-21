@@ -1,0 +1,68 @@
+status,plant,site,months,visits,rate,degree
+Restored,Canthium_b,Bernica,4,84,4.63671178,4.5
+Restored,Canthium_b,Salazie,6,183,6.78936508,5.33333333
+Restored,Canthium_b,Tea Plantation,1,29,5.72813853,5
+Restored,Canthium_b,Trois Freres,3,72,4.51865776,2.66666667
+Restored,Erythroxylum,Bernica,8,117,4.78878968,3.125
+Restored,Erythroxylum,Salazie,8,209,7.35370116,4.875
+Restored,Erythroxylum,Tea Plantation,8,277,9.22545545,4.625
+Restored,Erythroxylum,Trois Freres,7,148,6.63741497,4.14285714
+Restored,Memecylon,Bernica,6,55,2.57698413,2.5
+Restored,Memecylon,Salazie,5,35,2.28070707,2.4
+Restored,Memecylon,Tea Plantation,5,84,4.32761905,3.4
+Restored,Memecylon,Trois Freres,5,83,4.31337663,3
+Restored,Mimusops,Bernica,4,27,2.21726191,2.25
+Restored,Mimusops,Trois Freres,1,2,0.9,2
+Restored,Nepenthes,Tea Plantation,3,21,1.3883266,4.33333333
+Restored,Nepenthes,Trois Freres,3,46,2.14550838,4.33333333
+Restored,Nephrosperma,Bernica,8,540,10.5520179,9.875
+Restored,Nephrosperma,Salazie,8,742,17.260394,8.125
+Restored,Nephrosperma,Tea Plantation,8,823,17.9131436,11.25
+Restored,Nephrosperma,Trois Freres,8,518,12.7149318,6.875
+Restored,Paragenipa,Bernica,5,50,2.29484128,2.8
+Restored,Paragenipa,Salazie,5,108,5.57935063,3.2
+Restored,Paragenipa,Tea Plantation,7,148,4.72237483,3.42857143
+Restored,Paragenipa,Trois Freres,5,37,3.20349206,2
+Restored,Phoenicophorium,Bernica,2,69,4.19577295,7
+Restored,Phoenicophorium,Trois Freres,3,177,17.0476542,6.66666667
+Restored,Roscheria,Salazie,8,163,2.37831537,5.875
+Restored,Roscheria,Tea Plantation,7,121,2.421359,5.71428571
+Restored,Roscheria,Trois Freres,8,156,3.23806468,7
+Restored,Timoneus,Bernica,3,4,0.216666667,1.33333333
+Restored,Timoneus,Salazie,3,3,0.134469697,1
+Restored,Timoneus,Tea Plantation,2,15,2.6375,2
+Restored,Timoneus,Trois Freres,2,7,0.638492062,3.5
+Unrestored,Canthium_b,Casse Dent,4,50,2.19599964,2
+Unrestored,Canthium_b,"Reserve, La",3,77,4.72592593,5.66666667
+Unrestored,Canthium_b,Rosebelle,1,5,0.815384618,2
+Unrestored,Erythroxylum,Casse Dent,5,52,3.71888889,2.4
+Unrestored,Erythroxylum,Copolia,8,74,2.94876374,3
+Unrestored,Erythroxylum,"Reserve, La",3,103,10.7843194,3.33333333
+Unrestored,Erythroxylum,Rosebelle,8,118,3.90039683,3.375
+Unrestored,Memecylon,Casse Dent,4,55,3.73115079,2.75
+Unrestored,Memecylon,Copolia,4,40,3.13440171,3.25
+Unrestored,Memecylon,"Reserve, La",7,103,4.412145,3.57142857
+Unrestored,Memecylon,Rosebelle,4,34,2.60126679,2.5
+Unrestored,Mimusops,Copolia,3,44,4.53174602,3.66666667
+Unrestored,Mimusops,Rosebelle,1,2,1.33333333,1
+Unrestored,Nepenthes,Copolia,1,7,1.06078643,6
+Unrestored,Nepenthes,Rosebelle,3,15,0.604545454,2.66666667
+Unrestored,Nephrosperma,Casse Dent,3,255,18.8189764,7.33333333
+Unrestored,Nephrosperma,Copolia,4,231,11.5276994,6.25
+Unrestored,Nephrosperma,"Reserve, La",8,714,12.5173222,10.125
+Unrestored,Nephrosperma,Rosebelle,3,111,6.29504661,5.33333333
+Unrestored,Paragenipa,Casse Dent,3,26,3.85692641,2
+Unrestored,Paragenipa,Copolia,3,33,3.61851852,2.66666667
+Unrestored,Paragenipa,"Reserve, La",5,97,5.21177043,3.4
+Unrestored,Paragenipa,Rosebelle,2,9,2.05000001,2.5
+Unrestored,Phoenicophorium,Casse Dent,7,623,29.4151244,10.2857143
+Unrestored,Phoenicophorium,Copolia,1,15,1.33333333,3
+Unrestored,Phoenicophorium,"Reserve, La",8,623,20.9716468,9.875
+Unrestored,Roscheria,Casse Dent,7,167,3.49770945,5.57142857
+Unrestored,Roscheria,Copolia,7,147,2.98259264,6.71428571
+Unrestored,Roscheria,"Reserve, La",1,15,2.2,4
+Unrestored,Roscheria,Rosebelle,7,183,4.06637612,7.85714286
+Unrestored,Timoneus,Casse Dent,2,0,0,0
+Unrestored,Timoneus,Copolia,3,2,0.31746032,0.666666667
+Unrestored,Timoneus,"Reserve, La",3,4,0.250000003,1
+Unrestored,Timoneus,Rosebelle,3,5,0.145833334,1.33333333

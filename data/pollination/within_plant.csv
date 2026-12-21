@@ -1,0 +1,28 @@
+sample,cultivar,low,high,plants,within,raw
+training,Blue Rose,1,3,7,0,0
+training,Blue Rose,1,2,17,0,0
+training,Blue Rose,2,3,7,0,0
+training,Powder Blue,1,3,23,-0.0289855072,0.0427539141
+training,Powder Blue,1,2,26,-0.0352564103,0.029848438
+training,Powder Blue,2,3,19,0.0263157895,0.0129054761
+training,Snowchaser,1,3,11,-0.0515151515,0.256410256
+training,Snowchaser,1,2,11,-0.136363636,0.0782493369
+training,Snowchaser,2,3,8,0.229166667,0.17816092
+future,Blue Rose,1,3,21,-0.0214285714,0.0209397344
+future,Blue Rose,1,2,22,-0.0544011544,0.0102445473
+future,Blue Rose,2,3,22,0.0404401154,0.0106951872
+future,Powder Blue,1,3,3,0,0.26984127
+future,Powder Blue,1,2,2,-0.125,0.314285714
+future,Powder Blue,2,3,2,0.125,-0.0444444444
+future,Snowchaser,1,3,2,-0.25,0.214285714
+future,Snowchaser,1,2,3,0.166666667,0.375
+future,Snowchaser,2,3,1,0,-0.160714286
+all,Blue Rose,1,3,28,-0.0121031746,-0.0118881119
+all,Blue Rose,1,2,39,-0.0221408221,0.0222169135
+all,Blue Rose,2,3,29,0.023015873,-0.0341050254
+all,Powder Blue,1,3,26,-0.0256410256,0.0931639443
+all,Powder Blue,1,2,28,-0.0327380952,0.0926979611
+all,Powder Blue,2,3,21,0.0238095238,0.000465983225
+all,Snowchaser,1,3,13,-0.0820512821,0.244144144
+all,Snowchaser,1,2,14,-0.0714285714,0.136036036
+all,Snowchaser,2,3,9,0.203703704,0.108108108
