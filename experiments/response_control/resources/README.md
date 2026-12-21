@@ -2,7 +2,17 @@
 
 This extension asks when a different interaction schedule reduces the resources needed to meet a service target, and when learning the microscopic response would change a decision. The [earlier investigation](../README.md) is retained. The [phase plan](PLAN.md), [prospective processing protocol](LIVE_PROTOCOL.md) and [timing repeat](REPEAT.md) document different levels of evidence.
 
-[Results and table dictionary](../../../data/response_control/resources/) · [Service curves](../../../data/response_control/resources/service_requirements.pdf) · [Decision map](../../../data/response_control/resources/decision_boundary.pdf) · [Allocation and navigation](../../../data/response_control/resources/navigation_allocation.pdf)
+[Results and table dictionary](../../../data/response_control/resources/) · [Service curves](../../../data/response_control/resources/service_requirements.pdf) · [Decision map](../../../data/response_control/resources/decision_boundary.pdf) · [Allocation and navigation](../../../data/response_control/resources/navigation_allocation.pdf) · [Cost phase and drift cures](../../../data/response_control/resources/practical_triage_drift.pdf) · [Contact prioritization](../../../data/response_control/resources/contact_prioritization.pdf)
+
+## Operational extensions (cost phase, drift cures, contact prioritization, idle rerun)
+
+Four standalone modules extend the resource study with operational diagnostics and real-world prioritization benchmarks:
+
+- `cost_heterogeneity.py`: Three-regime status-quo phase diagram (`keep_native`, `act_fixed`, `measure`) across adoption costs, saturation ceilings ($K\le 4, 2$) and source heterogeneity, verifying the linear-vertex transition (`cost_phase_diagram.csv`, `cost_heterogeneity_curves.csv`, `cost_phase_summary.json`).
+- `drift_decomposition.py`: Exact nonnegative decomposition of out-of-sample worst regret into response uncertainty and schedule drift across 238 multi-window Atlas networks, evaluating cross-family pooling/shrinkage, worst-window and drift-buffered certificates, and leave-one-block-out GossipSub SLA provisioning (`drift_decomposition.csv`, `drift_cures_summary.csv`, `drift_sla_provisioning.csv`, `drift_summary.json`).
+- `contact_prioritization.py`: Parameter-free exact MILP and single-threshold concave-minimax contact-tracing prioritization on six SocioPatterns proximity deployments (set `HUMAN_PROXIMITY_DIR` to local downloads; raw third-party contact logs are not redistributed here) plus zero-label colony triage on deposited *Lasius niger* qPCR records (`contact_tracing_human.csv`, `contact_tracing_sir.csv`, `contact_tracing_ants.csv`, `contact_tracing_summary.json`).
+- `idle_rerun_diagnostics.py`: Audits the clean idle-host replication of the unmodified hash-locked `live.py holdout` workstation test (`live_idle.csv`, `jobs_idle.parquet`, `live_idle_overview.csv`, `live_idle_comparison.csv`).
+- `figures_practical.py` and `test_practical_extensions.py`: Generate `practical_triage_drift.{pdf,png}` and `contact_prioritization.{pdf,png}` and run invariant checks.
 
 ## How to use the results
 
