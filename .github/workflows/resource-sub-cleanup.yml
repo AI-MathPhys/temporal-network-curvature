@@ -1,0 +1,31 @@
+name: TNC resource substitution cleanup
+on:
+  workflow_run:
+    workflows: ["TNC resource substitution pilot"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    if: >-
+      github.repository == 'AI-MathPhys/temporal-network-curvature' &&
+      github.event.workflow_run.event == 'workflow_dispatch' &&
+      github.event.workflow_run.display_title == 'TNC resource-sub RUN-F0' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
+      - name: Recheck this run's exact Droplet and key names after runner termination
+        working-directory: experiments/distributed_gossipsub/wan_2026/resource_sub
+        env:
+          PILOT_RUN: ${{ github.event.workflow_run.id }}
+          PILOT_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          TNC_TOKEN: ${{ secrets.TNC_RS_F0_DO_TOKEN }}
+        run: python3 fleet.py cleanup
