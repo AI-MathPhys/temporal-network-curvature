@@ -34,6 +34,7 @@ jobs:
   availability2:
     needs: authorize
     runs-on: ubuntu-24.04
+    environment: tnc-rs-runtime
     timeout-minutes: 315
     outputs:
       handoff: ${{ steps.ready.outputs.handoff }}
@@ -49,6 +50,7 @@ jobs:
           PILOT_RUN: ${{ github.run_id }}
           PILOT_ATTEMPT: ${{ github.run_attempt }}
           CONFIRM_FLEET: '2'
+          RS_CURRENT: ${{ secrets.TNC_RS_CURRENT }}
           RS_TEAM: ${{ secrets.TNC_RS_TEAM }}
           RS_TRANSPORT: ${{ secrets.TNC_RS_TRANSPORT }}
           LAUNCHER_REVISION: ${{ vars.TNC_RS_REVISION }}
@@ -64,6 +66,7 @@ jobs:
   availability3:
     needs: fleet2
     runs-on: ubuntu-24.04
+    environment: tnc-rs-runtime
     timeout-minutes: 315
     outputs:
       handoff: ${{ steps.ready.outputs.handoff }}
@@ -79,6 +82,7 @@ jobs:
           PILOT_RUN: ${{ github.run_id }}
           PILOT_ATTEMPT: ${{ github.run_attempt }}
           CONFIRM_FLEET: '3'
+          RS_CURRENT: ${{ secrets.TNC_RS_CURRENT }}
           RS_TEAM: ${{ secrets.TNC_RS_TEAM }}
           RS_TRANSPORT: ${{ secrets.TNC_RS_TRANSPORT }}
           LAUNCHER_REVISION: ${{ vars.TNC_RS_REVISION }}

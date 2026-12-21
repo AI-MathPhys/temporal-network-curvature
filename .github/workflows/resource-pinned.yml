@@ -87,6 +87,7 @@ jobs:
           compression-level: 0
           if-no-files-found: error
   remove:
+    environment: tnc-rs-runtime
     if: always()
     needs: measure
     runs-on: ubuntu-24.04
@@ -99,9 +100,15 @@ jobs:
           ref: fbd3b603d26a64f4a2bdbc49da07af99ba55ff84
           persist-credentials: false
           sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
-      - name: Delete fleet and key, verify empty, then release next fleet or revoke
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          path: launcher
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub/continuation
+      - name: Verify resource deletion and retain OAuth authorization
         id: done
         env:
+          RS_CURRENT: ${{ secrets.TNC_RS_CURRENT }}
           MEASURED: ${{ needs.measure.result }}
           RS_TRANSPORT: ${{ secrets.TNC_RS_TRANSPORT }}
           RS_HANDOFF: ${{ inputs.handoff }}
@@ -113,7 +120,8 @@ jobs:
           code="$(git rev-parse HEAD)"
           test "$code" = "fbd3b603d26a64f4a2bdbc49da07af99ba55ff84"
           echo "Workflow $GITHUB_SHA / execution $code"
-          GITHUB_SHA="$code" RS_REVISION="$code" /usr/bin/python3 -u campaign.py settle
+          helper="$GITHUB_WORKSPACE/launcher/experiments/distributed_gossipsub/wan_2026/resource_sub/continuation/retained.py"
+          GITHUB_SHA="$code" RS_REVISION="$code" PYTHONPATH="$PWD" /usr/bin/python3 -u "$helper"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: teardown-${{ inputs.number }}

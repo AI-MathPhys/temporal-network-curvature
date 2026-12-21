@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import campaign as ctrl
 import fleet
+from continuation.retained import newest
 
 SOURCE = "fbd3b603d26a64f4a2bdbc49da07af99ba55ff84"
 
@@ -30,8 +31,11 @@ def wait_until_available(grant, deadline):
     # No Droplet or SSH-key creation while the regional catalog is incomplete.
     stable = 0
     while time.monotonic() < deadline:
-        if grant["expires"] < time.time() + 1800:
-            grant.update(ctrl.refresh(grant))
+        # Read-only waiting never consumes the local single-use refresh token.
+        fleet.require(
+            grant["expires"] > time.time() + 1000,
+            "capacity not ready before handoff deadline",
+        )
         os.environ["TNC_TOKEN"] = grant["access"]
         try:
             ctrl.verify_account()
@@ -64,13 +68,10 @@ def main():
         grant = json.loads(env.pop("RS_START"))
     else:
         grant = ctrl.open_grant(key, f)
-    try:
-        wait_until_available(grant, time.monotonic() + 5 * 3600)
-        with open(env["GITHUB_OUTPUT"], "a") as out:
-            print("handoff=" + ctrl.seal(key, grant, f), file=out)
-    except BaseException:
-        ctrl.revoke(grant)
-        raise
+    grant = newest(grant)
+    wait_until_available(grant, time.monotonic() + 5 * 3600)
+    with open(env["GITHUB_OUTPUT"], "a") as out:
+        print("handoff=" + ctrl.seal(key, grant, f), file=out)
 
 
 if __name__ == "__main__":
