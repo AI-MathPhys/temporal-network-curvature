@@ -174,7 +174,7 @@ def calibrate(offers, jobs, delay):
                 left = m
         critical.append(right)
     s = float(np.ceil(np.quantile(critical, 0.9) * 10) / 10)
-    rates = dict(zip(LEVELS, [s, round(s * 1.15, 2), round(s * 1.35, 2)]))
+    rates = dict(zip(LEVELS, [s, round(s * 1.025, 2), round(s * 1.15, 2)]))
     estimates = {
         p: {l: float(fn(v).mean()) for l, v in rates.items()}
         for p, fn in replay.items()
@@ -213,7 +213,8 @@ def deployment(root):
         or end["finished"] <= lock["created"]
         or len(readiness) != 3
         or any(
-            len(q) != 4 or sum(sorted(map(check_clock, q))[-2:]) > 6.5 for q in readiness
+            len(q) != 4 or sum(sorted(map(check_clock, q))[-2:]) > 6.5
+            for q in readiness
         )
     ):
         raise ValueError("deployment audit failed")

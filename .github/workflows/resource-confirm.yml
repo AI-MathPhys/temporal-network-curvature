@@ -1,0 +1,51 @@
+name: TNC resource substitution confirmation
+run-name: TNC 576 resource trials
+on:
+  workflow_dispatch:
+    inputs:
+      lock:
+        description: "Exact reviewed plan SHA-256. Rents three non-overlapping c-4 fleets."
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: tnc-resource-sub
+  cancel-in-progress: false
+jobs:
+  authorize:
+    if: >-
+      github.repository == 'AI-MathPhys/temporal-network-curvature' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      github.sha == vars.TNC_RS_REVISION &&
+      inputs.lock == 'd07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Refuse repeat launches under this lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/resource-confirm.yml/runs?per_page=100&event=workflow_dispatch" | jq -r --arg rev "$GITHUB_SHA" '.workflow_runs[]|select(.head_sha==$rev)|.id' > "$RUNNER_TEMP/launches"
+          test "$(cat "$RUNNER_TEMP/launches")" = "$GITHUB_RUN_ID"
+  fleet1:
+    needs: authorize
+    uses: ./.github/workflows/resource-fleet.yml
+    secrets: inherit
+    with:
+      number: '1'
+  fleet2:
+    needs: fleet1
+    uses: ./.github/workflows/resource-fleet.yml
+    secrets: inherit
+    with:
+      number: '2'
+      handoff: ${{ needs.fleet1.outputs.handoff }}
+  fleet3:
+    needs: fleet2
+    uses: ./.github/workflows/resource-fleet.yml
+    secrets: inherit
+    with:
+      number: '3'
+      handoff: ${{ needs.fleet2.outputs.handoff }}

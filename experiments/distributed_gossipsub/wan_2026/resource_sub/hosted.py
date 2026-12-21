@@ -21,12 +21,25 @@ def prepare(f, h):
     if not f:
         require(h == "PILOT", "missing pilot lock")
         return CFG, assignments(0)
-    p = Path("locked/plan.json")
+    require(os.environ.get("CONFIRM_FLEET") == str(f), "wrong fleet")
+    p = Path("confirmation/plan.json")
     require(f in (1, 2, 3) and digest(p.read_bytes()) == h, "missing confirmation lock")
     plan = read(p)
     require(plan["source"]["binary"] == WORKER, "worker hash mismatch")
     grid = plan["grid"]
-    require(not grid["warnings"], "pilot grid requires scientific review")
+    require(
+        h == read(Path("confirmation/review.json"))["sha256"]
+        and grid["warnings"]
+        == [
+            "replay does not predict 25% against both baselines",
+            "all static policies pass lowest rate on average in replay",
+        ]
+        and grid["rates"] == {"low": 40.0, "mid": 41.0, "high": 46.0}
+        and grid["budgets"] == {"low": 35, "mid": 43, "high": 64}
+        and plan["source"]["regions"] == cloud.SITES,
+        "unreviewed calibration",
+    )
+    require(plan["source"]["machine"] == "c-4", "machine class changed")
     expected = [bind(r, grid) for r in assignments(f)]
     require(
         [r for r in plan["rows"] if r["fleet"] == f] == expected, "unlocked assignments"
@@ -107,24 +120,85 @@ def setup(prefix, f, h):
             )
             require(
                 age + 180 < (cloud.MAX_AGE if f else 3000)
-                and forecast < (2.65 if f else 0.80),
+                and forecast < (4.00 if f else 0.80),
                 "stop at budget guard",
             )
-            clocks(cmds, 6.5)
+            for attempt in range(20):
+                try:
+                    clocks(cmds, 6.5)
+                    break
+                except ValueError:
+                    if attempt == 19:
+                        raise
+                    time.sleep(6)
             print("Starting", r["run_id"], flush=True)
-            s = trial(
-                ROOT / r["run_id"],
-                cfg,
-                r,
-                BINARY,
-                deployment=deploy,
-                phases=cfg["phases"][r["schedule"]],
-            )
+            path = ROOT / r["run_id"]
+            for attempt in range(3):
+                try:
+                    s = trial(
+                        path,
+                        cfg,
+                        r,
+                        BINARY,
+                        deployment=deploy,
+                        phases=cfg["phases"][r["schedule"]],
+                    )
+                    break
+                except (RuntimeError, ValueError) as exc:
+                    # Start orders are issued only after manifest.json is written.
+                    if (
+                        not f
+                        or attempt == 2
+                        or not path.is_dir()
+                        or (path / "manifest.json").exists()
+                    ):
+                        raise
+                    if any(p.suffix != ".stderr" for p in path.iterdir()):
+                        raise
+                    saved = ROOT.parent / "unmeasured"
+                    saved.mkdir(exist_ok=True)
+                    path.rename(saved / (r["run_id"] + f"-{attempt}"))
+                    print(
+                        "Setup failed before start barrier",
+                        type(exc).__name__,
+                        flush=True,
+                    )
+                    time.sleep(7)
+                    clocks(cmds, 6.5)
             if not f:
                 require(s["quality_ok"], "invalid pilot, stop")
             print("Quality", s["quality_ok"], flush=True)
+            if f and (ix + 1) % 24 == 0:
+                checkpoint = Path(os.environ["RUNNER_TEMP"]) / "milestone.der"
+                import subprocess
+
+                with subprocess.Popen(
+                    ["tar", "-czf", "-", "-C", "runs", "live"],
+                    stdout=subprocess.PIPE,
+                    env=cloud.env_clean(),
+                ) as src:
+                    subprocess.run(
+                        [
+                            "openssl",
+                            "cms",
+                            "-encrypt",
+                            "-binary",
+                            "-aes256",
+                            "-outform",
+                            "DER",
+                            "-out",
+                            str(checkpoint),
+                            str(checkpoint.parent / "receiver.pem"),
+                        ],
+                        stdin=src.stdout,
+                        env=cloud.env_clean(),
+                        check=True,
+                    )
+                    require(src.wait(timeout=60) == 0, "checkpoint")
+                checkpoint.replace(checkpoint.with_name("snapshot.der"))
     finally:
-        cleanup(prefix)
+        if not f:
+            cleanup(prefix)  # confirmation has an independent always-run teardown job
 
 
 def cleanup(prefix):

@@ -15,7 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 SITES = ["sfo2", "nyc1", "lon1", "ams3"]
 REPO = "AI-MathPhys/temporal-network-curvature"
-MAX_AGE = 255 * 60
+MAX_AGE = 300 * 60
 
 
 def machine(prefix):
@@ -48,6 +48,10 @@ def identity():
     run = env["PILOT_RUN"]
     attempt = env["PILOT_ATTEMPT"]
     require(run.isdigit() and attempt == "1", "no repeat or untrusted run ID")
+    sequence = os.getenv("CONFIRM_FLEET")
+    if sequence:
+        require(sequence in ("1", "2", "3"), "bad fleet")
+        run += "-F" + sequence
     return (
         "tncrs-"
         + hashlib.sha256((REPO + ":" + run + ":" + attempt).encode()).hexdigest()[:20]
