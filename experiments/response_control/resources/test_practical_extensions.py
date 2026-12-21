@@ -71,3 +71,19 @@ def test_operational_contact_tracing_extensions():
     site_m = audit.groupby("site")[["rank_div", "linear_regret10_pct"]].mean()
     assert audit["rank_div"].corr(audit["linear_regret10_pct"]) > 0.75
     assert site_m["rank_div"].corr(site_m["linear_regret10_pct"]) > 0.90
+
+
+def test_duolingo_and_star_digital_empirical_curvature():
+    dc = pd.read_csv(DATA / "duolingo_dose_curves.csv")
+    # Strict concavity at c=3 in both strata and steeper error gain
+    ok3 = dc.query("stratum == 'all_correct' and c == 3").iloc[0]
+    er3 = dc.query("stratum == 'had_error' and c == 3").iloc[0]
+    assert ok3["d2_pp"] < 0 and er3["d2_pp"] < ok3["d2_pp"]
+    da = pd.read_csv(DATA / "duolingo_t8_allocation.csv").set_index("contrast")
+    assert da.loc["T8_selected_vs_reverse_within_user_day_lag_FE", "ci_lo_pp"] > 1.0
+    assert da.loc["T8_selected_vs_equal_2plus2_pooled", "ci_lo_pp"] > 0.5
+
+    js = json.loads((DATA / "star_digital_summary.json").read_text())
+    assert js["jump_gt5_vs_le5"]["diff_pp"] > 5.0
+    assert js["jump_gt5_vs_le5"]["ci_lo_pp"] > 1.0
+    assert js["cap_K10"]["L_K_tail_imp_pct"] > 50.0

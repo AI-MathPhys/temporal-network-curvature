@@ -414,8 +414,104 @@ def plot_contact_operational():
     export(f, "contact_tracing_operational")
 
 
+def plot_human_learning_outreach():
+    f, (a, b, c, d) = sheet(6.6)
+    dc = pd.read_csv(DATA / "duolingo_dose_curves.csv")
+    da = pd.read_csv(DATA / "duolingo_t8_allocation.csv")
+    sd = pd.read_csv(DATA / "star_digital_dose_curve.csv")
+    sr = pd.read_csv(DATA / "star_digital_regimes.csv").set_index("regime")
+    sk = pd.read_csv(DATA / "star_digital_rank_tail.csv")
+    sc = pd.read_csv(DATA / "star_digital_channels.csv").set_index("group")
+
+    # Panel a: Duolingo 6.99M next-session human recall curves (concave saturation + 3x steeper error slope)
+    title(a, "a", "Human memory concavity (Duolingo, 6.99M pairs)")
+    for strat, col, sty, lbl in [
+        ("all_correct", teal, "o-", "Prior session correct ($n=5.80$M)"),
+        ("had_error", rust, "s-", "Prior session error ($n=1.12$M)"),
+    ]:
+        sub = dc[dc.stratum == strat].sort_values("c")
+        a.plot(sub.c, sub.next_recall * 100.0, sty, ms=4.5, lw=1.8, color=col, label=lbl)
+        a.fill_between(sub.c, sub.next_recall_lo * 100.0, sub.next_recall_hi * 100.0, color=col, alpha=0.18)
+    a.annotate("+4.6 pp", xy=(1.5, 83.7), xytext=(1.65, 81.4), fontsize=7.3, color=rust, weight="bold")
+    a.annotate("+1.5 pp", xy=(1.5, 91.3), xytext=(1.55, 93.3), fontsize=7.3, color=teal, weight="bold")
+    a.set_xticks([1, 2, 3, 4, 5, 6])
+    a.set(xlabel="Repetitions in current session ($c$)", ylabel="Next-session recall (%)", ylim=(79.5, 95.5))
+    a.legend(loc="lower right", fontsize=7.0, handlelength=1.3)
+
+    # Panel b: Exact T8 matched-budget reallocation in Duolingo (surviving within-user-day-lag FE!)
+    title(b, "b", "T8 reallocation survives within-learner controls")
+    order_b = [
+        ("T8_selected_vs_reverse_pooled", "3+1 vs 1+3\n(pooled)"),
+        ("T8_selected_vs_reverse_within_user_day_lag_FE", "3+1 vs 1+3\n(user-day-lag FE)"),
+        ("T8_selected_vs_equal_2plus2_pooled", "3+1 vs 2+2\n(vs balanced)"),
+    ]
+    da_i = da.set_index("contrast")
+    yb = np.arange(len(order_b))
+    vals_b = [da_i.loc[k, "gain_pp"] for k, _ in order_b]
+    lo_b = [da_i.loc[k, "gain_pp"] - da_i.loc[k, "ci_lo_pp"] for k, _ in order_b]
+    hi_b = [da_i.loc[k, "ci_hi_pp"] - da_i.loc[k, "gain_pp"] for k, _ in order_b]
+    cols_b = [teal, blue, gold]
+    b.barh(yb, vals_b, height=0.48, color=cols_b, alpha=0.88)
+    b.errorbar(vals_b, yb, xerr=[lo_b, hi_b], fmt="none", ecolor=ink, elinewidth=1.3, capsize=3)
+    b.axvline(0, color=ink, lw=0.8)
+    for idx_b, (v, hi_e) in enumerate(zip(vals_b, hi_b)):
+        b.text(v + hi_e + 0.14, idx_b, f"+{v:.2f} pp", va="center", fontsize=7.6, color=ink, weight="bold")
+    b.set_yticks(yb, [lbl for _, lbl in order_b], fontsize=7.8)
+    b.invert_yaxis()
+    b.set(xlabel="Recall gain per word pair (pp, 95% user-cluster CI)", xlim=(-0.2, 6.8))
+    b.grid(axis="x", color="#e5ebee", lw=0.7)
+    b.grid(axis="y", visible=False)
+
+    # Panel c: Star Digital RCT (N=25,303) — Observational confounding vs Randomized S-curve causal lift
+    title(c, "c", "Randomized S-curve lift (Star Digital, $N=25{,}303$)")
+    xc = np.arange(len(sd))
+    lift = sd["lift_pp"].to_numpy()
+    err_lo = lift - sd["ci_lo_pp"].to_numpy()
+    err_hi = sd["ci_hi_pp"].to_numpy() - lift
+    bar_cols = [grey if i < 4 else (teal if i == 4 else blue) for i in range(len(sd))]
+    c.axhline(0, color=ink, lw=0.8)
+    c.bar(xc, lift, width=0.58, color=bar_cols, alpha=0.85)
+    c.errorbar(xc, lift, yerr=[err_lo, err_hi], fmt="none", ecolor=ink, elinewidth=1.0, capsize=2.5)
+    # Regime brackets: c<=5 (+0.26 pp) vs c>5 (+5.82 pp, jump +5.56 pp p=0.011)
+    c.axvline(3.5, color=rust, lw=1.0, ls="--")
+    c.text(1.5, 21.3, "$c\\leq 5$: +0.3 pp\n(flat / zero)", ha="center", va="top", fontsize=7.1, color=grey, weight="bold")
+    c.text(5.5, 21.3, "$c>5$: +5.8 pp\n(jump +5.6 pp, $p=0.011$)", ha="center", va="top", fontsize=7.1, color=rust, weight="bold")
+    c.set_xticks(xc, sd["bin_label"], fontsize=7.6)
+    c.set(xlabel="Impression opportunities ($c$)", ylabel="Randomized causal lift (pp)", ylim=(-9.5, 23.0))
+
+    # Panel d: Impression rank-tail waste L(K) & distinct-site reinforcement (Star Digital RCT)
+    title(d, "d", "Saturated tail waste $L(K)$ and multi-site lift")
+    d.plot(sk["cap_K"], sk["L_K_tail_imp_pct"], "o-", ms=3.8, lw=1.8, color=rust, label="Tail impressions $L(K)$ (%)")
+    d.plot(sk["cap_K"], sk["users_exceeding_K_pct"], "s--", ms=3.5, lw=1.5, color=blue, label="Users above cap $K$ (%)")
+    d.axvline(10, color=ink, lw=0.8, ls=":")
+    d.annotate(
+        "52.5% of spend\non 14.9% of users", xy=(10, 52.5), xytext=(1.15, 24),
+        arrowprops=dict(arrowstyle="->", color=rust, lw=1.05),
+        fontsize=7.1, color=rust, weight="bold",
+        bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.2),
+    )
+    # Compact inset badge in open upper-right space showing randomized distinct-site reinforcement
+    s1 = sc.loc["1_site", "lift_pp"]
+    s2 = sc.loc["2_sites", "lift_pp"]
+    s3 = sc.loc["3+_sites", "lift_pp"]
+    d.text(
+        0.52, 0.54,
+        f"Distinct-site causal lift:\n  1 site:   {s1:+.1f} pp (n.s.)\n  2 sites:  {s2:+.1f} pp\n  3+ sites: {s3:+.1f} pp ($p<0.05$)",
+        transform=d.transAxes, fontsize=6.9, color=ink,
+        bbox=dict(facecolor="#f6f9fa", edgecolor="#c5d1d8", lw=0.7, pad=3.2),
+    )
+    d.set_xscale("log")
+    d.set_xticks([1, 2, 5, 10, 20, 50, 100], ["1", "2", "5", "10", "20", "50", "100"], fontsize=7.6)
+    d.minorticks_off()
+    d.set(xlabel="Frequency cap $K$ (impressions per user)", ylabel="Share of campaign (%)", ylim=(-2, 102))
+    d.legend(loc="upper right", fontsize=6.9, handlelength=1.3)
+
+    export(f, "human_learning_outreach")
+
+
 if __name__ == "__main__":
     plot_triage_and_drift()
     plot_contact_prioritization()
     plot_contact_operational()
-    print("Generated practical_triage_drift, contact_prioritization, and contact_tracing_operational.{pdf,png}")
+    plot_human_learning_outreach()
+    print("Generated all four practical figures.{pdf,png}")
