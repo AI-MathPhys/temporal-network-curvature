@@ -2,7 +2,7 @@
 
 **Aurélien Pélissier** · Research code, data and reproducibility materials
 
-[**Read the paper and Supplementary Information**](manuscript/Temporal_Network_Curvature_manuscript.pdf) · [**Supplementary Data 1**](supplementary_data_1/Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [**Figures**](figures/) · [**Zenodo**](https://doi.org/10.5281/zenodo.25033849)
+[**Read the preprint and Supplementary Information**](https://doi.org/10.5281/zenodo.25469638) · [**Supplementary Data 1**](supplementary_data_1/Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [**Figures**](figures/) · [**Atlas data on Zenodo**](https://doi.org/10.5281/zenodo.25033849)
 
 If you have six opportunities to make contact, should you reach six people once or two people three times each? At a transmission probability of 0.5, concentrating the contacts reduces the expected number of people reached from **3 to 1.75** when a single success is enough. If each recipient needs two successes, the same change increases the expected number from **0 to 1**.
 
@@ -10,7 +10,7 @@ The paper connects this reversal to the curvature of the local response. It then
 
 [![Figure 1. The Temporal Network Atlas, activity patterns, structural map and six-contact example.](figures/fig1_temporal_atlas.png)](figures/fig1_temporal_atlas.pdf)
 
-> **[Temporal Network Atlas v1.3.1](https://doi.org/10.5281/zenodo.25033849)** · The [106-page manuscript](manuscript/Temporal_Network_Curvature_manuscript.pdf) and [24 figure PDFs](figures/) use the corrected Atlas results. The [figure manifest](figures/manifest.csv) lists page numbers and SHA-256 checksums. See the [analysis and reconstruction checks](docs/atlas_v1.3/) and [fixed-reference UMAP coordinates](data/atlas_consolidated/figure_inputs/fixed_reference/).
+> **[Temporal Network Atlas v1.3.1](https://doi.org/10.5281/zenodo.25033849)** · The [106-page Atlas release manuscript](manuscript/Temporal_Network_Curvature_manuscript.pdf) and [24 figure PDFs](figures/) use the corrected Atlas results. The [figure manifest](figures/manifest.csv) lists page numbers and SHA-256 checksums. See the [analysis and reconstruction checks](docs/atlas_v1.3/) and [fixed-reference UMAP coordinates](data/atlas_consolidated/figure_inputs/fixed_reference/).
 
 *Figure 1 · The Atlas contains 5.82 billion nonredundant elapsed-time events (5,818,356,287). The structural map covers 387 networks from 174 source families across ten scientific domains.*
 
@@ -83,6 +83,6 @@ For the corrected inputs, read [the correction notes](docs/atlas_v1.3/CORRECTION
 
 Please cite the paper, the dataset version you used and the original data providers. [Citation metadata](CITATION.cff) is available for reference managers.
 
-> Pélissier, A. (2026). *A curvature principle governs spreading in temporal networks*. [Manuscript and Supplementary Information](manuscript/Temporal_Network_Curvature_manuscript.pdf).
+> Pélissier, A. (2026). *A curvature principle governs spreading in temporal networks*. Version 1.0. Zenodo preprint. [https://doi.org/10.5281/zenodo.25469639](https://doi.org/10.5281/zenodo.25469639).
 >
 > Pélissier, A. (2026). *Temporal Network Atlas*. Zenodo. [https://doi.org/10.5281/zenodo.25033849](https://doi.org/10.5281/zenodo.25033849).
