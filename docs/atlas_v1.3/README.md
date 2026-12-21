@@ -1,6 +1,6 @@
 # Temporal Network Atlas v1.3
 
-[Permanent DOI](https://doi.org/10.5281/zenodo.25033849) · [Supplementary Data 1](../../supplementary_data_1/) · [Reproduce the analysis](../../experiments/atlas_corrections/) · [Manual figure updates](FIGURE_UPDATES.md)
+[Permanent DOI](https://doi.org/10.5281/zenodo.25033849) · [Supplementary Data 1](../../supplementary_data_1/) · [Reproduce the analysis](../../experiments/atlas_corrections/) · [Figure status](FIGURE_UPDATES.md) · [Display coordinates and projection](../../data/atlas_consolidated/figure_inputs/fixed_reference/)
 
 ## What changed
 
@@ -22,7 +22,7 @@ Citi Bike, Bluesky, GloBI and New York taxi data required a factor of 1,000 on t
 | Single forward transitions | 144 | 145 |
 | Common timing matches | 113 | 114 |
 
-The 69 certified network directions agree with simulation. The 73 fixed networks still show suppression rising from 23 to 58 across the horizon ladder. Excluding Mangal and GloBI together leaves 352 primary observations from 152 families, with correlations of 0.807, 0.976 and 0.979. All 774 UMAP coordinates passed an independent refit with maximum absolute difference below 4.76 × 10⁻⁷. Mangal moves from R3 to R2. All other nine-region labels agree with the previous release.
+The 69 certified network directions agree with simulation. The 73 fixed networks still show suppression rising from 23 to 58 across the horizon ladder. Excluding Mangal and GloBI together leaves 352 primary observations from 152 families, with correlations of 0.807, 0.976 and 0.979. All 774 UMAP coordinates in the separate full refit passed an independent refit with maximum absolute difference below 4.76 × 10⁻⁷. Mangal moves from R3 to R2. All other nine-region labels agree with the previous release.
 
 ## Data and access
 

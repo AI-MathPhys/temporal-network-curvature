@@ -1,5 +1,7 @@
 # Source data for manual figure updates
 
+For Figure 1d and Supplementary Figures S2 and S3, use [display_coordinates.csv](fixed_reference/display_coordinates.csv). The umap_x and umap_y fields in network_panels.csv describe the separate full refit.
+
 Run `python scripts/atlas_figure_inputs.py` from the repository root with pandas, NumPy and SciPy. The script prepares these CSVs without rendering or replacing figures.
 
 | Table | Use |

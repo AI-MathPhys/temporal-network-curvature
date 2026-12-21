@@ -1,5 +1,7 @@
 # Figures in the paper
 
+The revised [Figure 1](fig1_temporal_atlas.pdf), [S2](figB2_atlas_structural_geometry.pdf) and [S3](figB3_atlas_timing_and_dynamics.pdf) use the [fixed-reference map](../data/atlas_consolidated/figure_inputs/fixed_reference/). The compiled paper and other artwork are earlier snapshots. Use the [corrected tables](../docs/atlas_v1.3/) for current estimates.
+
 [Paper and Supplementary Information](../manuscript/Temporal_Network_Curvature_manuscript.pdf) · [Figure manifest](manifest.csv) · [Reproduction guide](../docs/REPRODUCIBILITY.md)
 
 Select a figure number for the original vector PDF. The page numbers refer to the 108-page manuscript. The last column gives a starting point for the evidence behind each figure. Use the printed numbers below when citing the paper. Some file names retain earlier numbering.

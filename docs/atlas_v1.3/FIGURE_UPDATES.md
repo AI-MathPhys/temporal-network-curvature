@@ -1,6 +1,6 @@
-# Manual figure updates for Atlas v1.3
+# Figure status and plotting instructions for Atlas v1.3
 
-The figure files are unchanged. This guide follows the **visible panels** of the current manuscript PDFs. Some PDFs also contain obscured text from older layouts. When replacing a panel, remove the superseded vector objects so search and accessibility tools read the same labels that readers see.
+Figure 1 and Supplementary Figures S2 and S3 were replaced in v1.3. Other illustrations and the compiled paper remain earlier snapshots. The instructions below record the current data for each panel. For the three updated figures these values serve as checks.
 
 Use the [plot inputs](../../data/atlas_consolidated/figure_inputs/), [consolidated estimates](../../data/atlas_consolidated/), [model refit](../../data/atlas_expansion/refit_residual_cv_benchmark.csv) and [workbook tables](../../supplementary_data_1/). Join observations by network_id, including the two timed school years. The 2,093 ordering comparisons and 2,025 simulated network–horizon pairs have different eligibility rules.
 
@@ -9,7 +9,7 @@ Use the [plot inputs](../../data/atlas_consolidated/figure_inputs/), [consolidat
 - **a** Keep 5.82B, 387, ten domains and the domain counts. Only a full-precision annotation would need 5,818,356,287.
 - **b** Keep the schematic traces and printed two-decimal medians. Redraw the animal and automated confidence bars from [clock_groups.csv](../../data/atlas_consolidated/clock_groups.csv). Animals use 22 families, median 0.559 and interval 0.489–0.699. Cyber, IoT and robotic systems use 30 families, median 0.590 and interval 0.470–0.695. Mangal and GloBI remain in the overall estimate as two ecological compilations outside the displayed classes.
 - **c** Keep all four marginal-fit bars. Redraw the propensity bar in the present order. Additive **16.0%**, inconclusive **17.7%**, multiplicative **66.3%**. Use the unrounded expanded primary proportions from [propensity.csv](../../data/atlas_consolidated/propensity.csv) for widths. Shorten the timing bar from 0.436 to **0.431**. Keep structural at 0.938.
-- **d** Replace all 387 positions with umap_x and umap_y from [network_panels.csv](../../data/atlas_consolidated/figure_inputs/network_panels.csv). Use region_k9 as colour. Only Mangal changes class, from R3 to R2, but the refit changes the whole layout. Anchor each leader to the same labelled observation by ID. Use the identical orientation and limits throughout the maps in the supplement. Region counts R1 to R9 are 15, 39, 58, 23, 88, 22, 61, 47 and 34.
+- **d** Use display_x and display_y from [the fixed-reference table](../../data/atlas_consolidated/figure_inputs/fixed_reference/display_coordinates.csv) throughout. The corrected Mangal point projects to (−0.148569, 10.527081) and moves from R3 to R2. All other positions and region labels stay fixed. Counts in R1 through R9 are 15, 39, 58, 23, 88, 22, 61, 47 and 34.
 - **e** No changes.
 
 ## Figure 2 · fig2_curvature_principle.pdf
@@ -97,7 +97,7 @@ Refresh a and b using the Figure 2c table, including the 100μ counts of 105 net
 
 ## Unaffected artwork
 
-Main Figures 4 and 5, the behavioural and biological figures, and the prospective, retrospective, wireless, WAN, Robotarium and encounter figures have no changes from this clock audit. After replacing the affected panels, export at their original dimensions, check label placement and rebuild the PDF. The current GitHub PDF and illustrations remain earlier snapshots.
+Main Figures 4 and 5, the behavioural and biological figures, and the prospective, retrospective, wireless, WAN, Robotarium and encounter figures have no changes from this clock audit. After replacing the affected panels, export at their original dimensions, check label placement and rebuild the PDF. The compiled paper remains an earlier snapshot.
 
 ## Export check
 

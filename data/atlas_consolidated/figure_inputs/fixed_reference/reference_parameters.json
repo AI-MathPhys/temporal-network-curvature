@@ -1,0 +1,29 @@
+{
+  "versions": {
+    "pandas": "3.0.5",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "pyarrow": "25.0.1",
+    "scikit-learn": "1.9.0",
+    "umap-learn": "0.5.12",
+    "numba": "0.67.0",
+    "pynndescent": "0.6.0"
+  },
+  "parameters": {
+    "n_neighbors": 25,
+    "min_dist": 0.1,
+    "metric": "euclidean",
+    "init": "spectral",
+    "random_state": 2026,
+    "n_jobs": 1
+  },
+  "shape": [
+    387,
+    9
+  ],
+  "max_absolute_coordinate_difference": 4.7656249968497377e-07,
+  "tolerance": 1e-05,
+  "compared": 774,
+  "within_tolerance": true,
+  "region_labels": "from original consensus clustering"
+}
