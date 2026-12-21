@@ -4,17 +4,13 @@
 
 [**Read the paper and Supplementary Information**](manuscript/Temporal_Network_Curvature_manuscript.pdf) · [**Supplementary Data 1**](supplementary_data_1/Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [**Figures**](figures/) · [**Zenodo**](https://doi.org/10.5281/zenodo.25033849)
 
-[**Pollination study · Which flowers benefit from the next visit?**](experiments/pollination/) · [Held-out results and matching checks](data/pollination/) · [Figure](figures/pollination/pollination_evidence.pdf)
-
-[**Companion investigation · Interaction organization as a controllable resource**](experiments/response_control/resources/) · [Service results and figures](data/response_control/resources/) · [Original decision study](experiments/response_control/)
-
 If you have six opportunities to make contact, should you reach six people once or two people three times each? At a transmission probability of 0.5, concentrating the contacts reduces the expected number of people reached from **3 to 1.75** when a single success is enough. If each recipient needs two successes, the same change increases the expected number from **0 to 1**.
 
 The paper connects this reversal to the curvature of the local response. It then asks how repeated encounters and time-respecting paths shape spreading through an entire network.
 
 [![Figure 1. The Temporal Network Atlas, activity patterns, structural map and six-contact example.](figures/fig1_temporal_atlas.png)](figures/fig1_temporal_atlas.pdf)
 
-> **[Atlas v1.3 on Zenodo](https://doi.org/10.5281/zenodo.25033849)** · The revised [Figure 1](figures/fig1_temporal_atlas.pdf), [S2](figures/figB2_atlas_structural_geometry.pdf) and [S3](figures/figB3_atlas_timing_and_dynamics.pdf) use the [fixed-reference map](data/atlas_consolidated/figure_inputs/fixed_reference/). The compiled paper and other artwork are earlier snapshots. Use the [corrected tables](docs/atlas_v1.3/) for current estimates.
+> **[Temporal Network Atlas v1.3.1](https://doi.org/10.5281/zenodo.25033849)** · The [106-page manuscript](manuscript/Temporal_Network_Curvature_manuscript.pdf) and [24 figure PDFs](figures/) use the corrected Atlas results. The [figure manifest](figures/manifest.csv) lists page numbers and SHA-256 checksums. See the [analysis and reconstruction checks](docs/atlas_v1.3/) and [fixed-reference UMAP coordinates](data/atlas_consolidated/figure_inputs/fixed_reference/).
 
 *Figure 1 · The Atlas contains 5.82 billion nonredundant elapsed-time events (5,818,356,287). The structural map covers 387 networks from 174 source families across ten scientific domains.*
 

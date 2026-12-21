@@ -1,6 +1,10 @@
-# Temporal Network Atlas v1.3 | Deposit guide
+# Temporal Network Atlas v1.3.1 | Deposit guide
 
 Use the [permanent Atlas DOI](https://doi.org/10.5281/zenodo.25033849) to find all versions. Cite the specific version used in a reproduction.
+
+## Manuscript and figures
+
+In atlas_v1_analysis_and_experiments.zip, open manuscript/Temporal_Network_Curvature_manuscript.pdf for the 106-page paper and Supplementary Information A–G. The 24 standalone PDFs are listed in figures/manifest.csv with page numbers and SHA-256 checksums. The underlying Atlas tables and Supplementary Data 1 are unchanged from v1.3.0.
 
 ## Event coverage
 
@@ -51,7 +55,7 @@ The verified total includes both the earlier Dryad robot-swarm adjustment (−92
 |---|---|
 | Locate a record or check rights | EVENT_COVERAGE.csv, REDISTRIBUTION_AUDIT.csv, V1_2_CREDITS.csv, ADDITIONAL_CREDITS.csv, SOURCE_CREDITS.csv, DATA_LICENSES.md and the enclosed notices |
 | Use the processed Atlas | atlas_v1_catalogue_and_derived_metrics.zip for the corrected historical collection, atlas_v1_expansion.zip for the updated analysis, and Supplementary Data 1 for definitions |
-| Reproduce Figure 1d, S2 and S3 | In atlas_v1_umap.zip, use fixed_reference/display_coordinates.csv and project.py for the displayed maps. The root files describe the separate full refit. The three revised PDFs are in figures/ in the analysis archive. The compiled manuscript and other artwork are historical. |
+| Reproduce Figure 1d, S2 and S3 | In atlas_v1_umap.zip, use fixed_reference/display_coordinates.csv and project.py for the displayed maps. The root files describe the separate full refit. Use figures/manifest.csv to find the corresponding PDFs in the analysis archive. |
 | Reproduce the processing | atlas_v1_processing.zip contains 55 historical modules, source digest lookup, export scripts, a per-network map and count audit. For the expansion parsers and current analyses use atlas_v1_analysis_and_experiments.zip. |
 | Read physical event projections | Six atlas_v1_shards archives and the additional files below. Read the source terms first. |
 | Read new network studies | atlas_v1_expansion.zip includes summaries, secondary analyses, quantum checks and source decisions. atlas_v1_trajectories.zip covers zebrafish, human cells, light-driven swimmers, airport connectivity and aircraft trajectories. Transition1x is documentation only. |

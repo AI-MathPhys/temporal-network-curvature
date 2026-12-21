@@ -1,11 +1,11 @@
 # A curvature principle governs spreading in temporal networks
 
-[Read the full paper](Temporal_Network_Curvature_manuscript.pdf) · [Figures and page numbers](../figures/) · [Supplementary Data 1](../supplementary_data_1/)
+Aurélien Pélissier · Temporal Network Atlas v1.3.1
 
-Aurélien Pélissier · 19 December 2026 manuscript revision
+[Paper and Supplementary Information](Temporal_Network_Curvature_manuscript.pdf) · [Figure index](../figures/) · [Supplementary Data 1](../supplementary_data_1/) · [Permanent Atlas DOI](https://doi.org/10.5281/zenodo.25033849)
 
-The 108-page PDF includes the Supplementary Information. The five main figures and nineteen supplementary figures are also available as individual PDFs. A [machine-readable index](../figures/manifest.csv) records the printed figure number, page, source label and SHA-256 of each original graphic.
+The 106-page PDF contains the main article and Supplementary Information A–G. The [figure manifest](../figures/manifest.csv) lists all five main and nineteen supplementary figures, their printed pages, LaTeX labels, filenames and SHA-256 checksums.
 
-The paper was compiled from manuscript revision `2911f7d` with three passes of pdfLaTeX and shell escape disabled. The [public analysis guide](../docs/REPRODUCIBILITY.md) describes the accompanying data and code.
+The build used manuscript source revision d3337e715e61 and three passes of pdfLaTeX with shell escape disabled. The [reproduction guide](../docs/REPRODUCIBILITY.md) describes the data and code.
 
-**Manuscript SHA-256** `8e257516c27d60a3600559c86c521fb76283860d8eae7091f7579f8df8e06a61`
+**Manuscript SHA-256** 2179cb21a2c5175c6a1dcb3eba721f11f77bdc2ca6c169e51ec8fd58467eee78

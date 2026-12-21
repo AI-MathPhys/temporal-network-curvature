@@ -1,6 +1,6 @@
-# Temporal Network Atlas v1.3
+# Temporal Network Atlas v1.3.1
 
-[Permanent DOI](https://doi.org/10.5281/zenodo.25033849) · [Published v1.3.0 files](https://zenodo.org/records/25461963) · [Supplementary Data 1](../../supplementary_data_1/) · [Reproduce the analysis](../../experiments/atlas_corrections/) · [Figure status](FIGURE_UPDATES.md) · [Display coordinates and projection](../../data/atlas_consolidated/figure_inputs/fixed_reference/)
+[Permanent DOI](https://doi.org/10.5281/zenodo.25033849) · [Manuscript](../../manuscript/) · [24 figures](../../figures/) · [Supplementary Data 1](../../supplementary_data_1/) · [Reproduce the analysis](../../experiments/atlas_corrections/) · [Figure status](FIGURE_UPDATES.md) · [Display coordinates and projection](../../data/atlas_consolidated/figure_inputs/fixed_reference/)
 
 ## What changed
 

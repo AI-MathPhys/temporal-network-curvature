@@ -1,6 +1,6 @@
-# Figure status and plotting instructions for Atlas v1.3
+# Figure checks for Atlas v1.3.1
 
-Figure 1 and Supplementary Figures S2 and S3 were replaced in v1.3. Other illustrations and the compiled paper remain earlier snapshots. The instructions below record the current data for each panel. For the three updated figures these values serve as checks.
+All 24 [individual figures](../../figures/) now match the [106-page paper](../../manuscript/). Consult the [manifest](../../figures/manifest.csv) for versioned checksums and page numbers. The following notes record the changes from the earlier figures and give instructions for reproducing the plotted values. These changes have been applied.
 
 Use the [plot inputs](../../data/atlas_consolidated/figure_inputs/), [consolidated estimates](../../data/atlas_consolidated/), [model refit](../../data/atlas_expansion/refit_residual_cv_benchmark.csv) and [workbook tables](../../supplementary_data_1/). Join observations by network_id, including the two timed school years. The 2,093 ordering comparisons and 2,025 simulated network–horizon pairs have different eligibility rules.
 
@@ -97,8 +97,8 @@ Refresh a and b using the Figure 2c table, including the 100μ counts of 105 net
 
 ## Unaffected artwork
 
-Main Figures 4 and 5, the behavioural and biological figures, and the prospective, retrospective, wireless, WAN, Robotarium and encounter figures have no changes from this clock audit. After replacing the affected panels, export at their original dimensions, check label placement and rebuild the PDF. The compiled paper remains an earlier snapshot.
+Main Figures 4 and 5, the behavioural and biological figures, and the prospective, retrospective, wireless, WAN, Robotarium and encounter figures have no changes from this clock audit. The corresponding PDFs follow the current manuscript export.
 
 ## Export check
 
-The text compiles to 106 pages. The existing PDF files for Figure 3, figS12_alt_reference_models and figS13_songbird_information_diffusion declare PDF 1.7, while this build targets PDF 1.5. This generates inclusion warnings. Choose PDF 1.5 compatibility when exporting updated panels, with fonts embedded. The songbird panel needs no scientific changes.
+The build contains 106 pages. The songbird illustration declares PDF 1.7 and triggers a pdfLaTeX version warning when included in the PDF 1.5 build. The original vector file is preserved.
