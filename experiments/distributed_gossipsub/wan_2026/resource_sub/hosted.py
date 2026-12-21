@@ -66,6 +66,18 @@ def setup(prefix, f, h):
         "no matching dispatch",
     )
     cfg, rows = prepare(f, h)
+    if f:
+        # Prior archive contains exactly 128 complete F3 manifests and no
+        # other F3 starts. A new deployment may run only the untouched suffix.
+        require(f == 3 and len(rows) == 192, "suffix only")
+        rows = rows[128:]
+        names = "".join(r["run_id"] + "\n" for r in rows)
+        require(
+            len(rows) == 64
+            and rows[0]["run_id"] == "F3_b06_T4_delay_low"
+            and digest(names.encode()) == "3dac6e7c613221b5c7b4b593d7b475ba25476b2c77a16214c2e7691d76be177b",
+            "wrong suffix",
+        )
     require(digest(BINARY.read_bytes()) == WORKER, "unverified binary")
     cloud.preflight(prefix)
     addr = str(
@@ -111,7 +123,7 @@ def setup(prefix, f, h):
             time.sleep(6)
         require(len(readings) == 3, "6.5 ms pairwise readiness failed")
         write(ROOT / "readiness.json", readings)
-        for ix, r in enumerate(rows):
+        for ix, r in enumerate(rows, start=128 if f else 0):
             if not f and ix == 8:
                 cfg = dict(CFG, phases=dict(CFG["phases"], delay=fit_delay(ROOT)))
                 write(ROOT / "competitor.json", cfg["phases"]["delay"])

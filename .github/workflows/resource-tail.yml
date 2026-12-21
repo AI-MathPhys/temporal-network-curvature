@@ -1,0 +1,68 @@
+name: TNC Singapore final 64 only
+run-name: TNC Singapore transfer F3 assignments 129 through 192
+on:
+  workflow_dispatch:
+    inputs:
+      lock:
+        description: "Exact reviewed plan SHA-256. Only F3 assignments 129 through 192."
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: tnc-resource-sub
+  cancel-in-progress: false
+jobs:
+  authorize:
+    if: >-
+      github.repository == 'AI-MathPhys/temporal-network-curvature' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      github.sha == vars.TNC_RS_REVISION &&
+      inputs.lock == 'd07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Refuse repeat launches under this lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/resource-tail.yml/runs?per_page=100&event=workflow_dispatch" | jq -r --arg rev "$GITHUB_SHA" '.workflow_runs[]|select(.head_sha==$rev)|.id' > "$RUNNER_TEMP/launches"
+          test "$(cat "$RUNNER_TEMP/launches")" = "$GITHUB_RUN_ID"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50738060396" | jq -e '.head_sha == "fbd3b603d26a64f4a2bdbc49da07af99ba55ff84" and .conclusion=="failure"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50738060396/artifacts" | jq -e '[.artifacts[].name]|sort==["fleet-1","teardown-1","teardown-2"]' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50859282154" | jq -e '.head_sha == "9a11567ead29316bb7aab5e67aaa36f6d5dff042" and .conclusion=="failure"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50859282154/jobs" | jq -e '[.jobs[]|select(.name=="fleet3 / remove" and .conclusion=="success")]|length==1' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50859282154/artifacts" | jq -e '[.artifacts[]|select(.name=="fleet-3" and .size_in_bytes==176448904)]|length==1' >/dev/null
+  availability3:
+    needs: authorize
+    runs-on: ubuntu-24.04
+    environment: tnc-rs-runtime
+    timeout-minutes: 315
+    outputs:
+      handoff: ${{ steps.ready.outputs.handoff }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
+      - id: ready
+        name: Await two consecutive four-site checks without renting
+        working-directory: experiments/distributed_gossipsub/wan_2026/resource_sub
+        env:
+          PILOT_RUN: ${{ github.run_id }}
+          PILOT_ATTEMPT: ${{ github.run_attempt }}
+          CONFIRM_FLEET: '3'
+          RS_CURRENT: ${{ secrets.TNC_RS_CURRENT }}
+          RS_TEAM: ${{ secrets.TNC_RS_TEAM }}
+          RS_TRANSPORT: ${{ secrets.TNC_RS_TRANSPORT }}
+          LAUNCHER_REVISION: ${{ vars.TNC_RS_REVISION }}
+          RS_SUFFIX: '129-192'
+        run: /usr/bin/python3 continuation/availability.py
+  fleet3:
+    needs: availability3
+    uses: ./.github/workflows/resource-pinned.yml
+    secrets: inherit
+    with:
+      number: '3'
+      handoff: ${{ needs.availability3.outputs.handoff }}

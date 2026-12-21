@@ -59,7 +59,9 @@ def main():
         "unapproved launch",
     )
     key = ctrl.cipher()
-    if f == 2:
+    if f == 3 and env.get("RS_SUFFIX") == "129-192":
+        grant = json.loads(env.pop("RS_CURRENT"))
+    elif f == 2:
         grant = json.loads(env.pop("RS_START"))
     else:
         grant = ctrl.open_grant(key, f)

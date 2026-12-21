@@ -52,7 +52,7 @@ jobs:
           printf '%s\n' "$CERT" > "$RUNNER_TEMP/receiver.pem"
           openssl x509 -in "$RUNNER_TEMP/receiver.pem" -checkend 86400 -noout
           openssl cms -encrypt -binary -aes256 -outform DER -in protocol.py -out "$RUNNER_TEMP/test.der" "$RUNNER_TEMP/receiver.pem"
-      - name: Run 192 assignments
+      - name: Run 64 untouched assignments
         id: paid
         timeout-minutes: 339
         env:
