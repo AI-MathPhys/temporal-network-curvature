@@ -12,7 +12,7 @@ The paper connects this reversal to the curvature of the local response. It then
 
 [![Figure 1. The Temporal Network Atlas, activity patterns, structural map and six-contact example.](figures/fig1_temporal_atlas.png)](figures/fig1_temporal_atlas.pdf)
 
-> **Atlas v1.3** · The revised [Figure 1](figures/fig1_temporal_atlas.pdf), [S2](figures/figB2_atlas_structural_geometry.pdf) and [S3](figures/figB3_atlas_timing_and_dynamics.pdf) use the [fixed-reference map](data/atlas_consolidated/figure_inputs/fixed_reference/). The compiled paper and other artwork are earlier snapshots. Use the [corrected tables](docs/atlas_v1.3/) for current estimates.
+> **[Atlas v1.3 on Zenodo](https://doi.org/10.5281/zenodo.25033849)** · The revised [Figure 1](figures/fig1_temporal_atlas.pdf), [S2](figures/figB2_atlas_structural_geometry.pdf) and [S3](figures/figB3_atlas_timing_and_dynamics.pdf) use the [fixed-reference map](data/atlas_consolidated/figure_inputs/fixed_reference/). The compiled paper and other artwork are earlier snapshots. Use the [corrected tables](docs/atlas_v1.3/) for current estimates.
 
 *Figure 1 · The Atlas contains 5.82 billion nonredundant elapsed-time events (5,818,356,287). The structural map covers 387 networks from 174 source families across ten scientific domains.*
 

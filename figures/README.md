@@ -21,8 +21,8 @@ Select a figure number for the original vector PDF. The page numbers refer to th
 | Figure | Page | Topic | Related analysis |
 | --- | ---: | --- | --- |
 | [S1](figS1_descriptor_robustness.pdf) | 38 | Temporal descriptors and robustness | [Stability](../data/atlas_consolidated/adjusted_stability.csv) |
-| [S2](figB2_atlas_structural_geometry.pdf) | 41 | Structural organization across 387 observations | [Structural coordinates](../data/atlas_expansion/refit_geometry.csv) |
-| [S3](figB3_atlas_timing_and_dynamics.pdf) | 42 | Timing and response on the structural map | [Network overlays](../data/atlas_consolidated/figure_inputs/network_panels.csv) |
+| [S2](figB2_atlas_structural_geometry.pdf) | 41 | Structural organization across 387 observations | [Display coordinates](../data/atlas_consolidated/figure_inputs/fixed_reference/display_coordinates.csv) · [Structural descriptors](../data/atlas_consolidated/figure_inputs/network_panels.csv) |
+| [S3](figB3_atlas_timing_and_dynamics.pdf) | 42 | Timing and response on the structural map | [Display coordinates](../data/atlas_consolidated/figure_inputs/fixed_reference/display_coordinates.csv) · [Network overlays](../data/atlas_consolidated/figure_inputs/network_panels.csv) |
 | [S4](figS4_response_curvature.pdf) | 45 | Ordering and response across horizons and probabilities | [Ordering and response](../data/atlas_consolidated/ordering.csv) |
 | [S5](figS12_alt_reference_models.pdf) | 47 | Reference-dependent interaction concentration and spreading | [Reference models](../data/exp1_alt_reference_benchmarks.csv) |
 | [S6](figS5_spreading_robustness.pdf) | 58 | Predictive accuracy and crossover heterogeneity | [Crossovers](../data/atlas_consolidated/crossing_detection.csv) |
