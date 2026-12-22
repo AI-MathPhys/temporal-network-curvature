@@ -2,15 +2,13 @@
 
 **Aurélien Pélissier** · Research code, data and reproducibility materials
 
-[**Read the preprint and Supplementary Information**](https://doi.org/10.5281/zenodo.25469638) · [**Supplementary Data 1**](supplementary_data_1/Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [**Figures**](figures/) · [**Atlas data on Zenodo**](https://doi.org/10.5281/zenodo.25033849)
+[**Preprint on Zenodo**](https://doi.org/10.5281/zenodo.25469638) · [**Paper and supplement (PDF)**](manuscript/Temporal_Network_Curvature_manuscript.pdf) · [**Supplementary Data 1**](supplementary_data_1/Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [**Figures**](figures/) · [**Atlas data on Zenodo**](https://doi.org/10.5281/zenodo.25033849)
 
 If you have six opportunities to make contact, should you reach six people once or two people three times each? At a transmission probability of 0.5, concentrating the contacts reduces the expected number of people reached from **3 to 1.75** when a single success is enough. If each recipient needs two successes, the same change increases the expected number from **0 to 1**.
 
 The paper connects this reversal to the curvature of the local response. It then asks how repeated encounters and time-respecting paths shape spreading through an entire network.
 
 [![Figure 1. The Temporal Network Atlas, activity patterns, structural map and six-contact example.](figures/fig1_temporal_atlas.png)](figures/fig1_temporal_atlas.pdf)
-
-> **[Temporal Network Atlas v1.3.1](https://doi.org/10.5281/zenodo.25033849)** · The [106-page Atlas release manuscript](manuscript/Temporal_Network_Curvature_manuscript.pdf) and [24 figure PDFs](figures/) use the corrected Atlas results. The [figure manifest](figures/manifest.csv) lists page numbers and SHA-256 checksums. See the [analysis and reconstruction checks](docs/atlas_v1.3/) and [fixed-reference UMAP coordinates](data/atlas_consolidated/figure_inputs/fixed_reference/).
 
 *Figure 1 · The Atlas contains 5.82 billion nonredundant elapsed-time events (5,818,356,287). The structural map covers 387 networks from 174 source families across ten scientific domains.*
 
@@ -40,7 +38,7 @@ Each analysis uses the observations that support its measurement. Networks from 
 
 The family-weighted share favouring multiplicative propensity is **66.3%** in the primary analysis and **73.9%** under rolling validation. The [selection analysis](data/atlas_coverage/) explains why these estimates apply to qualified observations.
 
-All 354 primary networks now have at least four measured horizons. Within the same 73 networks observed across the full range, native spreading is suppressed relative to a timestamp permutation in **23 of 73** at one mean gap and **58 of 73** at 200 mean gaps. See [Figure 3](figures/fig3_spreading_crossovers.pdf), [Figure S6](figures/figS5_spreading_robustness.pdf) and the [trajectory classifications](data/atlas_consolidated/trajectory_regimes.csv).
+All 354 primary networks have at least four measured horizons. Within the same 73 networks observed across the full range, native spreading is suppressed relative to a timestamp permutation in **23 of 73** at one mean gap and **58 of 73** at 200 mean gaps. See [Figure 3](figures/fig3_spreading_crossovers.pdf), [Figure S6](figures/figS5_spreading_robustness.pdf) and the [trajectory classifications](data/atlas_consolidated/trajectory_regimes.csv).
 
 ## Reproduce the example
 
@@ -70,19 +68,13 @@ for hits in (1, 2):
 ## Reproduce the paper
 
 1. Find the figure, its page in the [paper](manuscript/Temporal_Network_Curvature_manuscript.pdf) and the associated data in the [figure index](figures/).
-2. Start with the [reproducibility guide](docs/REPRODUCIBILITY.md) to verify the published tables without downloading restricted events. The [expansion](experiments/atlas_expansion/) and [recovery](experiments/atlas_coverage/) instructions describe how to rerun those analyses from eligible source data.
+2. Start with the [reproducibility guide](docs/REPRODUCIBILITY.md) to verify the published tables without downloading restricted events. The [analysis workflow](experiments/atlas_corrections/) describes how to rebuild the estimates from authorized inputs.
 3. Follow the [formal verification guide](lean/) for the core mechanized results. The opening of the Supplementary Information gives the proof scope and identifies the corollaries proved directly in the paper.
-
-The original `atlas381` experiments are preserved for comparison. Use the [consolidated tables](data/atlas_consolidated/) for the current manuscript. Separate trajectory reconstructions and slot-indexed transfers do not enter the elapsed-time event total.
 
 ## Data access and citation
 
-The [permanent Atlas DOI](https://doi.org/10.5281/zenodo.25033849) resolves to the latest **published** version. The [v1.3 inventory](data/atlas_expansion/inventory.csv) covers 370 records from 181 families. Direct files and verified equivalents account for 2,577,453,259 of 5,818,356,287 elapsed-time events. The remaining 3,240,903,028 require provider access. See the [record-level coverage](docs/atlas_v1.3/EVENT_COVERAGE.csv) and [release guide](docs/atlas_v1.3/).
+The [Atlas on Zenodo](https://doi.org/10.5281/zenodo.25033849) contains event files, reconstruction tools and supporting analyses. The [elapsed-time inventory](data/atlas_expansion/inventory.csv) counts 370 records from 181 families. Some records supply several network observations. Slot-indexed transfers and reconstructed trajectories are counted separately.
 
-For the corrected inputs, read [the correction notes](docs/atlas_v1.3/CORRECTIONS.md), [source credits](docs/atlas_v1.1/SOURCE_CREDITS.csv), [additional credits](docs/atlas_v1.3/V1_2_CREDITS.csv) and [file-specific terms](docs/atlas_v1.3/DATA_LICENSES.md). The [access guide](docs/atlas_v1.3/DATA_ACCESS_AND_RECONSTRUCTION.md) explains how to obtain restricted sources. The [MIT licence](LICENSE) covers the code.
+The deposit covers **2,577,453,259 events** directly or through verified equivalents. The remaining **3,240,903,028** require provider access. Use the [Atlas guide](docs/atlas_v1.3/) to find a record, check its terms and obtain the corresponding data. The [MIT licence](LICENSE) covers the code.
 
-Please cite the paper, the dataset version you used and the original data providers. [Citation metadata](CITATION.cff) is available for reference managers.
-
-> Pélissier, A. (2026). *A curvature principle governs spreading in temporal networks*. Version 1.0. Zenodo preprint. [https://doi.org/10.5281/zenodo.25469639](https://doi.org/10.5281/zenodo.25469639).
->
-> Pélissier, A. (2026). *Temporal Network Atlas*. Zenodo. [https://doi.org/10.5281/zenodo.25033849](https://doi.org/10.5281/zenodo.25033849).
+Please cite the [paper](https://doi.org/10.5281/zenodo.25469638), the [Atlas](https://doi.org/10.5281/zenodo.25033849) and the original data providers for the records you use. [Citation metadata](CITATION.cff) is available for reference managers.

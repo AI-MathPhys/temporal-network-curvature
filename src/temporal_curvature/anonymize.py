@@ -1,4 +1,4 @@
-"""Privacy-preserving shard anonymization and metadata sanitization for Temporal Network Atlas v1.0.
+"""Privacy-preserving shard anonymization and metadata sanitization for Temporal Network Atlas.
 
 Every redistributed Tier-2 ``.npz`` shard undergoes:
 1. Complete removal of ``node_external_id`` (zero usernames, emails, IPs, wallet

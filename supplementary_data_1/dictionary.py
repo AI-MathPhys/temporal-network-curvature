@@ -58,7 +58,7 @@ accounting_reason Why the record contributes events or is excluded. A missing so
 in_processed_archive Event array listed in the processed inventory, regardless of release permissions.
 array_available Local event data present at analysis time. This does not imply public access.
 license_id Unique key for the record-specific rights review.
-declared_terms Historical release label. Some labels are exclusion categories rather than legal grants.
+declared_terms Source audit label. Some labels are exclusion categories rather than legal grants.
 license_name Grant identified at the original provider, where sufficiently documented.
 raw_data_redistribution Screening result for sharing the source data in their original form.
 harmonized_data_redistribution Screening result for sharing converted events under the identified grant.

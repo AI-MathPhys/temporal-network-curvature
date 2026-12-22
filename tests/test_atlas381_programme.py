@@ -157,7 +157,6 @@ def test_no_personal_paths_in_atlas381_files():
     pat = re.compile(r"/(?:Users|home)/[^/\s]+/(?:temporal-network|tn-atlas|ai-mathphys)")
     files = list((REPO_ROOT / "experiments" / "theory_benchmarks").glob("exp_atlas381_*.py"))
     files.append(REPO_ROOT / "src" / "temporal_curvature" / "strict_time.py")
-    files.append(REPO_ROOT / "scripts" / "generate_supp_atlas381_figures.py")
     for p in files:
         txt = p.read_text(encoding="utf-8", errors="ignore")
         assert not pat.search(txt), f"Personal path leak detected in {p}"

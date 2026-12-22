@@ -84,7 +84,7 @@ const info=[
  ['Rights review','No event arrays accompany this supplement. Check the licensing audit before public distribution. Conditional grants may require attribution, noncommercial use or sharing adaptations under the same terms.'],
  ['Citation','Cite Pélissier, the manuscript and the versioned Temporal Network Atlas. Credit each original dataset and its associated publications and retain required notices.'],
  ['Atlas concept DOI',hyperlink('https://doi.org/10.5281/zenodo.25033849','10.5281/zenodo.25033849')],
- ['Release guide',hyperlink('https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/docs/atlas_v1.3','Temporal Network Atlas v1.3.0   /   files, credits and access')],
+ ['Release guide',hyperlink('https://github.com/AI-MathPhys/temporal-network-curvature/tree/main/docs/atlas_v1.3','Temporal Network Atlas   /   files, credits and access')],
  ['Analysis repository',hyperlink('https://github.com/AI-MathPhys/temporal-network-curvature','AI-MathPhys / temporal-network-curvature')],
  ['Evidence reviewed','20 December 2026'],
  ['04    Expansion review','Use record_id and license_id to join the new evidence to sheet 06. Consult the release coverage and credits files before reusing event data.'],

@@ -100,7 +100,7 @@ def test_three_validation_programmes_artifacts_integrity():
     for fig_name in (
         "figS12_alt_reference_models.pdf",
         "figS13_songbird_information_diffusion.pdf",
-        "figS14_gossipsub_capacity_scaling.pdf",
+        "figE_capacity_prediction.pdf",
     ):
         fp = p.figures_dir / fig_name
         assert fp.exists() and fp.stat().st_size > 10_000, f"Missing/empty figure {fp}"

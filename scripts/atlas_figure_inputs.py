@@ -1,4 +1,4 @@
-"""Prepare editable data for the eight restored figure layouts, without drawing them."""
+"""Prepare the numerical inputs for the paper figures."""
 from pathlib import Path
 import numpy as np
 import pandas as pd

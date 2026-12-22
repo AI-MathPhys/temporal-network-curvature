@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify, unpack, and inspect Temporal Network Atlas v1.0 Zenodo release archives.
+"""Verify, unpack, and inspect Temporal Network Atlas Zenodo release archives.
 
 Usage:
     # Verify SHA-256 checksums of downloaded Zenodo files
@@ -109,8 +109,8 @@ def lookup_dataset(zdir: Path, query: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify, unpack, and query Temporal Network Atlas v1.0")
-    parser.add_argument("--zenodo-dir", type=Path, required=True, help="Directory containing downloaded Zenodo Atlas v1.0 files")
+    parser = argparse.ArgumentParser(description="Verify, unpack, and query Temporal Network Atlas")
+    parser.add_argument("--zenodo-dir", type=Path, required=True, help="Directory containing downloaded Zenodo Atlas files")
     parser.add_argument("--verify", action="store_true", help="Verify SHA256SUMS.txt")
     parser.add_argument("--unpack", type=Path, default=None, help="Extract Tier 1 + Tier 2 shards into this directory")
     parser.add_argument("--only-permissive", action="store_true", help="Skip Non-Commercial (CC BY-NC-SA) bundle")

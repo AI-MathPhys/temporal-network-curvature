@@ -1,10 +1,10 @@
 # Figures in the paper
 
-The revised [Figure 1](fig1_temporal_atlas.pdf), [S2](figB2_atlas_structural_geometry.pdf) and [S3](figB3_atlas_timing_and_dynamics.pdf) use the [fixed-reference map](../data/atlas_consolidated/figure_inputs/fixed_reference/). The 24 PDFs below match the illustrations embedded in the v1.3.1 manuscript. Use the [corrected tables](../docs/atlas_v1.3/) for current estimates.
+[Figure 1](fig1_temporal_atlas.pdf), [S2](figB2_atlas_structural_geometry.pdf) and [S3](figB3_atlas_timing_and_dynamics.pdf) use the [fixed-reference UMAP coordinates](../data/atlas_consolidated/figure_inputs/fixed_reference/).
 
 [Paper and Supplementary Information](../manuscript/Temporal_Network_Curvature_manuscript.pdf) · [Figure manifest](manifest.csv) · [Reproduction guide](../docs/REPRODUCIBILITY.md)
 
-Select a figure number for the original vector PDF. The page numbers refer to the 106-page manuscript. The last column gives a starting point for the evidence behind each figure. Use the printed numbers below when citing the paper. Some file names retain earlier numbering.
+Select a figure number to open its vector PDF. The page numbers refer to the 106-page preprint. The last column links to the evidence for each figure.
 
 ## Main figures
 
@@ -44,4 +44,3 @@ Select a figure number for the original vector PDF. The page numbers refer to th
 
 - For Figure 1, use the [clock intervals](../data/atlas_consolidated/clock_groups.csv), [marginal fits](../data/atlas_consolidated/figure_inputs/fit_counts.csv), [primary and sensitivity analyses](../supplementary_data_1/propensity_results.csv) and [size-adjusted stability](../data/atlas_consolidated/figure_inputs/stability.csv). Panel c uses the original, family-weighted classification and the rounding plus clipping condition at twice the mean positive node gap.
 - For Figures 3 and S6, the [horizon counts](../data/atlas_consolidated/figure_inputs/ladder.csv) distinguish a fixed panel of 73 from the observations available at each horizon. The [regime table](../data/atlas_consolidated/trajectory_regimes.csv) gives the transition counts for both panels. Use the rows marked **updated**. The forward-detection comparison includes multiple crossings.
-- For the historical figure list and its experimental sources, see the [earlier reproducibility guide](https://github.com/AI-MathPhys/temporal-network-curvature/blob/2775880310405ba99c44514e339600a005185120/docs/REPRODUCIBILITY.md). Additional diagnostic PDFs outside this index are retained for earlier analyses.

@@ -1,8 +1,8 @@
-# Data terms and attribution for v1.3
+# Data terms and attribution
 
 The data have source-specific rights. Atlas-authored documentation and descriptions are CC BY 4.0. Original project code uses MIT under the included notice. Neither grant overrides source data licences, access agreements, obligations to cite, or privacy rights.
 
-For each new table, retain the exact credit, change notice, links and terms in V1_2_CREDITS.csv and its archive. Consult REDISTRIBUTION_AUDIT.csv for the source-level rationale. This evidence-based assessment is limited to the listed event projections and versions. Uncertainty is recorded as a reason for withholding. It does not establish that every withheld file is prohibited. Recheck terms before downstream use.
+For each projection, retain the exact credit, change notice, links and terms in [projection credits](PROJECTION_CREDITS.csv) and its archive. Consult the [redistribution audit](REDISTRIBUTION_AUDIT.csv) for the source-level rationale. This evidence-based assessment is limited to the listed event projections and versions. Uncertainty is recorded as a reason for withholding. It does not establish that every withheld file is prohibited. Recheck terms before downstream use.
 
 | Archive | Conditions |
 |---|---|
@@ -15,7 +15,7 @@ For each new table, retain the exact credit, change notice, links and terms in V
 
 The eight equivalent views retain their original SocioPatterns terms. The six co-location layers are CC0. Infectious and Hypertext are CC BY-NC-SA 3.0. Refer to SOURCE_CREDITS.csv and mirror_views.csv. The reconstruction scripts supply no licence for provider-side material. Earlier licence worksheets and access indexes describe earlier packages. The current root files supersede them for these 310 decisions.
 
-## Notices for the inherited archives
+## Source archives
 
 
 The Atlas is a collection with several licences. A catalogue licence does not grant permission to redistribute any upstream dataset. Keep the source attribution, supplied notices, modification history and applicable terms with reused files.
@@ -31,9 +31,9 @@ The Atlas is a collection with several licences. A catalogue licence does not gr
 | cc_by_nc_sa_3_noncommercial | 7 files, 6 records | [CC BY-NC-SA 3.0 Unported](https://creativecommons.org/licenses/by-nc-sa/3.0/) |
 | Toolkit | Code | MIT, see the enclosed notice |
 
-## Corrections and attribution
+## Source attribution
 
-SOURCE_CREDITS.csv records the changes, source links and credit lines. It supplements the manifest of each event archive. Each processed event file uses the Atlas schema with external identifiers removed, indices permuted and times shifted. The contact-list repairs and split are described in CORRECTIONS.md. Please acknowledge the [SocioPatterns collaboration](https://www.sociopatterns.org/) and cite the indicated studies, including both primary-school papers. The 2013 high-school page contains a malformed hyperlink whose encoded target identifies BY-NC-SA 3.0. The workplace identifier ending in test is the second deployment.
+[The source credit table](SOURCE_CREDITS.csv) records the changes, source links and credit lines. It supplements the manifest of each event archive. Each processed event file uses the Atlas schema with external identifiers removed, indices permuted and times shifted. The [import audit](IMPORT_AUDIT.csv) and [access guide](DATA_ACCESS_AND_RECONSTRUCTION.md) describe the contact lists and school-year split. Please acknowledge the [SocioPatterns collaboration](https://www.sociopatterns.org/) and cite the indicated studies, including both primary-school papers. The 2013 high-school page contains a malformed hyperlink whose encoded target identifies BY-NC-SA 3.0. The workplace identifier ending in test is the second deployment.
 
 The segregated BY-NC-SA files may be used for noncommercial purposes under the linked terms. Comply with the attribution and ShareAlike requirements for redistribution and adaptations. The CC0 dedications for the other six SocioPatterns records are separate. Privacy and other applicable rights may still apply.
 
@@ -43,16 +43,16 @@ Credit Jose B. Lanuza, Tiffany Knight, Nerea Montes-Perez, Will Glenny and Ignas
 
 The [baboon](https://sociopatterns.org/datasets/baboons-interactions/) and [Malawi](https://sociopatterns.org/datasets/contact-patterns-in-a-village-in-rural-malawi/) pages specify BY-NC-SA without a version. The [IVS session index](https://ivscc.gsfc.nasa.gov/sessions/2025/) does not resolve redistribution rights for contributed material. NOASSERTION marks these open questions. Ask the respective provider before redistributing. The omission is precautionary and makes no finding of infringement.
 
-## Expansion annex
+## Other sources
 
 Consult data/atlas_expansion/sources.csv and Supplementary Data 1 sheets 06, 08 and 10 for source-specific evidence and attribution. The original atlas_v1_expansion.zip contains aggregate results. Additional event files are deposited separately. Provider terms remain applicable. The code licence covers only the software. Access to the original upstream records may require separate approval. The computational procedure is in experiments/atlas_expansion/README.md.
 
 The companion atlas_v1_trajectories.zip contains no source arrays. Consult its SOURCES.md and atlas_registry.csv and workbook sheet 16. Credit the original creators. Data from The OpenSky Network, https://www.opensky-network.org, June 2022 flight list, https://doi.org/10.5281/zenodo.6797232. The flight-list terms include supplying OpenSky a link to the publication. No flight identifiers, tracks or reconstructed legs are distributed. The PRC sample is a separately released selection.
 
 
-## Expanded deposit
+## Additional deposits
 
-Read RELEASE_INDEX.md for the current scope. The original event ZIP manifests apply to their own contents. Check ADDITIONAL_CREDITS.csv for the file, original title and creators, provider link, source terms and changes for every additional event table. Keep attribution and notices when extracting or redistributing files. Provider terms also apply to underlying source data used to regenerate these analyses.
+See the [inventory guide](README.md) for coverage. The original event ZIP manifests apply to their own contents. Check [additional credits](ADDITIONAL_CREDITS.csv) for the file, original title and creators, provider link, source terms and changes for every additional event table. Keep attribution and notices when extracting or redistributing files. Provider terms also apply to underlying source data used to regenerate these analyses.
 
 * atlas_v1_google.parquet, atlas_v1_ctu_iot23.parquet, both Solana files and the 103 small arrays in atlas_v1_event_guide.zip are CC BY 4.0 projections. See https://creativecommons.org/licenses/by/4.0/ and the credits CSV. Changes include relative clocks, local indexing and omission of original identifiers and auxiliary attributes.
 * atlas_v1_public_outputs.zip contains eight TGB files under MIT, CC0 or CC BY 4.0 as specified per entry. See the enclosed MIT notice and CREDITS.csv.

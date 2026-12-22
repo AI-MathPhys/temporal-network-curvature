@@ -1,4 +1,4 @@
-# Privacy in v1.3
+# Privacy and anonymization
 
 The additional event tables use relative clocks and independently permuted local integer codes. The public projection omits source identifiers, endpoint lookups, free text, addresses, original packet payloads and user attributes. Where indicated, weights, intervals, layers or numeric group membership are retained. For Mangal the date flag and corrected elapsed value distinguish undated observations.
 

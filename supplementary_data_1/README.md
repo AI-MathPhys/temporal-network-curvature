@@ -2,7 +2,7 @@
 
 [Excel workbook](Supplementary_Data_1_Temporal_Network_Atlas.xlsx) · [Field definitions](data_dictionary.csv) · [Analysis tables](../data/atlas_consolidated/)
 
-The 1,537 resource records describe 286 source families at 136 archives. Four external benchmark records bring the crosswalk to 1,541 records, 289 families and 140 sources. The corrected elapsed-time inventory contains 5,818,356,287 nonredundant events. The Dryad robot swarm contributes 147,018 verified events on 840 nodes. Correcting this entry removes 92,613 events from the earlier count. The network analyses already used the corrected stream. The dated Mangal projection removes another 14,146 rows without dates. Use the v13 fields for current event access. The slot-indexed Solana count is separate. Do not sum alternative representations or add encounter counts to this total.
+The catalogue describes 1,537 records from 286 source families at 136 archives. Four external benchmarks bring the crosswalk to 1,541 records, 289 families and 140 sources. The elapsed-time inventory counts 5,818,356,287 nonredundant events. It includes 147,018 Dryad robot-swarm events on 840 nodes and 131,843 dated Mangal events. Slot-indexed transfers and reconstructed encounters are separate. See the [Atlas guide](../docs/atlas_v1.3/) for access and attribution.
 
 | Sheets | What to use |
 |---|---|
@@ -16,13 +16,13 @@ The 1,537 resource records describe 286 source families at 136 archives. Four ex
 
 The primary spreading comparison has 354 observations in 154 families. Each eligible family contributes total weight one. The 354 trajectories with at least four horizons and the fixed 73-network sample answer different questions. Five genuinely new families are identified separately from computational recovery, corrected records and alternative views. The airport day was already explored under the directed design and remains a separate sensitivity check. These tables contain summaries only.
 
-The [coverage audit](../data/atlas_coverage/) preserves the original 177-network propensity panel. The repeated-support rolling sensitivity covers 220 networks. Sheet 22 shows its estimates only where the repeated-support rule holds. The additional horizon measurements update sheets 04 and 05. The separate v1.3 clock revision changes Mangal at the primary condition. The horizon experiment uses its own sampling budget.
+The [coverage audit](../data/atlas_coverage/) distinguishes the primary propensity analysis (177 networks) from the rolling sensitivity analysis (220 networks). Sheet 22 shows rolling estimates where the repeated-support rule holds. Sheets 24 and 25 describe the horizon measurements behind the trajectory classifications.
 
 ## Reproduction
 
 From this directory, validate the supplied workbook with `python validate.py`. It checks all 25 tables against their CSVs, 8,207 hyperlink targets, family weights, eligibility and source joins.
 
-For the current workbook use the checked-in v1.3 CSV tables. Provide Node with @oai/artifact-tool, or set ARTIFACT_MODULE to its module URL. Install pandas, NumPy and PyArrow for validation.
+Build the workbook from the supplied CSV files using Node with `@oai/artifact-tool`, or set `ARTIFACT_MODULE` to its module URL. Validation requires pandas, NumPy and PyArrow.
 
 ```sh
 
@@ -30,6 +30,4 @@ node workbook.mjs
 python validate.py
 ```
 
-The [fixed input snapshot](inputs/review_tables.zip), build.py, extend.py and consolidate.py document the earlier reviews. They predate the clock corrections and would overwrite the current inputs. See the [correction workflow](../experiments/atlas_corrections/) for the new analysis.
-
-The older build.py, extend.py, validation reports and twelve-source review document earlier snapshots. For the current release use sheets 06, 08–10 and 16, and the source notices in the corrected release package. Data reuse is subject to each source's terms. None of the alternative figure renderers in the legacy directory is required for this workbook.
+The [analysis workflow](../experiments/atlas_corrections/) describes how to produce the annotated inputs. Use a separate working directory for upstream processing. The [licensing guide](LICENSING_AND_PERMISSIONS.md) and [third-party notices](THIRD_PARTY_NOTICES.md) explain the source-specific conditions.

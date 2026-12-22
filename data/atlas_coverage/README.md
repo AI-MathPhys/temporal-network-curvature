@@ -1,12 +1,10 @@
 # Temporal Network Atlas coverage audit
 
-Atlas v1.3 · Revised 20 December 2026
+[Supplementary Data 1](../../supplementary_data_1/) · [Reproduction instructions](../../experiments/atlas_coverage/) · [Trajectory results](../atlas_consolidated/)
 
-[Supplementary Data 1](../../supplementary_data_1/) · [Reproduction instructions](../../experiments/atlas_coverage/) · [Updated trajectory results](../atlas_consolidated/)
+The primary propensity comparison covers 177 networks. The rolling sensitivity analysis covers 220 networks and was chosen after we examined the support shortfalls. These comparisons apply to recurrent groups with enough history to distinguish competing models. Extending the inference to all 387 networks would require a model for unseen groups.
 
-**Recommendation.** Keep the original 177-network analysis as the primary result and report the 220-network rolling analysis alongside it as a sensitivity check. A common prospective protocol could use the rolling design. Here we chose it after seeing the original support shortfalls. The result applies to recurrent groups with enough history to compare competing models. Extending that inference to all 387 would require a model for previously unseen groups.
-
-## What changed
+## Propensity estimates by eligibility rule
 
 | Panel | Networks | Families | Gained vs original | Lost vs original | Multiplicative | Additive | Inconclusive |
 |---|---:|---:|---:|---:|---:|---:|---:|

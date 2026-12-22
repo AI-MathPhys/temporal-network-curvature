@@ -57,7 +57,7 @@ write("09_Import_Audit",audit,{
  "nodes":i("Corrected nodes. School years contribute separately.","Nodes"),"streams":i("Number of streams after correction.","Streams"),
  "comparison":t("Independent sequence check.")})
 write("10_Credit_Changes",credits,{
- "dataset_id":iddef,"previous_tag":t("Previous release label."),"source_tag":t("Reviewed source terms."),"evidence":t("Supporting primary evidence."),
+ "dataset_id":iddef,"previous_tag":t("Label recorded during the source audit."),"source_tag":t("Reviewed source terms."),"evidence":t("Supporting primary evidence."),
  "credit":t("Required or recommended attribution."),"license_url":t("Applicable licence text when identified."),
  "redistribution":t("Inclusion decision for the release candidate."),"reason":t("Reason for restriction where applicable.")})
 cols=["dataset_id","canonical_family_id","D_over_mu","p","is_primary","status","delta_mc","delta_mc_se","delta_2hop","delta_midpoint","delta_dmp","certified_sign","all_checks_pass"]

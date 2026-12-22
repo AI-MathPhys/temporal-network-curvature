@@ -15,7 +15,7 @@ DEFAULT_MAX_EVENTS = 400_000
 def load_shard(path: str | Path, max_events: int = DEFAULT_MAX_EVENTS) -> dict[str, Any] | None:
     """Load a dyadic or higher-order Temporal Network Atlas ``.npz`` shard into CSR form.
 
-    Works identically on both native shards and anonymized Zenodo Atlas v1.0 shards.
+    Works identically on both native shards and anonymized Zenodo Atlas shards.
     Returns ``None`` if the shard contains no admissible events.
     """
     path = Path(path)

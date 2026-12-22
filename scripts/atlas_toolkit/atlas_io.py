@@ -1,6 +1,6 @@
-"""Self-contained I/O utilities for Temporal Network Atlas v1.0 CSR `.npz` shards.
+"""Self-contained I/O utilities for Temporal Network Atlas CSR `.npz` shards.
 
-Works directly on both anonymized Zenodo Atlas v1.0 shards and user-constructed
+Works directly on both anonymized Zenodo Atlas shards and user-constructed
 `.npz` shards following the Atlas CSR schema. Zero external repository dependencies.
 """
 from __future__ import annotations

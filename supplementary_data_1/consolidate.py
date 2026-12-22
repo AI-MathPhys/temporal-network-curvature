@@ -1,4 +1,4 @@
-"""Rebuild the current publication tables from local public inputs."""
+"""Prepare intermediate inputs for the clock and coverage steps in an isolated checkout."""
 import hashlib, sys, zipfile
 from pathlib import Path
 import numpy as np

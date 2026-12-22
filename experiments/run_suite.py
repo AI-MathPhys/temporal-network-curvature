@@ -8,7 +8,7 @@ Usage examples:
     python -m experiments.run_suite --group theory       # requires Temporal Network Atlas shards
     python -m experiments.run_suite --group biology      # Stroeymeyt 2018 + SocioPatterns epidemiology
     python -m experiments.run_suite --group live         # 64-node local UDP + 32-host go-libp2p GossipSub
-    python -m experiments.run_suite --group figures      # regenerate vector figures -> output/figures/
+    python -m experiments.run_suite --group figures      # plot reference models and songbird results
     python -m experiments.run_suite --script theory_benchmarks/reproduce_core_from_raw.py
 """
 from __future__ import annotations
@@ -50,7 +50,6 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("theory_benchmarks/exp_val5_6_propensity_and_stability.py", "Tasks 5-6: Group-propensity qualification/cap/selection audit & 3-operator structural controls"),
         ("theory_benchmarks/exp_val7_8_umap_and_dynamics.py", "Tasks 7-8: Matched-grid UMAP (A-E), 12-model LODO benchmark, exact aggregation & MCMC mixing"),
         ("theory_benchmarks/exp_val9_coarsening_and_neuropixels.py", "Task 9: Degree-k Atlas coarsening CV & animal-clustered Neuropixels max-t / phase / cap audits"),
-        ("../scripts/generate_supp_consolidation_figures.py", "Generate Supplementary Figs. S17-S18 (Final Atlas consolidation)"),
     ],
     "atlas381": [
         ("theory_benchmarks/exp_atlas381_stage1_eligibility.py", "Stage 1: Freeze 381-network UMAP cohort (169 families) & full raw-shard eligibility audit"),
@@ -60,7 +59,6 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("theory_benchmarks/exp_atlas381_stage5_crossovers.py", "Stage 5: Full 8-horizon spreading ladder, 6-regime crossover classification & D* prediction"),
         ("theory_benchmarks/exp_atlas381_stage6_residuals.py", "Stage 6: Mechanistic residual analysis, leakage-free CV/LODO (M1-M7) & validity regime"),
         ("theory_benchmarks/exp_atlas381_stage7_robustness_and_summary.py", "Stage 7: 5-family observation robustness (descriptors+dynamics), Sec 8 audit & master JSON"),
-        ("../scripts/generate_supp_atlas381_figures.py", "Generate Supplementary Figs. S19-S20 (Atlas-381 full-cohort dynamical programme)"),
     ],
     "fig45_programme": [
         ("theory_benchmarks/exp_fig45_sec3_perturbations_upgrade.py", "Section 3: Strict-time upgrade of 47 retrospective perturbations (12 source groups)"),
@@ -72,7 +70,6 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("physical_wireless/exp_fig45_exp6_7_multihop_certified.py", "Exps 6-7: Heterogeneous-p_e multi-hop bounds, certified control & live IoT-LAB plan"),
         ("theory_benchmarks/exp_fig45_exp8_reversal_boundary.py", "Exp 8: Continuous intervention-reversal boundary on live 64-node UDP & Robotarium"),
         ("prospective_wild/exp_fig45_exp9_hetero_gossipsub.py", "Exp 9: Heterogeneous receiver capacities K_i & adaptive control on go-libp2p GossipSub v1.1"),
-        ("../scripts/generate_supp_fig45_programme_figures.py", "Generate Supplementary Figs. S21-S23 (Figures 4-5 strengthening programme)"),
     ],
     "theory": [
         ("theory_benchmarks/exp_multiplicity_spectrum_and_phase.py", "Rank-tail spectrum & r=1..4 phase diagram (n=165/138)"),
@@ -98,7 +95,7 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("theory_benchmarks/exp_alt_reference_models.py", "Exp 1: Alternative reference models & controlled partner redistribution"),
         ("theory_benchmarks/exp_songbird_information_diffusion.py", "Exp 2: Wild songbird information diffusion (Firth et al. 2016)"),
         ("prospective_wild/exp_gossipsub_capacity_sweep.py", "Exp 3: Distributed GossipSub v1.1 capacity sweep & tc netem"),
-        ("../scripts/generate_supp_three_programmes_figures.py", "Generate Supplementary Figs. S12-S14 for the three validation programmes"),
+        ("../scripts/plot_reference_and_songbird.py", "Generate Figures S5 and S10"),
     ],
     "wild": [
         ("prospective_wild/lock_preregistration.py", "Cryptographic protocol anchor check (Git + chain headers)"),
@@ -106,12 +103,7 @@ GROUPS: dict[str, list[tuple[str, str]]] = {
         ("prospective_wild/pillar2_wild_streams_capture_and_analyze.py", "Public RIPE RIS BGP, Bluesky Jetstream & Wikimedia SSE capture"),
     ],
     "figures": [
-        ("../scripts/generate_supp_v2_figures.py", "Regenerate redesigned Nature & SI composite vector figures -> output/figures/"),
-        ("../scripts/generate_supp_legacy_figures.py", "Regenerate supplementary atlas, live UDP & prospective wild figures -> output/figures/"),
-        ("../scripts/generate_supp_three_programmes_figures.py", "Regenerate Supplementary Figs. S12-S14 (three validation programmes) -> output/figures/"),
-        ("../scripts/generate_supp_consolidation_figures.py", "Regenerate Supplementary Figs. S17-S18 (Final Atlas consolidation) -> figures/"),
-        ("../scripts/generate_supp_atlas381_figures.py", "Regenerate Supplementary Figs. S19-S20 (Atlas-381 full-cohort programme) -> figures/"),
-        ("../scripts/generate_supp_fig45_programme_figures.py", "Regenerate Supplementary Figs. S21-S23 (Figures 4-5 strengthening programme) -> figures/"),
+        ("../scripts/plot_reference_and_songbird.py", "Regenerate Figures S5 and S10 -> output/figures/"),
     ],
 }
 

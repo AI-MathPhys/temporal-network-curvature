@@ -1,8 +1,9 @@
 """Stage separately corrected inputs, verifying digests from the importer audit."""
 import csv,hashlib,shutil,json,sys
 from pathlib import Path
-base,dest=map(Path,sys.argv[1:])
-for r in csv.DictReader((base/"output/atlas_v1_1/rechecked/overlay.csv").open()):
+base,dest=map(Path,sys.argv[1:3])
+overlay = Path(sys.argv[3]) if len(sys.argv) > 3 else base / "overlay.csv"
+for r in csv.DictReader(overlay.open(encoding="utf-8-sig")):
     sid=r["stream_id"]
     if sid=="snap:act-mooc":
         name="mooc"

@@ -1,13 +1,4 @@
-#!/usr/bin/env python3
-"""Generate publication-ready supplementary figures for the three validation programmes:
-
-  - figS12_alt_reference_models.pdf        (Experiment 1: Alternative reference models)
-  - figS13_songbird_information_diffusion.pdf (Experiment 2: Firth et al. 2016 wild songbirds)
-  - figS14_gossipsub_capacity_scaling.pdf  (Experiment 3: Distributed GossipSub v1.1 capacity sweep)
-
-Sized at exact 170 mm (6.693 in) Nature width using the repository's house style.
-Saves vector PDFs into output/figures/ (and optionally copies to --copy-to <dir>).
-"""
+"""Plot the reference-model and songbird analyses for Figures S5 and S10."""
 from __future__ import annotations
 
 import argparse
@@ -95,7 +86,7 @@ def panel_label(ax: plt.Axes, letter: str, x: float = -0.14, y: float = 1.07) ->
     )
 
 
-def make_fig_s12_alt_refs(data_dir: Path, out_dir: Path) -> Path:
+def plot_reference_models(data_dir: Path, out_dir: Path) -> Path:
     df_raw = pd.read_csv(data_dir / "exp1_alt_reference_models.csv")
     df_bench = pd.read_csv(data_dir / "exp1_alt_reference_benchmarks.csv")
     df_dom = pd.read_csv(data_dir / "exp1_alt_reference_dominance.csv")
@@ -242,7 +233,7 @@ def make_fig_s12_alt_refs(data_dir: Path, out_dir: Path) -> Path:
     return out_pdf
 
 
-def make_fig_s13_songbirds(data_dir: Path, out_dir: Path) -> Path:
+def plot_songbirds(data_dir: Path, out_dir: Path) -> Path:
     df_sum = pd.read_csv(data_dir / "exp2_songbird_nbda_summary.csv")
     df_patch = pd.read_csv(data_dir / "exp2_songbird_nbda_patches.csv")
 
@@ -378,165 +369,8 @@ def make_fig_s13_songbirds(data_dir: Path, out_dir: Path) -> Path:
     return out_pdf
 
 
-def make_fig_s14_gossipsub(data_dir: Path, out_dir: Path) -> Path:
-    df_cond = pd.read_csv(data_dir / "exp3_gossipsub_capacity_summary.csv")
-    df_bench = pd.read_csv(data_dir / "exp3_gossipsub_stage_b_benchmarks.csv")
-
-    fig = plt.figure(figsize=(TEXTWIDTH_IN, 5.75))
-    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.40, wspace=0.30, left=0.09, right=0.98, top=0.94, bottom=0.10)
-
-    sched_styles = [
-        ("bursty", "Bursty (Weibull)", PAL["red"], "o"),
-        ("synchronized", "Synchronized (CV=0)", PAL["orange"], "s"),
-        ("poisson", "Poisson", PAL["purple"], "^"),
-        ("staggered", "Staggered (CV=0)", PAL["teal"], "D"),
-        ("regular", "Regular paced", PAL["blue"], "v"),
-    ]
-    k_order = [1, 2, 4, 8, 0]
-    k_labels = ["1", "2", "4", "8", r"$\infty$"]
-    xk = np.arange(len(k_order))
-
-    # --- Panel a: Capacity response curves across all 5 schedules (localhost N=32, solid=obs, dashed=L_pub) ---
-    ax_a = fig.add_subplot(gs[0, 0])
-    clean_ax(ax_a)
-    loc32 = df_cond[(df_cond["suite"] == "localhost_primary") & (df_cond["n_nodes"] == 32) & (df_cond["d_mesh"] == 4)]
-    for sc, lab, col, mk in sched_styles:
-        sub = loc32[loc32["schedule"] == sc].set_index("val_cap").reindex(k_order)
-        if sub["reject_rate"].isna().all():
-            continue
-        ax_a.errorbar(
-            xk,
-            sub["reject_rate"] * 100,
-            yerr=sub["reject_rate_sd"].fillna(0) * 100,
-            marker=mk,
-            markersize=4.2,
-            color=col,
-            label=lab,
-            capsize=1.8,
-            elinewidth=0.7,
-        )
-    ax_a.set_xticks(xk)
-    ax_a.set_xticklabels(k_labels)
-    ax_a.set_xlabel("Validator capacity $K$ (msgs / 50 ms)")
-    ax_a.set_ylabel("Validator rejection rate (%)")
-    ax_a.set_title("Capacity response curves ($N=32$)")
-    ax_a.legend(loc="upper right", fontsize=6.0)
-    panel_label(ax_a, "a")
-
-    # --- Panel b: Synchronized vs. Staggered (identical per-publisher CV=0) across N and tc netem ---
-    ax_b = fig.add_subplot(gs[0, 1])
-    clean_ax(ax_b)
-    regimes_b = [
-        ("localhost_primary", 32, 4, "Local\n$N=32$"),
-        ("localhost_bridge_n64", 64, 4, "Local\n$N=64$"),
-        ("localhost_primary", 128, 4, "Local\n$N=128$"),
-        ("netem_delayed", 32, 4, "netem\n$N=32$"),
-        ("netem_delayed", 64, 4, "netem\n$N=64$"),
-        ("netem_delayed", 128, 4, "netem\n$N=128$"),
-    ]
-    xb = np.arange(len(regimes_b))
-    sync_del, stag_del, sync_sd, stag_sd = [], [], [], []
-    for su, nn, dm, _ in regimes_b:
-        r_sy = df_cond[(df_cond["suite"] == su) & (df_cond["n_nodes"] == nn) & (df_cond["d_mesh"] == dm) & (df_cond["val_cap"] == 2) & (df_cond["schedule"] == "synchronized")]
-        r_st = df_cond[(df_cond["suite"] == su) & (df_cond["n_nodes"] == nn) & (df_cond["d_mesh"] == dm) & (df_cond["val_cap"] == 2) & (df_cond["schedule"] == "staggered")]
-        sync_del.append(float(r_sy["frac_reached_deadline"].iloc[0]) * 100 if len(r_sy) else np.nan)
-        stag_del.append(float(r_st["frac_reached_deadline"].iloc[0]) * 100 if len(r_st) else np.nan)
-        sync_sd.append(float(r_sy["frac_reached_deadline_sd"].iloc[0]) * 100 if len(r_sy) else 0.0)
-        stag_sd.append(float(r_st["frac_reached_deadline_sd"].iloc[0]) * 100 if len(r_st) else 0.0)
-    ax_b.bar(xb - 0.18, sync_del, width=0.34, yerr=sync_sd, capsize=1.8, color=PAL["orange"], label="Synchronized (CV=0)")
-    ax_b.bar(xb + 0.18, stag_del, width=0.34, yerr=stag_sd, capsize=1.8, color=PAL["teal"], label="Staggered (CV=0)")
-    ax_b.axvline(2.5, color="#94A3B8", linestyle=":", linewidth=0.8)
-    ax_b.set_xticks(xb)
-    ax_b.set_xticklabels([r[3] for r in regimes_b], fontsize=6.4)
-    ax_b.set_ylim(0, 112)
-    ax_b.set_ylabel("Peers reached by deadline (%)")
-    ax_b.set_title("Phase control at $K=2$ (matched clocks)")
-    ax_b.legend(loc="upper right", fontsize=6.0)
-    panel_label(ax_b, "b")
-
-    # --- Panel c: Stage B genuinely held-out prediction (frozen calibration -> unseen K, N, netem) ---
-    ax_c = fig.add_subplot(gs[1, 0])
-    clean_ax(ax_c)
-    cal = df_cond[(df_cond["suite"] == "localhost_primary") & (df_cond["n_nodes"] == 32) & (df_cond["d_mesh"] == 4) & (df_cond["val_cap"].isin([2, 8]))]
-    sl, ic = np.polyfit(cal["L_pub_at_K"], cal["total_delivery_success"], 1)
-    held_sets = [
-        ("Unseen $K$ ($N=32$)", df_cond[(df_cond["suite"] == "localhost_primary") & (df_cond["n_nodes"] == 32) & (df_cond["d_mesh"] == 4) & (df_cond["val_cap"].isin([1, 4, 0]))], PAL["sky"], "o"),
-        ("Unseen scale ($N=64,128$)", df_cond[(df_cond["suite"].isin(["localhost_primary", "localhost_bridge_n64"])) & (df_cond["n_nodes"].isin([64, 128]))], PAL["blue"], "s"),
-        ("Unseen netem delayed", df_cond[df_cond["suite"] == "netem_delayed"], PAL["green"], "^"),
-    ]
-    ax_c.plot([0, 100], [0, 100], "--", color=PAL["grey"], linewidth=0.9)
-    all_yp, all_yt = [], []
-    for hlab, hdf, hcol, hmk in held_sets:
-        yp = np.clip(ic + sl * hdf["L_pub_at_K"].to_numpy(), 0, 1) * 100
-        yt = hdf["total_delivery_success"].to_numpy() * 100
-        all_yp.append(yp)
-        all_yt.append(yt)
-        ax_c.scatter(yp, yt, s=18, alpha=0.78, color=hcol, marker=hmk, edgecolors="white", linewidth=0.3, label=hlab)
-    yp_c = np.concatenate(all_yp)
-    yt_c = np.concatenate(all_yt)
-    r_all = stats.pearsonr(yp_c, yt_c)[0]
-    mae_all = np.mean(np.abs(yp_c - yt_c))
-    ax_c.text(
-        0.04,
-        0.95,
-        f"All held-out ($n={len(yt_c)}$)\n$r={r_all:.3f}$\nMAE $={mae_all:.1f}$ pp",
-        transform=ax_c.transAxes,
-        va="top",
-        ha="left",
-        fontsize=6.5,
-        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E1", alpha=0.9),
-    )
-    ax_c.set_xlim(0, 105)
-    ax_c.set_ylim(0, 105)
-    ax_c.set_xlabel("Frozen $L_{\\mathrm{pub}}(K)$ predicted delivery (%)")
-    ax_c.set_ylabel("Observed delivery success (%)")
-    ax_c.set_title("Stage B: zero-shot held-out prediction")
-    ax_c.legend(loc="lower right", fontsize=5.9)
-    panel_label(ax_c, "c")
-
-    # --- Panel d: Engineering baseline comparison on ALL held-out conditions (within-capacity schedule ordering) ---
-    ax_d = fig.add_subplot(gs[1, 1])
-    clean_ax(ax_d)
-    hb = df_bench[df_bench["cohort"] == "all_heldout_combined"]
-    b_models = [
-        ("curvature_L_pub_frozen_cal", "Curvature $L_{\\mathrm{pub}}(K)$", PAL["blue"]),
-        ("baseline_poisson_queue", "Poisson queue", PAL["grey"]),
-        ("baseline_rate_only", "Rate-only", PAL["orange"]),
-        ("baseline_per_pub_clock_cv", "Per-pub CV + $K$", PAL["red"]),
-    ]
-    outs = [
-        ("reject_rate", "Rejection\nrate"),
-        ("total_delivery_success", "Delivery\nsuccess"),
-        ("frac_reached_deadline", "Deadline\nreach"),
-        ("useful_deliveries_per_kb", "Deliveries\nper kB"),
-    ]
-    xo = np.arange(len(outs))
-    bw = 0.18
-    off = (np.arange(len(b_models)) - (len(b_models) - 1) / 2.0) * bw
-    for i_m, (mkey, mlab, mcol) in enumerate(b_models):
-        vals = []
-        for ocol, _ in outs:
-            row = hb[(hb["outcome"] == ocol) & (hb["predictor"] == mkey)]
-            vals.append(float(row["pairwise_sign_acc"].iloc[0]) * 100.0 if len(row) else np.nan)
-        ax_d.bar(xo + off[i_m], vals, width=bw * 0.9, color=mcol, label=mlab, edgecolor="white", linewidth=0.3)
-    ax_d.axhline(50.0, linestyle="--", color="#64748B", linewidth=0.8)
-    ax_d.set_xticks(xo)
-    ax_d.set_xticklabels([o[1] for o in outs], fontsize=6.5)
-    ax_d.set_ylim(0, 118)
-    ax_d.set_ylabel("Pairwise schedule-order acc. (%)")
-    ax_d.set_title("Schedule ranking vs. baselines ($n=150$)")
-    ax_d.legend(loc="upper center", ncol=2, fontsize=5.6, columnspacing=0.7)
-    panel_label(ax_d, "d")
-
-    out_pdf = out_dir / "figS14_gossipsub_capacity_scaling.pdf"
-    fig.savefig(out_pdf, dpi=300)
-    fig.savefig(out_dir / "figS14_gossipsub_capacity_scaling.png", dpi=220)
-    plt.close(fig)
-    return out_pdf
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Supplementary Figures S12-S14")
+    parser = argparse.ArgumentParser(description="Generate Supplementary Figures S5 and S10")
     parser.add_argument("--copy-to", type=str, default="", help="Optional directory to copy vector PDFs into")
     args = parser.parse_args()
 
@@ -545,19 +379,16 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     pdfs = []
     if (paths.data_dir / "exp1_alt_reference_models.csv").exists():
-        pdfs.append(make_fig_s12_alt_refs(paths.data_dir, out_dir))
+        pdfs.append(plot_reference_models(paths.data_dir, out_dir))
     if (paths.data_dir / "exp2_songbird_nbda_summary.csv").exists():
-        pdfs.append(make_fig_s13_songbirds(paths.data_dir, out_dir))
-    if (paths.data_dir / "exp3_gossipsub_capacity_summary.csv").exists():
-        pdfs.append(make_fig_s14_gossipsub(paths.data_dir, out_dir))
+        pdfs.append(plot_songbirds(paths.data_dir, out_dir))
 
     for p in pdfs:
-        shutil.copy2(p, paths.figures_dir / p.name)
         if args.copy_to:
             dest = Path(args.copy_to)
             dest.mkdir(parents=True, exist_ok=True)
             shutil.copy2(p, dest / p.name)
-        print(f"[Figures] Saved {p.name} -> {paths.figures_dir / p.name}")
+        print(f"[Figures] Saved {p}")
 
 
 if __name__ == "__main__":

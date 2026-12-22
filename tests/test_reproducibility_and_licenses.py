@@ -1,37 +1,14 @@
 """End-to-end reproducibility, license-gate, figure inventory, and path-hygiene tests."""
 from __future__ import annotations
 
+import csv
+import hashlib
 import os
 import subprocess
 import sys
 from pathlib import Path
 
 from temporal_curvature.paths import get_paths
-
-
-EXPECTED_FIGURES = [
-    "fig1_temporal_atlas.pdf",
-    "fig1_temporal_atlas.png",
-    "fig2_curvature_principle.pdf",
-    "fig3_spreading_crossovers.pdf",
-    "fig4_biology_observation.pdf",
-    "fig5_prediction_control.pdf",
-    "figS1_descriptor_robustness.pdf",
-    "figB2_atlas_structural_geometry.pdf",
-    "figB3_atlas_timing_and_dynamics.pdf",
-    "figS4_response_curvature.pdf",
-    "figS5_spreading_robustness.pdf",
-    "figS6_biological_validation.pdf",
-    "figS7_retrospective_perturbations.pdf",
-    "figS8_live_communication.pdf",
-    "figS9_prospective_validation.pdf",
-    "figS10_observation_effects.pdf",
-    "figS11_domain_extensions.pdf",
-    "figS12_alt_reference_models.pdf",
-    "figS13_songbird_information_diffusion.pdf",
-    "figS14_gossipsub_capacity_scaling.pdf",
-    "atlas_geometry_diagnostics.pdf",
-]
 
 
 def _run_py(args: list[str], check: bool = True) -> subprocess.CompletedProcess:
@@ -50,6 +27,8 @@ def test_cli_self_check():
 def test_fetch_data_offline_license_gate():
     res_list = _run_py(["-m", "experiments.fetch_data", "--list"])
     assert "stroeymeyt2018" in res_list.stdout
+    terms = _run_py(["-m", "experiments.fetch_data", "--licenses"])
+    assert "PROJECTION_CREDITS.csv" in terms.stdout
     # Downloading without --accept-licenses must exit non-zero without touching network
     res_refuse = _run_py(["-m", "experiments.fetch_data", "--zenodo-record", "12345"], check=False)
     assert res_refuse.returncode != 0
@@ -64,12 +43,25 @@ def test_reproduce_core_from_raw_and_46_check_audit():
 
 def test_publication_assets_and_zero_personal_path_leaks():
     p = get_paths()
-    for fname in EXPECTED_FIGURES:
-        fp = p.figures_dir / fname
-        assert fp.exists() and fp.stat().st_size > 10_000, f"Missing or empty figure: {fp}"
+    with (p.figures_dir / "manifest.csv").open(encoding="utf-8", newline="") as source:
+        figures = list(csv.DictReader(source))
+    expected = [str(i) for i in range(1, 6)] + [f"S{i}" for i in range(1, 20)]
+    assert [row["figure"] for row in figures] == expected
+    assert len({row["label"] for row in figures}) == len(expected)
+    pages = [int(row["page"]) for row in figures]
+    assert pages == sorted(set(pages)) and 1 <= pages[0] <= pages[-1] <= 106
+    names = {row["file"] for row in figures}
+    assert len(names) == len(expected)
+    assert names == {f.name for f in p.figures_dir.glob("*.pdf")}
+    for row in figures:
+        fp = p.figures_dir / row["file"]
+        assert fp.stat().st_size > 10_000
+        assert hashlib.sha256(fp.read_bytes()).hexdigest() == row["sha256"], fp
+    assert (p.figures_dir / "fig1_temporal_atlas.png").stat().st_size > 10_000
 
     pdf = p.repo_root / "manuscript" / "Temporal_Network_Curvature_manuscript.pdf"
-    assert pdf.exists() and pdf.stat().st_size > 500_000
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    assert digest in (pdf.parent / "README.md").read_text(encoding="utf-8")
 
     for fp in p.repo_root.rglob("*"):
         if not fp.is_file() or fp.suffix not in (".py", ".go", ".md", ".toml", ".cff"):
@@ -140,9 +132,6 @@ def test_atlas_geometry_outputs_and_lean_curvature_integrity():
     for fname in required_data:
         fp = p.data_dir / fname
         assert fp.exists() and fp.stat().st_size > 100, f"Missing or empty geometry export: {fp}"
-
-    diag_fig = p.figures_dir / "atlas_geometry_diagnostics.pdf"
-    assert diag_fig.exists() and diag_fig.stat().st_size > 10_000
 
     emb = pd.read_csv(p.data_dir / "atlas_embedding_consensus.csv")
     assert len(emb) == 481

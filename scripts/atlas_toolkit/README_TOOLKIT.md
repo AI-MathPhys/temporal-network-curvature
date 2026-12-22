@@ -2,7 +2,7 @@
 
 [Temporal Network Atlas on Zenodo · permanent DOI](https://doi.org/10.5281/zenodo.25033849)
 
-This self-contained MIT-licensed toolkit accompanies the **Temporal Network Atlas** Zenodo dataset release (no external GitHub repository installation required). It enables researchers to unpack the Atlas, compute structural and temporal network properties, run coarse-graining and thinning stability benchmarks, generate the 9-invariant UMAP embedding (and project new networks onto it), and make zero-parameter curvature-principle spreading predictions.
+Use these utilities to inspect individual event arrays and compute descriptors or spreading predictions. For the paper’s cohorts, statistical summaries and UMAP, use the [reproduction guide](../../docs/REPRODUCIBILITY.md). The [file-specific terms](../../docs/atlas_v1.3/DATA_LICENSES.md) apply to every download.
 
 ## Setup
 
@@ -42,21 +42,9 @@ Subjects any shard(s) to timestamp binning ($\Delta/\mu \in \{0, 0.1, 0.5, 2, 10
 python compute_coarse_graining.py --input ./atlas_data/shards --output-dir ./results/coarsening --workers 4
 ```
 
-## 4. Generate the Atlas UMAP Manifold & Project Custom Networks
+## 4. Structural map
 
-Reproduces the 481-system 9-invariant UMAP embedding and Ward clusters from Tier 1 (`fundamental_invariant_umap_481.csv`), with optional projection of any custom `.npz` shard:
-
-```bash
-python generate_atlas_umap.py \
-  --atlas-table ./atlas_data/01_derived_benchmarks/fundamental_invariant_umap_481.csv \
-  --output-dir ./results/umap
-
-# Project a specific shard onto the 481-system Atlas geometry:
-python generate_atlas_umap.py \
-  --atlas-table ./atlas_data/01_derived_benchmarks/fundamental_invariant_umap_481.csv \
-  --project-shard ./atlas_data/shards/Animals_and_cells/bio-intervention-rock-hyrax.npz \
-  --output-dir ./results/umap
-```
+For Figure 1d and Figures S2–S3, use the [387-network display coordinates and projection code](../../data/atlas_consolidated/figure_inputs/fixed_reference/). The [figure inputs](../../data/atlas_consolidated/figure_inputs/) include the separate full refit. Use `network_id` to join records.
 
 ## 5. Predict Spreading, Certified Bounds & Crossover Horizons ($D^*$)
 

@@ -4,8 +4,7 @@
 Raw third-party empirical datasets are NOT bundled inside this MIT repository.
 This utility lets users:
   1. Inspect all 136 upstream archives, license tiers, and redistribution status.
-  2. Download verified permissive upstream datasets (or companion Zenodo Atlas
-     v1.0 multi-license bundles once published) with explicit ``--accept-licenses``.
+  2. Download the Atlas files from Zenodo with explicit ``--accept-licenses``.
   3. Export ``TNC_ATLAS_DIR`` and ``TNC_STROEYMEYT_DIR`` shell variables.
 
 Examples:
@@ -32,14 +31,13 @@ DEFAULT_ZENODO_ATLAS_RECORD = "25033849"
 DEFAULT_ZENODO_ATLAS_DOI = "10.5281/zenodo.25033849"
 
 DIRECT_UPSTREAM_SOURCES = {
-    "temporal_network_atlas_v1": {
+    "temporal_network_atlas": {
         "name": "Temporal Network Atlas (catalogue, event projections, analyses and toolkit)",
         "host": "Zenodo",
         "doi": DEFAULT_ZENODO_ATLAS_DOI,
         "url": f"https://doi.org/{DEFAULT_ZENODO_ATLAS_DOI}",
         "license": "Multi-license (MIT / CC-BY-4.0 / CC0 / ODbL / NC-SA)",
         "permissive": True,
-        "size_approx": "~11.2 GB for the full v1.1 release",
         "note": "Use --zenodo-record --only-permissive --skip-lanl --accept-licenses to skip the designated noncommercial and LANL bundles. Check the terms for each source.",
     },
     "stroeymeyt2018": {
@@ -99,29 +97,29 @@ def cmd_list() -> None:
     print("=== Direct Key Benchmarks ===")
     for k, info in DIRECT_UPSTREAM_SOURCES.items():
         tag = "PERMISSIVE" if info["permissive"] else "RESTRICTED/NC"
+        if info.get("doi") == DEFAULT_ZENODO_ATLAS_DOI:
+            tag = "MIXED"
         print(f"  {k:28s} | {info['license']:38s} | {tag:13s} | {info['url']}")
 
     if cat_pub.exists():
-        csv.field_size_limit(sys.maxsize)
+        csv.field_size_limit(min(sys.maxsize, 2**31 - 1))  # C long is 32-bit on Windows.
         with open(cat_pub, encoding="utf-8", errors="replace") as f:
             rows = list(csv.DictReader(f))
         tiers = collections.Counter(r.get("redistribution_tier", "") for r in rows)
         lics = collections.Counter(r.get("license_spdx", "") for r in rows)
-        print(f"\n=== Temporal Network Atlas v1.0 Catalogue ({len(rows)} records) ===")
+        print(f"\n=== Temporal Network Atlas base catalogue ({len(rows)} records) ===")
         for tier, cnt in tiers.most_common():
             print(f"  {tier:35s}: {cnt:5d} records")
         print("\nTop license classifications:")
         for lic, cnt in lics.most_common(15):
             print(f"  {lic:35s}: {cnt:5d} records")
     else:
-        print(f"\n(Catalogue {cat_pub} not found; run scripts/build_zenodo_atlas.py or download Tier 1 ZIP.)")
+        print(f"\n(Catalogue {cat_pub} not found; see docs/atlas_v1.3/ for the Atlas inventory.)")
 
 
 def cmd_licenses() -> None:
     p = get_paths()
-    doc = p.repo_root / "docs" / "DATA_LICENSES.md"
-    if not doc.exists():
-        doc = p.repo_root / "DATA_LICENSES.md"
+    doc = p.repo_root / "docs" / "atlas_v1.3" / "DATA_LICENSES.md"
     if doc.exists():
         print(doc.read_text(encoding="utf-8"))
     else:

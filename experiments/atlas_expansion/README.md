@@ -1,6 +1,6 @@
 # Reproducing the Atlas extension
 
-Read the [scientific report](../../data/atlas_expansion/README.md) and [validation notes](../../data/atlas_expansion/VALIDATION.md) first. The repository supplies the code and results. Rebuilding from source requires access to the underlying archives and historical shards. The six time-indexed NPZ files, private Parquet partitions, service keys and detector recordings must remain in private scratch space.
+Read the [sample and prediction guide](../../data/atlas_expansion/README.md) and [validation notes](../../data/atlas_expansion/VALIDATION.md) first. The repository supplies the code and results. Rebuilding from source requires access to the underlying archives and input shards. The six time-indexed NPZ files, private Parquet partitions, service keys and detector recordings must remain in private scratch space.
 
 ## Environment and layout
 
@@ -8,7 +8,7 @@ The run used Windows, PowerShell 7 with .NET, Python 3.12.10, 16 logical process
 
 Tested Python packages included numpy 2.5.1, pandas 3.0.5, scipy 1.18.1, pyarrow 25.0.1, duckdb 2.0.1, scikit-learn 1.9.0, numba 0.67.0, h5py 3.16.0, networkx 3.6.1, igraph 1.0.0, leidenalg 0.12.0, umap-learn 0.5.12, matplotlib 3.11.1, statsmodels 0.15.0 and psutil 7.2.2. Install the repository requirements first. Run from the repository root with assertions enabled. Use fresh scratch directories whenever code, input identity or protocol changes. Stages reuse existing partition files and simulation checkpoints.
 
-Set $base to the private Atlas workspace. It contains datasets/temporal_event_atlas/raw, datasets/atlas_consolidation/outputs/atlas_inventory.csv (paths relative to the store, SHA-256 digests) and output/atlas_v1_1/rechecked/overlay.csv (corrected stream IDs, paths and digests). Supply the original NPZ inputs listed in recovery_inputs.csv in $work/inputs. Supply the catalogue from Supplementary Data 1. The companion data and configs directories must include the original Atlas benchmark files.
+Set $base to the private Atlas workspace. It contains datasets/temporal_event_atlas/raw, datasets/atlas_consolidation/outputs/atlas_inventory.csv (paths relative to the store, SHA-256 digests) and `overlay.csv` (corrected stream IDs, paths and digests). Supply the original NPZ inputs listed in recovery_inputs.csv in $work/inputs. Supply the catalogue from Supplementary Data 1. The companion data and configs directories must include the original Atlas benchmark files.
 
 ```powershell
 $ErrorActionPreference='Stop'
@@ -23,7 +23,7 @@ $store="$base/datasets/temporal_event_atlas"
 $raw="$store/raw"
 $code='experiments/atlas_expansion'
 $out="$work/rebuilt"
-$catalogue='../tn-atlas-latex/supplementary_data_1/complete_catalogue.csv'
+$catalogue='supplementary_data_1/complete_catalogue.csv'
 New-Item -ItemType Directory -Force -Path $root,$out
 python -m pytest tests/test_strict_dense.py tests/test_atlas381_programme.py
 python experiments/theory_benchmarks/exp_atlas_recovery.py --atlas-dir "$work/inputs" --work "$work/results" --workers 2 --fast
@@ -51,7 +51,7 @@ foreach ($kind in 'google','alibaba','mawi','nasdaq') {
 python "$code/routing.py" $root
 python "$code/solana.py" $root
 python "$code/quantum.py" $raw "$root/quantum"
-python "$code/corrections.py" $base $root
+python "$code/corrections.py" $base $root "$base/overlay.csv"
 python "$code/checks.py" $root
 python "$code/chains.py" $root
 python "$code/stream_checks.py" $root
