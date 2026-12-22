@@ -7,16 +7,26 @@ import time
 from pathlib import Path
 import fleet as cloud
 from fleet import require
-from core.controller import clocks, trial
+from core.controller import clocks, trial, check_clock
 from core.design import digest, write
 
-def ready(cmds,start,limit):
+def resample(state):
+    # Request additional samples only between trials from the configured sources.
+    cloud.parallel(lambda i: cloud.remote(state,i,"chronyc refresh && chronyc burst 2/4"),range(4))
+    time.sleep(12)
+    cloud.parallel(lambda i: cloud.remote(state,i,"chronyc reselect"),range(4))
+
+def ready(cmds,start,limit,state):
     # Wait up to ten minutes before a start. The timing thresholds never change.
     deadline=min(start+limit-300,time.time()+600)
+    refresh_at=time.time()+110
     while time.time()<deadline:
         try:
             return clocks(cmds,6.5)
         except ValueError:
+            if time.time()>refresh_at:
+                resample(state)
+                refresh_at=time.time()+150
             time.sleep(8)
     raise RuntimeError("6.5 ms readiness wait exhausted or time guard")
 
@@ -66,14 +76,24 @@ def measure(prefix,f,h):
         deploy = ([cloud.overlay(i) for i in range(4)], cmds, "/root/pilot")
         # Require three consecutive strict readiness checks before publishing.
         readings = []
-        for _ in range(40):
+        attempts=[]
+        for index in range(85):
+            if index in (16,37,58):
+                resample(state)
+                readings.clear()
             try:
-                readings.append(clocks(cmds, 6.5))
+                q=clocks(cmds, float("inf"))
+                bound=sum(sorted(map(check_clock,q))[-2:])
+                attempts.append(bound)
+                if bound>6.5:
+                    raise ValueError("preflight")
+                readings.append(q)
             except ValueError:
                 readings.clear()
             if len(readings) == 3:
                 break
             time.sleep(6)
+        write(ROOT/"startup-bounds.json",attempts)
         require(len(readings) == 3, "6.5 ms pairwise readiness failed")
         write(ROOT / "readiness.json", readings)
         for ix, r in enumerate(rows):
@@ -96,7 +116,7 @@ def measure(prefix,f,h):
                 and forecast < (3.25 if f else 1.00),
                 "stop at budget guard",
             )
-            ready(cmds,start,limit)
+            ready(cmds,start,limit,state)
             print("Starting", r["run_id"], flush=True)
             path = ROOT / r["run_id"]
             for attempt in range(3):
@@ -129,7 +149,7 @@ def measure(prefix,f,h):
                         flush=True,
                     )
                     time.sleep(7)
-                    ready(cmds,start,limit)
+                    ready(cmds,start,limit,state)
             if not f:
                 require(s["quality_ok"], "invalid pilot, stop")
             print("Quality", s["quality_ok"], flush=True)
