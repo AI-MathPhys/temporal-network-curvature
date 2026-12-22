@@ -51,6 +51,7 @@ jobs:
           CERT: ${{ vars.TNC696_CERT }}
         run: |
           /usr/bin/python3 -c "from cryptography.hazmat.primitives.ciphers.aead import AESGCM"
+          /usr/bin/python3 -c "import transfer696.run, campaign; assert 'numpy' not in __import__('sys').modules"
           python3 -m venv "$RUNNER_TEMP/env"
           "$RUNNER_TEMP/env/bin/pip" install --only-binary=:all: numpy==2.5.1 cryptography==46.0.5
           mkdir -p build

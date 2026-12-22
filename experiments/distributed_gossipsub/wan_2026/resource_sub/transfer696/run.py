@@ -9,8 +9,6 @@ import fleet as cloud
 from fleet import require
 from core.controller import clocks, trial
 from core.design import digest, write
-from hosted import ROOT, BINARY, WORKER
-from transfer696.design import prepare,SITES
 
 def ready(cmds,start,limit):
     # Wait up to ten minutes before a start. The timing thresholds never change.
@@ -23,6 +21,8 @@ def ready(cmds,start,limit):
     raise RuntimeError("6.5 ms readiness wait exhausted or time guard")
 
 def measure(prefix,f,h):
+    from hosted import ROOT, BINARY, WORKER
+    from transfer696.design import prepare,SITES
     cfg,rows=prepare(f,h)
     require(digest(BINARY.read_bytes())==WORKER and cloud.SITES==SITES,"build or regions")
     grant=json.loads(os.environ.pop("START_GRANT"))
@@ -175,15 +175,15 @@ def main():
     if sys.argv[1:]==["measure"]:
         measure(prefix,f,h)
     elif sys.argv[1:]==["remove"]:
-        import campaign
         g=json.loads(e.pop("RS_CURRENT"))
         for attempt in range(5):
             try:
                 if g["expires"]<time.time()+120:
+                    import campaign
                     g=campaign.refresh(g)
                     print("Emergency renewal for cleanup",flush=True)
                 e["TNC_TOKEN"]=g["access"]
-                campaign.verify_account()
+                require(cloud.request("/account")["account"]["team"]["name"]==e["RS_TEAM"],"wrong team")
                 cloud.cleanup(prefix)
                 break
             except (OSError,cloud.Fail):
