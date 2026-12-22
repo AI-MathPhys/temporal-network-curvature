@@ -1,3 +1,0 @@
-test,estimate,lo,hi,valid,attempted
-holdout relative yield for five vs nine,0.863705623,0.629613983,1.17796203,9985,10000
-drop FS weight conflicts,0.202922078,,,0,0

@@ -1,7 +1,0 @@
-stage,scope,blocks,saving,passed,valid_resamples,lower,upper,fraction_joint_success,pacing,delay,feedback,guided
-pilot,all,4,0.0,False,4000,0.0,0.0,0.0,inf,155.0,155.0,155.0
-pilot,complete_qc,3,0.0,False,4000,0.0,0.0,0.0,inf,155.0,155.0,155.0
-holdout,all,24,0.0,False,4000,-0.16129032258064524,0.13888888888888884,0.0,inf,180.0,155.0,155.0
-holdout,complete_qc,4,0.0,False,4000,0.0,0.0,0.0,inf,155.0,155.0,155.0
-repeat,all,24,0.0,False,4000,0.0,0.0,0.0,inf,180.0,155.0,155.0
-repeat,complete_qc,16,0.0,False,4000,0.0,0.0,0.0,inf,155.0,155.0,155.0

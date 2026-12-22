@@ -1,9 +1,0 @@
-{
-  "hash": "0dc988c908db807bd6a2adb168084e7ed4026bcaff778f364ad6b8ce50a55103",
-  "blocks": 24,
-  "target": 0.9,
-  "reliability": 0.9,
-  "saving": 0.2,
-  "degradation": 0.01,
-  "deadline_ms": 100
-}

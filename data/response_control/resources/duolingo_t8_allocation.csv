@@ -1,4 +1,0 @@
-contrast,description,gain_pp,ci_lo_pp,ci_hi_pp
-T8_selected_vs_reverse_pooled,"(3->error, 1->correct) minus (1->error, 3->correct), pooled",4.757568869073103,4.005182551671755,5.7255985581549265
-T8_selected_vs_reverse_within_user_day_lag_FE,"(3->error, 1->correct) minus (1->error, 3->correct), within-user-day-lag FE",1.3565875828526726,1.067106416081217,1.6270329634223992
-T8_selected_vs_equal_2plus2_pooled,"(3->error, 1->correct) minus (2->error, 2->correct), pooled",0.8613936922580612,0.5437341592419009,1.2436410488090057

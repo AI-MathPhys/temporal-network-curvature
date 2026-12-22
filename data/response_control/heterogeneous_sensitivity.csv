@@ -1,7 +1,0 @@
-suite,controller,n,maximum_error,success,throughput,switches
-part9a_hetero_latency,curvature_adaptive_phase,18,0,0.9694958847736626,524.9583333333334,0.0
-part9a_hetero_latency,static_uniform_stagger,18,0,0.8979681069958847,485.2083333333333,0.0
-part9b_regime_shift,adaptive_rate_control,18,0,0.9052697896163647,227.23611111111111,0.0
-part9b_regime_shift,curvature_adaptive_phase,18,0,0.8723341596857992,482.4166666666667,0.6666666666666666
-part9b_regime_shift,static_latency_aware,18,0,0.804434864246696,448.375,0.0
-part9b_regime_shift,static_uniform_stagger,18,0,0.7786617065121768,417.56944444444446,0.0
