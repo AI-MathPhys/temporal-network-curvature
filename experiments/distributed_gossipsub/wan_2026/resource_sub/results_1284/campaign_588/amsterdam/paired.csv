@@ -1,0 +1,18 @@
+arm,resource,contrast,paired_difference_pp,bootstrap_lower,bootstrap_upper,blocks
+T4,35,guided - staggered,14.9602,12.1431,17.2404,8
+T4,35,guided - delay,-0.5,-3.244,2.4249,8
+T4,43,guided - staggered,12.8226,11.1678,14.5827,8
+T4,43,guided - delay,0.13,-1.3092,1.473,8
+T4,64,guided - staggered,3.5877,3.0595,4.0958,8
+T4,64,guided - delay,-0.1532,-0.8932,0.375,8
+T4,unlimited,guided - staggered,0.0,0.0,0.0,8
+T4,unlimited,guided - delay,0.1048,0.0,0.2661,8
+T6,40.0,guided - staggered,3.2641,1.5806,5.125,8
+T6,40.0,guided - delay,-0.8992,-2.4048,0.6845,8
+T6,40.0,guided - feedback,2.4304,0.3501,4.8387,8
+T6,41.0,guided - staggered,1.1174,-3.0896,4.443,8
+T6,41.0,guided - delay,1.9723,-2.3914,5.7885,8
+T6,41.0,guided - feedback,1.7122,-0.6217,3.4209,8
+T6,46.0,guided - staggered,1.9062,0.4525,3.6962,8
+T6,46.0,guided - delay,0.3337,0.1673,0.5373,8
+T6,46.0,guided - feedback,-0.0282,-0.2072,0.1542,8

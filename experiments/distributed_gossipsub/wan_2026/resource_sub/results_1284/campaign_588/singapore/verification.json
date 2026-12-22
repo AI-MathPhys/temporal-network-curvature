@@ -1,0 +1,71 @@
+[
+  {
+    "analysis_group": "Singapore transfer",
+    "binary": "f759426af2ff30e0c22ceb5350eb103458ce1145652b932a08427e5cca290aa7",
+    "cleanup_verified": true,
+    "commit": "9a11567ead29316bb7aab5e67aaa36f6d5dff042",
+    "compute_usd_upper_estimate": 1.6896008503768178,
+    "deployment": "F2",
+    "fleet": 2,
+    "machine": "c-4",
+    "max_clock_ms": 3.8862579999999998,
+    "max_host_p95_ms": 0.201318,
+    "plan": "d07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261",
+    "regions": [
+      "sfo2",
+      "nyc1",
+      "lon1",
+      "sgp1"
+    ],
+    "setup_retries": 0,
+    "trial_count": 192,
+    "tx_gib_latest_check": 19.150248213671148,
+    "valid": 192
+  },
+  {
+    "analysis_group": "Singapore transfer",
+    "binary": "f759426af2ff30e0c22ceb5350eb103458ce1145652b932a08427e5cca290aa7",
+    "cleanup_verified": true,
+    "commit": "9a11567ead29316bb7aab5e67aaa36f6d5dff042",
+    "compute_usd_upper_estimate": 1.0853798582818772,
+    "deployment": "F3a",
+    "fleet": 3,
+    "machine": "c-4",
+    "max_clock_ms": 6.5498924999999995,
+    "max_host_p95_ms": 0.186476,
+    "plan": "d07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261",
+    "regions": [
+      "sfo2",
+      "nyc1",
+      "lon1",
+      "sgp1"
+    ],
+    "setup_retries": 0,
+    "trial_count": 128,
+    "tx_gib_latest_check": 13.092560862191021,
+    "valid": 128
+  },
+  {
+    "analysis_group": "Singapore transfer",
+    "binary": "f759426af2ff30e0c22ceb5350eb103458ce1145652b932a08427e5cca290aa7",
+    "cleanup_verified": true,
+    "commit": "f0ff2f1b63e3de39b29ce2043ec7637071e64f4d",
+    "compute_usd_upper_estimate": 0.5811823577019903,
+    "deployment": "F3b",
+    "fleet": 3,
+    "machine": "c-4",
+    "max_clock_ms": 2.7939195000000003,
+    "max_host_p95_ms": 0.157616,
+    "plan": "d07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261",
+    "regions": [
+      "sfo2",
+      "nyc1",
+      "lon1",
+      "sgp1"
+    ],
+    "setup_retries": 0,
+    "trial_count": 64,
+    "tx_gib_latest_check": 6.4292326075956225,
+    "valid": 64
+  }
+]
