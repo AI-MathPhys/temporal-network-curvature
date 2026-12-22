@@ -1,0 +1,198 @@
+"""Single, revision-pinned deployment. No entry point outside GitHub Actions."""
+import ipaddress
+import json
+import os
+import sys
+import time
+from pathlib import Path
+import fleet as cloud
+from fleet import require
+from core.controller import clocks, trial
+from core.design import digest, write
+from hosted import ROOT, BINARY, WORKER
+from transfer696.design import prepare,SITES
+
+def ready(cmds,start,limit):
+    # Wait up to ten minutes before a start. The timing thresholds never change.
+    deadline=min(start+limit-300,time.time()+600)
+    while time.time()<deadline:
+        try:
+            return clocks(cmds,6.5)
+        except ValueError:
+            time.sleep(8)
+    raise RuntimeError("6.5 ms readiness wait exhausted or time guard")
+
+def measure(prefix,f,h):
+    cfg,rows=prepare(f,h)
+    require(digest(BINARY.read_bytes())==WORKER and cloud.SITES==SITES,"build or regions")
+    grant=json.loads(os.environ.pop("START_GRANT"))
+    require(grant["expires"]>time.time()+720 and "refresh" not in grant,"startup lifetime")
+    os.environ["TNC_TOKEN"]=grant["access"]
+    require(cloud.request("/account")["account"]["team"]["name"]==os.environ["RS_TEAM"],"wrong team")
+    require(not any(x["name"].startswith("tncrs-") for x in cloud.listing("droplets","droplets")),"another rental")
+    limit=18000 if f else 3600
+    cloud.preflight(prefix)
+    addr = str(
+        ipaddress.IPv4Address(
+            cloud.run(
+                ["curl", "-4fsS", "--max-time", "10", "https://checkip.amazonaws.com/"]
+            )
+            .decode()
+            .strip()
+        )
+    )
+    state = Path(os.environ["RUNNER_TEMP"]) / prefix
+    state.mkdir(mode=0o700)
+    ROOT.mkdir(parents=True, exist_ok=False)
+    start = time.time()
+    write(
+        ROOT / "lock.json",
+        {
+            "prefix": prefix,
+            "fleet": f,
+            "regions": cloud.SITES,
+            "analysis_group": "SG696",
+            "machine": cloud.machine(prefix)[0],
+            "created": start,
+            "commit": os.environ["GITHUB_SHA"],
+            "binary": WORKER,
+            "plan": h,
+        },
+    )
+    try:
+        cloud.provision(state, prefix, addr, BINARY)
+        del os.environ["TNC_TOKEN"]
+        cmds = [cloud.ssh(state, i) for i in range(4)]
+        deploy = ([cloud.overlay(i) for i in range(4)], cmds, "/root/pilot")
+        # Require three consecutive strict readiness checks before publishing.
+        readings = []
+        for _ in range(40):
+            try:
+                readings.append(clocks(cmds, 6.5))
+            except ValueError:
+                readings.clear()
+            if len(readings) == 3:
+                break
+            time.sleep(6)
+        require(len(readings) == 3, "6.5 ms pairwise readiness failed")
+        write(ROOT / "readiness.json", readings)
+        for ix, r in enumerate(rows):
+            tx = cloud.parallel(
+                lambda i: int(
+                    cloud.remote(
+                        state, i, "cat /sys/class/net/eth0/statistics/tx_bytes"
+                    )
+                ),
+                range(4),
+            )
+            age = time.time() - start
+            forecast = (age + 480) * 0.5 / 3600 + (sum(tx) / 2**30 + 1) * 0.01
+            write(
+                ROOT / f"budget-{ix:03}.json",
+                {"age": age, "tx": tx, "forecast": forecast},
+            )
+            require(
+                age + 300 < limit
+                and forecast < (3.25 if f else 1.00),
+                "stop at budget guard",
+            )
+            ready(cmds,start,limit)
+            print("Starting", r["run_id"], flush=True)
+            path = ROOT / r["run_id"]
+            for attempt in range(3):
+                try:
+                    s = trial(
+                        path,
+                        cfg,
+                        r,
+                        BINARY,
+                        deployment=deploy,
+                        phases=cfg["phases"][r["schedule"]],
+                    )
+                    break
+                except (RuntimeError, ValueError) as exc:
+                    # Start orders are issued only after manifest.json is written.
+                    if (
+                        attempt == 2
+                        or not path.is_dir()
+                        or (path / "manifest.json").exists()
+                    ):
+                        raise
+                    if any(p.suffix != ".stderr" for p in path.iterdir()):
+                        raise
+                    saved = ROOT.parent / "unmeasured"
+                    saved.mkdir(exist_ok=True)
+                    path.rename(saved / (r["run_id"] + f"-{attempt}"))
+                    print(
+                        "Setup failed before start barrier",
+                        type(exc).__name__,
+                        flush=True,
+                    )
+                    time.sleep(7)
+                    ready(cmds,start,limit)
+            if not f:
+                require(s["quality_ok"], "invalid pilot, stop")
+            print("Quality", s["quality_ok"], flush=True)
+            if f and (ix + 1) % 28 == 0:
+                checkpoint = Path(os.environ["RUNNER_TEMP"]) / "milestone.der"
+                import subprocess
+
+                with subprocess.Popen(
+                    ["tar", "-czf", "-", "-C", "runs", "live"],
+                    stdout=subprocess.PIPE,
+                    env=cloud.env_clean(),
+                ) as src:
+                    subprocess.run(
+                        [
+                            "openssl",
+                            "cms",
+                            "-encrypt",
+                            "-binary",
+                            "-aes256",
+                            "-outform",
+                            "DER",
+                            "-out",
+                            str(checkpoint),
+                            str(checkpoint.parent / "receiver.pem"),
+                        ],
+                        stdin=src.stdout,
+                        env=cloud.env_clean(),
+                        check=True,
+                    )
+                    require(src.wait(timeout=60) == 0, "checkpoint")
+                checkpoint.replace(checkpoint.with_name("snapshot.der"))
+    finally:
+        os.environ.pop("TNC_TOKEN",None)
+
+def main():
+    e=os.environ
+    f=int(e["NUMBER"])
+    h=e["LOCK"]
+    require(f in range(4) and e["GITHUB_EVENT_NAME"]=="workflow_dispatch"
+        and e["GITHUB_RUN_ATTEMPT"]=="1" and e["PILOT_RUN"]==e["GITHUB_RUN_ID"]
+        and e["APPROVED"]==e["GITHUB_SHA"]+":"+str(f)+":"+h,"unapproved job")
+    prefix=cloud.identity()
+    if sys.argv[1:]==["measure"]:
+        measure(prefix,f,h)
+    elif sys.argv[1:]==["remove"]:
+        import campaign
+        g=json.loads(e.pop("RS_CURRENT"))
+        for attempt in range(5):
+            try:
+                if g["expires"]<time.time()+120:
+                    g=campaign.refresh(g)
+                    print("Emergency renewal for cleanup",flush=True)
+                e["TNC_TOKEN"]=g["access"]
+                campaign.verify_account()
+                cloud.cleanup(prefix)
+                break
+            except (OSError,cloud.Fail):
+                if attempt==4: raise
+                time.sleep(8)
+        write(Path("cleanup.json"),dict(verified_empty=True,finished=time.time(),prefix=prefix,
+              fleet=f,commit=e["GITHUB_SHA"],revocation_requested=False))
+    else:
+        raise RuntimeError("unknown action")
+
+if __name__=="__main__":
+    main()

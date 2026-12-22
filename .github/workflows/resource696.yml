@@ -1,0 +1,120 @@
+name: Singapore common allocation 696
+run-name: SG696 Fleet ${{ inputs.number }} revision ${{ github.sha }}
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        type: choice
+        options: ['0', '1', '2', '3']
+        required: true
+      lock:
+        description: Exact frozen SHA-256
+        type: string
+        required: true
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: tnc-resource-sub
+  cancel-in-progress: false
+env:
+  PILOT_RUN: ${{ github.run_id }}
+  PILOT_ATTEMPT: ${{ github.run_attempt }}
+  NUMBER: ${{ inputs.number }}
+  LOCK: ${{ inputs.lock }}
+  APPROVED: ${{ vars.TNC696_LOCK }}
+  OPENBLAS_NUM_THREADS: "1"
+  CGO_ENABLED: "0"
+defaults:
+  run:
+    working-directory: experiments/distributed_gossipsub/wan_2026/resource_sub
+jobs:
+  measure:
+    if: >-
+      github.repository == 'AI-MathPhys/temporal-network-curvature' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      vars.TNC696_LOCK == format('{0}:{1}:{2}',github.sha,inputs.number,inputs.lock)
+    environment: tnc-rs-runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 335
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Test and verify frozen plan and binary
+        env:
+          CERT: ${{ vars.TNC696_CERT }}
+        run: |
+          /usr/bin/python3 -c "from cryptography.hazmat.primitives.ciphers.aead import AESGCM"
+          python3 -m venv "$RUNNER_TEMP/env"
+          "$RUNNER_TEMP/env/bin/pip" install --only-binary=:all: numpy==2.5.1 cryptography==46.0.5
+          mkdir -p build
+          go -C worker build -mod=readonly -buildvcs=false -trimpath -o ../build/wan ./cmd/wan
+          echo 'f759426af2ff30e0c22ceb5350eb103458ce1145652b932a08427e5cca290aa7  build/wan' | sha256sum -c -
+          echo 'd07f35edbf575f5b1b7025339d9d95b9579c1774cd3ce5a871ef8960d2e45261  confirmation/plan.json' | sha256sum -c -
+          "$RUNNER_TEMP/env/bin/python" -m unittest -q
+          printf '%s\n' "$CERT" > "$RUNNER_TEMP/receiver.pem"
+          openssl x509 -in "$RUNNER_TEMP/receiver.pem" -checkend 86400 -noout
+          openssl cms -encrypt -binary -aes256 -outform DER -in protocol.py -out "$RUNNER_TEMP/test.der" "$RUNNER_TEMP/receiver.pem"
+          "$RUNNER_TEMP/env/bin/python" -m transfer696.design
+      - name: Check single dispatch for this deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          test "$APPROVED" = "$GITHUB_SHA:$NUMBER:$LOCK"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/resource696.yml/runs?event=workflow_dispatch&per_page=100" | jq -r --arg title "SG696 Fleet $NUMBER revision $GITHUB_SHA" '.workflow_runs[]|select(.display_title==$title)|.id' > "$RUNNER_TEMP/launches"
+          test "$(cat "$RUNNER_TEMP/launches")" = "$GITHUB_RUN_ID"
+      - name: Run Singapore assignments
+        id: paid
+        timeout-minutes: ${{ inputs.number == '0' && 65 || 305 }}
+        env:
+          START_GRANT: ${{ secrets.TNC696_START }}
+          RS_TEAM: ${{ secrets.TNC696_TEAM }}
+        run: '"$RUNNER_TEMP/env/bin/python" -u -m transfer696.run measure'
+      - name: Encrypt logs including incomplete trials
+        if: always() && steps.paid.outcome != 'skipped'
+        run: |
+          set -eo pipefail
+          if test -d runs/live; then echo "$GITHUB_SHA" > runs/live/workflow-commit.txt; fi
+          if test -d runs/live; then
+            tar -czf - -C runs . | openssl cms -encrypt -binary -aes256 -outform DER -out "$RUNNER_TEMP/result.der" "$RUNNER_TEMP/receiver.pem"
+          elif test -f "$RUNNER_TEMP/snapshot.der"; then
+            cp "$RUNNER_TEMP/snapshot.der" "$RUNNER_TEMP/result.der"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.paid.outcome != 'skipped'
+        with:
+          name: fleet-${{ inputs.number }}
+          path: ${{ runner.temp }}/result.der
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error
+  remove:
+    environment: tnc-rs-runtime
+    if: always() && needs.measure.result != 'skipped'
+    needs: measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          sparse-checkout: experiments/distributed_gossipsub/wan_2026/resource_sub
+      - name: Remove owned resources and verify deletion
+        env:
+          RS_CURRENT: ${{ secrets.TNC_RS_CURRENT }}
+          RS_TEAM: ${{ secrets.TNC696_TEAM }}
+        run: /usr/bin/python3 -u -m transfer696.run remove
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: teardown-${{ inputs.number }}
+          path: experiments/distributed_gossipsub/wan_2026/resource_sub/cleanup.json
+          retention-days: 14
+          if-no-files-found: error

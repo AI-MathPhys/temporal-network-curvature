@@ -1,0 +1,17 @@
+# Singapore scheduling transfer · 696 trials
+
+This independent campaign holds receiver slot allocation fixed between schedules. It does not re-use earlier trial outcomes as validation. Same worker and 140 ms deadline as the [prior transfer](../continuation/geography.json). One dedicated c-4 in each of SFO2, NYC1, LON1 and SGP1. All trials have 32 peers, 16 publishers, 50 cycles, 512-byte messages and 24,800 eligible publication–recipient pairs.
+
+## Calibration and prospective design
+
+The calibration fleet runs synchronized and evenly staggered traffic without admission limits on 12 new topologies. Fit the existing delay-aware baseline and curvature-guided phases to the same acceptance traces. Retain the original Amsterdam guided phases as a transfer control. No filtering on delivery performance. Require timing and protocol quality and verified deletion before freezing the phases. Use independent topologies from those in the 588-trial campaign.
+
+Three fresh fleets each test eight new topologies. Each block shuffles the four policies and seven budgets (40, 48, 56, 64, 72, 80 and unrestricted). Keep this grid regardless of calibration outcomes. Assign equally across sites, then as equally as possible within each site. A prespecified random receiver order within each site is common to all schedules and nested across budgets. Only phases differ between policies within a block and budget. This differs from the old policy-specific allocation experiment. A budget means total admission slots per 20 ms, not compute cost. The same calibration fits are used on all three fleets.
+
+## Analysis fixed before launch
+
+Primary comparison is Singapore guided minus transferred Amsterdam guided, averaged equally over the six finite budgets within each block. Secondary comparisons use Singapore delay-aware and ordinary staggering. Report matched differences by fleet, two-sided descriptive 95% percentile intervals from 4,000 paired block resamples (seed 69620261221 plus fleet index) and direction across the three deployments. Per-budget means and uncapped controls are descriptive. Resource target is a 25% reduction against both delay-aware and staggered.
+
+Count first completed deliveries within 140 ms of attempted send over all eligible pairs. Rejections, missing and late deliveries fail. Test sensitivity at 132 and 148 ms for cross-host pairs only. Block success is at least 90% timely. A qualifying level needs 7/8 scheduled block successes on each deployment, qualifying uncapped controls and a passing high budget. For a robust saving compare conservative local against optimistic baselines, reporting unbracketed thresholds and any nonmonotonicity. Do not interpolate savings. Retain all measurements. A quality failure excludes the full matched block and counts as no success. No repeated measured trials. Never pool across an interrupted deployment to satisfy reliability. Treat separated segments as descriptive.
+
+Require pre-start pairwise clock uncertainty at most 6.5 ms and the existing measurement gates (8 ms, 1 ms median and 3 ms p95 publication error). Wait on clock readiness before a trial for up to ten minutes within the time guard. Preserve raw records encrypted. Verify worker and assignment hashes, manifests, timing and deletion receipts. Only manual dispatch for the locked revision, fleet and plan. Separate cleanup runs even on failure. Remove transient GitHub access after the last deployment while preserving the local session.
