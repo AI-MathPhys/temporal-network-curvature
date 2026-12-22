@@ -34,6 +34,14 @@ def measure(prefix,f,h):
     from hosted import ROOT, BINARY, WORKER
     from transfer696.design import prepare,SITES
     cfg,rows=prepare(f,h)
+    require(f in (2,3),"only unfinished deployments")
+    # Run 50982018387 stopped before start 97. Preserve the original order.
+    start_index=96 if f==2 else 0
+    rows=rows[start_index:]
+    if f==2:
+        names="".join(r["run_id"]+"\n" for r in rows)
+        require(len(rows)==128 and digest(names.encode())==
+            "d283c0f0c4c12c5a9de3dce1098cdef09136a58dbf898d321e194cf77c8d9d77","wrong suffix")
     require(digest(BINARY.read_bytes())==WORKER and cloud.SITES==SITES,"build or regions")
     grant=json.loads(os.environ.pop("START_GRANT"))
     require(grant["expires"]>time.time()+720 and "refresh" not in grant,"startup lifetime")
@@ -96,7 +104,7 @@ def measure(prefix,f,h):
         write(ROOT/"startup-bounds.json",attempts)
         require(len(readings) == 3, "6.5 ms pairwise readiness failed")
         write(ROOT / "readiness.json", readings)
-        for ix, r in enumerate(rows):
+        for ix, r in enumerate(rows,start=start_index):
             tx = cloud.parallel(
                 lambda i: int(
                     cloud.remote(
