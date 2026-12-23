@@ -98,9 +98,9 @@ def test_three_validation_programmes_artifacts_integrity():
     assert m3["sync_vs_staggered_pub_cv"]["staggered_mean_cv"] < 1e-9
 
     for fig_name in (
-        "figS12_alt_reference_models.pdf",
-        "figS13_songbird_information_diffusion.pdf",
-        "figE_capacity_prediction.pdf",
+        "figS5_reference_models.pdf",
+        "figS10_songbird_diffusion.pdf",
+        "figS17_capacity_prediction.pdf",
     ):
         fp = p.figures_dir / fig_name
         assert fp.exists() and fp.stat().st_size > 10_000, f"Missing/empty figure {fp}"

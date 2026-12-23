@@ -226,9 +226,8 @@ def plot_reference_models(data_dir: Path, out_dir: Path) -> Path:
     ax_d.legend(loc="upper right", fontsize=6.1, ncol=1)
     panel_label(ax_d, "d")
 
-    out_pdf = out_dir / "figS12_alt_reference_models.pdf"
+    out_pdf = out_dir / "figS5_reference_models.pdf"
     fig.savefig(out_pdf, dpi=300)
-    fig.savefig(out_dir / "figS12_alt_reference_models.png", dpi=220)
     plt.close(fig)
     return out_pdf
 
@@ -362,9 +361,8 @@ def plot_songbirds(data_dir: Path, out_dir: Path) -> Path:
     ax_d.legend(loc="upper right", fontsize=6.0)
     panel_label(ax_d, "d", x=-0.24)
 
-    out_pdf = out_dir / "figS13_songbird_information_diffusion.pdf"
+    out_pdf = out_dir / "figS10_songbird_diffusion.pdf"
     fig.savefig(out_pdf, dpi=300)
-    fig.savefig(out_dir / "figS13_songbird_information_diffusion.png", dpi=220)
     plt.close(fig)
     return out_pdf
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -59,8 +60,13 @@ def test_publication_assets_and_zero_personal_path_leaks():
     assert readme.count("[![Figure ") == 1
     first = Path(figures[0]["file"])
     assert f'/figures/{first.stem}.png)](figures/{first.name})' in readme
+    tex = (p.repo_root / "manuscript" / "figures.tex").read_text(encoding="utf-8")
+    assert re.findall(r"\\includegraphics\{([^}]+)\}", tex) == [r["file"] for r in figures]
+    assert re.findall(r"\\label\{([^}]+)\}", tex) == [r["label"] for r in figures]
     for row in figures:
         fp = p.figures_dir / row["file"]
+        assert re.fullmatch(rf"fig{row['figure']}(_[a-z]+)+\.pdf", fp.name)
+        assert row["label"] == "fig:" + fp.stem.removeprefix("fig")
         assert f"| [{row['figure']}]({fp.name}) | {row['page']} |" in index
         assert fp.stat().st_size > 10_000
         assert hashlib.sha256(fp.read_bytes()).hexdigest() == row["sha256"], fp

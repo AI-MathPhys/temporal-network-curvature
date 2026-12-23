@@ -18,14 +18,14 @@ python coordination.py inputs work
 python censoring.py work
 python flights.py inputs work
 python verify.py --work work
-python figure.py work/results encounters.pdf
+python figure.py work/results figS12_encounter_definitions.pdf
 ```
 
 The full check recounts directed routes from local timestamps and compares every regenerated CSV and JSON result with the published tables. Use a separate work directory so the published files remain an independent reference. For an optional catalogue check, install h5py and run `python verify.py --chemistry inputs/raw/Chemical_reaction_systems/transition1x/Transition1x.h5`. This checks configuration shapes and split membership without treating optimization steps as a clock.
 
 The [active-particle extension](particles/README.md) recovers all six Dryad files from Zenodo via `recover.py inputs --include particles`. Use a separate work directory for the 28 recordings. The historical OpenSky hourly states remain unavailable in full. Check separately obtained original state files with `recover.py inputs --check --include states`. The flight analyses use the sources linked above.
 
-For a small offline check without raw data, run `python verify.py` against the tables committed here. The figure can also be rebuilt with `python figure.py results encounters.pdf`. The environment used NumPy 2.5.1, pandas 3.0.5, SciPy 1.18.1, Numba 0.67.0, scikit-learn 1.9.0 and Matplotlib 3.11.1.
+For a small offline check without raw data, run `python verify.py` against the tables committed here. The figure can also be rebuilt with `python figure.py results figS12_encounter_definitions.pdf`. The environment used NumPy 2.5.1, pandas 3.0.5, SciPy 1.18.1, Numba 0.67.0, scikit-learn 1.9.0 and Matplotlib 3.11.1.
 
 The exploratory cell coordination check measures the cosine between two nuclei's displacement vectors over the 20 minutes up to onset and over the 20 minutes following confirmation. It excludes missing endpoints and zero-length vectors, averages episodes within each file, then averages files by cell line. The matched table restricts to files with evaluable bouts at all three radii and uses 1,000 paired file resamples. This additional descriptive analysis was developed after the primary analysis. Encounter selection, confinement and regression to the mean can all contribute.
 

@@ -1,0 +1,234 @@
+% Compile with pdflatex manuscript/figures.tex from the repository root.
+\ifdefined\pdfminorversion\pdfminorversion=7\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{figures/}{../figures/}}
+\setkeys{Gin}{width=\linewidth,height=0.86\textheight,keepaspectratio}
+\pagestyle{empty}
+
+\begin{document}
+
+% Main figures
+\begin{figure}[p]
+  \centering
+  \includegraphics{fig1_temporal_atlas.pdf}
+  \caption{Diversity and emergent organization across the Temporal Network Atlas.}
+  \label{fig:1_temporal_atlas}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{fig2_curvature_principle.pdf}
+  \caption{A universal curvature principle determines when local responses agree and when they diverge.}
+  \label{fig:2_curvature_principle}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{fig3_spreading_crossovers.pdf}
+  \caption{Branching and saturation along causal pathways determine the consequences of temporal organization for spreading.}
+  \label{fig:3_spreading_crossovers}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{fig4_biology_observation.pdf}
+  \caption{Biological responses to repeated encounters and the temporal organization of neuronal activity.}
+  \label{fig:4_biology_observation}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{fig5_prediction_control.pdf}
+  \caption{Changing the response reverses which allocation performs best.}
+  \label{fig:5_prediction_control}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{fig6_operational_applications.pdf}
+  \caption{Choosing interventions with incomplete information about responses and future contacts.}
+  \label{fig:6_operational_applications}
+\end{figure}
+\clearpage
+
+% Supplementary figures
+\setcounter{figure}{0}
+\renewcommand{\figurename}{Supplementary Fig.}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS1_descriptor_robustness.pdf}
+  \caption{Temporal descriptors and robustness.}
+  \label{fig:S1_descriptor_robustness}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS2_structural_map.pdf}
+  \caption{Structural organization across 387 observations.}
+  \label{fig:S2_structural_map}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS3_timing_dynamics.pdf}
+  \caption{Timing and response on the structural map.}
+  \label{fig:S3_timing_dynamics}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS4_response_curvature.pdf}
+  \caption{Ordering and response across horizons and probabilities.}
+  \label{fig:S4_response_curvature}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS5_reference_models.pdf}
+  \caption{Reference-dependent interaction concentration and spreading.}
+  \label{fig:S5_reference_models}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS6_spreading_robustness.pdf}
+  \caption{Predictive accuracy and crossover heterogeneity.}
+  \label{fig:S6_spreading_robustness}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS7_retrospective_perturbations.pdf}
+  \caption{Predicting spreading responses across biological and technological perturbations.}
+  \label{fig:S7_retrospective_perturbations}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS8_prospective_validation.pdf}
+  \caption{Conditional reach prediction and limits of forecasting on newly acquired public interaction streams.}
+  \label{fig:S8_prospective_validation}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS9_biological_validation.pdf}
+  \caption{Robustness and cross-cohort generalization of nonlinear pathogen-transfer models.}
+  \label{fig:S9_biological_validation}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS10_songbird_diffusion.pdf}
+  \caption{Trial-blocked biological validation on wild-songbird food-patch discoveries.}
+  \label{fig:S10_songbird_diffusion}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS11_observation_effects.pdf}
+  \caption{Temporal observation reshapes apparent organization and the inferred dynamical response.}
+  \label{fig:S11_observation_effects}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS12_encounter_definitions.pdf}
+  \caption{Response-relevant information under alternative encounter definitions.}
+  \label{fig:S12_encounter_definitions}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS13_live_communication.pdf}
+  \caption{Experimental prediction and control of collective responses in live communication networks.}
+  \label{fig:S13_live_communication}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS14_robotarium.pdf}
+  \caption{From repeated information exposure to physical collective behaviour.}
+  \label{fig:S14_robotarium}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS15_wireless_allocation.pdf}
+  \caption{Physical radio propagation at matched offered budgets and measured energy.}
+  \label{fig:S15_wireless_allocation}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS16_certified_wireless.pdf}
+  \caption{Certified model-based control and its limits on physical radio hardware.}
+  \label{fig:S16_certified_wireless}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS17_capacity_prediction.pdf}
+  \caption{Capacity-limited communication and predictive transfer on a single physical host.}
+  \label{fig:S17_capacity_prediction}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS18_wan_transfer.pdf}
+  \caption{Wide-area transfer of capacity-aware publisher phases.}
+  \label{fig:S18_wan_transfer}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS19_capacity_crossover.pdf}
+  \caption{Prospective reversal between two concave capacity responses.}
+  \label{fig:S19_capacity_crossover}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS20_singapore_recalibration.pdf}
+  \caption{Local recalibration on Singapore routes at fixed receiver allocations.}
+  \label{fig:S20_singapore_recalibration}
+\end{figure}
+\clearpage
+
+\begin{figure}[p]
+  \centering
+  \includegraphics{figS21_intervention_robustness.pdf}
+  \caption{Response uncertainty, transfer and the coverage of intervention decisions.}
+  \label{fig:S21_intervention_robustness}
+\end{figure}
+\clearpage
+
+\end{document}

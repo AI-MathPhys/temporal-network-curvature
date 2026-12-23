@@ -46,7 +46,7 @@ Each analysis uses the observations that support its measurement. Networks from 
 
 The family-weighted share favouring multiplicative propensity is **66.3%** in the primary analysis and **73.9%** under rolling validation. The [selection analysis](data/atlas_coverage/) explains why these estimates apply to qualified observations.
 
-All 354 primary networks have at least four measured horizons. Within the same 73 networks observed across the full range, native spreading is suppressed relative to a timestamp permutation in **23 of 73** at one mean gap and **58 of 73** at 200 mean gaps. See [Figure 3](figures/fig3_spreading_crossovers.pdf), [Figure S6](figures/figS5_spreading_robustness.pdf) and the [trajectory classifications](data/atlas_consolidated/trajectory_regimes.csv).
+All 354 primary networks have at least four measured horizons. Within the same 73 networks observed across the full range, native spreading is suppressed relative to a timestamp permutation in **23 of 73** at one mean gap and **58 of 73** at 200 mean gaps. See [Figure 3](figures/fig3_spreading_crossovers.pdf), [Figure S6](figures/figS6_spreading_robustness.pdf) and the [trajectory classifications](data/atlas_consolidated/trajectory_regimes.csv).
 
 ## Try the six-contact example
 

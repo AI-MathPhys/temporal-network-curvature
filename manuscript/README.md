@@ -7,3 +7,7 @@ This 116-page PDF contains the main article and Supplementary Information A–H.
 [Supplementary Data 1](../supplementary_data_1/) · [Temporal Network Atlas](https://doi.org/10.5281/zenodo.25033849) · [Reproducibility](../docs/REPRODUCIBILITY.md)
 
 **PDF SHA-256** `d27f6b5dfc366d96e7d2c565b4a7d7b601e72fc34ce33de3ca579addb1edf183`
+
+## Figures in LaTeX
+
+[figures.tex](figures.tex) typesets the 27 figures with short captions, one per page. Run `pdflatex manuscript/figures.tex` from the repository root. The [figure manifest](../figures/manifest.csv) lists the matching labels and page numbers in the full paper.

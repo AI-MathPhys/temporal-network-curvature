@@ -1,6 +1,6 @@
 # Choosing interventions under uncertainty
 
-[Figure 6](../../figures/fig6_operational_applications.pdf) · [Figure S20](../../figures/wan_sg696.pdf) · [Figure S21](../../figures/figS21_intervention_robustness.pdf) · [Methods and code](../../experiments/response_control/) · [Proposition H.1](../../lean/Curvature/Response/Regret.lean)
+[Figure 6](../../figures/fig6_operational_applications.pdf) · [Figure S20](../../figures/figS20_singapore_recalibration.pdf) · [Figure S21](../../figures/figS21_intervention_robustness.pdf) · [Methods and code](../../experiments/response_control/) · [Proposition H.1](../../lean/Curvature/Response/Regret.lean)
 
 The analyses in Part H distinguish uncertainty about the response on a given contact record from the loss incurred when a decision is transferred to another record. Each application has its own outcome and denominator.
 
