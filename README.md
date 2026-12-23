@@ -14,15 +14,9 @@
 
 The search for universal principles governing collective behaviour has long motivated the study of complex networks. Advances in time-resolved measurements have revealed striking regularities in the temporal organization of interactions. Yet the same organization can accelerate one process and inhibit another, leaving the general relationship between network structure and collective dynamics unresolved. Here we assemble the Temporal Network Atlas, encompassing 5.8 billion events in systems ranging from cosmic-ray detector arrays to ant colonies and human societies. Despite the diversity of these systems, we establish a universal curvature principle relating the distribution of interactions to how their effects change with repeated exposure. Extending this principle to collective spreading yields parameter-free predictions that we validate across empirical networks and controlled physical experiments. We further show how this principle guides real-world decisions, from communication scheduling to contact prioritization, even when individual responses are incompletely known. Our findings locate universality in the relationship between interactions and their consequences, motivating a shift from timing-centred to response-centred network science.
 
-## The paper in six figures
+[![Figure 1. Diversity and emergent organization across the Temporal Network Atlas](https://raw.githubusercontent.com/AI-MathPhys/temporal-network-curvature/1990b579a69333624b8fda7bc9fd70e59fb0a291/figures/fig1_temporal_atlas.png)](figures/fig1_temporal_atlas.pdf)
 
-| | |
-| :---: | :---: |
-| [![Figure 1. The Temporal Network Atlas](figures/fig1_temporal_atlas.png)](figures/fig1_temporal_atlas.pdf)<br>**1 · The Temporal Network Atlas** | [![Figure 2. The curvature principle](figures/fig2_curvature_principle.png)](figures/fig2_curvature_principle.pdf)<br>**2 · The curvature principle** |
-| [![Figure 3. Spreading along causal paths](figures/fig3_spreading_crossovers.png)](figures/fig3_spreading_crossovers.pdf)<br>**3 · Spreading along causal paths** | [![Figure 4. Biological responses](figures/fig4_biology_observation.png)](figures/fig4_biology_observation.pdf)<br>**4 · Biological responses** |
-| [![Figure 5. Reversals in physical experiments](figures/fig5_prediction_control.png)](figures/fig5_prediction_control.pdf)<br>**5 · Reversals in physical experiments** | [![Figure 6. Interventions under uncertainty](figures/fig6_operational_applications.png)](figures/fig6_operational_applications.pdf)<br>**6 · Interventions under uncertainty** |
-
-Select a figure to open its vector PDF. The [figure index](figures/) and [supplementary figure list](figures/#supplementary-figures) link all 27 figures to manuscript pages and supporting analyses.
+[All figures and supporting data](figures/)
 
 ## Explore the evidence
 

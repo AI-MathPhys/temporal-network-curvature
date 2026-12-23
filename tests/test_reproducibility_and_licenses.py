@@ -55,13 +55,13 @@ def test_publication_assets_and_zero_personal_path_leaks():
     assert names == {f.name for f in p.figures_dir.glob("*.pdf")}
     index = (p.figures_dir / "README.md").read_text(encoding="utf-8")
     readme = (p.repo_root / "README.md").read_text(encoding="utf-8")
+    assert not list(p.figures_dir.glob("*.png"))
+    assert readme.count("[![Figure ") == 1
+    first = Path(figures[0]["file"])
+    assert f'/figures/{first.stem}.png)](figures/{first.name})' in readme
     for row in figures:
         fp = p.figures_dir / row["file"]
         assert f"| [{row['figure']}]({fp.name}) | {row['page']} |" in index
-        if row["figure"].isdigit():
-            preview = fp.with_suffix(".png")
-            assert preview.stat().st_size > 10_000
-            assert f"](figures/{preview.name})](figures/{fp.name})" in readme
         assert fp.stat().st_size > 10_000
         assert hashlib.sha256(fp.read_bytes()).hexdigest() == row["sha256"], fp
 
