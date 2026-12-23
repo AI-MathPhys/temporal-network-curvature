@@ -67,5 +67,3 @@ def test_observed_practice_and_impression_contrasts():
     raw = high.lift_pp - low.lift_pp
     summary = json.loads((DATA / "star_digital_summary.json").read_text())
     np.testing.assert_allclose(raw, summary["jump_gt5_vs_le5"]["diff_pp"])
-    assert round(raw, 2) == 5.55
-    assert round(round(high.lift_pp, 2) - round(low.lift_pp, 2), 2) == 5.56

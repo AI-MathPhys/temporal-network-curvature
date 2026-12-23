@@ -1,10 +1,11 @@
 import Curvature.MathlibExt.BinomialPMF
-import Curvature.MultiplicityOrdering
+import Curvature.Response.Spectrum
+import Curvature.Response.Capacity
 
 /-!
 # General Hit-Threshold Curvature & Phase Boundary (Proposition `prop:rhit`)
 
-Built on `Curvature.MathlibExt.BinomialPMF` and `Curvature.MultiplicityOrdering`,
+Built on `Curvature.MathlibExt.BinomialPMF` and `Curvature.Response.Capacity`,
 this module formalizes:
 * The general `r`-hit Binomial activation kernel `Ψ_r(c; p) = P(Bin(c, p) ≥ r)`.
 * Single-hit (`r = 1`) closed form `Ψ_1(c; p) = 1 - (1 - p)^c`, strict concavity

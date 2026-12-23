@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject proof placeholders and every project-owned axiom declaration."""
+"""Check the library import graph and reject proof holes and local axioms."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ OWNED = [
     *sorted((ROOT / "Curvature").rglob("*.lean")),
     *sorted((ROOT / "Audit").rglob("*.lean")),
 ]
-PLACEHOLDER = re.compile(r"\b(?:sorry|admit|by\?|exact\?)\b")
+PLACEHOLDER = re.compile(r"\b(?:(?:sorry|admit)\b|(?:by|exact)\?(?!\w))")
 AXIOM_DECL = re.compile(
     r"(?m)^[ \t]*(?:(?:public|private|protected)\s+)?axioms?\b"
 )
@@ -67,7 +67,11 @@ def strip_comments_and_strings(text: str) -> str:
             block_depth = 1
             out.extend("  ")
             i += 2
-        elif ch in {'"', "'"}:
+        # A prime suffix on a Lean identifier (such as h') is not a quote.
+        elif ch == '"' or (ch == "'" and (
+            text[i + 2:i + 3] == "'" or
+            (text[i + 1:i + 2] == "\\" and text[i + 3:i + 4] == "'")
+        )):
             string_quote = ch
             out.append(" ")
             i += 1
@@ -77,10 +81,41 @@ def strip_comments_and_strings(text: str) -> str:
     return "".join(out)
 
 
-def main() -> int:
+def check_imports(sources: dict[Path, str]) -> list[str]:
+    """The compiled axiom audit can only inspect modules imported by Curvature."""
+    modules = {
+        ".".join(path.relative_to(ROOT).with_suffix("").parts): text
+        for path, text in sources.items()
+        if path.parent != ROOT / "Audit"
+    }
     failures: list[str] = []
-    for path in OWNED:
-        clean = strip_comments_and_strings(path.read_text(encoding="utf-8"))
+    pending = ["Curvature"]
+    visited: set[str] = set()
+    while pending:
+        name = pending.pop()
+        if name in visited:
+            continue
+        visited.add(name)
+        imports = re.findall(
+            r"(?m)^\s*(?:public\s+)?import\s+(Curvature(?:\.\w+)*)\b", modules[name]
+        )
+        for target in imports:
+            if target not in modules:
+                failures.append(f"{name}: missing module {target}")
+            else:
+                pending.append(target)
+    for name in sorted(modules.keys() - visited):
+        failures.append(f"{name}: unreachable from import Curvature")
+    return failures
+
+
+def main() -> int:
+    sources = {
+        path: strip_comments_and_strings(path.read_text(encoding="utf-8"))
+        for path in OWNED
+    }
+    failures = check_imports(sources)
+    for path, clean in sources.items():
         patterns = [PLACEHOLDER, AXIOM_DECL]
         for pattern in patterns:
             for match in pattern.finditer(clean):
@@ -90,7 +125,7 @@ def main() -> int:
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
-    print(f"Placeholder check passed ({len(OWNED)} Lean source files scanned).")
+    print(f"Import and placeholder checks passed ({len(OWNED)} Lean source files scanned).")
     return 0
 
 

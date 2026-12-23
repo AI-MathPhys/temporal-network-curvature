@@ -1,6 +1,6 @@
 # Choosing interventions under uncertainty
 
-[Figure 6](../../figures/fig6_operational_applications.pdf) · [Figure S20](../../figures/wan_sg696.pdf) · [Figure S21](../../figures/figS21_intervention_robustness.pdf) · [Methods and code](../../experiments/response_control/) · [Proposition H.1](../../lean/Curvature/DecisionBounds.lean)
+[Figure 6](../../figures/fig6_operational_applications.pdf) · [Figure S20](../../figures/wan_sg696.pdf) · [Figure S21](../../figures/figS21_intervention_robustness.pdf) · [Methods and code](../../experiments/response_control/) · [Proposition H.1](../../lean/Curvature/Response/Regret.lean)
 
 The analyses in Part H distinguish uncertainty about the response on a given contact record from the loss incurred when a decision is transferred to another record. Each application has its own outcome and denominator.
 
@@ -14,8 +14,6 @@ The analyses in Part H distinguish uncertainty about the response on a given con
 | 6c and S21d | [Human contact rankings](resources/contact_tracing_human.csv) · [38 site-days](resources/facility_audit.csv) · [Colony outcomes](resources/contact_tracing_ants.csv) | Average days within each site, then give each of the six sites equal weight. The human outcome is a model score. The ant comparison uses measured fungal detection in 22 colonies. |
 | 6d, practice | [Recall curves](resources/duolingo_dose_curves.csv) · [Within-learner contrasts](resources/duolingo_within_user_fe.csv) · [Allocations](resources/duolingo_t8_allocation.csv) | The four-trial contrast is 4.76 percentage points using pooled means and 1.36 after matching learners, days and retention intervals. Error status was observed during practice. |
 | 6d, advertising | [Exposure groups](resources/star_digital_regimes.csv) · [Unrounded differences and intervals](resources/star_digital_summary.json) | The assignment randomized ad content. Impression frequency depended on browsing, so the difference between frequency groups is descriptive. |
-
-**Precision of the advertising contrast.** The two arm differences are 5.8191376 and 0.2644844 percentage points. Subtracting before rounding gives 5.5546532, or **5.55** to two decimals. Subtracting the displayed values, 5.82 and 0.26, gives **5.56** as printed in Figure 6d. The underlying estimates and bootstrap interval are in `jump_gt5_vs_le5`.
 
 ## Inputs to the decision analyses
 

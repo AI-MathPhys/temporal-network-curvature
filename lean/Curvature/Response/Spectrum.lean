@@ -8,7 +8,7 @@ multiplicity-spectrum decomposition of local response efficiency across arbitrar
 and countably-supported temporal-network contact ensembles, with no requirement of equal
 contact volume.
 
-Main results proved with zero `sorry`:
+Main results:
 * `marginal_response_representation` (Lemma `lem:rank_response`):
   `e_Ψ^X = ∑ r ≥ 1, ΔΨ (r - 1) * P(R_X = r)`.
 * `multiplicity_spectrum_representation` & `multiplicity_spectrum_difference`
@@ -397,6 +397,87 @@ theorem multiplicity_spectrum_representation_countable
   congr 1; ext m
   unfold rankTail
   ring
+
+noncomputable def efficiencyPerContact (X : CountableContactEnsemble) (Ψ : ℕ → ℝ) : ℝ :=
+  (∑' c : ℕ, X.weight c * Ψ c) / X.totalVolume
+
+/-- A.1. The joint contribution of multiplicity c and zero-based rank r
+is integrable precisely when the pooled absolute marginal sum is finite. -/
+theorem pooled_marginal (X : CountableContactEnsemble) (Ψ : ℕ → ℝ) (h0 : Ψ 0 = 0)
+    (hint : Summable (fun p : ℕ × ℕ =>
+      if p.2 < p.1 then X.weight p.1 * fwdDiff Ψ p.2 else 0)) :
+    X.efficiencyPerContact Ψ =
+      ∑' r : ℕ, fwdDiff Ψ r * ((∑' c : ℕ, if r < c then X.weight c else 0) /
+        X.totalVolume) := by
+  let f := fun c r : ℕ => if r < c then X.weight c * fwdDiff Ψ r else 0
+  have hf : Summable (Function.uncurry f) := hint
+  have row (c : ℕ) : Summable (f c) :=
+    hf.comp_injective (i := fun r => (c,r)) (fun _ _ h => congrArg Prod.snd h)
+  have col (r : ℕ) : Summable (fun c => f c r) :=
+    hf.comp_injective (i := fun c => (c,r)) (fun _ _ h => congrArg Prod.fst h)
+  have hrow (c : ℕ) : X.weight c * Ψ c = ∑' r, f c r := by
+    rw [tsum_eq_sum (s := range c) (fun r hr => if_neg (by simpa using hr : ¬r < c)),
+      ← sum_fwdDiff_eq Ψ h0 c, Finset.mul_sum]
+    exact sum_congr rfl (fun r hr => (if_pos (mem_range.mp hr)).symm)
+  unfold efficiencyPerContact
+  simp_rw [hrow]
+  rw [← Summable.tsum_comm' hf row col, ← tsum_div_const]
+  refine tsum_congr fun r => ?_
+  rw [← mul_div_assoc, ← tsum_mul_left]
+  congr 1
+  refine tsum_congr fun c => ?_
+  by_cases h : r < c <;> simp [f, h, mul_comm]
+
+/-- The mass above any rank vanishes, even with unbounded multiplicities. -/
+theorem rankTail_tendsto_zero (X : CountableContactEnsemble) :
+    Filter.Tendsto X.rankTail Filter.atTop (nhds 0) := by
+  have h : Filter.Tendsto (fun m : ℕ => ∑' c, X.weight c * posExcess c m)
+      Filter.atTop (nhds (∑' _ : ℕ, (0 : ℝ))) := by
+    refine tendsto_tsum_of_dominated_convergence (f := fun m c => X.weight c * posExcess c m)
+      X.summable_volume ?_ ?_
+    · intro c
+      apply tendsto_const_nhds.congr'
+      filter_upwards [Filter.eventually_ge_atTop c] with m hm
+      simp [posExcess, Nat.sub_eq_zero_of_le hm]
+    · refine Filter.Eventually.of_forall fun m c => ?_
+      dsimp only
+      rw [Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ X.weight c * posExcess c m from
+        mul_nonneg (X.weight_nonneg c) (Nat.cast_nonneg _))]
+      apply mul_le_mul_of_nonneg_left _ (X.weight_nonneg c)
+      unfold posExcess
+      exact_mod_cast Nat.sub_le c m
+  simpa [rankTail] using h.div_const X.totalVolume
+
+/-- A.2 for unequal volumes, without concavity. -/
+theorem integrable_difference (X Y : CountableContactEnsemble) {Ψ : ℕ → ℝ}
+    (h0 : Ψ 0 = 0)
+    (hx : Summable (fun m : ℕ => |secondDiff Ψ m| * X.rankTail (m + 1)))
+    (hy : Summable (fun m : ℕ => |secondDiff Ψ m| * Y.rankTail (m + 1))) :
+    X.efficiencyPerContact Ψ - Y.efficiencyPerContact Ψ =
+    ∑' m : ℕ, secondDiff Ψ m * (X.rankTail (m+1) - Y.rankTail (m+1)) := by
+  have hs (Z : CountableContactEnsemble)
+      (h : Summable (fun m : ℕ => |secondDiff Ψ m| * Z.rankTail (m+1))) :
+      Summable (fun m : ℕ => secondDiff Ψ m * Z.rankTail (m+1)) := by
+    apply Summable.of_norm
+    simpa only [Real.norm_eq_abs, abs_mul, abs_of_nonneg (Z.rankTail_nonneg _)] using h
+  unfold efficiencyPerContact
+  rw [X.multiplicity_spectrum_representation_countable Ψ h0 hx,
+      Y.multiplicity_spectrum_representation_countable Ψ h0 hy,
+      add_sub_add_left_eq_sub, ← (hs X hx).tsum_sub (hs Y hy)]
+  simp_rw [mul_sub]
+
+/-- Equal spectra determine every response satisfying the integrability
+condition. Once the tails agree, checking the condition on X suffices. -/
+theorem equal_spectra_equal_response (X Y : CountableContactEnsemble)
+    (heq : ∀ k : ℕ, 1 ≤ k → X.rankTail k = Y.rankTail k)
+    {Ψ : ℕ → ℝ} (h0 : Ψ 0 = 0)
+    (hx : Summable (fun m : ℕ => |secondDiff Ψ m| * X.rankTail (m + 1))) :
+    X.efficiencyPerContact Ψ = Y.efficiencyPerContact Ψ := by
+  have hh (m : ℕ) := heq (m+1) (Nat.succ_pos _)
+  have hy := hx
+  simp_rw [hh] at hy
+  rw [← sub_eq_zero, integrable_difference X Y h0 hx hy]
+  simp [hh]
 
 end CountableContactEnsemble
 

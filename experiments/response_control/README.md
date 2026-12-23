@@ -1,6 +1,6 @@
 # Reproducing Figure 6 and Supplementary Part H
 
-[Panel-by-panel evidence](../../data/response_control/) · [Public checks](../../tests/test_intervention_figures.py) · [Lean proof of H.1](../../lean/Curvature/DecisionBounds.lean)
+[Panel-by-panel evidence](../../data/response_control/) · [Public checks](../../tests/test_intervention_figures.py) · [Lean proof of H.1](../../lean/Curvature/Response/Regret.lean)
 
 ## Public inputs
 

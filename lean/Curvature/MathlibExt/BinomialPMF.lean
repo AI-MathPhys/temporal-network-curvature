@@ -4,8 +4,7 @@ import Mathlib
 # Finite-Support Binomial PMF & Bernoulli Power Bounds (`Curvature.MathlibExt.BinomialPMF`)
 
 General-purpose Binomial probability mass function lemmas and Bernoulli power bounds,
-reused across threshold-curvature (`Curvature.ThresholdCurvature`) and reachability
-factorization (`Curvature.TwoHopReachability`).
+used to evaluate hit thresholds in `Curvature.Response.Threshold`.
 
 Main reusable results:
 * `binomPMF`, `binomPMF_eq_zero_of_gt`, `binomPMF_zero_right`, `binomPMF_pos`.

@@ -1,6 +1,6 @@
-import Curvature.CertifiedBounds
+import Mathlib
 
-/-! # Log contrasts and eventwise probability uncertainty (C.5–C.6) -/
+/-! # Log contrasts and minimax estimates from interval bounds -/
 namespace Curvature
 
 /-- Both reaches include the initial source. The upper endpoint uses Y's upper
@@ -62,58 +62,5 @@ theorem two_hop_log_residual {lx ly ux uy delta : ℝ} (px : 0 < lx)
       show 1+uy/ly = (ly+uy)/ly by rw [add_div, div_self py.ne'],
       Real.log_div hx.ne' px.ne', Real.log_div hy.ne' py.ne', Real.log_div py.ne' px.ne']
   constructor <;> linarith
-
-namespace TemporalGraph
-variable {V : Type*} [Fintype V] [DecidableEq V] {m : ℕ} (G : TemporalGraph V m)
-
-theorem open_walk_mono {S : Finset (Fin m)} {ω ω' : Fin m → Bool}
-    (h : ∀ e, ω e = true → ω' e = true) {i j : V} {k : ℕ} {t : ℝ}
-    (w : G.OpenWalkIn S ω i j k t) : G.OpenWalkIn S ω' i j k t := by
-  induction w with
-  | single he ho hend => exact .single he (h _ ho) hend
-  | step _ he ho hend ht ih => exact .step ih he (h _ ho) hend ht
-
-/-- With a common threshold on each event, every reachable target at p
-remains reachable at q. No distribution on the thresholds is needed here. -/
-theorem coupled_full_reach_mono (i j : V) (D : ℝ) {p q : Fin m → ℝ}
-    (hpq : p ≤ q) (v : Fin m → ℝ) :
-    G.fullReachEvent i j D (fun e => decide (v e ≤ p e)) →
-    G.fullReachEvent i j D (fun e => decide (v e ≤ q e)) := by
-  rintro (h | ⟨k,t,w⟩)
-  · exact Or.inl h
-  · refine Or.inr ⟨k, t, G.open_walk_mono ?_ w⟩
-    intro e he
-    exact decide_eq_true ((of_decide_eq_true he).trans (hpq e))
-
-open MeasureTheory
-
-/-- Eventwise thresholds can have any common finite measure. Independent
-uniform thresholds specialize this inequality to the paper's coupling. -/
-theorem coupled_mean_mono (i : V) (D : ℝ) (μ : Measure (Fin m → ℝ))
-    [IsFiniteMeasure μ] :
-    Monotone (fun p : Fin m → ℝ => ∑ j : V,
-      μ.real {v | G.fullReachEvent i j D (fun e => decide (v e ≤ p e))}) := by
-  intro p q hpq
-  exact Finset.sum_le_sum fun j _ =>
-    measureReal_mono (fun v hv => G.coupled_full_reach_mono i j D hpq v hv)
-
-end TemporalGraph
-
-/-- Apply pointwise certificates at the two endpoints of a probability box.
-These premises keep the heterogeneous two-hop and upper estimates explicit. -/
-theorem endpoint_reach_certificate {P : Type*} [Preorder P] {R : P → ℝ}
-    (mono : Monotone R) {p lo hi : P} (hl : lo ≤ p) (hh : p ≤ hi)
-    {L H : ℝ} (left : L ≤ R lo) (right : R hi ≤ H) : L ≤ R p ∧ R p ≤ H :=
-  ⟨left.trans (mono hl), (mono hh).trans right⟩
-
-theorem weighted_reach_certificate {A : Type*} [Fintype A] (w L R H : A → ℝ)
-    (hw : ∀ i, 0 ≤ w i) (bound : ∀ i, L i ≤ R i ∧ R i ≤ H i) :
-    (∑ i, w i * L i) ≤ ∑ i, w i * R i ∧ (∑ i, w i * R i) ≤ ∑ i, w i * H i :=
-  ⟨Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (bound i).1 (hw i),
-   Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (bound i).2 (hw i)⟩
-
-theorem strict_policy_order {x y upper lower : ℝ} (hx : x ≤ upper)
-    (hy : lower ≤ y) (gap : upper < lower) : x < y :=
-  lt_of_le_of_lt hx (lt_of_lt_of_le gap hy)
 
 end Curvature

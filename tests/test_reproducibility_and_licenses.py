@@ -113,9 +113,8 @@ def test_standalone_atlas_toolkit_smoke(tmp_path: Path):
     assert "Ward silhouette scores" in res.stdout
 
 
-def test_atlas_geometry_outputs_and_lean_curvature_integrity():
+def test_atlas_geometry_outputs():
     import json
-    import re
     import numpy as np
     import pandas as pd
 
@@ -154,26 +153,32 @@ def test_atlas_geometry_outputs_and_lean_curvature_integrity():
     assert cons["consensus_matrix"].shape == (481, 481)
     assert len(cons["independent_family"]) == 481
 
-    lean_dir = p.repo_root / "lean"
-    lean_files = [
-        lean_dir / "Curvature.lean",
-        lean_dir / "Curvature" / "MathlibExt" / "DiscreteCalculus.lean",
-        lean_dir / "Curvature" / "MathlibExt" / "BinomialPMF.lean",
-        lean_dir / "Curvature" / "MathlibExt" / "ProductBernoulli.lean",
-        lean_dir / "Curvature" / "MathlibExt" / "LogSumExp.lean",
-        lean_dir / "Curvature" / "MultiplicitySpectrum.lean",
-        lean_dir / "Curvature" / "MultiplicityOrdering.lean",
-        lean_dir / "Curvature" / "ThresholdCurvature.lean",
-        lean_dir / "Curvature" / "TwoHopReachability.lean",
-        lean_dir / "Curvature" / "CertifiedBounds.lean",
-        lean_dir / "Curvature" / "ReachIntervals.lean",
-        lean_dir / "Curvature" / "DecisionBounds.lean",
-        lean_dir / "Curvature" / "ObservationContraction.lean",
-        lean_dir / "Curvature" / "DomainExtensions.lean",
-        lean_dir / "Audit" / "CurvatureAxiomAudit.lean",
-    ]
-    for lf in lean_files:
-        assert lf.exists(), f"Missing Lean Curvature file: {lf}"
-        code = re.sub(r"/-[\s\S]*?-/", "", lf.read_text(encoding="utf-8"))
-        code = re.sub(r"--.*", "", code)
-        assert not re.search(r"\b(?:sorry|admit|axiom)\b", code), f"Forbidden token in {lf}"
+
+def test_lean_library_and_statement_map():
+    import re
+
+    lean = get_paths().repo_root / "lean"
+    assert (lean / "Audit/CurvatureAxiomAudit.lean").is_file()
+    _run_py(["lean/scripts/check_lean_placeholders.py"])
+    guide = (lean / "README.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| ([ACEH]\.\d+) ·", guide, re.MULTILINE)
+    assert rows == [f"{part}.{n}" for part, count in (("A", 6), ("C", 6), ("E", 1), ("H", 1))
+                    for n in range(1, count + 1)]
+    for target in re.findall(r"\]\(([^)]+\.lean)\)", guide):
+        assert (lean / target).is_file(), target
+
+
+def test_lean_scan_rejects_holes_and_unreachable_modules():
+    import runpy
+
+    lean = get_paths().repo_root / "lean"
+    scanner = runpy.run_path(str(lean / "scripts/check_lean_placeholders.py"))
+    strip = scanner["strip_comments_and_strings"]
+    clean = strip("have h' := h\n/- /- sorry -/ admit -/\nexact? -- sorry\nsorry")
+    assert scanner["PLACEHOLDER"].findall(clean) == ["exact?", "sorry"]
+    assert scanner["AXIOM_DECL"].search(strip("private axiom extra : False"))
+    sources = {lean / "Curvature.lean": "import Curvature.Missing",
+               lean / "Curvature/Unused.lean": ""}
+    failures = scanner["check_imports"](sources)
+    assert any("missing module Curvature.Missing" in msg for msg in failures)
+    assert any("Curvature.Unused: unreachable" in msg for msg in failures)

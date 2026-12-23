@@ -84,7 +84,7 @@ for hits in (1, 2):
 
 1. Find the figure, its page in the [paper](manuscript/Temporal_Network_Curvature_manuscript.pdf) and the associated data in the [figure index](figures/).
 2. Start with the [reproducibility guide](docs/REPRODUCIBILITY.md) to verify the published tables without downloading restricted events. The [analysis workflow](experiments/atlas_corrections/) describes how to rebuild the estimates from authorized inputs.
-3. Follow the [formal verification guide](lean/) for the core mechanized results. The statement map identifies the precise scope and assumptions of each Lean result.
+3. Use the [Lean guide](lean/) to check all 14 numbered statements. It links each proof to the paper and shows how the [response](lean/Curvature/Response/) and [reachability](lean/Curvature/Reach/) results share their mathematical foundations.
 
 ## Data access and citation
 

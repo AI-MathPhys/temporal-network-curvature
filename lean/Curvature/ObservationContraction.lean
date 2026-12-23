@@ -23,6 +23,33 @@ open Finset MeasureTheory ProbabilityTheory
 
 /-! ### Theorem `thm:obs_renorm`: Conditional Contraction under Nested `σ`-Algebras -/
 
+/-- The supporting plane at z, evaluated at zero, bounds the gap by the
+sum of absolute coordinates. This bound also applies to conditional means. -/
+theorem logHazardGap_le_sum_abs {k : ℕ} [NeZero k] (z : Fin k → ℝ) :
+    logHazardGap z ≤ ∑ i, |z i| := by
+  have h := (logHazardGap_support_ineq z (fun _ => 0)).1
+  rw [(logHazardGap_nonneg_and_zero_iff _).2.mpr ⟨0, fun _ => rfl⟩] at h
+  simp only [zero_sub, mul_neg, sum_neg_distrib] at h
+  rw [← sub_eq_add_neg, sub_nonpos] at h
+  refine h.trans ?_
+  refine sum_le_sum fun i _ => (le_abs_self _).trans ?_
+  rw [abs_mul]
+  exact mul_le_of_le_one_left (abs_nonneg _) (abs_softmax_sub_inv_le_one z i)
+
+theorem integrable_logHazardGap {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {k : ℕ} [NeZero k] (z : Ω → Fin k → ℝ)
+    (hz : ∀ i : Fin k, Integrable (fun ω => z ω i) μ) :
+    Integrable (fun ω => logHazardGap (z ω)) μ := by
+  have hm : Measurable (logHazardGap (k := k)) := by
+    unfold logHazardGap
+    fun_prop
+  have ha : AEMeasurable z μ := aemeasurable_pi_lambda _ fun i => (hz i).aemeasurable
+  refine Integrable.mono' (integrable_finsetSum univ fun i _ => (hz i).abs)
+    (hm.comp_aemeasurable ha).aestronglyMeasurable ?_
+  filter_upwards with ω
+  rw [Real.norm_eq_abs, abs_of_nonneg (logHazardGap_nonneg_and_zero_iff _).1]
+  exact logHazardGap_le_sum_abs _
+
 /-- One-step conditional Jensen inequality for `J` on any probability space `(Ω, m₀, μ)` and
 sub-`σ`-algebra `m ≤ m₀`:
 `∫ J(E[z | m]) dμ ≤ ∫ J(z) dμ`, with STRICT inequality whenever `z - E[z | m] ∉ span(1)`
@@ -32,15 +59,15 @@ theorem condExp_logHazardGap_le
     {μ : Measure Ω} [IsProbabilityMeasure μ]
     {k : ℕ} [NeZero k]
     (z : Ω → Fin k → ℝ)
-    (hz_int : ∀ i : Fin k, Integrable (fun ω => z ω i) μ)
-    (hJz_int : Integrable (fun ω => logHazardGap (z ω)) μ)
-    (hJcz_int : Integrable (fun ω => logHazardGap (fun i => μ[fun ω' => z ω' i | m] ω)) μ) :
+    (hz_int : ∀ i : Fin k, Integrable (fun ω => z ω i) μ) :
     let cz : Ω → Fin k → ℝ := fun ω i => μ[fun ω' => z ω' i | m] ω
     ∫ ω, logHazardGap (cz ω) ∂μ ≤ ∫ ω, logHazardGap (z ω) ∂μ ∧
     (0 < μ {ω | ¬ isConstVec (fun i => z ω i - cz ω i)} →
       ∫ ω, logHazardGap (cz ω) ∂μ < ∫ ω, logHazardGap (z ω) ∂μ) := by
   dsimp only
   set cz : Ω → Fin k → ℝ := fun ω i => μ[fun ω' => z ω' i | m] ω
+  have hJz_int := integrable_logHazardGap z hz_int
+  have hJcz_int := integrable_logHazardGap (μ := μ) cz (fun _ => integrable_condExp)
   set g : Ω → Fin k → ℝ := fun ω i => softmax (cz ω) i - 1 / (k : ℝ)
   -- Measurability of cz and g w.r.t. m
   have hcz_meas : ∀ i : Fin k, StronglyMeasurable[m] (fun ω => cz ω i) :=
@@ -156,10 +183,7 @@ theorem conditional_contraction_log_hazard_measure
     {μ : Measure Ω} [IsProbabilityMeasure μ]
     {k : ℕ} [NeZero k]
     (z : Ω → Fin k → ℝ)
-    (hz_int : ∀ i : Fin k, Integrable (fun ω => z ω i) μ)
-    (hJz_int : Integrable (fun ω => logHazardGap (z ω)) μ)
-    (hJc1_int : Integrable (fun ω => logHazardGap (fun i => μ[fun ω' => z ω' i | m₁] ω)) μ)
-    (hJc2_int : Integrable (fun ω => logHazardGap (fun i => μ[fun ω' => z ω' i | m₂] ω)) μ) :
+    (hz_int : ∀ i : Fin k, Integrable (fun ω => z ω i) μ) :
     let z1 : Ω → Fin k → ℝ := fun ω i => μ[fun ω' => z ω' i | m₁] ω
     let z2 : Ω → Fin k → ℝ := fun ω i => μ[fun ω' => z ω' i | m₂] ω
     0 ≤ ∫ ω, logHazardGap (z2 ω) ∂μ ∧
@@ -175,7 +199,7 @@ theorem conditional_contraction_log_hazard_measure
     integral_nonneg fun ω => (logHazardGap_nonneg_and_zero_iff (z2 ω)).1
   -- Fine contraction: E[J(z1)] ≤ E[J(z)]
   have hfine : ∫ ω, logHazardGap (z1 ω) ∂μ ≤ ∫ ω, logHazardGap (z ω) ∂μ :=
-    (condExp_logHazardGap_le h10 z hz_int hJz_int hJc1_int).1
+    (condExp_logHazardGap_le h10 z hz_int).1
   -- Tower property: μ[z1_i | m₂] =ᵐ μ[z_i | m₂] = z2_i
   have htower : ∀ i : Fin k, μ[fun ω' => z1 ω' i | m₂] =ᵐ[μ] fun ω => z2 ω i :=
     fun i => condExp_condExp_of_le h21 h10
@@ -186,11 +210,8 @@ theorem conditional_contraction_log_hazard_measure
         (fun ω => logHazardGap (z2 ω)) := by
     filter_upwards [htower_all] with ω hω
     congr 1; ext i; exact hω i
-  have hJcz1_int :
-      Integrable (fun ω => logHazardGap (fun i => μ[fun ω' => z1 ω' i | m₂] ω)) μ :=
-    hJc2_int.congr hJ_ae_eq.symm
-  have hstep2 := condExp_logHazardGap_le (le_trans h21 h10) z1
-    (fun i => integrable_condExp) hJc1_int hJcz1_int
+  have hstep2 := condExp_logHazardGap_le (μ := μ) (le_trans h21 h10) z1
+    (fun i => integrable_condExp)
   have hint_z2_eq :
       ∫ ω, logHazardGap (fun i => μ[fun ω' => z1 ω' i | m₂] ω) ∂μ =
         ∫ ω, logHazardGap (z2 ω) ∂μ :=

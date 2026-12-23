@@ -1,20 +1,20 @@
+import Curvature.Reach.Schedule
 import Curvature.MathlibExt.ProductBernoulli
-import Curvature.MathlibExt.BinomialPMF
 
 /-!
 # Exact Two-Hop Reachability & Branching–Saturation Decomposition
 (Lemma `lem:first_exposure`, Theorem `thm:twohop`, Proposition `prop:factorization`)
 
-Built on `Curvature.MathlibExt.ProductBernoulli` and `Curvature.MathlibExt.BinomialPMF`,
-this module formalizes exact two-hop reachability on arbitrary finite pairwise temporal
-graphs (with no tree assumption) and proves with zero `sorry`:
+The graph and event probabilities are shared with the multi-hop bounds.
+The chronological expansion uses a constant rate. Streaming, simultaneous
+batches and the product over disjoint routes allow a rate per contact.
 
 * **Lemma (`lem:first_exposure`)**:
   - `first_exposure_escape_explicit`: exact conditioning on the first open direct
     contact time `τ_j`, giving `Q_{jℓ}(D) = (1-p)^c + ∑_{a<c} p(1-p)^a (1-p)^{n_{jℓ}(t_a, D)}`.
   - `streaming_twohop_recurrence`: exact single-contact update
     `T_{jℓ}(t_e^+) = (1 - p) T_{jℓ}(t_e^-) + p u_1(j, t_e^-)`.
-  - `batch_twohop_recurrence`: exact simultaneous-batch update with `p_b = 1 - (1 - p)^b`.
+  - `batch_twohop_recurrence`: exact simultaneous-batch update with `p_b = 1 - ∏ (1 - p e)`.
   - `three_node_twohop_counterexample`: `p * (1 - (1 - p)^2) = 3/8 < 7/16 = 1 - (1 - p^2)^2`
     at `p = 1/2`.
 * **Theorem (`thm:twohop`)** (`exact_twohop_reachability`):
@@ -22,7 +22,7 @@ graphs (with no tree assumption) and proves with zero `sorry`:
   pairwise temporal graph (cyclic or acyclic).
 * **Proposition (`prop:factorization`)**:
   `branching_saturation_decomposition` (`ln(N_2^shuf / N_2^orig) = S_cone - B_tree`) and
-  `efficiency_K_bounds` (`0 < K ≤ 1`, using `one_sub_pow_le_mul` from `BinomialPMF`).
+  `efficiency_K_bounds` for a positive reach bounded by the opportunity count.
 -/
 
 namespace Curvature
@@ -32,30 +32,9 @@ open Finset
 
 /-! ### Pairwise Temporal Graph Model & Exact Two-Hop Reachability (`thm:twohop`) -/
 
-/-- A finite pairwise undirected temporal graph with `m` timestamped contacts. -/
-structure TemporalGraph (V : Type*) [Fintype V] [DecidableEq V] (m : ℕ) where
-  time : Fin m → ℝ
-  u : Fin m → V
-  v : Fin m → V
-  loopless : ∀ e, u e ≠ v e
-
 namespace TemporalGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {m : ℕ} (G : TemporalGraph V m)
-
-/-- Unordered endpoint pair `{u_e, v_e}` of contact `e`. -/
-def edgePair (e : Fin m) : Finset V :=
-  {G.u e, G.v e}
-
-/-- All contacts on unordered pair `{x, y}` occurring at or before deadline `D`. -/
-noncomputable def contactsOn (x y : V) (D : ℝ) : Finset (Fin m) :=
-  letI := Classical.decPred (fun e : Fin m => G.time e ≤ D ∧ G.edgePair e = {x, y})
-  Finset.univ.filter (fun e => G.time e ≤ D ∧ G.edgePair e = {x, y})
-
-lemma mem_contactsOn {x y : V} {D : ℝ} {e : Fin m} :
-    e ∈ G.contactsOn x y D ↔ G.time e ≤ D ∧ G.edgePair e = {x, y} := by
-  unfold contactsOn
-  simp
 
 /-- Direct-contact activation event from source `i` to target `ℓ` by deadline `D`. -/
 def directEvent (i ℓ : V) (D : ℝ) (ω : Fin m → Bool) : Prop :=
@@ -70,25 +49,25 @@ def twoHopViaEvent (i j ℓ : V) (D : ℝ) (ω : Fin m → Bool) : Prop :=
 def reachLe2Event (i ℓ : V) (D : ℝ) (ω : Fin m → Bool) : Prop :=
   G.directEvent i ℓ D ω ∨ ∃ j : V, j ≠ i ∧ j ≠ ℓ ∧ G.twoHopViaEvent i j ℓ D ω
 
-/-- Direct activation probability `u_1(ℓ, D) = 1 - (1 - p)^{c_{iℓ}(D)}`. -/
-noncomputable def u1 (p : ℝ) (i ℓ : V) (D : ℝ) : ℝ :=
+/-- Direct activation probability `u_1(ℓ, D) = 1 - ∏ (1 - p e)`. -/
+noncomputable def u1 (p : Fin m → ℝ) (i ℓ : V) (D : ℝ) : ℝ :=
   bernProb p (G.directEvent i ℓ D)
 
-theorem u1_eq (p : ℝ) (i ℓ : V) (D : ℝ) :
-    G.u1 p i ℓ D = 1 - (1 - p) ^ (G.contactsOn i ℓ D).card := by
+theorem u1_eq (p : Fin m → ℝ) (i ℓ : V) (D : ℝ) :
+    G.u1 p i ℓ D = 1 - ∏ e ∈ G.contactsOn i ℓ D, (1 - p e) := by
   unfold u1 directEvent
   exact bernProb_exists_true_on p (G.contactsOn i ℓ D)
 
 /-- Two-hop transmission probability through intermediary `j`: `T_{jℓ}(D)`. -/
-noncomputable def T2 (p : ℝ) (i j ℓ : V) (D : ℝ) : ℝ :=
+noncomputable def T2 (p : Fin m → ℝ) (i j ℓ : V) (D : ℝ) : ℝ :=
   bernProb p (G.twoHopViaEvent i j ℓ D)
 
 /-- Two-hop escape probability through intermediary `j`: `Q_{jℓ}(D) = 1 - T_{jℓ}(D)`. -/
-noncomputable def Q2 (p : ℝ) (i j ℓ : V) (D : ℝ) : ℝ :=
+noncomputable def Q2 (p : Fin m → ℝ) (i j ℓ : V) (D : ℝ) : ℝ :=
   1 - G.T2 p i j ℓ D
 
 /-- Exact two-hop reachability probability `P_{≤2}(i → ℓ; D)`. -/
-noncomputable def PLe2 (p : ℝ) (i ℓ : V) (D : ℝ) : ℝ :=
+noncomputable def PLe2 (p : Fin m → ℝ) (i ℓ : V) (D : ℝ) : ℝ :=
   bernProb p (G.reachLe2Event i ℓ D)
 
 /-- Disjointness of contacts on distinct unordered pairs. -/
@@ -98,7 +77,7 @@ lemma contactsOn_disjoint_of_pair_ne {a b c d : V} (D : ℝ)
   rw [Finset.disjoint_left]
   intro e he1 he2
   rw [G.mem_contactsOn] at he1 he2
-  exact hne (he1.2.symm.trans he2.2)
+  exact hne (he1.2.1.symm.trans he2.2.1)
 
 omit [Fintype V] in
 lemma pair_ne_of_not_mem {a b c d : V} (h : a ≠ c ∧ a ≠ d) :
@@ -134,7 +113,7 @@ lemma twoHopViaEvent_dependsOn (i j ℓ : V) (D : ℝ) :
 /-- **Theorem (`thm:twohop` — Exact two-hop reachability on a pairwise temporal graph).**
 Without any tree assumption, for any `ℓ ≠ i`,
 `P_{≤2}(i → ℓ; D) = 1 - (1 - u_1(ℓ, D)) * ∏_{j ≠ i, ℓ} Q_{jℓ}(D)`. -/
-theorem exact_twohop_reachability (p : ℝ) {i ℓ : V} (hiℓ : ℓ ≠ i) (D : ℝ) :
+theorem exact_twohop_reachability (p : Fin m → ℝ) {i ℓ : V} (hiℓ : ℓ ≠ i) (D : ℝ) :
     G.PLe2 p i ℓ D =
       1 - (1 - G.u1 p i ℓ D) *
         ∏ j ∈ (Finset.univ.erase i).erase ℓ, G.Q2 p i j ℓ D := by
@@ -237,7 +216,7 @@ theorem first_exposure_escape_explicit
     (hinj : Function.Injective enum)
     (hmem : ∀ e : Fin m, e ∈ G.contactsOn i j D ↔ ∃ a : Fin c, enum a = e)
     (hmono : ∀ a b : Fin c, a ≤ b → G.time (enum a) ≤ G.time (enum b)) :
-    G.Q2 p i j ℓ D =
+    G.Q2 (fun _ => p) i j ℓ D =
       (1 - p) ^ c +
         ∑ a : Fin c, p * (1 - p) ^ (a : ℕ) * (1 - p) ^ G.downstreamCountAfter j ℓ (G.time (enum a)) D := by
   classical
@@ -312,15 +291,15 @@ theorem first_exposure_escape_explicit
     have heq : G.contactsOn i j D = Finset.univ.image enum := by
       ext e; simp [hmem]
     rw [heq, Finset.card_image_of_injective _ hinj, Finset.card_fin]
-  have hp_none : bernProb p NoneOpen = (1 - p) ^ c := by
+  have hp_none : bernProb (fun _ => p) NoneOpen = (1 - p) ^ c := by
     unfold NoneOpen
-    rw [bernProb_all_false_on, hcard_ij]
+    rw [bernProb_all_false_on, Finset.prod_const, hcard_ij]
   -- Compute probability of FirstAtNoDown a for each a : Fin c
   have hdisj_ij_jl : Disjoint (G.contactsOn i j D) (G.contactsOn j ℓ D) := by
     apply G.contactsOn_disjoint_of_pair_ne
     exact pair_ne_of_not_mem (a := i) (b := j) (c := j) (d := ℓ) ⟨hji.symm, hiℓ.symm⟩
   have hp_first : ∀ a : Fin c,
-      bernProb p (FirstAtNoDown a) =
+      bernProb (fun _ => p) (FirstAtNoDown a) =
         p * (1 - p) ^ (a : ℕ) * (1 - p) ^ G.downstreamCountAfter j ℓ (G.time (enum a)) D := by
     intro a
     let S_prev : Finset (Fin m) := (Finset.univ.filter (fun b : Fin c => b < a)).image enum
@@ -359,15 +338,15 @@ theorem first_exposure_escape_explicit
         FirstAtNoDown a ω ↔
           ((∀ e ∈ S_prev, ω e = false) ∧ ω (enum a) = true) ∧ (∀ e₂ ∈ S_down, ω e₂ = false) := by
       intro ω; unfold FirstAtNoDown; rw [hprev_iff]
-    rw [bernProb_congr p hiff_a,
-        bernProb_disjoint_and p hdisj_up_down (hdep_prev.and hdep_a) hdep_down,
-        bernProb_disjoint_and p hdisj_pa hdep_prev hdep_a,
-        bernProb_all_false_on, bernProb_all_false_on]
+    rw [bernProb_congr (fun _ => p) hiff_a,
+        bernProb_disjoint_and (fun _ => p) hdisj_up_down (hdep_prev.and hdep_a) hdep_down,
+        bernProb_disjoint_and (fun _ => p) hdisj_pa hdep_prev hdep_a,
+        bernProb_all_false_on, bernProb_all_false_on, Finset.prod_const, Finset.prod_const]
     -- Evaluate single-contact P(ω (enum a) = true) = p
-    have hpa_val : bernProb p (fun ω => ω (enum a) = true) = p := by
+    have hpa_val : bernProb (fun _ => p) (fun ω => ω (enum a) = true) = p := by
       have h1 : ∀ ω : Fin m → Bool, ω (enum a) = true ↔ ∃ e ∈ S_a, ω e = true := by
         intro ω; simp [S_a]
-      rw [bernProb_congr p h1, bernProb_exists_true_on]
+      rw [bernProb_congr (fun _ => p) h1, bernProb_exists_true_on]
       simp [S_a]
     -- Card of S_prev = a.val
     have hcard_prev : S_prev.card = (a : ℕ) := by
@@ -392,11 +371,11 @@ theorem first_exposure_escape_explicit
     ring
   -- Combine probabilities over disjoint partition
   have hsum_exists :
-      bernProb p (fun ω => ∃ a : Fin c, FirstAtNoDown a ω) =
-        ∑ a : Fin c, bernProb p (FirstAtNoDown a) := by
+      bernProb (fun _ => p) (fun ω => ∃ a : Fin c, FirstAtNoDown a ω) =
+        ∑ a : Fin c, bernProb (fun _ => p) (FirstAtNoDown a) := by
     have hgen : ∀ s : Finset (Fin c),
-        bernProb p (fun ω => ∃ a ∈ s, FirstAtNoDown a ω) =
-          ∑ a ∈ s, bernProb p (FirstAtNoDown a) := by
+        bernProb (fun _ => p) (fun ω => ∃ a ∈ s, FirstAtNoDown a ω) =
+          ∑ a ∈ s, bernProb (fun _ => p) (FirstAtNoDown a) := by
       intro s
       induction s using Finset.induction_on with
       | empty => simp [bernProb_false]
@@ -407,108 +386,51 @@ theorem first_exposure_escape_explicit
         have hdisj_as : ∀ ω, ¬ (FirstAtNoDown a ω ∧ ∃ b ∈ s, FirstAtNoDown b ω) := by
           rintro ω ⟨h1a, b, hbs, h1b⟩
           exact hd_first a b (fun h => ha (h ▸ hbs)) ω ⟨h1a, h1b⟩
-        rw [bernProb_congr p h1, bernProb_disjoint_or p hdisj_as, ihs, Finset.sum_insert ha]
+        rw [bernProb_congr (fun _ => p) h1, bernProb_disjoint_or (fun _ => p) hdisj_as, ihs, Finset.sum_insert ha]
     have h2 : ∀ ω, (∃ a : Fin c, FirstAtNoDown a ω) ↔ ∃ a ∈ Finset.univ, FirstAtNoDown a ω := by
       intro ω; simp
-    rw [bernProb_congr p h2, hgen Finset.univ]
+    rw [bernProb_congr (fun _ => p) h2, hgen Finset.univ]
   unfold Q2 T2
-  rw [← bernProb_not, bernProb_congr p hpart, bernProb_disjoint_or p hd_none_first,
+  rw [← bernProb_not, bernProb_congr (fun _ => p) hpart, bernProb_disjoint_or (fun _ => p) hd_none_first,
       hp_none, hsum_exists]
   congr 1
   apply Finset.sum_congr rfl
   intro a _
   exact hp_first a
 
-/-- **Lemma (`lem:first_exposure`, streaming recurrence `eq:exact_twohop_rec`)**:
-Adding a single new contact `e` on `(j, ℓ)` strictly after all prior contacts gives the exact
-update `T_{jℓ}(t_e^+) = (1 - p) T_{jℓ}(t_e^-) + p u_1(j, t_e^-)`.
-Proved abstractly on the product Bernoulli space for any pre-contact event `Prev` contained
-in `Eligible` (since downstream success before `t_e` implies `τ_j < t_e`) and independent of
-the new contact indicator `X_e` (with probability `p`). -/
-theorem streaming_twohop_recurrence {m : ℕ} (p : ℝ)
+/-- An arbitrary fresh batch on a directed tie. The sender state is frozen before
+the batch, so contacts tied in time cannot relay to one another. -/
+theorem batch_twohop_recurrence (p : Fin m → ℝ)
+    (B : Finset (Fin m)) {Prev Eligible : (Fin m → Bool) → Prop}
+    (hsub : ∀ ω, Prev ω → Eligible ω)
+    (hPrev_dep : DependsOn Bᶜ Prev)
+    (hElig_dep : DependsOn Bᶜ Eligible) :
+    let p_batch := 1 - ∏ e ∈ B, (1 - p e)
+    bernProb p (fun ω => Prev ω ∨ (Eligible ω ∧ ∃ e ∈ B, ω e = true)) =
+      (1 - p_batch) * bernProb p Prev + p_batch * bernProb p Eligible := by
+  dsimp only
+  have hd : ∀ ω, ¬ (Prev ω ∧ (¬ Prev ω ∧ Eligible ω)) := fun _ h => h.2.1 h.1
+  have hu : ∀ ω, (Prev ω ∨ (¬ Prev ω ∧ Eligible ω)) ↔ Eligible ω := by
+    intro ω
+    by_cases h : Prev ω
+    · simp [h, hsub ω h]
+    · simp [h]
+  rw [bernProb_fresh_union p B hPrev_dep hElig_dep,
+      ← bernProb_congr p hu, bernProb_disjoint_or p hd]
+  ring
+
+/-- The streaming update is the singleton case of the batch update. -/
+theorem streaming_twohop_recurrence (p : Fin m → ℝ)
     (e : Fin m) {Prev Eligible : (Fin m → Bool) → Prop}
     (hsub : ∀ ω, Prev ω → Eligible ω)
     (hPrev_dep : DependsOn ({e}ᶜ : Finset (Fin m)) Prev)
     (hElig_dep : DependsOn ({e}ᶜ : Finset (Fin m)) Eligible) :
     bernProb p (fun ω => Prev ω ∨ (Eligible ω ∧ ω e = true)) =
-      (1 - p) * bernProb p Prev + p * bernProb p Eligible := by
-  have hiff : ∀ ω : Fin m → Bool,
-      (Prev ω ∨ (Eligible ω ∧ ω e = true)) ↔
-        (Prev ω ∨ ((Eligible ω ∧ ¬ Prev ω) ∧ ω e = true)) := by
-    intro ω; by_cases hP : Prev ω <;> simp [hP]
-  have hdisj_ev : ∀ ω, ¬ (Prev ω ∧ ((Eligible ω ∧ ¬ Prev ω) ∧ ω e = true)) := by
-    rintro ω ⟨hP, ⟨_, hnP⟩, _⟩; exact hnP hP
-  have hdep_new : DependsOn ({e}ᶜ : Finset (Fin m)) (fun ω => Eligible ω ∧ ¬ Prev ω) := by
-    intro ω₁ ω₂ h
-    exact and_congr (hElig_dep ω₁ ω₂ h) (not_congr (hPrev_dep ω₁ ω₂ h))
-  have hdep_e : DependsOn ({e} : Finset (Fin m)) (fun ω => ω e = true) := by
-    intro ω₁ ω₂ h; dsimp only; rw [h e (Finset.mem_singleton_self e)]
-  have hpe : bernProb p (fun ω => ω e = true) = p := by
-    have h1 : ∀ ω : Fin m → Bool, ω e = true ↔ ∃ x ∈ ({e} : Finset (Fin m)), ω x = true := by
-      intro ω; simp
-    rw [bernProb_congr p h1, bernProb_exists_true_on]; simp
-  have hdiff_prob : bernProb p (fun ω => Eligible ω ∧ ¬ Prev ω) =
-      bernProb p Eligible - bernProb p Prev := by
-    have hdisj2 : ∀ ω, ¬ (Prev ω ∧ (Eligible ω ∧ ¬ Prev ω)) := by
-      rintro ω ⟨hP, _, hnP⟩; exact hnP hP
-    have hunion : ∀ ω, (Prev ω ∨ (Eligible ω ∧ ¬ Prev ω)) ↔ Eligible ω := by
-      intro ω
-      by_cases hP : Prev ω
-      · simp [hP, hsub ω hP]
-      · simp [hP]
-    have h := bernProb_disjoint_or p hdisj2
-    rw [bernProb_congr p hunion] at h
-    linarith
-  rw [bernProb_congr p hiff, bernProb_disjoint_or p hdisj_ev,
-      bernProb_disjoint_and p disjoint_compl_left hdep_new hdep_e,
-      hdiff_prob, hpe]
-  ring
-
-/-- **Lemma (`lem:first_exposure`, simultaneous batch update)**:
-For a simultaneous batch `B` of `b = |B|` independent contacts on `(j, ℓ)` disjoint from
-pre-batch history, replacing `p` by `p_batch = 1 - (1 - p)^b` gives the exact update
-`T_{jℓ}(t_e^+) = (1 - p_batch) T_{jℓ}(t_e^-) + p_batch u_1(j, t_e^-)`. -/
-theorem batch_twohop_recurrence {m : ℕ} (p : ℝ)
-    (B : Finset (Fin m)) {Prev Eligible : (Fin m → Bool) → Prop}
-    (hsub : ∀ ω, Prev ω → Eligible ω)
-    (hPrev_dep : DependsOn Bᶜ Prev)
-    (hElig_dep : DependsOn Bᶜ Eligible) :
-    let p_batch := 1 - (1 - p) ^ B.card
-    bernProb p (fun ω => Prev ω ∨ (Eligible ω ∧ ∃ e ∈ B, ω e = true)) =
-      (1 - p_batch) * bernProb p Prev + p_batch * bernProb p Eligible := by
-  dsimp only
-  have hiff : ∀ ω : Fin m → Bool,
-      (Prev ω ∨ (Eligible ω ∧ ∃ e ∈ B, ω e = true)) ↔
-        (Prev ω ∨ ((Eligible ω ∧ ¬ Prev ω) ∧ ∃ e ∈ B, ω e = true)) := by
-    intro ω; by_cases hP : Prev ω <;> simp [hP]
-  have hdisj_ev : ∀ ω, ¬ (Prev ω ∧ ((Eligible ω ∧ ¬ Prev ω) ∧ ∃ e ∈ B, ω e = true)) := by
-    rintro ω ⟨hP, ⟨_, hnP⟩, _⟩; exact hnP hP
-  have hdep_new : DependsOn Bᶜ (fun ω => Eligible ω ∧ ¬ Prev ω) := by
-    intro ω₁ ω₂ h
-    exact and_congr (hElig_dep ω₁ ω₂ h) (not_congr (hPrev_dep ω₁ ω₂ h))
-  have hdep_B : DependsOn B (fun ω => ∃ e ∈ B, ω e = true) := by
-    intro ω₁ ω₂ h
-    constructor <;> rintro ⟨e, he, ht⟩
-    · exact ⟨e, he, (h e he).symm.trans ht⟩
-    · exact ⟨e, he, (h e he).trans ht⟩
-  have hdiff_prob : bernProb p (fun ω => Eligible ω ∧ ¬ Prev ω) =
-      bernProb p Eligible - bernProb p Prev := by
-    have hdisj2 : ∀ ω, ¬ (Prev ω ∧ (Eligible ω ∧ ¬ Prev ω)) := by
-      rintro ω ⟨hP, _, hnP⟩; exact hnP hP
-    have hunion : ∀ ω, (Prev ω ∨ (Eligible ω ∧ ¬ Prev ω)) ↔ Eligible ω := by
-      intro ω
-      by_cases hP : Prev ω
-      · simp [hP, hsub ω hP]
-      · simp [hP]
-    have h := bernProb_disjoint_or p hdisj2
-    rw [bernProb_congr p hunion] at h
-    linarith
-  rw [bernProb_congr p hiff, bernProb_disjoint_or p hdisj_ev,
-      bernProb_disjoint_and p disjoint_compl_left hdep_new hdep_B,
-      hdiff_prob, bernProb_exists_true_on]
-  ring
+      (1 - p e) * bernProb p Prev + p e * bernProb p Eligible := by
+  simpa using batch_twohop_recurrence p {e} hsub hPrev_dep hElig_dep
 
 end TemporalGraph
+
 
 /-! ### Canonical 3-Node Counterexample (`0.375` vs. flawed sweep `0.4375`) -/
 
