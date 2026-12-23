@@ -1,0 +1,357 @@
+id,dataset_id,family,domain,horizons,human,role,ref_events,ref_nodes,ref_mu,seconds_factor,member,source_file
+0,alibaba:microservices-v2021-callgraphs,alibaba:microservices-v2021-callgraphs,Computing & cyber,1|2|5|10|20|50|100,,primary,,,,1,,alibaba.npz
+1,aneel:emergency-occurrences:2023,aneel:emergency-occurrences-2017-2026,Infrastructure & mobility,1|2|5|10|20,,primary,150000,8675,8484.848414041948,1,,aneel-emergency-occurrences-2023.npz.zst
+2,auger:open-cosmic-ray-events-r3,auger:open-cosmic-ray-events-r3,Physical & quantum,1|2|5|10|20|50,,primary,81107,1688,1260834.6859711655,1,,auger-open-cosmic-ray-events-r3.npz.zst
+3,bio-intervention:banded-mongoose-multiplex,bio-intervention:banded-mongoose-multiplex,Biology & ecology,1|2|5|10|20,,primary,4161,316,1288637.1030541167,1,,bio-intervention-banded-mongoose-multiplex.npz.zst
+4,bio-intervention:domestic-sheep-parasite,bio-intervention:domestic-sheep-parasite,Biology & ecology,1|2|5|10|20|50|100|200,,primary,150000,60,491.96718329135547,1,,bio-intervention-domestic-sheep-parasite.npz.zst
+5,bio-intervention:honeybee-forager-removal,bio-intervention:honeybee-forager-removal,Biology & ecology,1|2|5|10|20|50|100|200,,primary,150000,1164,1375.120031899024,1,,bio-intervention-honeybee-forager-removal.npz.zst
+6,bio-intervention:honeybee-hormone,bio-intervention:honeybee-hormone,Biology & ecology,1|2|5|10|20|50|100|200,,primary,150000,1251,1520.8655819050894,1,,bio-intervention-honeybee-hormone.npz.zst
+7,bio-intervention:rewilded-mouse-infection,bio-intervention:rewilded-mouse-infection,Biology & ecology,1|2|5|10|20|50|100|200,,primary,103370,119,2002.7294774541044,1,,bio-intervention-rewilded-mouse-infection.npz.zst
+8,bio-intervention:rock-hyrax,bio-intervention:rock-hyrax,Biology & ecology,1|2|5|10|20|50|100|200,,primary,63441,80,23751.208724781827,1,,bio-intervention-rock-hyrax.npz.zst
+9,bio-intervention:songbird-selective-feeder,bio-intervention:songbird-selective-feeder,Biology & ecology,1|2|5|10|20|50|100|200,,primary,63437,375,8320.241444040885,1,,bio-intervention-songbird-selective-feeder.npz.zst
+10,bpi:sepsis-cases,bpi:sepsis-cases,Clinical & health,1|2|5|10|20|50|100|200,,primary,15214,1092,128932.5610232558,1,,bpi-sepsis-cases.npz.zst
+11,bpi:travel-permit-2020,bpi:travel-permit-2020,Human social,1|2|5|10|20|50|100|200,,primary,86581,7118,272510.09581237735,1,,bpi-travel-permit-2020.npz.zst
+12,citibike:trip-histories,citibike:trip-histories,Infrastructure & mobility,1|2|5|10|20|50|100,,primary,147055,2194,9.736310730970567,1000,,citibike-trip-histories.npz.zst
+13,cornell-temporal-hypergraphs:coauth-dblp,canonical:dblp-coauth,Scientific & cultural,1|2|5|10,,primary,150000,100207,2.3110713928884645,1,,cornell-temporal-hypergraphs-coauth-dblp.npz.zst
+14,cornell-temporal-hypergraphs:coauth-mag-geology,canonical:mag-geology-coauth,Scientific & cultural,1|2|5|10|20,,primary,150000,109619,3.17790979351713,1,,cornell-temporal-hypergraphs-coauth-mag-geology.npz.zst
+15,cornell-temporal-hypergraphs:coauth-mag-history,canonical:mag-history-coauth,Scientific & cultural,1|2|5|10|20,,primary,150000,99687,7.177995516667872,1,,cornell-temporal-hypergraphs-coauth-mag-history.npz.zst
+16,cornell-temporal-hypergraphs:congress-bills,cornell-temporal-hypergraphs:congress-bills,Politics & governance,1|2|5|10|20,,primary,150000,1131,9.403078670309094,1,,cornell-temporal-hypergraphs-congress-bills.npz.zst
+17,cornell-temporal-hypergraphs:contact-high-school,canonical:sociopatterns-highschool-2013,Human social,1|2|5|10|20|50|100|200,High school,primary,150000,327,389.4242857939444,1,,cornell-temporal-hypergraphs-contact-high-school.npz.zst
+18,cornell-temporal-hypergraphs:contact-primary-school,canonical:sociopatterns-primary-school,Human social,1|2|5|10|20|50|100|200,Primary school,primary,106879,242,151.1768278011389,1,,cornell-temporal-hypergraphs-contact-primary-school.npz.zst
+19,cornell-temporal-hypergraphs:email-eu,curated-source:email-eu,Communication,1|2|5|10|20|50|100|200,,primary,150000,905,64874.27881426501,1,,cornell-temporal-hypergraphs-email-eu.npz.zst
+20,cornell-temporal-hypergraphs:ndc-substances,curated-source:fda-ndc,Clinical & health,1|2|5|10|20|50|100,,primary,112405,5311,23276108797.209312,1,,cornell-temporal-hypergraphs-ndc-substances.npz.zst
+21,cornell-temporal-hypergraphs:tags-stack-overflow,canonical:stackexchange,Communication,1|2|5|10|20,,primary,150000,13891,331518600.2917578,1,,cornell-temporal-hypergraphs-tags-stack-overflow.npz.zst
+22,cornell-temporal-hypergraphs:threads-stack-overflow,canonical:stackexchange,Communication,1|2|5|10|20,,primary,150000,43043,730557487.763153,1,,cornell-temporal-hypergraphs-threads-stack-overflow.npz.zst
+23,crawdad:uoi-haggle:haggle-one-infocom2006-complete,canonical:haggle-infocom,Human social,1|2|5|10|20|50|100|200,Conference,primary,150000,98,115.20971265333556,1,,crawdad-uoi-haggle-haggle-one-infocom2006-complete.npz.zst
+24,ctu:iot23,ctu:iot23,Computing & cyber,1|2|5|10|20|50|100|200,,primary,150000,113970,6839.33338385347,1,,ctu-iot23.npz.zst
+25,datasf:fire-ems-unit-responses-2023,datasf:fire-ems-unit-responses-2023,Human social,1|2|5|10|20|50|100|200,,primary,150000,326,19288.00427527149,1,,datasf-fire-ems-unit-responses-2023.npz.zst
+26,dgb:canparl,dgb:canparl,Politics & governance,1|2|5|10,,primary,74098,734,31983776.25754527,1,,dgb-canparl.npz.zst
+27,dgb:contacts,canonical:copenhagen-network-study,Human social,1|2|5|10|20|50|100|200,,primary,150000,556,678.2018398823569,1,,dgb-contacts.npz.zst
+28,dgb:socialevo,dgb:socialevo,Human social,1|2|5|10|20|50|100|200,,primary,149985,70,644.9433452019011,1,,dgb-socialevo.npz.zst
+29,dgb:untrade,canonical:un-trade,Commerce & markets,1|2|5|10,,primary,149789,248,31923540.807174888,1,,dgb-untrade.npz.zst
+30,dgb:unvote,dgb:unvote,Politics & governance,1|2|5|10|20,,primary,150000,134,31618997.11815562,1,,dgb-unvote.npz.zst
+31,dgb:uslegis,dgb:uslegis,Politics & governance,1|2|5|10,,primary,60396,225,1.002028397565923,1,,dgb-uslegis.npz.zst
+32,dryad:byzantine-robot-swarm,dryad:byzantine-robot-swarm,Computing & cyber,1|2|5|10|20|50|100|200,,primary,147018,840,3.079958547319088,1,,dryad-byzantine-robot-swarm.npz.zst
+33,dryad:chimpanzee-group-fission,dryad:chimpanzee-group-fission,Biology & ecology,1|2|5|10|20|50|100|200,,primary,47830,221,428627.4451110304,1,,dryad-chimpanzee-group-fission.npz.zst
+34,dryad:fish-flow-sensing-schools,dryad:fish-flow-sensing-schools,Biology & ecology,1|2|5|10|20|50|100|200,,primary,61628,900,1.3692342262159929,1,,dryad-fish-flow-sensing-schools.npz.zst
+35,dryad:guppy-group-size-predator,dryad:guppy-group-size-predator,Biology & ecology,1|2|5|10|20|50|100|200,,primary,2017,189,22.348732198680096,1,,dryad-guppy-group-size-predator.npz.zst
+36,dryad:rhesus-macaque-enclosure-fission,dryad:rhesus-macaque-enclosure-fission,Biology & ecology,1|2|5|10|20|50|100|200,,primary,21542,111,10.263042394014963,1,,dryad-rhesus-macaque-enclosure-fission.npz.zst
+37,dryad:self-organizing-robot-swarms,dryad:self-organizing-robot-swarms,Computing & cyber,1|2|5|10|20|50|100|200,,primary,560,205,39.230177059276365,1,,dryad-self-organizing-robot-swarms.npz.zst
+38,dryad:sheep-fission-fusion,dryad:sheep-fission-fusion,Biology & ecology,1|2|5|10|20|50|100|200,,primary,150000,50,6.061023499392302,1,,dryad-sheep-fission-fusion.npz.zst
+39,dryad:wild-bird-flockmate-removal,dryad:wild-bird-flockmate-removal,Biology & ecology,1|2|5|10|20|50|100|200,,primary,150000,435,972.7881202134832,1,,dryad-wild-bird-flockmate-removal.npz.zst
+40,dryad:yeast-partner-heterogeneity,dryad:yeast-partner-heterogeneity,Biology & ecology,10|20|50|100|200,,primary,810,50,1.6496815286624205,1,,dryad-yeast-partner-heterogeneity.npz.zst
+41,figshare:time-limited-collaboration:g1142,figshare:time-limited-collaboration,Human social,1|2|5|10|20|50|100,,primary,6538,85,7.19100072742388,1,,figshare-time-limited-collaboration-g1142.npz.zst
+42,gbif:neon-ticks-pathogens,gbif:neon-ticks-pathogens,Biology & ecology,1|2|5|10|20|50|100|200,,primary,16600,397,1539603.8638813165,1,,gbif-neon-ticks-pathogens.npz.zst
+43,gharchive:public-events,gharchive:public-events,Computing & cyber,1|2|5|10,,primary,150000,92460,183.32664885681567,1,,gharchive-public-events.npz.zst
+44,github:pam2025-multi-carrier-5g,github:pam2025-multi-carrier-5g,Infrastructure & mobility,1|2|5|10|20|50|100|200,,primary,11529,19,2642.4530503365386,1,,github-pam2025-multi-carrier-5g.npz.zst
+45,github:wb-msf,github:wb-msf,Human social,1|2|5|10|20|50|100|200,,primary,135955,78131,39616.7587262396,1,,github-wb-msf.npz.zst
+46,google:clusterdata-2011-scheduler-events,google:clusterdata-2011-scheduler-events,Computing & cyber,1|2|5|10,,primary,,,,1,,google.npz
+47,hgx:elem1,hgx:elem1,Human social,1|2|5|10|20|50|100|200,,primary,150000,339,129.50674152336325,1,,hgx-elem1.npz.zst
+48,hgx:mid1,hgx:mid1,Human social,1|2|5|10|20|50|100|200,,primary,150000,591,36.21836761139599,1,,hgx-mid1.npz.zst
+49,imos:acoustic-2007-2017,imos:acoustic-2007-2017,Biology & ecology,1|2|5|10|20|50|100|200,,primary,150000,189,2276.0440586468726,1,,imos-acoustic-2007-2017.npz.zst
+50,isc:ehb-arrivals,isc:ehb-arrivals,Physical & quantum,1|2|5|10|20|50|100|200,,primary,150000,14396,163272.5054211504,1,,isc-ehb-arrivals.npz.zst
+51,ivs:vlbi-2025,ivs:vlbi-2025,Physical & quantum,2|5|10|20,,primary,228,49,630781.4634146341,1,,ivs-vlbi-2025.npz.zst
+52,konect:bibsonomy-2ti,canonical:bibsonomy,Scientific & cultural,1|2|5|10|20|50|100|200,,primary,150000,52981,2457708.1151308324,1,,konect-bibsonomy-2ti.npz.zst
+53,konect:ca-cit-hepph,canonical:arxiv-hepph,Scientific & cultural,1|2|5|10|20|50|100,,primary,150000,5015,4444370.901403037,1,,konect-ca-cit-hepph.npz.zst
+54,konect:ca-cit-hepth,canonical:arxiv-hepth,Scientific & cultural,1|2|5|10|20,,primary,150000,4706,18072258.36754804,1,,konect-ca-cit-hepth.npz.zst
+55,konect:chess,canonical:chess,Human social,1|2|5|10,,primary,65053,7301,23416450.07326778,1,,konect-chess.npz.zst
+56,konect:citeulike-ti,source-family:citeulike,Scientific & cultural,1|2|5|10|20,,primary,150000,70222,348719.1982030598,1,,konect-citeulike-ti.npz.zst
+57,konect:dblp-cite,konect:dblp-cite,Scientific & cultural,1|2|5|10,,primary,49744,12590,59449540.41147319,1,,konect-dblp-cite.npz.zst
+58,konect:digg-votes,canonical:digg,Human social,1|2|5|10,,primary,150000,32903,4109.997326718093,1,,konect-digg-votes.npz.zst
+59,konect:dnc-temporalgraph,canonical:dnc-emails,Communication,1|2|5|10|20|50|100|200,,primary,37421,1866,70102.01155688992,1,,konect-dnc-temporalgraph.npz.zst
+60,konect:edit-abwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,383,289,8348982.378378378,1,,konect-edit-abwiktionary.npz.zst
+61,konect:edit-afwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,134781,22103,11738369.544223292,1,,konect-edit-afwiktionary.npz.zst
+62,konect:edit-alswiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,1385,1271,10740145.84736842,1,,konect-edit-alswiktionary.npz.zst
+63,konect:edit-amwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,10969,1859,7470832.4167010095,1,,konect-edit-amwiktionary.npz.zst
+64,konect:edit-angwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,45925,4050,7176354.768466407,1,,konect-edit-angwiktionary.npz.zst
+65,konect:edit-anwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,25735,6085,7617839.950895346,1,,konect-edit-anwiktionary.npz.zst
+66,konect:edit-arwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,48039,5645213.502318769,1,,konect-edit-arwiktionary.npz.zst
+67,konect:edit-astwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,21833,7272782.532184326,1,,konect-edit-astwiktionary.npz.zst
+68,konect:edit-aswiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,310,287,12023848.881355932,1,,konect-edit-aswiktionary.npz.zst
+69,konect:edit-aywiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,7456,1948,6909087.05351538,1,,konect-edit-aywiktionary.npz.zst
+70,konect:edit-azwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,39078,3904284.564123333,1,,konect-edit-azwiktionary.npz.zst
+71,konect:edit-bewiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,41935,7377,9657472.451565064,1,,konect-edit-bewiktionary.npz.zst
+72,konect:edit-bgwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,147892,14535.35271062795,1,,konect-edit-bgwiktionary.npz.zst
+73,konect:edit-bhwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,289,268,9762615.071895424,1,,konect-edit-bhwiktionary.npz.zst
+74,konect:edit-biwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,245,244,14237001.373493977,1,,konect-edit-biwiktionary.npz.zst
+75,konect:edit-bnwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,36040,10203,6805854.469657981,1,,konect-edit-bnwiktionary.npz.zst
+76,konect:edit-bowiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,204,195,17793470.227272727,1,,konect-edit-bowiktionary.npz.zst
+77,konect:edit-brwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,37084,6697735.276498872,1,,konect-edit-brwiktionary.npz.zst
+78,konect:edit-bswiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,60663,10864,13291671.705600088,1,,konect-edit-bswiktionary.npz.zst
+79,konect:edit-cawiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,27234,2244913.399500946,1,,konect-edit-cawiktionary.npz.zst
+80,konect:edit-chrwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50|100|200,,primary,150000,118842,357770.0281250345,1,,konect-edit-chrwiktionary.npz.zst
+81,konect:edit-cowiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,64859,11461,8432882.34132505,1,,konect-edit-cowiktionary.npz.zst
+82,konect:edit-csbwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,29959,2753,9672234.292058786,1,,konect-edit-csbwiktionary.npz.zst
+83,konect:edit-cswiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,24838,3362494.939580105,1,,konect-edit-cswiktionary.npz.zst
+84,konect:edit-cywiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,27431,9578415.829152493,1,,konect-edit-cywiktionary.npz.zst
+85,konect:edit-dawiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,34845,5862068.797981458,1,,konect-edit-dawiktionary.npz.zst
+86,konect:edit-dewiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,26234,1071176.656130988,1,,konect-edit-dewiktionary.npz.zst
+87,konect:edit-dvwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,4497,1214,7275726.205994982,1,,konect-edit-dvwiktionary.npz.zst
+88,konect:edit-dzwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,274,259,23738117.544554457,1,,konect-edit-dzwiktionary.npz.zst
+89,konect:edit-elwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,75729,1181085.9119238525,1,,konect-edit-elwiktionary.npz.zst
+90,konect:edit-enwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50|100|200,,primary,150000,5770,1920885.0748825115,1,,konect-edit-enwiktionary.npz.zst
+91,konect:edit-eowiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,35676,4198571.076563924,1,,konect-edit-eowiktionary.npz.zst
+92,konect:edit-eswiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,37613,2165520.009046334,1,,konect-edit-eswiktionary.npz.zst
+93,konect:edit-etwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,29441,4211392.9495429415,1,,konect-edit-etwiktionary.npz.zst
+94,konect:edit-euwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,43485,2874445.478670563,1,,konect-edit-euwiktionary.npz.zst
+95,konect:edit-fawiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,22337,5489054.616960256,1,,konect-edit-fawiktionary.npz.zst
+96,konect:edit-fiwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,31539,1665261.6237475637,1,,konect-edit-fiwiktionary.npz.zst
+97,konect:edit-fjwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,32237,8195788.194724881,1,,konect-edit-fjwiktionary.npz.zst
+98,konect:edit-fowiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,13575,1974,8036368.866369168,1,,konect-edit-fowiktionary.npz.zst
+99,konect:edit-frwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,45233,1154866.7629194916,1,,konect-edit-frwiktionary.npz.zst
+100,konect:edit-fywiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,127908,17488,11622851.28892249,1,,konect-edit-fywiktionary.npz.zst
+101,konect:edit-gawiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,48361,5978,8238627.753876144,1,,konect-edit-gawiktionary.npz.zst
+102,konect:edit-gdwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,21686,4356,5860429.918036601,1,,konect-edit-gdwiktionary.npz.zst
+103,konect:edit-glwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,30692,6567260.638602856,1,,konect-edit-glwiktionary.npz.zst
+104,konect:edit-gnwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,6691,2668,10144811.36535163,1,,konect-edit-gnwiktionary.npz.zst
+105,konect:edit-guwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,13905,4033,12228714.321791612,1,,konect-edit-guwiktionary.npz.zst
+106,konect:edit-gvwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,8287,1527,7778296.053215533,1,,konect-edit-gvwiktionary.npz.zst
+107,konect:edit-hawiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,2563,1015,9222812.963954683,1,,konect-edit-hawiktionary.npz.zst
+108,konect:edit-hewiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,31486,5211034.581947278,1,,konect-edit-hewiktionary.npz.zst
+109,konect:edit-hiwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,96832,7182309.50996088,1,,konect-edit-hiwiktionary.npz.zst
+110,konect:edit-hrwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,31892,6505453.129058032,1,,konect-edit-hrwiktionary.npz.zst
+111,konect:edit-hsbwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,15161,5559,14069991.519550543,1,,konect-edit-hsbwiktionary.npz.zst
+112,konect:edit-huwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,40301,2146560.5442209807,1,,konect-edit-huwiktionary.npz.zst
+113,konect:edit-hywiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,33647,5541491.789465959,1,,konect-edit-hywiktionary.npz.zst
+114,konect:edit-iawiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,25707,7630,13852826.650696864,1,,konect-edit-iawiktionary.npz.zst
+115,konect:edit-idwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,36113,4870078.880111695,1,,konect-edit-idwiktionary.npz.zst
+116,konect:edit-iewiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,8719,2359,7768342.946682547,1,,konect-edit-iewiktionary.npz.zst
+117,konect:edit-ikwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,1873,723,5602070.684752747,1,,konect-edit-ikwiktionary.npz.zst
+118,konect:edit-iowiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,48579,2903925.719972746,1,,konect-edit-iowiktionary.npz.zst
+119,konect:edit-iswiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,22285,4591519.116678571,1,,konect-edit-iswiktionary.npz.zst
+120,konect:edit-itwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,41057,2791558.231724897,1,,konect-edit-itwiktionary.npz.zst
+121,konect:edit-iuwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,4910,1142,9356018.657672454,1,,konect-edit-iuwiktionary.npz.zst
+122,konect:edit-jawiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,38991,3102213.2281833305,1,,konect-edit-jawiktionary.npz.zst
+123,konect:edit-jbowiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,8417,1763,8380165.703892053,1,,konect-edit-jbowiktionary.npz.zst
+124,konect:edit-jvwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,102036,72153,3720388.789053849,1,,konect-edit-jvwiktionary.npz.zst
+125,konect:edit-kawiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,80547,11602,9297570.3284505,1,,konect-edit-kawiktionary.npz.zst
+126,konect:edit-kkwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,88160,8193,7130020.900574432,1,,konect-edit-kkwiktionary.npz.zst
+127,konect:edit-klwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,17251,2552,11363625.641483605,1,,konect-edit-klwiktionary.npz.zst
+128,konect:edit-kmwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,88652,40897,8756584.892586345,1,,konect-edit-kmwiktionary.npz.zst
+129,konect:edit-knwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,74210,2169716.970016796,1,,konect-edit-knwiktionary.npz.zst
+130,konect:edit-kowiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,47051,3233231.1767462734,1,,konect-edit-kowiktionary.npz.zst
+131,konect:edit-kswiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,1884,883,13687563.520300752,1,,konect-edit-kswiktionary.npz.zst
+132,konect:edit-kuwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,48737,5323794.624285976,1,,konect-edit-kuwiktionary.npz.zst
+133,konect:edit-kwwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,6895,1242,8358290.891131998,1,,konect-edit-kwwiktionary.npz.zst
+134,konect:edit-kywiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,106433,40149,9927210.863914711,1,,konect-edit-kywiktionary.npz.zst
+135,konect:edit-lawiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,26100,8681688.854352133,1,,konect-edit-lawiktionary.npz.zst
+136,konect:edit-lbwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,69000,11259,10265410.622934572,1,,konect-edit-lbwiktionary.npz.zst
+137,konect:edit-liwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,34056,4925440.422936074,1,,konect-edit-liwiktionary.npz.zst
+138,konect:edit-lnwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,4895,1425,11587631.018772837,1,,konect-edit-lnwiktionary.npz.zst
+139,konect:edit-lowiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,61644,1892181.77631518,1,,konect-edit-lowiktionary.npz.zst
+140,konect:edit-ltwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,51448,1141126.471445036,1,,konect-edit-ltwiktionary.npz.zst
+141,konect:edit-lvwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,79460,14003,10406083.565458853,1,,konect-edit-lvwiktionary.npz.zst
+142,konect:edit-mgwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50|100,,primary,150000,45859,1641013.7282620363,1,,konect-edit-mgwiktionary.npz.zst
+143,konect:edit-miwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,8909,2097,7111301.864600326,1,,konect-edit-miwiktionary.npz.zst
+144,konect:edit-mkwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,40267,6305,9036951.549259389,1,,konect-edit-mkwiktionary.npz.zst
+145,konect:edit-mlwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,64221,4375146.345434404,1,,konect-edit-mlwiktionary.npz.zst
+146,konect:edit-mnwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,42410,4688311.568307128,1,,konect-edit-mnwiktionary.npz.zst
+147,konect:edit-mowiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,359,270,8149010.296416938,1,,konect-edit-mowiktionary.npz.zst
+148,konect:edit-mrwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,14353,4276,12378319.870966362,1,,konect-edit-mrwiktionary.npz.zst
+149,konect:edit-mswiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50|100,,primary,98528,8988,3685762.331492304,1,,konect-edit-mswiktionary.npz.zst
+150,konect:edit-mtwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,13844,2850,7670131.42972852,1,,konect-edit-mtwiktionary.npz.zst
+151,konect:edit-mywiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,78733,810794.0188246453,1,,konect-edit-mywiktionary.npz.zst
+152,konect:edit-nahwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,47745,9195,9344723.791398829,1,,konect-edit-nahwiktionary.npz.zst
+153,konect:edit-nawiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,7094,1654,7096490.209793686,1,,konect-edit-nawiktionary.npz.zst
+154,konect:edit-ndswiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,115434,33046,6675972.116194347,1,,konect-edit-ndswiktionary.npz.zst
+155,konect:edit-newiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,37048,7240,17167850.453358643,1,,konect-edit-newiktionary.npz.zst
+156,konect:edit-nlwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,27871,3972621.827766912,1,,konect-edit-nlwiktionary.npz.zst
+157,konect:edit-nnwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,74531,13921,14549802.435426624,1,,konect-edit-nnwiktionary.npz.zst
+158,konect:edit-nowiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,29330,3431644.07066776,1,,konect-edit-nowiktionary.npz.zst
+159,konect:edit-ocwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,25134,4426789.468896942,1,,konect-edit-ocwiktionary.npz.zst
+160,konect:edit-omwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,6205,1103,7581002.800854002,1,,konect-edit-omwiktionary.npz.zst
+161,konect:edit-orwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,109930,802620.5382774363,1,,konect-edit-orwiktionary.npz.zst
+162,konect:edit-pawiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,12370,4642,4972582.768524096,1,,konect-edit-pawiktionary.npz.zst
+163,konect:edit-plwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,39461,4467632.780900526,1,,konect-edit-plwiktionary.npz.zst
+164,konect:edit-pnbwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,23901,10299,11291397.514504718,1,,konect-edit-pnbwiktionary.npz.zst
+165,konect:edit-pswiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,66112,26786,8802280.441316359,1,,konect-edit-pswiktionary.npz.zst
+166,konect:edit-ptwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,29607,1618777.3593159951,1,,konect-edit-ptwiktionary.npz.zst
+167,konect:edit-quwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,6491,1678,13364526.99161213,1,,konect-edit-quwiktionary.npz.zst
+168,konect:edit-roa-rupwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,8738,2131,7020077.038582625,1,,konect-edit-roa-rupwiktionary.npz.zst
+169,konect:edit-rowiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,41085,3092115.540047612,1,,konect-edit-rowiktionary.npz.zst
+170,konect:edit-ruwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,74420,807485.4946766351,1,,konect-edit-ruwiktionary.npz.zst
+171,konect:edit-rwwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,6776,1301,8999965.757535052,1,,konect-edit-rwwiktionary.npz.zst
+172,konect:edit-sawiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50|100|200,,primary,150000,70841,1198361.5271926648,1,,konect-edit-sawiktionary.npz.zst
+173,konect:edit-scnwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,145672,28006,11030361.227449317,1,,konect-edit-scnwiktionary.npz.zst
+174,konect:edit-scwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,240,120,9492394.03144654,1,,konect-edit-scwiktionary.npz.zst
+175,konect:edit-sdwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,20835,5200,8481113.675387679,1,,konect-edit-sdwiktionary.npz.zst
+176,konect:edit-sgwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,3094,904,9140735.83572976,1,,konect-edit-sgwiktionary.npz.zst
+177,konect:edit-shwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50|100|200,,primary,150000,134770,826750.0424821118,1,,konect-edit-shwiktionary.npz.zst
+178,konect:edit-simplewiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,20927,2908310.28083351,1,,konect-edit-simplewiktionary.npz.zst
+179,konect:edit-siwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,11439,2984,9790118.791788705,1,,konect-edit-siwiktionary.npz.zst
+180,konect:edit-skwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,109533,22377,7699177.346199601,1,,konect-edit-skwiktionary.npz.zst
+181,konect:edit-slwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,130193,16593,10739146.511401784,1,,konect-edit-slwiktionary.npz.zst
+182,konect:edit-smwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,57815,8480,10861747.99983262,1,,konect-edit-smwiktionary.npz.zst
+183,konect:edit-snwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,295,268,17570076.603351954,1,,konect-edit-snwiktionary.npz.zst
+184,konect:edit-sowiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,12339,2733,7623209.721858107,1,,konect-edit-sowiktionary.npz.zst
+185,konect:edit-sqwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,64908,19149,13787926.50433725,1,,konect-edit-sqwiktionary.npz.zst
+186,konect:edit-srwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,49091,10545443.08266861,1,,konect-edit-srwiktionary.npz.zst
+187,konect:edit-sswiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,4703,1518,12548586.823986309,1,,konect-edit-sswiktionary.npz.zst
+188,konect:edit-stwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,10000,2304,25830019.04019808,1,,konect-edit-stwiktionary.npz.zst
+189,konect:edit-suwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,5461,1467,11625645.103483606,1,,konect-edit-suwiktionary.npz.zst
+190,konect:edit-svwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,29683,1950836.2839801216,1,,konect-edit-svwiktionary.npz.zst
+191,konect:edit-swwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,120851,16330,10839071.02791825,1,,konect-edit-swwiktionary.npz.zst
+192,konect:edit-tawiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,103311,1110616.5526171052,1,,konect-edit-tawiktionary.npz.zst
+193,konect:edit-tewiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,41245,6796759.841386102,1,,konect-edit-tewiktionary.npz.zst
+194,konect:edit-tgwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,81516,27760,8131993.02168246,1,,konect-edit-tgwiktionary.npz.zst
+195,konect:edit-thwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,31097,6625214.547028576,1,,konect-edit-thwiktionary.npz.zst
+196,konect:edit-tiwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,3148,1014,17102455.332274713,1,,konect-edit-tiwiktionary.npz.zst
+197,konect:edit-tkwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,20603,5615,13136406.021211691,1,,konect-edit-tkwiktionary.npz.zst
+198,konect:edit-tlwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,130807,25512,12539541.837299896,1,,konect-edit-tlwiktionary.npz.zst
+199,konect:edit-tnwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,2716,869,8058848.171494253,1,,konect-edit-tnwiktionary.npz.zst
+200,konect:edit-towiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,248,248,8202192.685714286,1,,konect-edit-towiktionary.npz.zst
+201,konect:edit-tpiwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,4552,1056,7252045.510083494,1,,konect-edit-tpiwiktionary.npz.zst
+202,konect:edit-trwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,113167,590932.2067510549,1,,konect-edit-trwiktionary.npz.zst
+203,konect:edit-tswiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,2756,1072,17367543.39937107,1,,konect-edit-tswiktionary.npz.zst
+204,konect:edit-ttwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,68723,9089,14298744.239335729,1,,konect-edit-ttwiktionary.npz.zst
+205,konect:edit-twwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,273,260,10174608.170886075,1,,konect-edit-twwiktionary.npz.zst
+206,konect:edit-ugwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,25269,3814,7916860.917846161,1,,konect-edit-ugwiktionary.npz.zst
+207,konect:edit-ukwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,150000,39930,4051988.317576732,1,,konect-edit-ukwiktionary.npz.zst
+208,konect:edit-urwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,16967,7441,12013496.464531071,1,,konect-edit-urwiktionary.npz.zst
+209,konect:edit-uzwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50|100,,primary,150000,98340,1405977.9877936835,1,,konect-edit-uzwiktionary.npz.zst
+210,konect:edit-vecwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,20858,3366,5324873.169980198,1,,konect-edit-vecwiktionary.npz.zst
+211,konect:edit-viwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50|100|200,,primary,150000,85418,324917.4455772874,1,,konect-edit-viwiktionary.npz.zst
+212,konect:edit-vowiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,24556,10779095.093832389,1,,konect-edit-vowiktionary.npz.zst
+213,konect:edit-wawiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,44024,15535819.301474929,1,,konect-edit-wawiktionary.npz.zst
+214,konect:edit-wowiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,17778,3839,10800017.95907536,1,,konect-edit-wowiktionary.npz.zst
+215,konect:edit-yiwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,9841,2840,10483756.87781252,1,,konect-edit-yiwiktionary.npz.zst
+216,konect:edit-yowiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,254,237,19567988.32773109,1,,konect-edit-yowiktionary.npz.zst
+217,konect:edit-zawiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,1607,664,6280377.7197933225,1,,konect-edit-zawiktionary.npz.zst
+218,konect:edit-zh-min-nanwiktionary,canonical:wikimedia,Human social,1|2|5|10,,primary,150000,23660,12529198.064956592,1,,konect-edit-zh-min-nanwiktionary.npz.zst
+219,konect:edit-zhwiktionary,canonical:wikimedia,Human social,1|2|5|10|20|50,,primary,150000,54101,1120073.6278054323,1,,konect-edit-zhwiktionary.npz.zst
+220,konect:edit-zuwiktionary,canonical:wikimedia,Human social,1|2|5|10|20,,primary,7532,1618,10176793.874701396,1,,konect-edit-zuwiktionary.npz.zst
+221,konect:elec,canonical:wikimedia,Human social,1|2|5|10|20|50|100,,primary,103617,7115,484052.5691532045,1,,konect-elec.npz.zst
+222,konect:escorts,canonical:escorts,Human social,1|2|5|10|20,,primary,50632,16730,4312956.911758889,1,,konect-escorts.npz.zst
+223,konect:lastfm-band,curated-source:lastfm,Human social,1|2|5|10|20|50|100,,primary,150000,9741,64494.60478105221,1,,konect-lastfm-band.npz.zst
+224,konect:librec-ciaodvd-movie-ratings,konect:librec-ciaodvd-movie-ratings,Commerce & markets,1|2|5|10|20,,primary,72665,33736,11604031.1443279,1,,konect-librec-ciaodvd-movie-ratings.npz.zst
+225,konect:link-dynamic-dewiki,canonical:wikimedia,Human social,1|2|5|10|20,,primary,149881,22205,8993876.05152155,1,,konect-link-dynamic-dewiki.npz.zst
+226,konect:lkml-person-thread,canonical:lkml,Communication,1|2|5|10|20|50|100|200,,primary,150000,48484,762614.1245820344,1,,konect-lkml-person-thread.npz.zst
+227,konect:mit,canonical:mit-reality-mining,Human social,1|2|5|10|20|50|100|200,,primary,150000,94,4933.4552540848445,1,,konect-mit.npz.zst
+228,konect:munmun-twitterex-at,canonical:munmun-twitterex,Human social,1|2|5|10|20|50|100,,primary,148881,78848,388878.5601118221,1,,konect-munmun-twitterex-at.npz.zst
+229,konect:prosper-loans,canonical:prosper-loans,Commerce & markets,1|2|5|10|20,,primary,150000,9631,522610.43032202905,1,,konect-prosper-loans.npz.zst
+230,konect:radoslaw-email,curated-source:radoslaw-email,Communication,1|2|5|10|20|50|100|200,,primary,82876,167,23099.54545778894,1,,konect-radoslaw-email.npz.zst
+231,konect:slashdot-threads,canonical:slashdot,Communication,1|2|5|10|20,,primary,139789,51083,712873.9789931315,1,,konect-slashdot-threads.npz.zst
+232,konect:soc-sign-bitcoinalpha,canonical:bitcoin-alpha,Commerce & markets,1|2|5|10|20|50,,primary,24186,3783,2491927.140980934,1,,konect-soc-sign-bitcoinalpha.npz.zst
+233,konect:soc-sign-bitcoinotc,canonical:bitcoin-otc,Commerce & markets,1|2|5|10|20|50|100,,primary,35592,5881,1114362.7812336294,1,,konect-soc-sign-bitcoinotc.npz.zst
+234,konect:sociopatterns-hypertext,curated-source:sociopatterns-hypertext2009,Human social,1|2|5|10|20|50|100|200,,primary,20818,113,545.7756522237178,1,,konect-sociopatterns-hypertext.npz.zst
+235,konect:stackexchange-stackoverflow,canonical:stackexchange,Communication,1|2|5|10,,primary,150000,77413,1710173.639181649,1,,konect-stackexchange-stackoverflow.npz.zst
+236,konect:sx-askubuntu,canonical:stackexchange,Communication,1|2|5|10|20,,primary,119598,20783,597946.5572329982,1,,konect-sx-askubuntu.npz.zst
+237,konect:sx-superuser,canonical:stackexchange,Communication,1|2|5|10|20,,primary,123634,13394,417691.6819816699,1,,konect-sx-superuser.npz.zst
+238,konect:wang-amazon,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20|50,,primary,29062,26911,3617416.921837228,1,,konect-wang-amazon.npz.zst
+239,konect:wang-tripadvisor,konect:wang-tripadvisor,Commerce & markets,1|2|5|10|20,,primary,150000,126448,4769828.068378761,1,,konect-wang-tripadvisor.npz.zst
+240,konect:webuni,konect:webuni,Human social,1|2|5|10|20,,primary,150000,30051,328109.1293805601,1,,konect-webuni.npz.zst
+241,konect:yahoo-song,konect:yahoo-song,Human social,1|2|5|10,,primary,150000,74386,10117718.564592617,1,,konect-yahoo-song.npz.zst
+242,lanl:cyber1,lanl:cyber1,Computing & cyber,1|2|5|10|20,,primary,63828,4050,49.18557986622832,1,,lanl-cyber1.npz.zst
+243,legacy-tkg:gdelt,legacy-tkg:gdelt,Politics & governance,1|2|5|10|20,,primary,150000,3687,99.96171928350056,1,,legacy-tkg-gdelt.npz.zst
+244,mawi:traffic-archive,mawi:traffic-archive,Computing & cyber,1|2|5|10|20|50,,primary,,,,1,,mawi.npz
+245,metrica:soccer-sample,metrica:soccer-sample,Human social,1|2|5|10|20|50|100|200,,primary,1763,54,67.83178334773841,1,,metrica-soccer-sample.npz.zst
+246,nasdaq:totalview-itch-2019-12-30,nasdaq:totalview-itch-2019-12-30,Commerce & markets,1|2|5|10|20|50|100,,primary,,,,1,,nasdaq.npz
+247,network-repository:copresence-invs13,canonical:sociopatterns-invs13,Human social,1|2|5|10|20|50|100|200,,primary,150000,92,222.68159903575733,1,,network-repository-copresence-invs13.npz.zst
+248,network-repository:copresence-invs15,canonical:sociopatterns-invs15,Human social,1|2|5|10|20|50|100|200,,primary,150000,166,36.196372474834334,1,,network-repository-copresence-invs15.npz.zst
+249,network-repository:copresence-lh10,canonical:sociopatterns-hospital-lh10,Human social,1|2|5|10|20|50|100|200,,primary,150000,73,62.896909813581146,1,,network-repository-copresence-lh10.npz.zst
+250,network-repository:copresence-sfhh,canonical:sociopatterns-sfhh,Human social,1|2|5|10|20|50|100|200,,primary,150000,185,27.10935934264145,1,,network-repository-copresence-sfhh.npz.zst
+251,network-repository:fb-messages,canonical:uci-messages,Communication,1|2|5|10|20|50|100|200,,primary,59835,1899,71063.76259733629,1,,network-repository-fb-messages.npz.zst
+252,network-repository:fb-wosn-friends,canonical:facebook-wosn,Human social,1|2|5|10|20|50|100|200,,primary,150000,20780,1098111.3175256448,1,,network-repository-fb-wosn-friends.npz.zst
+253,network-repository:ia-contacts-dublin,canonical:sociopatterns-infectious,Human social,1|2|5|10|20|50|100|200,,primary,150000,3890,41.85781099438295,1,,network-repository-ia-contacts-dublin.npz.zst
+254,network-repository:ia-online-ads-criteo,canonical:criteo-ads,Commerce & markets,1|2|5|10,,primary,150000,201603,5583.420707349184,1,,network-repository-ia-online-ads-criteo.npz.zst
+255,network-repository:ia-retweet-pol,network-repository:ia-retweet-pol,Human social,1|2|5|10|20,,primary,61157,18470,170503.54663147553,1,,network-repository-ia-retweet-pol.npz.zst
+256,network-repository:ia-stackexch-user-marks-post-und,canonical:stackexchange,Communication,1|2|5|10,,primary,149984,62991,1921933.58089054,1,,network-repository-ia-stackexch-user-marks-post-und.npz.zst
+257,network-repository:ia-sx-askubuntu-a2q,canonical:stackexchange,Communication,1|2|5|10|20,,primary,139729,68793,2204228.424910042,1,,network-repository-ia-sx-askubuntu-a2q.npz.zst
+258,network-repository:ia-yahoo-messages,network-repository:ia-yahoo-messages,Communication,1|2|5|10,,primary,148941,53297,6559.981957308022,1,,network-repository-ia-yahoo-messages.npz.zst
+259,network-repository:insecta-ant-colony1,canonical:mersch-ant-colonies,Biology & ecology,1|2|5|10|20,,primary,111578,113,1.0002876869965478,1,,network-repository-insecta-ant-colony1.npz.zst
+260,network-repository:insecta-ant-colony2,canonical:mersch-ant-colonies,Biology & ecology,1|2|5|10|20,,primary,139925,131,1.0002570694087405,1,,network-repository-insecta-ant-colony2.npz.zst
+261,network-repository:insecta-ant-colony3,canonical:mersch-ant-colonies,Biology & ecology,1|2|5|10,,primary,150000,160,1.0007336757153338,1,,network-repository-insecta-ant-colony3.npz.zst
+262,network-repository:insecta-ant-colony4,canonical:mersch-ant-colonies,Biology & ecology,1|2|5|10|20,,primary,81599,102,1.0,1,,network-repository-insecta-ant-colony4.npz.zst
+263,network-repository:insecta-ant-colony5,canonical:mersch-ant-colonies,Biology & ecology,1|2|5|10,,primary,150000,152,1.0,1,,network-repository-insecta-ant-colony5.npz.zst
+264,network-repository:insecta-ant-colony6,canonical:mersch-ant-colonies,Biology & ecology,1|2|5|10,,primary,150000,164,1.0,1,,network-repository-insecta-ant-colony6.npz.zst
+265,network-repository:mammalia-primate-association,network-repository:mammalia-primate-association,Biology & ecology,1|2|5|10,,primary,1340,25,1.276978417266187,1,,network-repository-mammalia-primate-association.npz.zst
+266,network-repository:mammalia-raccoon-proximity,network-repository:mammalia-raccoon-proximity,Biology & ecology,1|2|5|10|20,,primary,1997,24,1.1595615103532275,1,,network-repository-mammalia-raccoon-proximity.npz.zst
+267,network-repository:mammalia-voles-bhp-trapping,canonical:davis-voles,Biology & ecology,1|2|5|10|20|50,,primary,5313,1683,1.206356968215159,1,,network-repository-mammalia-voles-bhp-trapping.npz.zst
+268,network-repository:mammalia-voles-kcs-trapping,canonical:davis-voles,Biology & ecology,1|2|5|10|20|50,,primary,4254,1216,1.218026796589525,1,,network-repository-mammalia-voles-kcs-trapping.npz.zst
+269,network-repository:mammalia-voles-plj-trapping,canonical:davis-voles,Biology & ecology,1|2|5|10|20|50,,primary,3863,1263,1.1321928460342146,1,,network-repository-mammalia-voles-plj-trapping.npz.zst
+270,network-repository:mammalia-voles-rob-trapping,canonical:davis-voles,Biology & ecology,1|2|5|10|20,,primary,4565,1479,1.2544711292795094,1,,network-repository-mammalia-voles-rob-trapping.npz.zst
+271,network-repository:rec-amz-amazon-instant-video,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,132993,4906356.5867174165,1,,network-repository-rec-amz-amazon-instant-video.npz.zst
+272,network-repository:rec-amz-apps-for-android,canonical:amazon-reviews,Commerce & markets,1|2|5|10,,primary,150000,107439,1995324.707440936,1,,network-repository-rec-amz-apps-for-android.npz.zst
+273,network-repository:rec-amz-automotive,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,172566,11819639.648426838,1,,network-repository-rec-amz-automotive.npz.zst
+274,network-repository:rec-amz-baby,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,121881,6446322.2539287,1,,network-repository-rec-amz-baby.npz.zst
+275,network-repository:rec-amz-beauty,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,157013,11923466.660253482,1,,network-repository-rec-amz-beauty.npz.zst
+276,network-repository:rec-amz-cds-and-vinyl,canonical:amazon-reviews,Commerce & markets,1|2|5|10,,primary,150000,135256,5087551.928162864,1,,network-repository-rec-amz-cds-and-vinyl.npz.zst
+277,network-repository:rec-amz-cell-phones-and-acc,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,150372,6118830.900631015,1,,network-repository-rec-amz-cell-phones-and-acc.npz.zst
+278,network-repository:rec-amz-clothing-shoes-jewelry,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,181441,8819276.06063324,1,,network-repository-rec-amz-clothing-shoes-jewelry.npz.zst
+279,network-repository:rec-amz-digital-music,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,97969,7778562.195417513,1,,network-repository-rec-amz-digital-music.npz.zst
+280,network-repository:rec-amz-electronics,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,133628,7435186.813714378,1,,network-repository-rec-amz-electronics.npz.zst
+281,network-repository:rec-amz-grocery-gourmet-food,canonical:amazon-reviews,Commerce & markets,1|2|5|10,,primary,150000,135122,10688289.629797932,1,,network-repository-rec-amz-grocery-gourmet-food.npz.zst
+282,network-repository:rec-amz-health-personal-care,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,153185,8498485.205221413,1,,network-repository-rec-amz-health-personal-care.npz.zst
+283,network-repository:rec-amz-home-and-kitchen,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,140342,8593299.850566752,1,,network-repository-rec-amz-home-and-kitchen.npz.zst
+284,network-repository:rec-amz-movies-and-tv,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,98611,4324898.023460955,1,,network-repository-rec-amz-movies-and-tv.npz.zst
+285,network-repository:rec-amz-musical-instruments,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,151393,14584342.39182941,1,,network-repository-rec-amz-musical-instruments.npz.zst
+286,network-repository:rec-amz-office-products,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,149396,9466421.803483326,1,,network-repository-rec-amz-office-products.npz.zst
+287,network-repository:rec-amz-patio-lawn-garden,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,152289,9882138.181051427,1,,network-repository-rec-amz-patio-lawn-garden.npz.zst
+288,network-repository:rec-amz-pet-supplies,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,141778,8683623.021077283,1,,network-repository-rec-amz-pet-supplies.npz.zst
+289,network-repository:rec-amz-sports-and-outdoors,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,167636,8641684.209081944,1,,network-repository-rec-amz-sports-and-outdoors.npz.zst
+290,network-repository:rec-amz-tools-home-improve,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,144895,13135278.474922417,1,,network-repository-rec-amz-tools-home-improve.npz.zst
+291,network-repository:rec-amz-toys-and-games,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,139914,8065206.235238546,1,,network-repository-rec-amz-toys-and-games.npz.zst
+292,network-repository:rec-amz-video-games,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,100706,6108822.085769023,1,,network-repository-rec-amz-video-games.npz.zst
+293,network-repository:rec-movielens-ratings,curated-source:movielens,Commerce & markets,1|2|5|10|20|50|100|200,,primary,150000,4680,18071.618658495063,1,,network-repository-rec-movielens-ratings.npz.zst
+294,network-repository:sms-a,network-repository:sms-a,Communication,1|2|5|10|20,,primary,149092,24490,239003.25789000088,1,,network-repository-sms-a.npz.zst
+295,network-repository:soc-bitcoin,network-repository:soc-bitcoin,Commerce & markets,1|2|5|10|20|50|100,,primary,150000,101683,408792.7009388848,1,,network-repository-soc-bitcoin.npz.zst
+296,network-repository:tech-ip-traffic-flow,canonical:tech-ip-traffic,Computing & cyber,1|2|5|10|20|50|100|200,,primary,150000,94,4.097236615135018,1,,network-repository-tech-ip-traffic-flow.npz.zst
+297,nfl:big-data-bowl-2025,nfl:big-data-bowl-2025,Human social,1|2|5|10|20,,primary,14478,1695,18653.552142857177,1,,nfl-big-data-bowl-2025.npz.zst
+298,noaa:goes-glm:g16-2024-244-00,noaa:goes-glm,Physical & quantum,1|2|5|10|20|50,,primary,100723,9547,58.553233326022905,1,,noaa-goes-glm-g16-2024-244-00.npz.zst
+299,nyctlc:trip-records,nyctlc:trip-records,Infrastructure & mobility,1|2|5|10,,primary,142884,260,10.953682185356325,1000,,nyctlc-trip-records.npz.zst
+300,ocel:age-of-empires-2,ocel:age-of-empires-2,Human social,1|2|5|10|20|50|100|200,,primary,150000,14246,289.69043569683663,1,,ocel-age-of-empires-2.npz.zst
+301,ocel:angular-github-commits,ocel:angular-github-commits,Computing & cyber,1|2|5|10|20|50|100|200,,primary,27842,28317,407700.42222571466,1,,ocel-angular-github-commits.npz.zst
+302,ocel:enron-email,source-family:enron,Communication,1|2|5|10|20|50|100|200,,primary,150000,77978,2044629.151812236,1,,ocel-enron-email.npz.zst
+303,ocel:ethereum-dapps,source-family:ethereum,Commerce & markets,1|2|5|10,,primary,150000,55911,45581.17312581251,1,,ocel-ethereum-dapps.npz.zst
+304,ocel:german-bundestag-period20,ocel:german-bundestag-period20,Politics & governance,1|2|5|10|20|50|100,,primary,62719,37665,3525773.085946786,1,,ocel-german-bundestag-period20.npz.zst
+305,opdi:v002:202207,opdi:v002-seasonal-2022,Infrastructure & mobility,1|2|5|10|20,,primary,150000,14119,14364.003854912991,1,,opdi-v002-202207.npz.zst
+306,oulad:fff-2014j,source-family:oulad,Human social,1|2|5|10,,primary,150000,2257,2.054462147245653,1,,oulad-fff-2014j.npz.zst
+307,relbench:sap-salt-erp,relbench:sap-salt-erp,Commerce & markets,1|2|5|10|20|50|100,,primary,150000,94773,434189.9687745869,1,,relbench-sap-salt-erp.npz.zst
+308,rescan:dryad-badger-arfid,rescan:dryad-badger-arfid,Biology & ecology,1|2|5|10|20|50|100|200,,primary,80317,32,1.6891083876791515,1,,rescan-dryad-badger-arfid.npz.zst
+309,rescan:euppollnet,rescan:euppollnet,Biology & ecology,1|2|5|10|20|50|100,,primary,147494,6476,73915733.96281564,1,,rescan-euppollnet.npz.zst
+310,rescan:global-fishing-watch-events,rescan:global-fishing-watch-events,Infrastructure & mobility,1|2|5|10|20,,primary,150000,13081,77739.20883164673,1,,rescan-global-fishing-watch-events.npz.zst
+311,rescan:globi-repository,rescan:globi-repository,Biology & ecology,1|2|5|10,,primary,149039,26602,3111240.146218791,1000,,rescan-globi-repository.npz.zst
+312,rescan:mangal-repository,rescan:mangal-repository,Biology & ecology,1|2|5|10|20|50|100,,primary,145603,9292,51356615.72943088,1000,,rescan-mangal-repository.npz.zst
+313,rescan:somar-blue-start,rescan:somar-blue-start,Human social,1|2|5|10,,primary,150000,1163687,811543.1830867071,1,,rescan-somar-blue-start.npz.zst
+314,rescan:tgs-erc20-84,rescan:tgs-erc20-84,Commerce & markets,1|2|5|10|20,,primary,149912,64281,230212.302171249,1,,rescan-tgs-erc20-84.npz.zst
+315,rescan:ucdp-ged-v26-1,rescan:ucdp-ged-v26-1,Politics & governance,1|2|5|10|20|50|100|200,,primary,150000,1088,1499.7728055077453,1,,rescan-ucdp-ged-v26-1.npz.zst
+316,rescan:unsw-bot-iot,rescan:unsw-bot-iot,Computing & cyber,1|2|5|10|20|50|100|200,,primary,150000,93,112.8053747883708,1,,rescan-unsw-bot-iot.npz.zst
+317,rescan:unsw-iotraffic,rescan:unsw-iotraffic,Computing & cyber,1|2|5|10|20|50,,primary,150000,626,18.513105299576743,1,,rescan-unsw-iotraffic.npz.zst
+318,rescan:unsw-ton-iot,rescan:unsw-ton-iot,Computing & cyber,1|2|5|10|20|50|100|200,,primary,68544,870,425.3597066868716,1,,rescan-unsw-ton-iot.npz.zst
+319,rescan:utah-cvicu,rescan:utah-cvicu,Clinical & health,1|2|5|10|20|50|100|200,,primary,77760,683,10050.798876696512,1,,rescan-utah-cvicu.npz.zst
+320,rescan:zenodo-bluesky-v3,rescan:zenodo-bluesky-v3,Human social,1|2|5|10|20|50,,primary,130046,35854,471.9395736358123,1000,,rescan-zenodo-bluesky-v3.npz.zst
+321,riubu:daypsci-v1,riubu:daypsci-v1,Computing & cyber,1|2|5|10|20|50|100|200,,primary,6338,9,448.8464048431374,1,,riubu-daypsci-v1.npz.zst
+322,routing:ripe-ris,routing:ripe-ris,Computing & cyber,1|2|5|10|20|50|100,,primary,,,,1,,ripe.npz
+323,snap:act-mooc,snap:act-mooc,Human social,1|2|5|10|20|50|100,,primary,149972,5397,6112.959445851728,1,,snap-act-mooc.npz.zst
+324,snap:comm-f2f-resistance,snap:comm-f2f-resistance,Human social,1|2|5|10|20|50|100|200,,primary,150000,33,1.0898323393865017,1,,snap-comm-f2f-resistance.npz.zst
+325,snap:erc20-stablecoins,snap:erc20-stablecoins,Commerce & markets,1|2|5|10|20,,primary,149906,82587,3178.3360427191915,1,,snap-erc20-stablecoins.npz.zst
+326,snap:higgs-twitter,snap:higgs-twitter,Human social,1|2|5|10|20,,primary,148415,76031,5630.259604836331,1,,snap-higgs-twitter.npz.zst
+327,snap:soc-reddithyperlinks,snap:soc-reddithyperlinks,Human social,1|2|5|10|20,,primary,150000,20257,561076.7524801414,1,,snap-soc-reddithyperlinks.npz.zst
+328,sociopatterns:baboons-interactions,sociopatterns:baboons-interactions,Biology & ecology,1|2|5|10|20|50|100|200,,primary,63095,13,266.26204767621334,1,,sociopatterns-baboons-interactions.npz.zst
+329,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,sociopatterns:contact-patterns-in-a-village-in-rural-malawi,Human social,1|2|5|10|20|50|100|200,Malawi,primary,102293,86,465.4960493449559,1,,sociopatterns-contact-patterns-in-a-village-in-rural-malawi.npz.zst
+330,sociopatterns:high-school-dynamic-contact-networks:2011,sociopatterns:high-school-dynamic-contact-networks,Human social,1|2|5|10|20|50|100|200,,primary,,,,1,shards/Human_and_social/sociopatterns-high-school-dynamic-contact-networks-2011.npz,atlas_v1_shards_cc_by_nc_sa_3_noncommercial.zip
+331,sociopatterns:high-school-dynamic-contact-networks:2012,sociopatterns:high-school-dynamic-contact-networks,Human social,1|2|5|10|20|50|100|200,,primary,,,,1,shards/Human_and_social/sociopatterns-high-school-dynamic-contact-networks-2012.npz,atlas_v1_shards_cc_by_nc_sa_3_noncommercial.zip
+332,sociopatterns:kenyan-households-contact-network,sociopatterns:kenyan-households-contact-network,Human social,1|2|5|10|20,,primary,32643,75,7506.382978723404,1,,sociopatterns-kenyan-households-contact-network.npz.zst
+333,sociopatterns:south-african-households-contact-networks,canonical:sociopatterns-south-africa-households,Human social,1|2|5|10|20|50|100|200,,primary,140542,340,1.8333026641952683,1,,sociopatterns-south-african-households-contact-networks.npz.zst
+334,stanford:flu-high-school,stanford:flu-high-school,Human social,1|2|5|10|20|50|100|200,,primary,150000,732,2.261015024635536,1,,stanford-flu-high-school.npz.zst
+335,statsbomb:open-data,statsbomb:open-data,Human social,1|2|5|10|20|50|100|200,,primary,150000,1714,165909.2655848146,1,,statsbomb-open-data.npz.zst
+336,tgb-dynamic-link:tgbl-coin,tgb-dynamic-link:tgbl-coin,Commerce & markets,1|2|5|10|20,,primary,149923,45870,5924.118362180315,1,,tgb-dynamic-link-tgbl-coin.npz.zst
+337,tgb-dynamic-link:tgbl-comment,tgb-dynamic-link:tgbl-comment,Communication,1|2|5|10|20|50|100,,primary,131431,12499,183622.1475174698,1,,tgb-dynamic-link-tgbl-comment.npz.zst
+338,tgb-dynamic-link:tgbl-review,canonical:amazon-reviews,Commerce & markets,1|2|5|10|20,,primary,150000,71805,13053893.075256392,1,,tgb-dynamic-link-tgbl-review.npz.zst
+339,tgb-dynamic-node:tgbn-reddit,canonical:reddit-user-subreddit,Human social,1|2|5|10|20|50|100,,primary,150000,2482,13458.257285812526,1,,tgb-dynamic-node-tgbn-reddit.npz.zst
+340,tgb-dynamic-node:tgbn-token,tgb-dynamic-node:tgbn-token,Commerce & markets,1|2|5|10|20|50|100|200,,primary,150000,315,8822.166188369405,1,,tgb-dynamic-node-tgbn-token.npz.zst
+341,tgb-extension:tkgl-yago,tgb-extension:tkgl-yago,Human social,1|2|5|10|20|50,,primary,150000,9370,2.027670454883704,1,,tgb-extension-tkgl-yago.npz.zst
+342,tgb-temporal-heterogeneous-graph:thgl-forum,tgb-temporal-heterogeneous-graph:thgl-forum,Communication,1|2|5|10|20,,primary,147933,36769,940.4716473668642,1,,tgb-temporal-heterogeneous-graph-thgl-forum.npz.zst
+343,tgb-temporal-heterogeneous-graph:thgl-github,tgb-temporal-heterogeneous-graph:thgl-github,Computing & cyber,1|2|5|10|20,,primary,150000,98262,1261.6242752840883,1,,tgb-temporal-heterogeneous-graph-thgl-github.npz.zst
+344,tgb-temporal-heterogeneous-graph:thgl-myket,tgb-temporal-heterogeneous-graph:thgl-myket,Computing & cyber,1|2|5|10|20,,primary,150000,79101,3267.363000897814,1,,tgb-temporal-heterogeneous-graph-thgl-myket.npz.zst
+345,tgb-temporal-heterogeneous-graph:thgl-software,tgb-temporal-heterogeneous-graph:thgl-software,Computing & cyber,1|2|5|10,,primary,150000,115531,28568.940026669818,1,,tgb-temporal-heterogeneous-graph-thgl-software.npz.zst
+346,tgb-temporal-knowledge-graph:tkgl-icews,canonical:icews,Politics & governance,1|2|5|10|20,,primary,149986,13450,1122518.2626694967,1,,tgb-temporal-knowledge-graph-tkgl-icews.npz.zst
+347,tgb-temporal-knowledge-graph:tkgl-polecat,tgb-temporal-knowledge-graph:tkgl-polecat,Politics & governance,1|2|5|10,,primary,133525,25386,771319.2901590228,1,,tgb-temporal-knowledge-graph-tkgl-polecat.npz.zst
+348,tgb-temporal-knowledge-graph:tkgl-smallpedia,tgb-temporal-knowledge-graph:tkgl-smallpedia,Computing & cyber,1|2|5|10|20,,primary,149989,12405,1.1269605534828124,1,,tgb-temporal-knowledge-graph-tkgl-smallpedia.npz.zst
+349,uci:online-retail-ii,uci:online-retail-ii,Commerce & markets,1|2|5|10|20|50|100,,primary,53711,11246,329231.2402091754,1,,uci-online-retail-ii.npz.zst
+350,usgs:gccel-arrivals,usgs:gccel-arrivals,Physical & quantum,1|2|5|10|20|50|100|200,,primary,39779,24086,1497617.2866929222,1,,usgs-gccel-arrivals.npz.zst
+351,zenodo:heavy-clay-lss,zenodo:heavy-clay-lss,Computing & cyber,1|2|5|10|20|50|100,,primary,1175,64,112535.01290655653,1,,zenodo-heavy-clay-lss.npz.zst
+352,zenodo:hill-of-towie-wind-farm,zenodo:hill-of-towie-wind-farm,Infrastructure & mobility,1|2|5|10|20|50|100|200,,primary,150000,281,5680.191697408168,1,,zenodo-hill-of-towie-wind-farm.npz.zst
+353,zenodo:temporal-pollination-30-studies,zenodo:temporal-pollination-30-studies,Biology & ecology,1|2|5|10|20|50|100|200,,primary,150000,5915,10919.589056353592,1,,zenodo-temporal-pollination-30-studies.npz.zst
+354,network-repository:ia-hospital-ward-proximity,network-repository:ia-hospital-ward-proximity,Human social,,Hospital,application_only,,,,1,,network-repository-ia-hospital-ward-proximity.npz.zst
+355,network-repository:ia-workplace-contacts,network-repository:ia-workplace-contacts,Human social,,Office,application_only,,,,1,,network-repository-ia-workplace-contacts.npz.zst

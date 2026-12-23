@@ -1,0 +1,689 @@
+site,mode,window,budget_frac,beta,method,base_reach,iso_reach,reduction_pct
+High school,same_window,0,0.1,0.02,linear,19.96,8.055,59.644288577154306
+High school,same_window,0,0.1,0.02,degree,19.96,8.05,59.66933867735471
+High school,same_window,0,0.1,0.02,minimax_k,19.96,7.685,61.49799599198398
+High school,same_window,0,0.1,0.02,minimax_milp,19.96,8.5,57.414829659318634
+High school,same_window,0,0.1,0.1,linear,163.45,78.785,51.79871520342613
+High school,same_window,0,0.1,0.1,degree,163.45,50.28,69.23829917405934
+High school,same_window,0,0.1,0.1,minimax_k,163.45,68.17,58.29305598042214
+High school,same_window,0,0.1,0.1,minimax_milp,163.45,62.2,61.94554909758335
+High school,same_window,0,0.2,0.02,linear,19.915,4.77,76.04820487070047
+High school,same_window,0,0.2,0.02,degree,19.915,3.62,81.82274667336178
+High school,same_window,0,0.2,0.02,minimax_k,19.915,3.325,83.30404217926187
+High school,same_window,0,0.2,0.02,minimax_milp,19.915,3.89,80.46698468491087
+High school,same_window,0,0.2,0.1,linear,158.985,39.185,75.35302072522566
+High school,same_window,0,0.2,0.1,degree,158.985,20.2,87.29439884265811
+High school,same_window,0,0.2,0.1,minimax_k,158.985,28.115,82.31594175551152
+High school,same_window,0,0.2,0.1,minimax_milp,158.985,26.855,83.10846935245463
+High school,same_window,1,0.1,0.02,linear,16.785,8.035,52.129877867143286
+High school,same_window,1,0.1,0.02,degree,16.785,6.585,60.76854334226988
+High school,same_window,1,0.1,0.02,minimax_k,16.785,6.755,59.75573428656539
+High school,same_window,1,0.1,0.02,minimax_milp,16.785,5.92,64.73041406017278
+High school,same_window,1,0.1,0.1,linear,154.56,82.28,46.76501035196687
+High school,same_window,1,0.1,0.1,degree,154.56,51.985,66.36581262939958
+High school,same_window,1,0.1,0.1,minimax_k,154.56,65.94,57.33695652173913
+High school,same_window,1,0.1,0.1,minimax_milp,154.56,53.58,65.33385093167702
+High school,same_window,1,0.2,0.02,linear,16.71,3.68,77.97725912627169
+High school,same_window,1,0.2,0.02,degree,16.71,3.265,80.46080191502094
+High school,same_window,1,0.2,0.02,minimax_k,16.71,3.09,81.508078994614
+High school,same_window,1,0.2,0.02,minimax_milp,16.71,3.405,79.6229802513465
+High school,same_window,1,0.2,0.1,linear,157.125,31.23,80.12410501193317
+High school,same_window,1,0.2,0.1,degree,157.125,18.825,88.01909307875896
+High school,same_window,1,0.2,0.1,minimax_k,157.125,21.25,86.47573587907716
+High school,same_window,1,0.2,0.1,minimax_milp,157.125,21.365,86.40254574383452
+High school,same_window,2,0.1,0.02,linear,13.065,5.505,57.86452353616533
+High school,same_window,2,0.1,0.02,degree,13.065,5.685,56.48679678530425
+High school,same_window,2,0.1,0.02,minimax_k,13.065,4.24,67.54688097971679
+High school,same_window,2,0.1,0.02,minimax_milp,13.065,4.89,62.57175660160736
+High school,same_window,2,0.1,0.1,linear,101.725,41.94,58.77119685426395
+High school,same_window,2,0.1,0.1,degree,101.725,34.595,65.991644138609
+High school,same_window,2,0.1,0.1,minimax_k,101.725,34.22,66.36028508232981
+High school,same_window,2,0.1,0.1,minimax_milp,101.725,33.545,67.02383878102728
+High school,same_window,2,0.2,0.02,linear,11.86,2.885,75.67453625632378
+High school,same_window,2,0.2,0.02,degree,11.86,3.39,71.41652613827992
+High school,same_window,2,0.2,0.02,minimax_k,11.86,2.85,75.96964586846543
+High school,same_window,2,0.2,0.02,minimax_milp,11.86,3.12,73.69308600337267
+High school,same_window,2,0.2,0.1,linear,100.255,22.035,78.02104633185378
+High school,same_window,2,0.2,0.1,degree,100.255,14.48,85.55683008328762
+High school,same_window,2,0.2,0.1,minimax_k,100.255,18.335,81.71163532990873
+High school,same_window,2,0.2,0.1,minimax_milp,100.255,15.915,84.12548002593387
+High school,same_window,3,0.1,0.02,linear,12.72,6.47,49.13522012578617
+High school,same_window,3,0.1,0.02,degree,12.72,5.43,57.31132075471699
+High school,same_window,3,0.1,0.02,minimax_k,12.72,5.215,59.00157232704403
+High school,same_window,3,0.1,0.02,minimax_milp,12.72,5.455,57.11477987421383
+High school,same_window,3,0.1,0.1,linear,117.26,57.95,50.57990789698106
+High school,same_window,3,0.1,0.1,degree,117.26,33.15,71.72949002217297
+High school,same_window,3,0.1,0.1,minimax_k,117.26,45.43,61.25703564727956
+High school,same_window,3,0.1,0.1,minimax_milp,117.26,43.155,63.19716868497356
+High school,same_window,3,0.2,0.02,linear,13.25,2.98,77.50943396226415
+High school,same_window,3,0.2,0.02,degree,13.25,3.505,73.54716981132076
+High school,same_window,3,0.2,0.02,minimax_k,13.25,2.36,82.18867924528301
+High school,same_window,3,0.2,0.02,minimax_milp,13.25,2.5,81.13207547169812
+High school,same_window,3,0.2,0.1,linear,123.275,26.81,78.25187588724397
+High school,same_window,3,0.2,0.1,degree,123.275,16.7,86.45305211924558
+High school,same_window,3,0.2,0.1,minimax_k,123.275,15.53,87.40214966538227
+High school,same_window,3,0.2,0.1,minimax_milp,123.275,12.995,89.45852768201176
+High school,same_window,4,0.1,0.02,linear,9.41,3.935,58.18278427205101
+High school,same_window,4,0.1,0.02,degree,9.41,4.815,48.83103081827843
+High school,same_window,4,0.1,0.02,minimax_k,9.41,4.225,55.1009564293305
+High school,same_window,4,0.1,0.02,minimax_milp,9.41,4.62,50.903294367693945
+High school,same_window,4,0.1,0.1,linear,76.68,38.205,50.176056338028175
+High school,same_window,4,0.1,0.1,degree,76.68,27.215,64.50834637454355
+High school,same_window,4,0.1,0.1,minimax_k,76.68,35.43,53.794992175273876
+High school,same_window,4,0.1,0.1,minimax_milp,76.68,30.74,59.911319770474705
+High school,same_window,4,0.2,0.02,linear,9.0,2.475,72.5
+High school,same_window,4,0.2,0.02,degree,9.0,2.585,71.27777777777777
+High school,same_window,4,0.2,0.02,minimax_k,9.0,2.315,74.27777777777777
+High school,same_window,4,0.2,0.02,minimax_milp,9.0,1.995,77.83333333333333
+High school,same_window,4,0.2,0.1,linear,79.595,17.12,78.4911112507067
+High school,same_window,4,0.2,0.1,degree,79.595,11.615,85.40737483510271
+High school,same_window,4,0.2,0.1,minimax_k,79.595,12.595,84.17614171744457
+High school,same_window,4,0.2,0.1,minimax_milp,79.595,10.595,86.6888623657265
+High school,prospective_next_day,0,0.1,0.02,linear,16.015,7.555,52.825476116141125
+High school,prospective_next_day,0,0.1,0.02,degree,16.015,8.315,48.07992507024665
+High school,prospective_next_day,0,0.1,0.02,minimax_k,16.015,7.895,50.70246643771465
+High school,prospective_next_day,0,0.1,0.02,minimax_milp,16.015,8.89,44.489541055260695
+High school,prospective_next_day,0,0.1,0.1,linear,133.13,60.605,54.47682716142118
+High school,prospective_next_day,0,0.1,0.1,degree,133.13,52.995,60.19304439269886
+High school,prospective_next_day,0,0.1,0.1,minimax_k,133.13,66.155,50.30796965372192
+High school,prospective_next_day,0,0.1,0.1,minimax_milp,133.13,57.99,56.44107263576954
+High school,prospective_next_day,0,0.2,0.02,linear,16.72,5.32,68.18181818181817
+High school,prospective_next_day,0,0.2,0.02,degree,16.72,4.985,70.18540669856459
+High school,prospective_next_day,0,0.2,0.02,minimax_k,16.72,4.255,74.55143540669857
+High school,prospective_next_day,0,0.2,0.02,minimax_milp,16.72,4.27,74.46172248803828
+High school,prospective_next_day,0,0.2,0.1,linear,126.6,33.025,73.91390205371246
+High school,prospective_next_day,0,0.2,0.1,degree,126.6,28.615,77.39731437598736
+High school,prospective_next_day,0,0.2,0.1,minimax_k,126.6,29.055,77.04976303317534
+High school,prospective_next_day,0,0.2,0.1,minimax_milp,126.6,26.265,79.25355450236967
+High school,prospective_next_day,1,0.1,0.02,linear,11.525,6.015,47.809110629067256
+High school,prospective_next_day,1,0.1,0.02,degree,11.525,6.85,40.563991323210416
+High school,prospective_next_day,1,0.1,0.02,minimax_k,11.525,5.38,53.31887201735358
+High school,prospective_next_day,1,0.1,0.02,minimax_milp,11.525,5.44,52.79826464208243
+High school,prospective_next_day,1,0.1,0.1,linear,111.31,53.99,51.4958224777648
+High school,prospective_next_day,1,0.1,0.1,degree,111.31,52.61,52.735603270146434
+High school,prospective_next_day,1,0.1,0.1,minimax_k,111.31,46.3,58.40445602371755
+High school,prospective_next_day,1,0.1,0.1,minimax_milp,111.31,43.375,61.03225226843949
+High school,prospective_next_day,1,0.2,0.02,linear,11.925,4.54,61.928721174004195
+High school,prospective_next_day,1,0.2,0.02,degree,11.925,4.39,63.186582809224326
+High school,prospective_next_day,1,0.2,0.02,minimax_k,11.925,3.12,73.83647798742138
+High school,prospective_next_day,1,0.2,0.02,minimax_milp,11.925,3.895,67.33752620545074
+High school,prospective_next_day,1,0.2,0.1,linear,106.12,33.98,67.97964568413119
+High school,prospective_next_day,1,0.2,0.1,degree,106.12,27.355,74.22257821334338
+High school,prospective_next_day,1,0.2,0.1,minimax_k,106.12,21.515,79.72578213343384
+High school,prospective_next_day,1,0.2,0.1,minimax_milp,106.12,24.395,77.0118733509235
+High school,prospective_next_day,2,0.1,0.02,linear,11.85,7.24,38.90295358649789
+High school,prospective_next_day,2,0.1,0.02,degree,11.85,6.405,45.94936708860759
+High school,prospective_next_day,2,0.1,0.02,minimax_k,11.85,6.41,45.90717299578059
+High school,prospective_next_day,2,0.1,0.02,minimax_milp,11.85,6.27,47.08860759493671
+High school,prospective_next_day,2,0.1,0.1,linear,123.75,72.075,41.75757575757576
+High school,prospective_next_day,2,0.1,0.1,degree,123.75,60.64,50.997979797979795
+High school,prospective_next_day,2,0.1,0.1,minimax_k,123.75,61.265,50.49292929292929
+High school,prospective_next_day,2,0.1,0.1,minimax_milp,123.75,60.645,50.99393939393939
+High school,prospective_next_day,2,0.2,0.02,linear,12.405,4.02,67.59371221281742
+High school,prospective_next_day,2,0.2,0.02,degree,12.405,4.19,66.22329705763805
+High school,prospective_next_day,2,0.2,0.02,minimax_k,12.405,4.405,64.49012494961708
+High school,prospective_next_day,2,0.2,0.02,minimax_milp,12.405,4.65,62.51511487303506
+High school,prospective_next_day,2,0.2,0.1,linear,117.81,34.37,70.82590612002376
+High school,prospective_next_day,2,0.2,0.1,degree,117.81,29.76,74.73898650369239
+High school,prospective_next_day,2,0.2,0.1,minimax_k,117.81,32.16,72.70180799592565
+High school,prospective_next_day,2,0.2,0.1,minimax_milp,117.81,36.85,68.72082166199814
+Primary school,same_window,0,0.1,0.02,linear,170.9,98.635,42.28496196606202
+Primary school,same_window,0,0.1,0.02,degree,170.9,88.26,48.35576360444704
+Primary school,same_window,0,0.1,0.02,minimax_k,170.9,96.075,43.782913984786425
+Primary school,same_window,0,0.1,0.02,minimax_milp,170.9,93.385,45.35693387946167
+Primary school,same_window,0,0.1,0.1,linear,229.76,181.545,20.984940807799443
+Primary school,same_window,0,0.1,0.1,degree,229.76,186.775,18.70865250696378
+Primary school,same_window,0,0.1,0.1,minimax_k,229.76,190.605,17.041695682451255
+Primary school,same_window,0,0.1,0.1,minimax_milp,229.76,188.38,18.010097493036213
+Primary school,same_window,0,0.2,0.02,linear,178.005,43.36,75.64113367602033
+Primary school,same_window,0,0.2,0.02,degree,178.005,40.675,77.14951827195864
+Primary school,same_window,0,0.2,0.02,minimax_k,178.005,38.67,78.27589112665373
+Primary school,same_window,0,0.2,0.02,minimax_milp,178.005,31.94,82.05668380101683
+Primary school,same_window,0,0.2,0.1,linear,234.635,146.585,37.52637074605237
+Primary school,same_window,0,0.2,0.1,degree,234.635,151.45,35.45293754128753
+Primary school,same_window,0,0.2,0.1,minimax_k,234.635,145.94,37.801265795810515
+Primary school,same_window,0,0.2,0.1,minimax_milp,234.635,146.965,37.36441707332665
+Primary school,same_window,1,0.1,0.02,linear,151.02,85.035,43.692888359157735
+Primary school,same_window,1,0.1,0.02,degree,151.02,74.915,50.3939875513177
+Primary school,same_window,1,0.1,0.02,minimax_k,151.02,76.885,49.08952456628261
+Primary school,same_window,1,0.1,0.02,minimax_milp,151.02,80.595,46.63289630512515
+Primary school,same_window,1,0.1,0.1,linear,235.36,192.61,18.163664174031272
+Primary school,same_window,1,0.1,0.1,degree,235.36,195.98,16.731815091774312
+Primary school,same_window,1,0.1,0.1,minimax_k,235.36,192.53,18.197654656696127
+Primary school,same_window,1,0.1,0.1,minimax_milp,235.36,189.705,19.397943575798774
+Primary school,same_window,1,0.2,0.02,linear,155.05,40.845,73.6568848758465
+Primary school,same_window,1,0.2,0.02,degree,155.05,34.955,77.45565946468882
+Primary school,same_window,1,0.2,0.02,minimax_k,155.05,41.445,73.26991293131249
+Primary school,same_window,1,0.2,0.02,minimax_milp,155.05,37.725,75.66913898742342
+Primary school,same_window,1,0.2,0.1,linear,234.9,144.505,38.48233290762027
+Primary school,same_window,1,0.2,0.1,degree,234.9,144.375,38.53767560664112
+Primary school,same_window,1,0.2,0.1,minimax_k,234.9,151.435,35.53214133673904
+Primary school,same_window,1,0.2,0.1,minimax_milp,234.9,151.355,35.566198382290345
+Primary school,same_window,2,0.1,0.02,linear,115.19,60.805,47.21329976560465
+Primary school,same_window,2,0.1,0.02,degree,115.19,56.415,51.024394478687384
+Primary school,same_window,2,0.1,0.02,minimax_k,115.19,56.715,50.76395520444483
+Primary school,same_window,2,0.1,0.02,minimax_milp,115.19,64.65,43.875336400729225
+Primary school,same_window,2,0.1,0.1,linear,225.285,173.87,22.82220298732716
+Primary school,same_window,2,0.1,0.1,degree,225.285,178.97,20.558403799631577
+Primary school,same_window,2,0.1,0.1,minimax_k,225.285,171.72,23.776549703708636
+Primary school,same_window,2,0.1,0.1,minimax_milp,225.285,174.75,22.43158665690126
+Primary school,same_window,2,0.2,0.02,linear,114.675,28.535,75.11663396555483
+Primary school,same_window,2,0.2,0.02,degree,114.675,27.5,76.01918465227818
+Primary school,same_window,2,0.2,0.02,minimax_k,114.675,22.425,80.44473512099411
+Primary school,same_window,2,0.2,0.02,minimax_milp,114.675,24.75,78.41726618705036
+Primary school,same_window,2,0.2,0.1,linear,225.09,127.66,43.284908258918655
+Primary school,same_window,2,0.2,0.1,degree,225.09,120.65,46.39921809054156
+Primary school,same_window,2,0.2,0.1,minimax_k,225.09,119.345,46.97898618330446
+Primary school,same_window,2,0.2,0.1,minimax_milp,225.09,123.025,45.34408458838686
+Primary school,same_window,3,0.1,0.02,linear,140.015,71.68,48.805485126593574
+Primary school,same_window,3,0.1,0.02,degree,140.015,74.195,47.00924900903475
+Primary school,same_window,3,0.1,0.02,minimax_k,140.015,70.91,49.355426204335245
+Primary school,same_window,3,0.1,0.02,minimax_milp,140.015,71.49,48.941184873049316
+Primary school,same_window,3,0.1,0.1,linear,230.325,179.745,21.96027352653858
+Primary school,same_window,3,0.1,0.1,degree,230.325,181.395,21.243894496906538
+Primary school,same_window,3,0.1,0.1,minimax_k,230.325,187.11,18.762618039726462
+Primary school,same_window,3,0.1,0.1,minimax_milp,230.325,184.05,20.091175512862254
+Primary school,same_window,3,0.2,0.02,linear,137.445,33.29,75.77940267015897
+Primary school,same_window,3,0.2,0.02,degree,137.445,31.675,76.95441813088873
+Primary school,same_window,3,0.2,0.02,minimax_k,137.445,28.68,79.13347157044635
+Primary school,same_window,3,0.2,0.02,minimax_milp,137.445,27.99,79.63549055986032
+Primary school,same_window,3,0.2,0.1,linear,229.915,144.52,37.14198725615988
+Primary school,same_window,3,0.2,0.1,degree,229.915,129.635,43.616119000500184
+Primary school,same_window,3,0.2,0.1,minimax_k,229.915,139.57,39.29495683187265
+Primary school,same_window,3,0.2,0.1,minimax_milp,229.915,138.495,39.762520931648645
+Primary school,same_window,4,0.1,0.02,linear,162.82,93.245,42.731236948777784
+Primary school,same_window,4,0.1,0.02,degree,162.82,81.54,49.92015722884166
+Primary school,same_window,4,0.1,0.02,minimax_k,162.82,90.85,44.202186463579416
+Primary school,same_window,4,0.1,0.02,minimax_milp,162.82,86.6,46.81243090529419
+Primary school,same_window,4,0.1,0.1,linear,221.885,179.135,19.26673727381301
+Primary school,same_window,4,0.1,0.1,degree,221.885,173.715,21.70944408139351
+Primary school,same_window,4,0.1,0.1,minimax_k,221.885,177.875,19.83459900398855
+Primary school,same_window,4,0.1,0.1,minimax_milp,221.885,180.705,18.559163530657766
+Primary school,same_window,4,0.2,0.02,linear,170.165,35.46,79.16140216848352
+Primary school,same_window,4,0.2,0.02,degree,170.165,32.56,80.86563041753591
+Primary school,same_window,4,0.2,0.02,minimax_k,170.165,31.82,81.30050245350101
+Primary school,same_window,4,0.2,0.02,minimax_milp,170.165,30.545,82.04977521817061
+Primary school,same_window,4,0.2,0.1,linear,222.17,138.915,37.47355628572715
+Primary school,same_window,4,0.2,0.1,degree,222.17,132.8,40.22595309897825
+Primary school,same_window,4,0.2,0.1,minimax_k,222.17,132.09,40.54552819912679
+Primary school,same_window,4,0.2,0.1,minimax_milp,222.17,133.175,40.05716343340684
+Primary school,prospective_next_day,0,0.1,0.02,linear,166.66,99.975,40.01260050402016
+Primary school,prospective_next_day,0,0.1,0.02,degree,166.66,95.18,42.88971558862354
+Primary school,prospective_next_day,0,0.1,0.02,minimax_k,166.66,105.405,36.75447017880715
+Primary school,prospective_next_day,0,0.1,0.02,minimax_milp,166.66,97.78,41.329653186127445
+Primary school,prospective_next_day,0,0.1,0.1,linear,222.465,182.345,18.03429752994853
+Primary school,prospective_next_day,0,0.1,0.1,degree,222.465,171.925,22.718180387926186
+Primary school,prospective_next_day,0,0.1,0.1,minimax_k,222.465,184.455,17.085833726653625
+Primary school,prospective_next_day,0,0.1,0.1,minimax_milp,222.465,179.895,19.135594363158244
+Primary school,prospective_next_day,0,0.2,0.02,linear,165.34,60.29,63.5357445264304
+Primary school,prospective_next_day,0,0.2,0.02,degree,165.34,62.425,62.24446594895367
+Primary school,prospective_next_day,0,0.2,0.02,minimax_k,165.34,61.365,62.885569130277005
+Primary school,prospective_next_day,0,0.2,0.02,minimax_milp,165.34,60.835,63.20612072093867
+Primary school,prospective_next_day,0,0.2,0.1,linear,222.77,140.905,36.74866454190421
+Primary school,prospective_next_day,0,0.2,0.1,degree,222.77,148.335,33.413386003501365
+Primary school,prospective_next_day,0,0.2,0.1,minimax_k,222.77,142.82,35.88903353234278
+Primary school,prospective_next_day,0,0.2,0.1,minimax_milp,222.77,141.925,36.29079319477488
+Hospital ward,same_window,0,0.1,0.02,linear,18.67,6.725,63.97964649169792
+Hospital ward,same_window,0,0.1,0.02,degree,18.67,7.12,61.86395286555972
+Hospital ward,same_window,0,0.1,0.02,minimax_k,18.67,6.105,67.30048205677558
+Hospital ward,same_window,0,0.1,0.02,minimax_milp,18.67,6.415,65.64006427423675
+Hospital ward,same_window,0,0.1,0.1,linear,37.83,24.675,34.773988897700235
+Hospital ward,same_window,0,0.1,0.1,degree,37.83,26.185,30.782447792757072
+Hospital ward,same_window,0,0.1,0.1,minimax_k,37.83,26.315,30.438805181073217
+Hospital ward,same_window,0,0.1,0.1,minimax_milp,37.83,27.335,27.742532381707633
+Hospital ward,same_window,0,0.2,0.02,linear,20.07,2.445,87.81763826606876
+Hospital ward,same_window,0,0.2,0.02,degree,20.07,2.23,88.88888888888889
+Hospital ward,same_window,0,0.2,0.02,minimax_k,20.07,2.5,87.54359740906825
+Hospital ward,same_window,0,0.2,0.02,minimax_milp,20.07,3.16,84.25510712506228
+Hospital ward,same_window,0,0.2,0.1,linear,40.895,13.165,67.80780046460448
+Hospital ward,same_window,0,0.2,0.1,degree,40.895,11.74,71.29233402616457
+Hospital ward,same_window,0,0.2,0.1,minimax_k,40.895,12.72,68.89595305049518
+Hospital ward,same_window,0,0.2,0.1,minimax_milp,40.895,13.345,67.36764885682847
+Hospital ward,same_window,1,0.1,0.02,linear,27.12,10.06,62.90560471976402
+Hospital ward,same_window,1,0.1,0.02,degree,27.12,12.92,52.359882005899706
+Hospital ward,same_window,1,0.1,0.02,minimax_k,27.12,10.64,60.7669616519174
+Hospital ward,same_window,1,0.1,0.02,minimax_milp,27.12,10.96,59.58702064896755
+Hospital ward,same_window,1,0.1,0.1,linear,41.85,29.6,29.271206690561527
+Hospital ward,same_window,1,0.1,0.1,degree,41.85,29.195,30.2389486260454
+Hospital ward,same_window,1,0.1,0.1,minimax_k,41.85,29.97,28.38709677419355
+Hospital ward,same_window,1,0.1,0.1,minimax_milp,41.85,30.18,27.885304659498214
+Hospital ward,same_window,1,0.2,0.02,linear,25.385,3.87,84.75477644278116
+Hospital ward,same_window,1,0.2,0.02,degree,25.385,4.245,83.27752609808942
+Hospital ward,same_window,1,0.2,0.02,minimax_k,25.385,4.45,82.46996257632459
+Hospital ward,same_window,1,0.2,0.02,minimax_milp,25.385,4.115,83.78963955091591
+Hospital ward,same_window,1,0.2,0.1,linear,40.31,16.415,59.27809476556686
+Hospital ward,same_window,1,0.2,0.1,degree,40.31,17.23,57.256263954353756
+Hospital ward,same_window,1,0.2,0.1,minimax_k,40.31,16.58,58.86876705532127
+Hospital ward,same_window,1,0.2,0.1,minimax_milp,40.31,16.31,59.53857603572315
+Hospital ward,same_window,2,0.1,0.02,linear,25.09,12.4,50.57791948983659
+Hospital ward,same_window,2,0.1,0.02,degree,25.09,11.35,54.7628537265843
+Hospital ward,same_window,2,0.1,0.02,minimax_k,25.09,11.99,52.212036667995214
+Hospital ward,same_window,2,0.1,0.02,minimax_milp,25.09,13.435,46.45277002789956
+Hospital ward,same_window,2,0.1,0.1,linear,41.78,32.945,21.14648157012925
+Hospital ward,same_window,2,0.1,0.1,degree,41.78,32.265,22.77405457156534
+Hospital ward,same_window,2,0.1,0.1,minimax_k,41.78,32.3,22.690282431785555
+Hospital ward,same_window,2,0.1,0.1,minimax_milp,41.78,32.35,22.57060794638583
+Hospital ward,same_window,2,0.2,0.02,linear,25.685,4.975,80.63071831808449
+Hospital ward,same_window,2,0.2,0.02,degree,25.685,4.675,81.79871520342613
+Hospital ward,same_window,2,0.2,0.02,minimax_k,25.685,5.3,79.36538835896437
+Hospital ward,same_window,2,0.2,0.02,minimax_milp,25.685,4.43,82.75257932645513
+Hospital ward,same_window,2,0.2,0.1,linear,42.83,20.605,51.89119775858044
+Hospital ward,same_window,2,0.2,0.1,degree,42.83,19.91,53.5138921316834
+Hospital ward,same_window,2,0.2,0.1,minimax_k,42.83,20.2,52.836796637870656
+Hospital ward,same_window,2,0.2,0.1,minimax_milp,42.83,18.925,55.8136819985991
+Hospital ward,same_window,3,0.1,0.02,linear,20.17,8.19,59.395141298958855
+Hospital ward,same_window,3,0.1,0.02,degree,20.17,10.875,46.083292017848294
+Hospital ward,same_window,3,0.1,0.02,minimax_k,20.17,7.46,63.01437778879524
+Hospital ward,same_window,3,0.1,0.02,minimax_milp,20.17,7.56,62.51859196826971
+Hospital ward,same_window,3,0.1,0.1,linear,38.455,28.245,26.550513587309837
+Hospital ward,same_window,3,0.1,0.1,degree,38.455,26.825,30.243141334026785
+Hospital ward,same_window,3,0.1,0.1,minimax_k,38.455,27.67,28.045767780522677
+Hospital ward,same_window,3,0.1,0.1,minimax_milp,38.455,27.36,28.85190482382005
+Hospital ward,same_window,3,0.2,0.02,linear,21.68,2.845,86.87730627306273
+Hospital ward,same_window,3,0.2,0.02,degree,21.68,4.215,80.55811808118081
+Hospital ward,same_window,3,0.2,0.02,minimax_k,21.68,3.2,85.239852398524
+Hospital ward,same_window,3,0.2,0.02,minimax_milp,21.68,3.035,86.00092250922509
+Hospital ward,same_window,3,0.2,0.1,linear,39.695,17.17,56.74518201284796
+Hospital ward,same_window,3,0.2,0.1,degree,39.695,17.405,56.15316790527774
+Hospital ward,same_window,3,0.2,0.1,minimax_k,39.695,16.35,58.81093336692278
+Hospital ward,same_window,3,0.2,0.1,minimax_milp,39.695,18.035,54.56606625519587
+Hospital ward,same_window,4,0.1,0.02,linear,18.925,8.015,57.648612945838835
+Hospital ward,same_window,4,0.1,0.02,degree,18.925,7.9,58.256274768824305
+Hospital ward,same_window,4,0.1,0.02,minimax_k,18.925,7.085,62.562747688243064
+Hospital ward,same_window,4,0.1,0.02,minimax_milp,18.925,6.53,65.49537648612946
+Hospital ward,same_window,4,0.1,0.1,linear,42.325,29.185,31.0454813939752
+Hospital ward,same_window,4,0.1,0.1,degree,42.325,29.065,31.329001772002368
+Hospital ward,same_window,4,0.1,0.1,minimax_k,42.325,27.69,34.577672770230365
+Hospital ward,same_window,4,0.1,0.1,minimax_milp,42.325,27.8,34.31777909037212
+Hospital ward,same_window,4,0.2,0.02,linear,18.185,2.365,86.99477591421501
+Hospital ward,same_window,4,0.2,0.02,degree,18.185,2.555,85.94995875721749
+Hospital ward,same_window,4,0.2,0.02,minimax_k,18.185,2.325,87.21473742095134
+Hospital ward,same_window,4,0.2,0.02,minimax_milp,18.185,2.385,86.88479516084686
+Hospital ward,same_window,4,0.2,0.1,linear,40.455,16.14,60.103819058212835
+Hospital ward,same_window,4,0.2,0.1,degree,40.455,14.605,63.89815844765789
+Hospital ward,same_window,4,0.2,0.1,minimax_k,40.455,14.075,65.20825608701026
+Hospital ward,same_window,4,0.2,0.1,minimax_milp,40.455,14.415,64.36781609195403
+Hospital ward,prospective_next_day,0,0.1,0.02,linear,28.16,16.595,41.068892045454554
+Hospital ward,prospective_next_day,0,0.1,0.02,degree,28.16,17.32,38.49431818181818
+Hospital ward,prospective_next_day,0,0.1,0.02,minimax_k,28.16,15.675,44.3359375
+Hospital ward,prospective_next_day,0,0.1,0.02,minimax_milp,28.16,17.07,39.38210227272727
+Hospital ward,prospective_next_day,0,0.1,0.1,linear,42.275,31.15,26.315789473684212
+Hospital ward,prospective_next_day,0,0.1,0.1,degree,42.275,31.53,25.416913069189825
+Hospital ward,prospective_next_day,0,0.1,0.1,minimax_k,42.275,31.335,25.87817859254878
+Hospital ward,prospective_next_day,0,0.1,0.1,minimax_milp,42.275,33.52,20.70963926670608
+Hospital ward,prospective_next_day,0,0.2,0.02,linear,27.405,7.88,71.24612297026091
+Hospital ward,prospective_next_day,0,0.2,0.02,degree,27.405,9.19,66.4659733625251
+Hospital ward,prospective_next_day,0,0.2,0.02,minimax_k,27.405,8.11,70.40686006203248
+Hospital ward,prospective_next_day,0,0.2,0.02,minimax_milp,27.405,8.68,68.32694763729248
+Hospital ward,prospective_next_day,0,0.2,0.1,linear,40.985,21.535,47.456386482859585
+Hospital ward,prospective_next_day,0,0.2,0.1,degree,40.985,22.34,45.492253263389046
+Hospital ward,prospective_next_day,0,0.2,0.1,minimax_k,40.985,21.825,46.748810540441625
+Hospital ward,prospective_next_day,0,0.2,0.1,minimax_milp,40.985,21.89,46.59021593265829
+Hospital ward,prospective_next_day,1,0.1,0.02,linear,24.5,17.17,29.918367346938766
+Hospital ward,prospective_next_day,1,0.1,0.02,degree,24.5,17.87,27.061224489795915
+Hospital ward,prospective_next_day,1,0.1,0.02,minimax_k,24.5,17.09,30.244897959183675
+Hospital ward,prospective_next_day,1,0.1,0.02,minimax_milp,24.5,17.66,27.918367346938776
+Hospital ward,prospective_next_day,1,0.1,0.1,linear,40.995,34.28,16.380046347115496
+Hospital ward,prospective_next_day,1,0.1,0.1,degree,40.995,32.085,21.734357848518105
+Hospital ward,prospective_next_day,1,0.1,0.1,minimax_k,40.995,33.235,18.929137699719472
+Hospital ward,prospective_next_day,1,0.1,0.1,minimax_milp,40.995,33.635,17.953408952311257
+Hospital ward,prospective_next_day,1,0.2,0.02,linear,25.45,10.955,56.95481335952849
+Hospital ward,prospective_next_day,1,0.2,0.02,degree,25.45,10.325,59.43025540275049
+Hospital ward,prospective_next_day,1,0.2,0.02,minimax_k,25.45,9.15,64.04715127701374
+Hospital ward,prospective_next_day,1,0.2,0.02,minimax_milp,25.45,10.32,59.44990176817289
+Hospital ward,prospective_next_day,1,0.2,0.1,linear,42.09,27.605,34.41435020194821
+Hospital ward,prospective_next_day,1,0.2,0.1,degree,42.09,25.4,39.65312425754337
+Hospital ward,prospective_next_day,1,0.2,0.1,minimax_k,42.09,25.42,39.6056070325493
+Hospital ward,prospective_next_day,1,0.2,0.1,minimax_milp,42.09,25.89,38.488952245188884
+Hospital ward,prospective_next_day,2,0.1,0.02,linear,19.235,9.925,48.40135170262542
+Hospital ward,prospective_next_day,2,0.1,0.02,degree,19.235,11.97,37.76969066805302
+Hospital ward,prospective_next_day,2,0.1,0.02,minimax_k,19.235,10.675,44.502209513906934
+Hospital ward,prospective_next_day,2,0.1,0.02,minimax_milp,19.235,7.76,59.656875487392774
+Hospital ward,prospective_next_day,2,0.1,0.1,linear,42.605,34.22,19.680788639831
+Hospital ward,prospective_next_day,2,0.1,0.1,degree,42.605,31.105,26.992137073113476
+Hospital ward,prospective_next_day,2,0.1,0.1,minimax_k,42.605,31.515,26.029808707898127
+Hospital ward,prospective_next_day,2,0.1,0.1,minimax_milp,42.605,29.96,29.679615068653906
+Hospital ward,prospective_next_day,2,0.2,0.02,linear,19.22,6.095,68.28824141519252
+Hospital ward,prospective_next_day,2,0.2,0.02,degree,19.22,4.51,76.53485952133195
+Hospital ward,prospective_next_day,2,0.2,0.02,minimax_k,19.22,5.025,73.85535900104057
+Hospital ward,prospective_next_day,2,0.2,0.02,minimax_milp,19.22,5.035,73.80332986472423
+Hospital ward,prospective_next_day,2,0.2,0.1,linear,41.415,23.15,44.10237836532657
+Hospital ward,prospective_next_day,2,0.2,0.1,degree,41.415,21.55,47.965712905951946
+Hospital ward,prospective_next_day,2,0.2,0.1,minimax_k,41.415,21.705,47.59145237232887
+Hospital ward,prospective_next_day,2,0.2,0.1,minimax_milp,41.415,21.925,47.06024387299287
+Workplace,same_window,0,0.1,0.02,linear,1.615,1.26,21.981424148606813
+Workplace,same_window,0,0.1,0.02,degree,1.615,1.38,14.551083591331276
+Workplace,same_window,0,0.1,0.02,minimax_k,1.615,1.255,22.29102167182663
+Workplace,same_window,0,0.1,0.02,minimax_milp,1.615,1.225,24.148606811145505
+Workplace,same_window,0,0.1,0.1,linear,5.21,3.185,38.867562380038386
+Workplace,same_window,0,0.1,0.1,degree,5.21,2.37,54.510556621881
+Workplace,same_window,0,0.1,0.1,minimax_k,5.21,2.455,52.87907869481766
+Workplace,same_window,0,0.1,0.1,minimax_milp,5.21,2.65,49.1362763915547
+Workplace,same_window,0,0.2,0.02,linear,1.9,0.95,50.0
+Workplace,same_window,0,0.2,0.02,degree,1.9,1.035,45.526315789473685
+Workplace,same_window,0,0.2,0.02,minimax_k,1.9,0.955,49.73684210526316
+Workplace,same_window,0,0.2,0.02,minimax_milp,1.9,0.915,51.84210526315789
+Workplace,same_window,0,0.2,0.1,linear,4.785,1.68,64.89028213166145
+Workplace,same_window,0,0.2,0.1,degree,4.785,1.77,63.009404388714735
+Workplace,same_window,0,0.2,0.1,minimax_k,4.785,1.51,68.4430512016719
+Workplace,same_window,0,0.2,0.1,minimax_milp,4.785,1.59,66.77115987460814
+Workplace,same_window,1,0.1,0.02,linear,1.58,1.27,19.620253164556967
+Workplace,same_window,1,0.1,0.02,degree,1.58,1.25,20.886075949367093
+Workplace,same_window,1,0.1,0.02,minimax_k,1.58,1.235,21.83544303797468
+Workplace,same_window,1,0.1,0.02,minimax_milp,1.58,1.195,24.367088607594937
+Workplace,same_window,1,0.1,0.1,linear,5.1,3.26,36.07843137254902
+Workplace,same_window,1,0.1,0.1,degree,5.1,2.815,44.80392156862745
+Workplace,same_window,1,0.1,0.1,minimax_k,5.1,2.425,52.450980392156865
+Workplace,same_window,1,0.1,0.1,minimax_milp,5.1,2.735,46.37254901960784
+Workplace,same_window,1,0.2,0.02,linear,1.62,0.985,39.19753086419754
+Workplace,same_window,1,0.2,0.02,degree,1.62,1.1,32.098765432098766
+Workplace,same_window,1,0.2,0.02,minimax_k,1.62,1.005,37.962962962962976
+Workplace,same_window,1,0.2,0.02,minimax_milp,1.62,0.94,41.97530864197532
+Workplace,same_window,1,0.2,0.1,linear,4.785,1.88,60.71055381400209
+Workplace,same_window,1,0.2,0.1,degree,4.785,1.72,64.05433646812958
+Workplace,same_window,1,0.2,0.1,minimax_k,4.785,1.9,60.29258098223615
+Workplace,same_window,1,0.2,0.1,minimax_milp,4.785,1.445,69.80146290491118
+Workplace,same_window,3,0.1,0.02,linear,1.735,1.195,31.123919308357348
+Workplace,same_window,3,0.1,0.02,degree,1.735,1.26,27.377521613832855
+Workplace,same_window,3,0.1,0.02,minimax_k,1.735,1.165,32.85302593659942
+Workplace,same_window,3,0.1,0.02,minimax_milp,1.735,1.15,33.71757925072047
+Workplace,same_window,3,0.1,0.1,linear,4.585,2.435,46.892039258451476
+Workplace,same_window,3,0.1,0.1,degree,4.585,2.365,48.418756815703375
+Workplace,same_window,3,0.1,0.1,minimax_k,4.585,2.24,51.14503816793893
+Workplace,same_window,3,0.1,0.1,minimax_milp,4.585,2.155,52.99890948745911
+Workplace,same_window,3,0.2,0.02,linear,1.71,0.99,42.10526315789474
+Workplace,same_window,3,0.2,0.02,degree,1.71,1.07,37.42690058479532
+Workplace,same_window,3,0.2,0.02,minimax_k,1.71,0.925,45.906432748538
+Workplace,same_window,3,0.2,0.02,minimax_milp,1.71,0.95,44.44444444444444
+Workplace,same_window,3,0.2,0.1,linear,4.22,1.76,58.29383886255925
+Workplace,same_window,3,0.2,0.1,degree,4.22,1.585,62.44075829383887
+Workplace,same_window,3,0.2,0.1,minimax_k,4.22,1.39,67.06161137440759
+Workplace,same_window,3,0.2,0.1,minimax_milp,4.22,1.46,65.40284360189574
+Workplace,same_window,4,0.1,0.02,linear,1.36,1.065,21.691176470588243
+Workplace,same_window,4,0.1,0.02,degree,1.36,1.17,13.97058823529413
+Workplace,same_window,4,0.1,0.02,minimax_k,1.36,1.03,24.264705882352946
+Workplace,same_window,4,0.1,0.02,minimax_milp,1.36,1.09,19.852941176470587
+Workplace,same_window,4,0.1,0.1,linear,2.12,1.65,22.169811320754725
+Workplace,same_window,4,0.1,0.1,degree,2.12,1.745,17.68867924528302
+Workplace,same_window,4,0.1,0.1,minimax_k,2.12,1.565,26.179245283018872
+Workplace,same_window,4,0.1,0.1,minimax_milp,2.12,1.67,21.22641509433963
+Workplace,same_window,4,0.2,0.02,linear,1.39,0.85,38.84892086330935
+Workplace,same_window,4,0.2,0.02,degree,1.39,0.935,32.73381294964028
+Workplace,same_window,4,0.2,0.02,minimax_k,1.39,0.835,39.92805755395683
+Workplace,same_window,4,0.2,0.02,minimax_milp,1.39,0.915,34.17266187050359
+Workplace,same_window,4,0.2,0.1,linear,2.39,1.105,53.76569037656903
+Workplace,same_window,4,0.2,0.1,degree,2.39,1.235,48.32635983263598
+Workplace,same_window,4,0.2,0.1,minimax_k,2.39,1.16,51.46443514644352
+Workplace,same_window,4,0.2,0.1,minimax_milp,2.39,1.24,48.11715481171549
+Workplace,prospective_next_day,0,0.1,0.02,linear,1.63,1.345,17.484662576687114
+Workplace,prospective_next_day,0,0.1,0.02,degree,1.63,1.48,9.202453987730056
+Workplace,prospective_next_day,0,0.1,0.02,minimax_k,1.63,1.325,18.71165644171779
+Workplace,prospective_next_day,0,0.1,0.02,minimax_milp,1.63,1.325,18.71165644171779
+Workplace,prospective_next_day,0,0.1,0.1,linear,4.52,3.195,29.314159292035395
+Workplace,prospective_next_day,0,0.1,0.1,degree,4.52,3.05,32.52212389380531
+Workplace,prospective_next_day,0,0.1,0.1,minimax_k,4.52,3.0,33.62831858407079
+Workplace,prospective_next_day,0,0.1,0.1,minimax_milp,4.52,3.025,33.07522123893805
+Workplace,prospective_next_day,0,0.2,0.02,linear,1.655,1.205,27.190332326283983
+Workplace,prospective_next_day,0,0.2,0.02,degree,1.655,1.1,33.53474320241691
+Workplace,prospective_next_day,0,0.2,0.02,minimax_k,1.655,1.18,28.70090634441088
+Workplace,prospective_next_day,0,0.2,0.02,minimax_milp,1.655,1.135,31.419939577039273
+Workplace,prospective_next_day,0,0.2,0.1,linear,4.47,2.4,46.308724832214764
+Workplace,prospective_next_day,0,0.2,0.1,degree,4.47,2.35,47.427293064876956
+Workplace,prospective_next_day,0,0.2,0.1,minimax_k,4.47,2.34,47.6510067114094
+Workplace,prospective_next_day,0,0.2,0.1,minimax_milp,4.47,2.375,46.86800894854586
+Workplace,prospective_next_day,1,0.1,0.02,linear,1.55,1.205,22.258064516129032
+Workplace,prospective_next_day,1,0.1,0.02,degree,1.55,1.4,9.677419354838719
+Workplace,prospective_next_day,1,0.1,0.02,minimax_k,1.55,1.28,17.419354838709676
+Workplace,prospective_next_day,1,0.1,0.02,minimax_milp,1.55,1.25,19.35483870967742
+Workplace,prospective_next_day,1,0.1,0.1,linear,3.615,2.505,30.705394190871374
+Workplace,prospective_next_day,1,0.1,0.1,degree,3.615,3.045,15.76763485477179
+Workplace,prospective_next_day,1,0.1,0.1,minimax_k,3.615,2.735,24.343015214384515
+Workplace,prospective_next_day,1,0.1,0.1,minimax_milp,3.615,2.88,20.331950207468886
+Workplace,prospective_next_day,1,0.2,0.02,linear,1.44,1.05,27.08333333333333
+Workplace,prospective_next_day,1,0.2,0.02,degree,1.44,1.21,15.972222222222223
+Workplace,prospective_next_day,1,0.2,0.02,minimax_k,1.44,1.125,21.874999999999996
+Workplace,prospective_next_day,1,0.2,0.02,minimax_milp,1.44,1.04,27.777777777777775
+Workplace,prospective_next_day,1,0.2,0.1,linear,3.64,2.1,42.30769230769231
+Workplace,prospective_next_day,1,0.2,0.1,degree,3.64,2.385,34.478021978021985
+Workplace,prospective_next_day,1,0.2,0.1,minimax_k,3.64,2.305,36.675824175824175
+Workplace,prospective_next_day,1,0.2,0.1,minimax_milp,3.64,2.05,43.681318681318686
+Workplace,prospective_next_day,2,0.1,0.02,linear,1.67,1.335,20.059880239520957
+Workplace,prospective_next_day,2,0.1,0.02,degree,1.67,1.445,13.47305389221556
+Workplace,prospective_next_day,2,0.1,0.02,minimax_k,1.67,1.28,23.35329341317365
+Workplace,prospective_next_day,2,0.1,0.02,minimax_milp,1.67,1.28,23.35329341317365
+Workplace,prospective_next_day,2,0.1,0.1,linear,5.0,3.93,21.4
+Workplace,prospective_next_day,2,0.1,0.1,degree,5.0,4.065,18.699999999999992
+Workplace,prospective_next_day,2,0.1,0.1,minimax_k,5.0,3.635,27.300000000000004
+Workplace,prospective_next_day,2,0.1,0.1,minimax_milp,5.0,3.865,22.699999999999996
+Workplace,prospective_next_day,2,0.2,0.02,linear,1.595,1.29,19.12225705329153
+Workplace,prospective_next_day,2,0.2,0.02,degree,1.595,1.265,20.689655172413797
+Workplace,prospective_next_day,2,0.2,0.02,minimax_k,1.595,1.15,27.899686520376182
+Workplace,prospective_next_day,2,0.2,0.02,minimax_milp,1.595,1.3,18.49529780564263
+Workplace,prospective_next_day,2,0.2,0.1,linear,4.71,3.555,24.522292993630572
+Workplace,prospective_next_day,2,0.2,0.1,degree,4.71,3.245,31.10403397027601
+Workplace,prospective_next_day,2,0.2,0.1,minimax_k,4.71,2.995,36.411889596602975
+Workplace,prospective_next_day,2,0.2,0.1,minimax_milp,4.71,3.175,32.59023354564756
+Conference,same_window,0,0.1,0.02,linear,10.745,2.88,73.19683573755235
+Conference,same_window,0,0.1,0.02,degree,10.745,2.655,75.29083294555608
+Conference,same_window,0,0.1,0.02,minimax_k,10.745,2.765,74.2671009771987
+Conference,same_window,0,0.1,0.02,minimax_milp,10.745,2.775,74.17403443462075
+Conference,same_window,0,0.1,0.1,linear,64.05,25.145,60.741608118657304
+Conference,same_window,0,0.1,0.1,degree,64.05,20.175,68.50117096018735
+Conference,same_window,0,0.1,0.1,minimax_k,64.05,25.715,59.85167837626854
+Conference,same_window,0,0.1,0.1,minimax_milp,64.05,21.575,66.31537861046057
+Conference,same_window,0,0.2,0.02,linear,10.045,1.67,83.37481333997013
+Conference,same_window,0,0.2,0.02,degree,10.045,1.745,82.62817322050773
+Conference,same_window,0,0.2,0.02,minimax_k,10.045,1.605,84.02190144350423
+Conference,same_window,0,0.2,0.02,minimax_milp,10.045,1.495,85.11697361871579
+Conference,same_window,0,0.2,0.1,linear,62.105,10.775,82.65035021334836
+Conference,same_window,0,0.2,0.1,degree,62.105,6.955,88.80122373399888
+Conference,same_window,0,0.2,0.1,minimax_k,62.105,7.42,88.05249174784637
+Conference,same_window,0,0.2,0.1,minimax_milp,62.105,6.505,89.52580307543676
+Conference,same_window,1,0.1,0.02,linear,11.56,3.975,65.61418685121107
+Conference,same_window,1,0.1,0.02,degree,11.56,3.3,71.45328719723184
+Conference,same_window,1,0.1,0.02,minimax_k,11.56,3.13,72.92387543252595
+Conference,same_window,1,0.1,0.02,minimax_milp,11.56,3.085,73.31314878892734
+Conference,same_window,1,0.1,0.1,linear,76.895,37.75,50.90708108459587
+Conference,same_window,1,0.1,0.1,degree,76.895,32.79,57.35743546394434
+Conference,same_window,1,0.1,0.1,minimax_k,76.895,33.11,56.941283568502506
+Conference,same_window,1,0.1,0.1,minimax_milp,76.895,29.835,61.20033812341504
+Conference,same_window,1,0.2,0.02,linear,11.225,2.085,81.42538975501114
+Conference,same_window,1,0.2,0.02,degree,11.225,1.62,85.56792873051225
+Conference,same_window,1,0.2,0.02,minimax_k,11.225,1.63,85.47884187082404
+Conference,same_window,1,0.2,0.02,minimax_milp,11.225,1.58,85.92427616926504
+Conference,same_window,1,0.2,0.1,linear,76.65,16.405,78.59752120026091
+Conference,same_window,1,0.2,0.1,degree,76.65,8.795,88.52576647097194
+Conference,same_window,1,0.2,0.1,minimax_k,76.65,11.8,84.60534898891063
+Conference,same_window,1,0.2,0.1,minimax_milp,76.65,9.86,87.13633398564906
+Conference,same_window,2,0.1,0.02,linear,9.97,3.37,66.19859578736208
+Conference,same_window,2,0.1,0.02,degree,9.97,3.495,64.94483450351052
+Conference,same_window,2,0.1,0.02,minimax_k,9.97,3.72,62.68806419257773
+Conference,same_window,2,0.1,0.02,minimax_milp,9.97,3.965,60.23069207622869
+Conference,same_window,2,0.1,0.1,linear,73.955,35.755,51.65303224934081
+Conference,same_window,2,0.1,0.1,degree,73.955,33.3,54.97261848421338
+Conference,same_window,2,0.1,0.1,minimax_k,73.955,34.765,52.99168413224258
+Conference,same_window,2,0.1,0.1,minimax_milp,73.955,36.215,51.03103238455817
+Conference,same_window,2,0.2,0.02,linear,10.625,2.28,78.54117647058824
+Conference,same_window,2,0.2,0.02,degree,10.625,2.115,80.09411764705882
+Conference,same_window,2,0.2,0.02,minimax_k,10.625,2.19,79.38823529411765
+Conference,same_window,2,0.2,0.02,minimax_milp,10.625,2.06,80.61176470588235
+Conference,same_window,2,0.2,0.1,linear,73.68,16.705,77.32763300760044
+Conference,same_window,2,0.2,0.1,degree,73.68,11.845,83.92372421281216
+Conference,same_window,2,0.2,0.1,minimax_k,73.68,11.745,84.05944625407166
+Conference,same_window,2,0.2,0.1,minimax_milp,73.68,13.96,81.05320304017373
+Conference,same_window,3,0.1,0.02,linear,12.145,4.22,65.25319061342117
+Conference,same_window,3,0.1,0.02,degree,12.145,3.315,72.70481679703582
+Conference,same_window,3,0.1,0.02,minimax_k,12.145,3.42,71.84026348291478
+Conference,same_window,3,0.1,0.02,minimax_milp,12.145,3.575,70.56401811445039
+Conference,same_window,3,0.1,0.1,linear,76.895,37.08,51.778399115677225
+Conference,same_window,3,0.1,0.1,degree,76.895,35.755,53.50152805774107
+Conference,same_window,3,0.1,0.1,minimax_k,76.895,33.63,56.26503673840951
+Conference,same_window,3,0.1,0.1,minimax_milp,76.895,35.21,54.21028675466545
+Conference,same_window,3,0.2,0.02,linear,9.72,2.005,79.3724279835391
+Conference,same_window,3,0.2,0.02,degree,9.72,1.64,83.1275720164609
+Conference,same_window,3,0.2,0.02,minimax_k,9.72,1.88,80.65843621399178
+Conference,same_window,3,0.2,0.02,minimax_milp,9.72,1.76,81.89300411522635
+Conference,same_window,3,0.2,0.1,linear,71.52,13.385,81.2849552572707
+Conference,same_window,3,0.2,0.1,degree,71.52,8.055,88.73741610738256
+Conference,same_window,3,0.2,0.1,minimax_k,71.52,11.4,84.06040268456377
+Conference,same_window,3,0.2,0.1,minimax_milp,71.52,9.025,87.38115212527964
+Conference,same_window,4,0.1,0.02,linear,6.925,3.275,52.707581227436826
+Conference,same_window,4,0.1,0.02,degree,6.925,2.805,59.49458483754512
+Conference,same_window,4,0.1,0.02,minimax_k,6.925,3.1,55.234657039711195
+Conference,same_window,4,0.1,0.02,minimax_milp,6.925,2.945,57.47292418772563
+Conference,same_window,4,0.1,0.1,linear,62.95,35.455,43.67752184273233
+Conference,same_window,4,0.1,0.1,degree,62.95,33.085,47.442414614773625
+Conference,same_window,4,0.1,0.1,minimax_k,62.95,34.945,44.487688641779194
+Conference,same_window,4,0.1,0.1,minimax_milp,62.95,33.635,46.56870532168388
+Conference,same_window,4,0.2,0.02,linear,8.51,2.195,74.20681551116334
+Conference,same_window,4,0.2,0.02,degree,8.51,1.94,77.2032902467685
+Conference,same_window,4,0.2,0.02,minimax_k,8.51,2.07,75.67567567567568
+Conference,same_window,4,0.2,0.02,minimax_milp,8.51,1.995,76.55699177438308
+Conference,same_window,4,0.2,0.1,linear,69.72,14.895,78.63597246127367
+Conference,same_window,4,0.2,0.1,degree,69.72,11.805,83.06798623063683
+Conference,same_window,4,0.2,0.1,minimax_k,69.72,13.855,80.12765347102696
+Conference,same_window,4,0.2,0.1,minimax_milp,69.72,12.45,82.14285714285714
+Conference,prospective_next_day,0,0.1,0.02,linear,10.575,5.87,44.49172576832151
+Conference,prospective_next_day,0,0.1,0.02,degree,10.575,4.845,54.18439716312057
+Conference,prospective_next_day,0,0.1,0.02,minimax_k,10.575,5.575,47.28132387706855
+Conference,prospective_next_day,0,0.1,0.02,minimax_milp,10.575,5.145,51.347517730496456
+Conference,prospective_next_day,0,0.1,0.1,linear,75.325,48.9,35.08131430467973
+Conference,prospective_next_day,0,0.1,0.1,degree,75.325,48.775,35.247261865250586
+Conference,prospective_next_day,0,0.1,0.1,minimax_k,75.325,48.82,35.18752074344508
+Conference,prospective_next_day,0,0.1,0.1,minimax_milp,75.325,50.43,33.0501161632924
+Conference,prospective_next_day,0,0.2,0.02,linear,9.86,4.32,56.1866125760649
+Conference,prospective_next_day,0,0.2,0.02,degree,9.86,3.125,68.30628803245436
+Conference,prospective_next_day,0,0.2,0.02,minimax_k,9.86,3.2,67.54563894523326
+Conference,prospective_next_day,0,0.2,0.02,minimax_milp,9.86,3.22,67.34279918864097
+Conference,prospective_next_day,0,0.2,0.1,linear,73.96,34.2,53.758788534342884
+Conference,prospective_next_day,0,0.2,0.1,degree,73.96,25.26,65.84640346133044
+Conference,prospective_next_day,0,0.2,0.1,minimax_k,73.96,30.54,58.70740941049215
+Conference,prospective_next_day,0,0.2,0.1,minimax_milp,73.96,27.15,63.29096809085992
+Malawi village,same_window,0,0.1,0.02,linear,3.465,2.615,24.531024531024524
+Malawi village,same_window,0,0.1,0.02,degree,3.465,2.2,36.5079365079365
+Malawi village,same_window,0,0.1,0.02,minimax_k,3.465,2.275,34.343434343434346
+Malawi village,same_window,0,0.1,0.02,minimax_milp,3.465,2.335,32.61183261183261
+Malawi village,same_window,0,0.1,0.1,linear,7.025,4.965,29.323843416370114
+Malawi village,same_window,0,0.1,0.1,degree,7.025,3.38,51.886120996441285
+Malawi village,same_window,0,0.1,0.1,minimax_k,7.025,3.42,51.31672597864769
+Malawi village,same_window,0,0.1,0.1,minimax_milp,7.025,3.59,48.89679715302492
+Malawi village,same_window,0,0.2,0.02,linear,3.415,2.015,40.995607613469986
+Malawi village,same_window,0,0.2,0.02,degree,3.415,1.94,43.1918008784773
+Malawi village,same_window,0,0.2,0.02,minimax_k,3.415,1.49,56.36896046852123
+Malawi village,same_window,0,0.2,0.02,minimax_milp,3.415,1.895,44.5095168374817
+Malawi village,same_window,0,0.2,0.1,linear,6.485,3.25,49.884348496530464
+Malawi village,same_window,0,0.2,0.1,degree,6.485,2.48,61.75790285273709
+Malawi village,same_window,0,0.2,0.1,minimax_k,6.485,2.2,66.07555898226677
+Malawi village,same_window,0,0.2,0.1,minimax_milp,6.485,2.705,58.28835774865073
+Malawi village,same_window,1,0.1,0.02,linear,2.58,2.08,19.37984496124031
+Malawi village,same_window,1,0.1,0.02,degree,2.58,1.96,24.031007751937988
+Malawi village,same_window,1,0.1,0.02,minimax_k,2.58,2.13,17.441860465116285
+Malawi village,same_window,1,0.1,0.02,minimax_milp,2.58,1.925,25.387596899224807
+Malawi village,same_window,1,0.1,0.1,linear,5.795,4.355,24.849007765314916
+Malawi village,same_window,1,0.1,0.1,degree,5.795,3.04,47.540983606557376
+Malawi village,same_window,1,0.1,0.1,minimax_k,5.795,4.075,29.680759275237268
+Malawi village,same_window,1,0.1,0.1,minimax_milp,5.795,3.485,39.86194995685936
+Malawi village,same_window,1,0.2,0.02,linear,2.87,1.42,50.5226480836237
+Malawi village,same_window,1,0.2,0.02,degree,2.87,1.5,47.73519163763066
+Malawi village,same_window,1,0.2,0.02,minimax_k,2.87,1.44,49.82578397212544
+Malawi village,same_window,1,0.2,0.02,minimax_milp,2.87,1.46,49.12891986062718
+Malawi village,same_window,1,0.2,0.1,linear,5.76,2.615,54.600694444444436
+Malawi village,same_window,1,0.2,0.1,degree,5.76,2.06,64.23611111111111
+Malawi village,same_window,1,0.2,0.1,minimax_k,5.76,2.255,60.85069444444445
+Malawi village,same_window,1,0.2,0.1,minimax_milp,5.76,2.075,63.975694444444436
+Malawi village,same_window,2,0.1,0.02,linear,2.65,1.915,27.73584905660377
+Malawi village,same_window,2,0.1,0.02,degree,2.65,1.84,30.56603773584905
+Malawi village,same_window,2,0.1,0.02,minimax_k,2.65,1.71,35.47169811320755
+Malawi village,same_window,2,0.1,0.02,minimax_milp,2.65,1.73,34.716981132075475
+Malawi village,same_window,2,0.1,0.1,linear,4.52,3.01,33.4070796460177
+Malawi village,same_window,2,0.1,0.1,degree,4.52,2.605,42.36725663716814
+Malawi village,same_window,2,0.1,0.1,minimax_k,4.52,2.485,45.02212389380531
+Malawi village,same_window,2,0.1,0.1,minimax_milp,4.52,2.39,47.12389380530973
+Malawi village,same_window,2,0.2,0.02,linear,2.535,1.475,41.814595660749504
+Malawi village,same_window,2,0.2,0.02,degree,2.535,1.6,36.883629191321496
+Malawi village,same_window,2,0.2,0.02,minimax_k,2.535,1.37,45.95660749506903
+Malawi village,same_window,2,0.2,0.02,minimax_milp,2.535,1.635,35.50295857988166
+Malawi village,same_window,2,0.2,0.1,linear,4.22,2.13,49.526066350710906
+Malawi village,same_window,2,0.2,0.1,degree,4.22,2.055,51.30331753554502
+Malawi village,same_window,2,0.2,0.1,minimax_k,4.22,2.02,52.132701421800945
+Malawi village,same_window,2,0.2,0.1,minimax_milp,4.22,2.265,46.327014218009474
+Malawi village,same_window,3,0.1,0.02,linear,2.675,2.19,18.130841121495322
+Malawi village,same_window,3,0.1,0.02,degree,2.675,1.97,26.355140186915886
+Malawi village,same_window,3,0.1,0.02,minimax_k,2.675,2.01,24.85981308411215
+Malawi village,same_window,3,0.1,0.02,minimax_milp,2.675,1.87,30.093457943925227
+Malawi village,same_window,3,0.1,0.1,linear,4.35,3.37,22.5287356321839
+Malawi village,same_window,3,0.1,0.1,degree,4.35,2.635,39.425287356321846
+Malawi village,same_window,3,0.1,0.1,minimax_k,4.35,2.68,38.39080459770114
+Malawi village,same_window,3,0.1,0.1,minimax_milp,4.35,2.715,37.58620689655172
+Malawi village,same_window,3,0.2,0.02,linear,2.45,1.73,29.38775510204082
+Malawi village,same_window,3,0.2,0.02,degree,2.45,1.675,31.63265306122449
+Malawi village,same_window,3,0.2,0.02,minimax_k,2.45,1.615,34.08163265306123
+Malawi village,same_window,3,0.2,0.02,minimax_milp,2.45,1.64,33.061224489795926
+Malawi village,same_window,3,0.2,0.1,linear,3.825,2.315,39.477124183006545
+Malawi village,same_window,3,0.2,0.1,degree,3.825,2.035,46.79738562091503
+Malawi village,same_window,3,0.2,0.1,minimax_k,3.825,2.165,43.39869281045751
+Malawi village,same_window,3,0.2,0.1,minimax_milp,3.825,2.23,41.699346405228766
+Malawi village,same_window,4,0.1,0.02,linear,2.88,2.12,26.38888888888888
+Malawi village,same_window,4,0.1,0.02,degree,2.88,1.97,31.597222222222218
+Malawi village,same_window,4,0.1,0.02,minimax_k,2.88,2.075,27.95138888888888
+Malawi village,same_window,4,0.1,0.02,minimax_milp,2.88,2.135,25.86805555555556
+Malawi village,same_window,4,0.1,0.1,linear,4.94,3.545,28.238866396761143
+Malawi village,same_window,4,0.1,0.1,degree,4.94,2.68,45.74898785425101
+Malawi village,same_window,4,0.1,0.1,minimax_k,4.94,3.325,32.69230769230769
+Malawi village,same_window,4,0.1,0.1,minimax_milp,4.94,3.31,32.99595141700405
+Malawi village,same_window,4,0.2,0.02,linear,3.165,1.88,40.60031595576619
+Malawi village,same_window,4,0.2,0.02,degree,3.165,1.52,51.97472353870458
+Malawi village,same_window,4,0.2,0.02,minimax_k,3.165,1.68,46.91943127962085
+Malawi village,same_window,4,0.2,0.02,minimax_milp,3.165,1.805,42.96998420221169
+Malawi village,same_window,4,0.2,0.1,linear,5.655,3.14,44.47391688770999
+Malawi village,same_window,4,0.2,0.1,degree,5.655,1.99,64.80990274093722
+Malawi village,same_window,4,0.2,0.1,minimax_k,5.655,2.32,58.974358974358985
+Malawi village,same_window,4,0.2,0.1,minimax_milp,5.655,2.44,56.852343059239615
+Malawi village,prospective_next_day,0,0.1,0.02,linear,2.94,2.34,20.408163265306126
+Malawi village,prospective_next_day,0,0.1,0.02,degree,2.94,2.345,20.23809523809523
+Malawi village,prospective_next_day,0,0.1,0.02,minimax_k,2.94,2.38,19.04761904761905
+Malawi village,prospective_next_day,0,0.1,0.02,minimax_milp,2.94,2.455,16.49659863945578
+Malawi village,prospective_next_day,0,0.1,0.1,linear,5.62,3.905,30.51601423487545
+Malawi village,prospective_next_day,0,0.1,0.1,degree,5.62,3.525,37.277580071174384
+Malawi village,prospective_next_day,0,0.1,0.1,minimax_k,5.62,4.145,26.245551601423497
+Malawi village,prospective_next_day,0,0.1,0.1,minimax_milp,5.62,3.81,32.206405693950174
+Malawi village,prospective_next_day,0,0.2,0.02,linear,3.025,1.82,39.83471074380165
+Malawi village,prospective_next_day,0,0.2,0.02,degree,3.025,1.875,38.01652892561983
+Malawi village,prospective_next_day,0,0.2,0.02,minimax_k,3.025,1.95,35.53719008264463
+Malawi village,prospective_next_day,0,0.2,0.02,minimax_milp,3.025,1.85,38.84297520661157
+Malawi village,prospective_next_day,0,0.2,0.1,linear,5.32,3.0,43.60902255639098
+Malawi village,prospective_next_day,0,0.2,0.1,degree,5.32,2.855,46.33458646616542
+Malawi village,prospective_next_day,0,0.2,0.1,minimax_k,5.32,3.015,43.32706766917293
+Malawi village,prospective_next_day,0,0.2,0.1,minimax_milp,5.32,2.845,46.52255639097744
+Malawi village,prospective_next_day,1,0.1,0.02,linear,2.985,2.48,16.9179229480737
+Malawi village,prospective_next_day,1,0.1,0.02,degree,2.985,2.445,18.090452261306535
+Malawi village,prospective_next_day,1,0.1,0.02,minimax_k,2.985,2.58,13.567839195979893
+Malawi village,prospective_next_day,1,0.1,0.02,minimax_milp,2.985,2.375,20.43551088777219
+Malawi village,prospective_next_day,1,0.1,0.1,linear,5.025,3.76,25.17412935323384
+Malawi village,prospective_next_day,1,0.1,0.1,degree,5.025,4.14,17.611940298507477
+Malawi village,prospective_next_day,1,0.1,0.1,minimax_k,5.025,4.04,19.601990049751247
+Malawi village,prospective_next_day,1,0.1,0.1,minimax_milp,5.025,3.43,31.74129353233831
+Malawi village,prospective_next_day,1,0.2,0.02,linear,3.24,2.19,32.40740740740741
+Malawi village,prospective_next_day,1,0.2,0.02,degree,3.24,1.78,45.061728395061735
+Malawi village,prospective_next_day,1,0.2,0.02,minimax_k,3.24,2.025,37.50000000000001
+Malawi village,prospective_next_day,1,0.2,0.02,minimax_milp,3.24,2.15,33.64197530864198
+Malawi village,prospective_next_day,1,0.2,0.1,linear,5.6,3.25,41.964285714285715
+Malawi village,prospective_next_day,1,0.2,0.1,degree,5.6,2.955,47.23214285714285
+Malawi village,prospective_next_day,1,0.2,0.1,minimax_k,5.6,3.16,43.57142857142856
+Malawi village,prospective_next_day,1,0.2,0.1,minimax_milp,5.6,3.21,42.67857142857142
+Malawi village,prospective_next_day,2,0.1,0.02,linear,2.985,2.265,24.120603015075368
+Malawi village,prospective_next_day,2,0.1,0.02,degree,2.985,2.355,21.10552763819095
+Malawi village,prospective_next_day,2,0.1,0.02,minimax_k,2.985,2.395,19.76549413735343
+Malawi village,prospective_next_day,2,0.1,0.02,minimax_milp,2.985,2.21,25.963149078726964
+Malawi village,prospective_next_day,2,0.1,0.1,linear,6.99,4.44,36.48068669527896
+Malawi village,prospective_next_day,2,0.1,0.1,degree,6.99,4.975,28.826895565092997
+Malawi village,prospective_next_day,2,0.1,0.1,minimax_k,6.99,4.685,32.97567954220315
+Malawi village,prospective_next_day,2,0.1,0.1,minimax_milp,6.99,5.205,25.536480686695278
+Malawi village,prospective_next_day,2,0.2,0.02,linear,3.145,1.63,48.171701112877585
+Malawi village,prospective_next_day,2,0.2,0.02,degree,3.145,1.775,43.56120826709062
+Malawi village,prospective_next_day,2,0.2,0.02,minimax_k,3.145,1.68,46.5818759936407
+Malawi village,prospective_next_day,2,0.2,0.02,minimax_milp,3.145,1.685,46.42289348171701
+Malawi village,prospective_next_day,2,0.2,0.1,linear,6.495,2.81,56.73595073133179
+Malawi village,prospective_next_day,2,0.2,0.1,degree,6.495,3.195,50.80831408775981
+Malawi village,prospective_next_day,2,0.2,0.1,minimax_k,6.495,3.26,49.8075442648191
+Malawi village,prospective_next_day,2,0.2,0.1,minimax_milp,6.495,2.985,54.04157043879908

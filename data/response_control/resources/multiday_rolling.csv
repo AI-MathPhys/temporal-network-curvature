@@ -1,0 +1,1025 @@
+site,target_day,n_hist,budget_frac,beta,method,base_reach,iso_reach,reduction_pct
+Malawi village,7,1,0.1,0.02,linear,2.875,2.07,28.000000000000004
+Malawi village,7,1,0.1,0.02,degree,2.875,2.055,28.521739130434778
+Malawi village,7,1,0.1,0.02,minimax_k,2.875,1.91,33.56521739130435
+Malawi village,7,1,0.1,0.02,minimax_milp,2.875,2.02,29.73913043478261
+Malawi village,7,1,0.1,0.1,linear,4.625,3.565,22.91891891891892
+Malawi village,7,1,0.1,0.1,degree,4.625,2.765,40.21621621621622
+Malawi village,7,1,0.1,0.1,minimax_k,4.625,2.85,38.37837837837838
+Malawi village,7,1,0.1,0.1,minimax_milp,4.625,2.885,37.62162162162163
+Malawi village,7,1,0.2,0.02,linear,2.625,1.44,45.142857142857146
+Malawi village,7,1,0.2,0.02,degree,2.625,1.585,39.61904761904762
+Malawi village,7,1,0.2,0.02,minimax_k,2.625,1.43,45.523809523809526
+Malawi village,7,1,0.2,0.02,minimax_milp,2.625,1.36,48.19047619047618
+Malawi village,7,1,0.2,0.1,linear,4.77,2.26,52.62054507337526
+Malawi village,7,1,0.2,0.1,degree,4.77,2.04,57.232704402515715
+Malawi village,7,1,0.2,0.1,minimax_k,4.77,2.17,54.50733752620545
+Malawi village,7,1,0.2,0.1,minimax_milp,4.77,2.155,54.82180293501049
+Malawi village,7,2,0.1,0.02,linear,2.875,2.07,28.000000000000004
+Malawi village,7,2,0.1,0.02,degree,2.875,2.0,30.434782608695652
+Malawi village,7,2,0.1,0.02,minimax_k,2.875,1.91,33.56521739130435
+Malawi village,7,2,0.1,0.02,minimax_milp,2.875,1.97,31.47826086956522
+Malawi village,7,2,0.1,0.1,linear,4.625,3.565,22.91891891891892
+Malawi village,7,2,0.1,0.1,degree,4.625,2.82,39.02702702702703
+Malawi village,7,2,0.1,0.1,minimax_k,4.625,2.735,40.86486486486486
+Malawi village,7,2,0.1,0.1,minimax_milp,4.625,2.69,41.83783783783784
+Malawi village,7,2,0.2,0.02,linear,2.625,1.455,44.57142857142857
+Malawi village,7,2,0.2,0.02,degree,2.625,1.57,40.19047619047619
+Malawi village,7,2,0.2,0.02,minimax_k,2.625,1.35,48.57142857142857
+Malawi village,7,2,0.2,0.02,minimax_milp,2.625,1.43,45.523809523809526
+Malawi village,7,2,0.2,0.1,linear,4.77,2.54,46.75052410901467
+Malawi village,7,2,0.2,0.1,degree,4.77,2.125,55.450733752620536
+Malawi village,7,2,0.2,0.1,minimax_k,4.77,1.95,59.11949685534591
+Malawi village,7,2,0.2,0.1,minimax_milp,4.77,2.12,55.55555555555555
+Malawi village,7,3,0.1,0.02,linear,2.875,1.945,32.34782608695652
+Malawi village,7,3,0.1,0.02,degree,2.875,1.91,33.56521739130435
+Malawi village,7,3,0.1,0.02,minimax_k,2.875,1.885,34.43478260869565
+Malawi village,7,3,0.1,0.02,minimax_milp,2.875,1.88,34.60869565217392
+Malawi village,7,3,0.1,0.1,linear,4.625,3.315,28.324324324324323
+Malawi village,7,3,0.1,0.1,degree,4.625,2.665,42.37837837837838
+Malawi village,7,3,0.1,0.1,minimax_k,4.625,2.785,39.78378378378378
+Malawi village,7,3,0.1,0.1,minimax_milp,4.625,2.72,41.189189189189186
+Malawi village,7,3,0.2,0.02,linear,2.625,1.475,43.8095238095238
+Malawi village,7,3,0.2,0.02,degree,2.625,1.405,46.476190476190474
+Malawi village,7,3,0.2,0.02,minimax_k,2.625,1.39,47.04761904761905
+Malawi village,7,3,0.2,0.02,minimax_milp,2.625,1.235,52.95238095238095
+Malawi village,7,3,0.2,0.1,linear,4.77,2.545,46.64570230607966
+Malawi village,7,3,0.2,0.1,degree,4.77,1.95,59.11949685534591
+Malawi village,7,3,0.2,0.1,minimax_k,4.77,2.155,54.82180293501049
+Malawi village,7,3,0.2,0.1,minimax_milp,4.77,1.87,60.79664570230607
+Malawi village,7,5,0.1,0.02,linear,2.875,2.09,27.30434782608696
+Malawi village,7,5,0.1,0.02,degree,2.875,1.91,33.56521739130435
+Malawi village,7,5,0.1,0.02,minimax_k,2.875,1.88,34.60869565217392
+Malawi village,7,5,0.1,0.02,minimax_milp,2.875,1.98,31.130434782608695
+Malawi village,7,5,0.1,0.1,linear,4.625,3.355,27.45945945945946
+Malawi village,7,5,0.1,0.1,degree,4.625,2.765,40.21621621621622
+Malawi village,7,5,0.1,0.1,minimax_k,4.625,2.755,40.432432432432435
+Malawi village,7,5,0.1,0.1,minimax_milp,4.625,2.965,35.891891891891895
+Malawi village,7,5,0.2,0.02,linear,2.625,1.405,46.476190476190474
+Malawi village,7,5,0.2,0.02,degree,2.625,1.38,47.42857142857143
+Malawi village,7,5,0.2,0.02,minimax_k,2.625,1.32,49.714285714285715
+Malawi village,7,5,0.2,0.02,minimax_milp,2.625,1.255,52.19047619047619
+Malawi village,7,5,0.2,0.1,linear,4.77,2.28,52.20125786163522
+Malawi village,7,5,0.2,0.1,degree,4.77,1.9,60.16771488469601
+Malawi village,7,5,0.2,0.1,minimax_k,4.77,1.895,60.27253668763102
+Malawi village,7,5,0.2,0.1,minimax_milp,4.77,1.845,61.320754716981135
+Malawi village,7,7,0.1,0.02,linear,2.875,2.09,27.30434782608696
+Malawi village,7,7,0.1,0.02,degree,2.875,1.93,32.869565217391305
+Malawi village,7,7,0.1,0.02,minimax_k,2.875,1.805,37.21739130434783
+Malawi village,7,7,0.1,0.02,minimax_milp,2.875,2.0,30.434782608695652
+Malawi village,7,7,0.1,0.1,linear,4.625,3.355,27.45945945945946
+Malawi village,7,7,0.1,0.1,degree,4.625,2.72,41.189189189189186
+Malawi village,7,7,0.1,0.1,minimax_k,4.625,2.695,41.72972972972973
+Malawi village,7,7,0.1,0.1,minimax_milp,4.625,2.69,41.83783783783784
+Malawi village,7,7,0.2,0.02,linear,2.625,1.345,48.76190476190476
+Malawi village,7,7,0.2,0.02,degree,2.625,1.325,49.523809523809526
+Malawi village,7,7,0.2,0.02,minimax_k,2.625,1.295,50.666666666666664
+Malawi village,7,7,0.2,0.02,minimax_milp,2.625,1.24,52.76190476190476
+Malawi village,7,7,0.2,0.1,linear,4.77,2.245,52.93501048218029
+Malawi village,7,7,0.2,0.1,degree,4.77,1.86,61.00628930817609
+Malawi village,7,7,0.2,0.1,minimax_k,4.77,1.925,59.64360587002097
+Malawi village,7,7,0.2,0.1,minimax_milp,4.77,1.735,63.626834381551355
+Malawi village,8,1,0.1,0.02,linear,3.73,2.67,28.41823056300268
+Malawi village,8,1,0.1,0.02,degree,3.73,2.47,33.78016085790884
+Malawi village,8,1,0.1,0.02,minimax_k,3.73,2.555,31.501340482573724
+Malawi village,8,1,0.1,0.02,minimax_milp,3.73,2.745,26.407506702412864
+Malawi village,8,1,0.1,0.1,linear,6.68,5.03,24.700598802395202
+Malawi village,8,1,0.1,0.1,degree,6.68,3.415,48.87724550898203
+Malawi village,8,1,0.1,0.1,minimax_k,6.68,4.28,35.928143712574844
+Malawi village,8,1,0.1,0.1,minimax_milp,6.68,4.2,37.12574850299401
+Malawi village,8,1,0.2,0.02,linear,3.525,1.93,45.24822695035461
+Malawi village,8,1,0.2,0.02,degree,3.525,2.02,42.69503546099291
+Malawi village,8,1,0.2,0.02,minimax_k,3.525,1.795,49.07801418439716
+Malawi village,8,1,0.2,0.02,minimax_milp,3.525,1.76,50.0709219858156
+Malawi village,8,1,0.2,0.1,linear,6.055,3.145,48.05945499587117
+Malawi village,8,1,0.2,0.1,degree,6.055,2.505,58.62923203963667
+Malawi village,8,1,0.2,0.1,minimax_k,6.055,3.105,48.72006606110653
+Malawi village,8,1,0.2,0.1,minimax_milp,6.055,2.515,58.46407927332782
+Malawi village,8,2,0.1,0.02,linear,3.73,2.81,24.664879356568363
+Malawi village,8,2,0.1,0.02,degree,3.73,2.435,34.71849865951743
+Malawi village,8,2,0.1,0.02,minimax_k,3.73,2.55,31.635388739946386
+Malawi village,8,2,0.1,0.02,minimax_milp,3.73,2.43,34.85254691689007
+Malawi village,8,2,0.1,0.1,linear,6.68,4.93,26.197604790419163
+Malawi village,8,2,0.1,0.1,degree,6.68,3.02,54.79041916167664
+Malawi village,8,2,0.1,0.1,minimax_k,6.68,3.84,42.51497005988024
+Malawi village,8,2,0.1,0.1,minimax_milp,6.68,3.35,49.850299401197596
+Malawi village,8,2,0.2,0.02,linear,3.525,1.86,47.234042553191486
+Malawi village,8,2,0.2,0.02,degree,3.525,1.865,47.09219858156028
+Malawi village,8,2,0.2,0.02,minimax_k,3.525,1.57,55.46099290780141
+Malawi village,8,2,0.2,0.02,minimax_milp,3.525,1.745,50.49645390070921
+Malawi village,8,2,0.2,0.1,linear,6.055,2.83,53.261767134599495
+Malawi village,8,2,0.2,0.1,degree,6.055,2.215,63.4186622625929
+Malawi village,8,2,0.2,0.1,minimax_k,6.055,2.385,60.61106523534269
+Malawi village,8,2,0.2,0.1,minimax_milp,6.055,2.29,62.18001651527663
+Malawi village,8,3,0.1,0.02,linear,3.73,2.69,27.882037533512065
+Malawi village,8,3,0.1,0.02,degree,3.73,2.45,34.31635388739946
+Malawi village,8,3,0.1,0.02,minimax_k,3.73,2.36,36.729222520107236
+Malawi village,8,3,0.1,0.02,minimax_milp,3.73,2.42,35.120643431635386
+Malawi village,8,3,0.1,0.1,linear,6.68,5.045,24.476047904191613
+Malawi village,8,3,0.1,0.1,degree,6.68,3.14,52.9940119760479
+Malawi village,8,3,0.1,0.1,minimax_k,6.68,3.795,43.18862275449102
+Malawi village,8,3,0.1,0.1,minimax_milp,6.68,3.555,46.781437125748496
+Malawi village,8,3,0.2,0.02,linear,3.525,1.805,48.794326241134755
+Malawi village,8,3,0.2,0.02,degree,3.525,2.0,43.262411347517734
+Malawi village,8,3,0.2,0.02,minimax_k,3.525,1.705,51.631205673758856
+Malawi village,8,3,0.2,0.02,minimax_milp,3.525,1.68,52.340425531914896
+Malawi village,8,3,0.2,0.1,linear,6.055,2.875,52.51857968620975
+Malawi village,8,3,0.2,0.1,degree,6.055,2.525,58.298926507019
+Malawi village,8,3,0.2,0.1,minimax_k,6.055,2.835,53.17919075144509
+Malawi village,8,3,0.2,0.1,minimax_milp,6.055,2.21,63.50123864574732
+Malawi village,8,5,0.1,0.02,linear,3.73,2.835,23.994638069705093
+Malawi village,8,5,0.1,0.02,degree,3.73,2.465,33.91420911528151
+Malawi village,8,5,0.1,0.02,minimax_k,3.73,2.49,33.24396782841822
+Malawi village,8,5,0.1,0.02,minimax_milp,3.73,2.365,36.595174262734574
+Malawi village,8,5,0.1,0.1,linear,6.68,5.34,20.059880239520957
+Malawi village,8,5,0.1,0.1,degree,6.68,3.395,49.17664670658682
+Malawi village,8,5,0.1,0.1,minimax_k,6.68,3.265,51.12275449101796
+Malawi village,8,5,0.1,0.1,minimax_milp,6.68,3.38,49.40119760479042
+Malawi village,8,5,0.2,0.02,linear,3.525,1.925,45.39007092198582
+Malawi village,8,5,0.2,0.02,degree,3.525,1.76,50.0709219858156
+Malawi village,8,5,0.2,0.02,minimax_k,3.525,1.56,55.74468085106383
+Malawi village,8,5,0.2,0.02,minimax_milp,3.525,1.65,53.19148936170213
+Malawi village,8,5,0.2,0.1,linear,6.055,3.49,42.36168455821634
+Malawi village,8,5,0.2,0.1,degree,6.055,2.23,63.17093311312965
+Malawi village,8,5,0.2,0.1,minimax_k,6.055,2.18,63.996696944673815
+Malawi village,8,5,0.2,0.1,minimax_milp,6.055,2.155,64.40957886044592
+Malawi village,8,7,0.1,0.02,linear,3.73,2.835,23.994638069705093
+Malawi village,8,7,0.1,0.02,degree,3.73,2.48,33.51206434316354
+Malawi village,8,7,0.1,0.02,minimax_k,3.73,2.25,39.67828418230563
+Malawi village,8,7,0.1,0.02,minimax_milp,3.73,2.43,34.85254691689007
+Malawi village,8,7,0.1,0.1,linear,6.68,5.34,20.059880239520957
+Malawi village,8,7,0.1,0.1,degree,6.68,3.475,47.97904191616766
+Malawi village,8,7,0.1,0.1,minimax_k,6.68,2.98,55.38922155688623
+Malawi village,8,7,0.1,0.1,minimax_milp,6.68,3.35,49.850299401197596
+Malawi village,8,7,0.2,0.02,linear,3.525,1.815,48.51063829787234
+Malawi village,8,7,0.2,0.02,degree,3.525,1.73,50.92198581560284
+Malawi village,8,7,0.2,0.02,minimax_k,3.525,1.55,56.02836879432624
+Malawi village,8,7,0.2,0.02,minimax_milp,3.525,1.55,56.02836879432624
+Malawi village,8,7,0.2,0.1,linear,6.055,3.385,44.09578860445912
+Malawi village,8,7,0.2,0.1,degree,6.055,2.25,62.84062758051198
+Malawi village,8,7,0.2,0.1,minimax_k,6.055,2.165,64.24442609413707
+Malawi village,8,7,0.2,0.1,minimax_milp,6.055,2.165,64.24442609413707
+Malawi village,9,1,0.1,0.02,linear,3.24,2.27,29.938271604938276
+Malawi village,9,1,0.1,0.02,degree,3.24,2.57,20.679012345679023
+Malawi village,9,1,0.1,0.02,minimax_k,3.24,2.09,35.49382716049384
+Malawi village,9,1,0.1,0.02,minimax_milp,3.24,2.09,35.49382716049384
+Malawi village,9,1,0.1,0.1,linear,5.48,3.455,36.95255474452555
+Malawi village,9,1,0.1,0.1,degree,5.48,3.93,28.28467153284672
+Malawi village,9,1,0.1,0.1,minimax_k,5.48,3.035,44.61678832116789
+Malawi village,9,1,0.1,0.1,minimax_milp,5.48,2.845,48.083941605839414
+Malawi village,9,1,0.2,0.02,linear,3.44,1.8,47.674418604651166
+Malawi village,9,1,0.2,0.02,degree,3.44,2.04,40.69767441860465
+Malawi village,9,1,0.2,0.02,minimax_k,3.44,1.525,55.668604651162795
+Malawi village,9,1,0.2,0.02,minimax_milp,3.44,1.695,50.72674418604651
+Malawi village,9,1,0.2,0.1,linear,6.125,2.965,51.59183673469388
+Malawi village,9,1,0.2,0.1,degree,6.125,2.99,51.183673469387756
+Malawi village,9,1,0.2,0.1,minimax_k,6.125,2.26,63.10204081632653
+Malawi village,9,1,0.2,0.1,minimax_milp,6.125,2.135,65.14285714285714
+Malawi village,9,2,0.1,0.02,linear,3.24,2.11,34.87654320987655
+Malawi village,9,2,0.1,0.02,degree,3.24,2.52,22.222222222222225
+Malawi village,9,2,0.1,0.02,minimax_k,3.24,2.005,38.11728395061729
+Malawi village,9,2,0.1,0.02,minimax_milp,3.24,2.05,36.728395061728406
+Malawi village,9,2,0.1,0.1,linear,5.48,3.075,43.886861313868614
+Malawi village,9,2,0.1,0.1,degree,5.48,3.77,31.204379562043798
+Malawi village,9,2,0.1,0.1,minimax_k,5.48,2.88,47.44525547445256
+Malawi village,9,2,0.1,0.1,minimax_milp,5.48,2.99,45.43795620437956
+Malawi village,9,2,0.2,0.02,linear,3.44,1.685,51.01744186046512
+Malawi village,9,2,0.2,0.02,degree,3.44,2.09,39.24418604651163
+Malawi village,9,2,0.2,0.02,minimax_k,3.44,1.56,54.651162790697676
+Malawi village,9,2,0.2,0.02,minimax_milp,3.44,1.515,55.9593023255814
+Malawi village,9,2,0.2,0.1,linear,6.125,2.64,56.89795918367347
+Malawi village,9,2,0.2,0.1,degree,6.125,3.02,50.69387755102041
+Malawi village,9,2,0.2,0.1,minimax_k,6.125,2.29,62.61224489795919
+Malawi village,9,2,0.2,0.1,minimax_milp,6.125,1.945,68.24489795918367
+Malawi village,9,3,0.1,0.02,linear,3.24,2.02,37.65432098765432
+Malawi village,9,3,0.1,0.02,degree,3.24,2.52,22.222222222222225
+Malawi village,9,3,0.1,0.02,minimax_k,3.24,2.06,36.41975308641975
+Malawi village,9,3,0.1,0.02,minimax_milp,3.24,2.005,38.11728395061729
+Malawi village,9,3,0.1,0.1,linear,5.48,2.985,45.52919708029198
+Malawi village,9,3,0.1,0.1,degree,5.48,3.77,31.204379562043798
+Malawi village,9,3,0.1,0.1,minimax_k,5.48,2.965,45.89416058394161
+Malawi village,9,3,0.1,0.1,minimax_milp,5.48,2.845,48.083941605839414
+Malawi village,9,3,0.2,0.02,linear,3.44,1.665,51.598837209302324
+Malawi village,9,3,0.2,0.02,degree,3.44,2.02,41.27906976744186
+Malawi village,9,3,0.2,0.02,minimax_k,3.44,1.52,55.81395348837209
+Malawi village,9,3,0.2,0.02,minimax_milp,3.44,1.48,56.97674418604651
+Malawi village,9,3,0.2,0.1,linear,6.125,2.41,60.6530612244898
+Malawi village,9,3,0.2,0.1,degree,6.125,3.055,50.12244897959184
+Malawi village,9,3,0.2,0.1,minimax_k,6.125,2.08,66.04081632653062
+Malawi village,9,3,0.2,0.1,minimax_milp,6.125,1.99,67.51020408163265
+Malawi village,9,5,0.1,0.02,linear,3.24,2.065,36.26543209876544
+Malawi village,9,5,0.1,0.02,degree,3.24,2.315,28.54938271604939
+Malawi village,9,5,0.1,0.02,minimax_k,3.24,1.97,39.19753086419754
+Malawi village,9,5,0.1,0.02,minimax_milp,3.24,2.08,35.80246913580247
+Malawi village,9,5,0.1,0.1,linear,5.48,3.155,42.42700729927008
+Malawi village,9,5,0.1,0.1,degree,5.48,3.39,38.13868613138686
+Malawi village,9,5,0.1,0.1,minimax_k,5.48,2.82,48.540145985401466
+Malawi village,9,5,0.1,0.1,minimax_milp,5.48,2.745,49.908759124087595
+Malawi village,9,5,0.2,0.02,linear,3.44,1.66,51.74418604651163
+Malawi village,9,5,0.2,0.02,degree,3.44,1.865,45.78488372093023
+Malawi village,9,5,0.2,0.02,minimax_k,3.44,1.36,60.46511627906977
+Malawi village,9,5,0.2,0.02,minimax_milp,3.44,1.445,57.99418604651163
+Malawi village,9,5,0.2,0.1,linear,6.125,2.405,60.734693877551024
+Malawi village,9,5,0.2,0.1,degree,6.125,2.65,56.734693877551024
+Malawi village,9,5,0.2,0.1,minimax_k,6.125,1.835,70.04081632653062
+Malawi village,9,5,0.2,0.1,minimax_milp,6.125,1.94,68.32653061224491
+Malawi village,9,7,0.1,0.02,linear,3.24,1.975,39.04320987654321
+Malawi village,9,7,0.1,0.02,degree,3.24,2.195,32.253086419753096
+Malawi village,9,7,0.1,0.02,minimax_k,3.24,1.945,39.96913580246914
+Malawi village,9,7,0.1,0.02,minimax_milp,3.24,1.985,38.73456790123457
+Malawi village,9,7,0.1,0.1,linear,5.48,2.975,45.71167883211679
+Malawi village,9,7,0.1,0.1,degree,5.48,3.0,45.25547445255475
+Malawi village,9,7,0.1,0.1,minimax_k,5.48,2.655,51.55109489051095
+Malawi village,9,7,0.1,0.1,minimax_milp,5.48,2.54,53.649635036496356
+Malawi village,9,7,0.2,0.02,linear,3.44,1.655,51.889534883720934
+Malawi village,9,7,0.2,0.02,degree,3.44,1.63,52.616279069767444
+Malawi village,9,7,0.2,0.02,minimax_k,3.44,1.475,57.122093023255815
+Malawi village,9,7,0.2,0.02,minimax_milp,3.44,1.39,59.59302325581395
+Malawi village,9,7,0.2,0.1,linear,6.125,2.595,57.63265306122449
+Malawi village,9,7,0.2,0.1,degree,6.125,2.195,64.16326530612245
+Malawi village,9,7,0.2,0.1,minimax_k,6.125,1.855,69.71428571428571
+Malawi village,9,7,0.2,0.1,minimax_milp,6.125,1.89,69.14285714285715
+Malawi village,10,1,0.1,0.02,linear,2.6,2.2,15.384615384615381
+Malawi village,10,1,0.1,0.02,degree,2.6,1.96,24.61538461538462
+Malawi village,10,1,0.1,0.02,minimax_k,2.6,2.045,21.34615384615385
+Malawi village,10,1,0.1,0.02,minimax_milp,2.6,1.945,25.19230769230769
+Malawi village,10,1,0.1,0.1,linear,3.545,3.025,14.668547249647391
+Malawi village,10,1,0.1,0.1,degree,3.545,2.61,26.375176304654442
+Malawi village,10,1,0.1,0.1,minimax_k,3.545,2.82,20.45133991537377
+Malawi village,10,1,0.1,0.1,minimax_milp,3.545,2.575,27.362482369534547
+Malawi village,10,1,0.2,0.02,linear,2.595,1.66,36.03082851637766
+Malawi village,10,1,0.2,0.02,degree,2.595,1.585,38.92100192678228
+Malawi village,10,1,0.2,0.02,minimax_k,2.595,1.485,42.77456647398844
+Malawi village,10,1,0.2,0.02,minimax_milp,2.595,1.495,42.38921001926783
+Malawi village,10,1,0.2,0.1,linear,3.635,2.16,40.5777166437414
+Malawi village,10,1,0.2,0.1,degree,3.635,2.01,44.70426409903714
+Malawi village,10,1,0.2,0.1,minimax_k,3.635,1.985,45.39202200825309
+Malawi village,10,1,0.2,0.1,minimax_milp,3.635,1.91,47.45529573590097
+Malawi village,10,2,0.1,0.02,linear,2.6,1.945,25.19230769230769
+Malawi village,10,2,0.1,0.02,degree,2.6,1.97,24.230769230769237
+Malawi village,10,2,0.1,0.02,minimax_k,2.6,1.87,28.076923076923077
+Malawi village,10,2,0.1,0.02,minimax_milp,2.6,1.945,25.19230769230769
+Malawi village,10,2,0.1,0.1,linear,3.545,2.675,24.541607898448525
+Malawi village,10,2,0.1,0.1,degree,3.545,2.64,25.528913963328627
+Malawi village,10,2,0.1,0.1,minimax_k,3.545,2.545,28.20874471086037
+Malawi village,10,2,0.1,0.1,minimax_milp,3.545,2.615,26.234132581100134
+Malawi village,10,2,0.2,0.02,linear,2.595,1.68,35.260115606936424
+Malawi village,10,2,0.2,0.02,degree,2.595,1.86,28.323699421965323
+Malawi village,10,2,0.2,0.02,minimax_k,2.595,1.615,37.76493256262042
+Malawi village,10,2,0.2,0.02,minimax_milp,2.595,1.545,40.46242774566475
+Malawi village,10,2,0.2,0.1,linear,3.635,2.225,38.78954607977991
+Malawi village,10,2,0.2,0.1,degree,3.635,2.26,37.82668500687758
+Malawi village,10,2,0.2,0.1,minimax_k,3.635,1.955,46.21733149931224
+Malawi village,10,2,0.2,0.1,minimax_milp,3.635,2.075,42.916093535075646
+Malawi village,10,3,0.1,0.02,linear,2.6,2.0,23.07692307692308
+Malawi village,10,3,0.1,0.02,degree,2.6,1.85,28.846153846153847
+Malawi village,10,3,0.1,0.02,minimax_k,2.6,1.985,23.653846153846153
+Malawi village,10,3,0.1,0.02,minimax_milp,2.6,1.895,27.115384615384613
+Malawi village,10,3,0.1,0.1,linear,3.545,2.685,24.259520451339913
+Malawi village,10,3,0.1,0.1,degree,3.545,2.585,27.080394922425953
+Malawi village,10,3,0.1,0.1,minimax_k,3.545,2.715,23.413258110014105
+Malawi village,10,3,0.1,0.1,minimax_milp,3.545,2.455,30.747531734837796
+Malawi village,10,3,0.2,0.02,linear,2.595,1.695,34.68208092485549
+Malawi village,10,3,0.2,0.02,degree,2.595,1.8,30.635838150289022
+Malawi village,10,3,0.2,0.02,minimax_k,2.595,1.54,40.65510597302505
+Malawi village,10,3,0.2,0.02,minimax_milp,2.595,1.55,40.26974951830444
+Malawi village,10,3,0.2,0.1,linear,3.635,2.19,39.75240715268225
+Malawi village,10,3,0.2,0.1,degree,3.635,2.24,38.37689133425033
+Malawi village,10,3,0.2,0.1,minimax_k,3.635,2.05,43.603851444291614
+Malawi village,10,3,0.2,0.1,minimax_milp,3.635,2.07,43.053645116918844
+Malawi village,10,5,0.1,0.02,linear,2.6,2.05,21.153846153846164
+Malawi village,10,5,0.1,0.02,degree,2.6,1.885,27.500000000000004
+Malawi village,10,5,0.1,0.02,minimax_k,2.6,1.81,30.384615384615383
+Malawi village,10,5,0.1,0.02,minimax_milp,2.6,1.86,28.46153846153846
+Malawi village,10,5,0.1,0.1,linear,3.545,2.68,24.40056417489421
+Malawi village,10,5,0.1,0.1,degree,3.545,2.585,27.080394922425953
+Malawi village,10,5,0.1,0.1,minimax_k,3.545,2.47,30.324400564174887
+Malawi village,10,5,0.1,0.1,minimax_milp,3.545,2.425,31.593794076163615
+Malawi village,10,5,0.2,0.02,linear,2.595,1.69,34.87475915221581
+Malawi village,10,5,0.2,0.02,degree,2.595,1.725,33.52601156069365
+Malawi village,10,5,0.2,0.02,minimax_k,2.595,1.49,42.58188824662813
+Malawi village,10,5,0.2,0.02,minimax_milp,2.595,1.59,38.72832369942197
+Malawi village,10,5,0.2,0.1,linear,3.635,2.215,39.0646492434663
+Malawi village,10,5,0.2,0.1,degree,3.635,2.185,39.88995873452544
+Malawi village,10,5,0.2,0.1,minimax_k,3.635,1.985,45.39202200825309
+Malawi village,10,5,0.2,0.1,minimax_milp,3.635,2.075,42.916093535075646
+Malawi village,10,7,0.1,0.02,linear,2.6,2.07,20.384615384615394
+Malawi village,10,7,0.1,0.02,degree,2.6,1.9,26.923076923076927
+Malawi village,10,7,0.1,0.02,minimax_k,2.6,1.88,27.692307692307697
+Malawi village,10,7,0.1,0.02,minimax_milp,2.6,1.865,28.269230769230774
+Malawi village,10,7,0.1,0.1,linear,3.545,2.665,24.82369534555712
+Malawi village,10,7,0.1,0.1,degree,3.545,2.57,27.503526093088862
+Malawi village,10,7,0.1,0.1,minimax_k,3.545,2.39,32.58110014104372
+Malawi village,10,7,0.1,0.1,minimax_milp,3.545,2.38,32.86318758815233
+Malawi village,10,7,0.2,0.02,linear,2.595,1.625,37.37957610789981
+Malawi village,10,7,0.2,0.02,degree,2.595,1.42,45.27938342967246
+Malawi village,10,7,0.2,0.02,minimax_k,2.595,1.62,37.57225433526012
+Malawi village,10,7,0.2,0.02,minimax_milp,2.595,1.5,42.19653179190752
+Malawi village,10,7,0.2,0.1,linear,3.635,2.195,39.61485557083907
+Malawi village,10,7,0.2,0.1,degree,3.635,1.795,50.61898211829436
+Malawi village,10,7,0.2,0.1,minimax_k,3.635,2.05,43.603851444291614
+Malawi village,10,7,0.2,0.1,minimax_milp,3.635,1.975,45.667125171939475
+Malawi village,11,1,0.1,0.02,linear,2.665,2.15,19.32457786116323
+Malawi village,11,1,0.1,0.02,degree,2.665,2.12,20.45028142589118
+Malawi village,11,1,0.1,0.02,minimax_k,2.665,2.005,24.765478424015015
+Malawi village,11,1,0.1,0.02,minimax_milp,2.665,1.98,25.703564727954973
+Malawi village,11,1,0.1,0.1,linear,4.81,3.565,25.88357588357588
+Malawi village,11,1,0.1,0.1,degree,4.81,3.07,36.17463617463617
+Malawi village,11,1,0.1,0.1,minimax_k,4.81,3.715,22.765072765072762
+Malawi village,11,1,0.1,0.1,minimax_milp,4.81,3.59,25.36382536382536
+Malawi village,11,1,0.2,0.02,linear,2.78,1.575,43.34532374100719
+Malawi village,11,1,0.2,0.02,degree,2.78,1.635,41.18705035971223
+Malawi village,11,1,0.2,0.02,minimax_k,2.78,1.325,52.33812949640287
+Malawi village,11,1,0.2,0.02,minimax_milp,2.78,1.545,44.42446043165467
+Malawi village,11,1,0.2,0.1,linear,4.785,2.54,46.917450365726225
+Malawi village,11,1,0.2,0.1,degree,4.785,2.355,50.78369905956113
+Malawi village,11,1,0.2,0.1,minimax_k,4.785,2.04,57.36677115987461
+Malawi village,11,1,0.2,0.1,minimax_milp,4.785,2.76,42.31974921630095
+Malawi village,11,2,0.1,0.02,linear,2.665,2.11,20.82551594746717
+Malawi village,11,2,0.1,0.02,degree,2.665,1.765,33.77110694183865
+Malawi village,11,2,0.1,0.02,minimax_k,2.665,1.845,30.76923076923077
+Malawi village,11,2,0.1,0.02,minimax_milp,2.665,1.915,28.142589118198874
+Malawi village,11,2,0.1,0.1,linear,4.81,3.535,26.507276507276497
+Malawi village,11,2,0.1,0.1,degree,4.81,2.505,47.92099792099792
+Malawi village,11,2,0.1,0.1,minimax_k,4.81,3.605,25.051975051975045
+Malawi village,11,2,0.1,0.1,minimax_milp,4.81,3.25,32.43243243243243
+Malawi village,11,2,0.2,0.02,linear,2.78,1.745,37.23021582733812
+Malawi village,11,2,0.2,0.02,degree,2.78,1.345,51.61870503597122
+Malawi village,11,2,0.2,0.02,minimax_k,2.78,1.515,45.50359712230215
+Malawi village,11,2,0.2,0.02,minimax_milp,2.78,1.355,51.25899280575539
+Malawi village,11,2,0.2,0.1,linear,4.785,2.73,42.94670846394985
+Malawi village,11,2,0.2,0.1,degree,4.785,1.885,60.606060606060616
+Malawi village,11,2,0.2,0.1,minimax_k,4.785,2.505,47.64890282131662
+Malawi village,11,2,0.2,0.1,minimax_milp,4.785,2.17,54.64994775339603
+Malawi village,11,3,0.1,0.02,linear,2.665,1.89,29.080675422138842
+Malawi village,11,3,0.1,0.02,degree,2.665,1.825,31.519699812382743
+Malawi village,11,3,0.1,0.02,minimax_k,2.665,1.91,28.330206378986873
+Malawi village,11,3,0.1,0.02,minimax_milp,2.665,1.705,36.02251407129456
+Malawi village,11,3,0.1,0.1,linear,4.81,3.02,37.21413721413721
+Malawi village,11,3,0.1,0.1,degree,4.81,2.335,51.45530145530145
+Malawi village,11,3,0.1,0.1,minimax_k,4.81,3.705,22.972972972972965
+Malawi village,11,3,0.1,0.1,minimax_milp,4.81,2.49,48.23284823284823
+Malawi village,11,3,0.2,0.02,linear,2.78,1.59,42.80575539568345
+Malawi village,11,3,0.2,0.02,degree,2.78,1.28,53.956834532374096
+Malawi village,11,3,0.2,0.02,minimax_k,2.78,1.36,51.07913669064747
+Malawi village,11,3,0.2,0.02,minimax_milp,2.78,1.49,46.40287769784172
+Malawi village,11,3,0.2,0.1,linear,4.785,2.71,43.36468129571578
+Malawi village,11,3,0.2,0.1,degree,4.785,1.815,62.06896551724138
+Malawi village,11,3,0.2,0.1,minimax_k,4.785,2.12,55.69487983281086
+Malawi village,11,3,0.2,0.1,minimax_milp,4.785,2.215,53.70950888192267
+Malawi village,11,5,0.1,0.02,linear,2.665,1.88,29.455909943714826
+Malawi village,11,5,0.1,0.02,degree,2.665,1.71,35.834896810506564
+Malawi village,11,5,0.1,0.02,minimax_k,2.665,1.83,31.332082551594745
+Malawi village,11,5,0.1,0.02,minimax_milp,2.665,1.75,34.333958724202624
+Malawi village,11,5,0.1,0.1,linear,4.81,3.23,32.84823284823285
+Malawi village,11,5,0.1,0.1,degree,4.81,2.29,52.39085239085238
+Malawi village,11,5,0.1,0.1,minimax_k,4.81,2.75,42.82744282744282
+Malawi village,11,5,0.1,0.1,minimax_milp,4.81,2.66,44.69854469854469
+Malawi village,11,5,0.2,0.02,linear,2.78,1.57,43.5251798561151
+Malawi village,11,5,0.2,0.02,degree,2.78,1.325,52.33812949640287
+Malawi village,11,5,0.2,0.02,minimax_k,2.78,1.3,53.23741007194244
+Malawi village,11,5,0.2,0.02,minimax_milp,2.78,1.26,54.67625899280575
+Malawi village,11,5,0.2,0.1,linear,4.785,2.435,49.11180773249739
+Malawi village,11,5,0.2,0.1,degree,4.785,1.86,61.12852664576803
+Malawi village,11,5,0.2,0.1,minimax_k,4.785,1.89,60.501567398119136
+Malawi village,11,5,0.2,0.1,minimax_milp,4.785,2.005,58.098223615464995
+Malawi village,11,7,0.1,0.02,linear,2.665,1.85,30.581613508442775
+Malawi village,11,7,0.1,0.02,degree,2.665,1.92,27.954971857410886
+Malawi village,11,7,0.1,0.02,minimax_k,2.665,1.795,32.645403377110696
+Malawi village,11,7,0.1,0.02,minimax_milp,2.665,1.63,38.83677298311445
+Malawi village,11,7,0.1,0.1,linear,4.81,3.13,34.92723492723493
+Malawi village,11,7,0.1,0.1,degree,4.81,2.65,44.906444906444904
+Malawi village,11,7,0.1,0.1,minimax_k,4.81,2.685,44.17879417879417
+Malawi village,11,7,0.1,0.1,minimax_milp,4.81,2.555,46.88149688149687
+Malawi village,11,7,0.2,0.02,linear,2.78,1.53,44.96402877697841
+Malawi village,11,7,0.2,0.02,degree,2.78,1.28,53.956834532374096
+Malawi village,11,7,0.2,0.02,minimax_k,2.78,1.225,55.93525179856115
+Malawi village,11,7,0.2,0.02,minimax_milp,2.78,1.27,54.31654676258992
+Malawi village,11,7,0.2,0.1,linear,4.785,2.455,48.69383490073145
+Malawi village,11,7,0.2,0.1,degree,4.785,1.815,62.06896551724138
+Malawi village,11,7,0.2,0.1,minimax_k,4.785,1.83,61.755485893416925
+Malawi village,11,7,0.2,0.1,minimax_milp,4.785,1.885,60.606060606060616
+Malawi village,12,1,0.1,0.02,linear,2.815,1.96,30.373001776198937
+Malawi village,12,1,0.1,0.02,degree,2.815,2.06,26.82060390763765
+Malawi village,12,1,0.1,0.02,minimax_k,2.815,1.845,34.45825932504441
+Malawi village,12,1,0.1,0.02,minimax_milp,2.815,2.005,28.77442273534636
+Malawi village,12,1,0.1,0.1,linear,4.56,2.865,37.17105263157894
+Malawi village,12,1,0.1,0.1,degree,4.56,2.85,37.49999999999999
+Malawi village,12,1,0.1,0.1,minimax_k,4.56,2.67,41.44736842105263
+Malawi village,12,1,0.1,0.1,minimax_milp,4.56,2.8,38.59649122807017
+Malawi village,12,1,0.2,0.02,linear,2.79,1.695,39.24731182795699
+Malawi village,12,1,0.2,0.02,degree,2.79,1.57,43.727598566308245
+Malawi village,12,1,0.2,0.02,minimax_k,2.79,1.54,44.80286738351254
+Malawi village,12,1,0.2,0.02,minimax_milp,2.79,1.57,43.727598566308245
+Malawi village,12,1,0.2,0.1,linear,4.89,2.51,48.67075664621677
+Malawi village,12,1,0.2,0.1,degree,4.89,2.18,55.41922290388547
+Malawi village,12,1,0.2,0.1,minimax_k,4.89,2.365,51.63599182004089
+Malawi village,12,1,0.2,0.1,minimax_milp,4.89,2.25,53.98773006134969
+Malawi village,12,2,0.1,0.02,linear,2.815,1.935,31.26110124333925
+Malawi village,12,2,0.1,0.02,degree,2.815,1.99,29.307282415630553
+Malawi village,12,2,0.1,0.02,minimax_k,2.815,1.705,39.43161634103019
+Malawi village,12,2,0.1,0.02,minimax_milp,2.815,1.9,32.5044404973357
+Malawi village,12,2,0.1,0.1,linear,4.56,2.84,37.719298245614034
+Malawi village,12,2,0.1,0.1,degree,4.56,2.795,38.70614035087719
+Malawi village,12,2,0.1,0.1,minimax_k,4.56,2.545,44.18859649122807
+Malawi village,12,2,0.1,0.1,minimax_milp,4.56,2.79,38.8157894736842
+Malawi village,12,2,0.2,0.02,linear,2.79,1.655,40.68100358422939
+Malawi village,12,2,0.2,0.02,degree,2.79,1.705,38.888888888888886
+Malawi village,12,2,0.2,0.02,minimax_k,2.79,1.57,43.727598566308245
+Malawi village,12,2,0.2,0.02,minimax_milp,2.79,1.62,41.935483870967744
+Malawi village,12,2,0.2,0.1,linear,4.89,2.425,50.40899795501023
+Malawi village,12,2,0.2,0.1,degree,4.89,2.44,50.102249488752555
+Malawi village,12,2,0.2,0.1,minimax_k,4.89,2.26,53.78323108384458
+Malawi village,12,2,0.2,0.1,minimax_milp,4.89,2.395,51.02249488752556
+Malawi village,12,3,0.1,0.02,linear,2.815,1.88,33.214920071047956
+Malawi village,12,3,0.1,0.02,degree,2.815,2.12,24.689165186500883
+Malawi village,12,3,0.1,0.02,minimax_k,2.815,1.775,36.9449378330373
+Malawi village,12,3,0.1,0.02,minimax_milp,2.815,1.875,33.39253996447602
+Malawi village,12,3,0.1,0.1,linear,4.56,2.79,38.8157894736842
+Malawi village,12,3,0.1,0.1,degree,4.56,2.76,39.473684210526315
+Malawi village,12,3,0.1,0.1,minimax_k,4.56,2.585,43.311403508771924
+Malawi village,12,3,0.1,0.1,minimax_milp,4.56,2.69,41.00877192982456
+Malawi village,12,3,0.2,0.02,linear,2.79,1.61,42.29390681003584
+Malawi village,12,3,0.2,0.02,degree,2.79,1.54,44.80286738351254
+Malawi village,12,3,0.2,0.02,minimax_k,2.79,1.525,45.3405017921147
+Malawi village,12,3,0.2,0.02,minimax_milp,2.79,1.43,48.74551971326165
+Malawi village,12,3,0.2,0.1,linear,4.89,2.47,49.48875255623721
+Malawi village,12,3,0.2,0.1,degree,4.89,2.17,55.623721881390594
+Malawi village,12,3,0.2,0.1,minimax_k,4.89,2.07,57.66871165644172
+Malawi village,12,3,0.2,0.1,minimax_milp,4.89,2.11,56.85071574642127
+Malawi village,12,5,0.1,0.02,linear,2.815,1.785,36.58969804618118
+Malawi village,12,5,0.1,0.02,degree,2.815,2.05,27.17584369449379
+Malawi village,12,5,0.1,0.02,minimax_k,2.815,1.87,33.57015985790408
+Malawi village,12,5,0.1,0.02,minimax_milp,2.815,1.875,33.39253996447602
+Malawi village,12,5,0.1,0.1,linear,4.56,2.7,40.78947368421052
+Malawi village,12,5,0.1,0.1,degree,4.56,2.985,34.53947368421052
+Malawi village,12,5,0.1,0.1,minimax_k,4.56,2.575,43.53070175438596
+Malawi village,12,5,0.1,0.1,minimax_milp,4.56,2.75,39.69298245614035
+Malawi village,12,5,0.2,0.02,linear,2.79,1.625,41.75627240143369
+Malawi village,12,5,0.2,0.02,degree,2.79,1.705,38.888888888888886
+Malawi village,12,5,0.2,0.02,minimax_k,2.79,1.47,47.31182795698925
+Malawi village,12,5,0.2,0.02,minimax_milp,2.79,1.425,48.924731182795696
+Malawi village,12,5,0.2,0.1,linear,4.89,2.29,53.16973415132924
+Malawi village,12,5,0.2,0.1,degree,4.89,2.335,52.24948875255623
+Malawi village,12,5,0.2,0.1,minimax_k,4.89,2.12,56.64621676891615
+Malawi village,12,5,0.2,0.1,minimax_milp,4.89,2.175,55.52147239263804
+Malawi village,12,7,0.1,0.02,linear,2.815,1.96,30.373001776198937
+Malawi village,12,7,0.1,0.02,degree,2.815,1.855,34.10301953818828
+Malawi village,12,7,0.1,0.02,minimax_k,2.815,1.925,31.61634103019538
+Malawi village,12,7,0.1,0.02,minimax_milp,2.815,1.76,37.47779751332149
+Malawi village,12,7,0.1,0.1,linear,4.56,2.955,35.19736842105262
+Malawi village,12,7,0.1,0.1,degree,4.56,2.605,42.872807017543856
+Malawi village,12,7,0.1,0.1,minimax_k,4.56,2.725,40.24122807017543
+Malawi village,12,7,0.1,0.1,minimax_milp,4.56,2.595,43.09210526315788
+Malawi village,12,7,0.2,0.02,linear,2.79,1.51,45.878136200716845
+Malawi village,12,7,0.2,0.02,degree,2.79,1.525,45.3405017921147
+Malawi village,12,7,0.2,0.02,minimax_k,2.79,1.565,43.9068100358423
+Malawi village,12,7,0.2,0.02,minimax_milp,2.79,1.45,48.028673835125446
+Malawi village,12,7,0.2,0.1,linear,4.89,2.135,56.33946830265849
+Malawi village,12,7,0.2,0.1,degree,4.89,2.16,55.8282208588957
+Malawi village,12,7,0.2,0.1,minimax_k,4.89,2.195,55.11247443762782
+Malawi village,12,7,0.2,0.1,minimax_milp,4.89,2.13,56.441717791411044
+Malawi village,13,1,0.1,0.02,linear,2.395,1.83,23.590814196242167
+Malawi village,13,1,0.1,0.02,degree,2.395,1.93,19.41544885177453
+Malawi village,13,1,0.1,0.02,minimax_k,2.395,1.935,19.206680584551147
+Malawi village,13,1,0.1,0.02,minimax_milp,2.395,1.78,25.678496868475992
+Malawi village,13,1,0.1,0.1,linear,4.45,2.95,33.70786516853932
+Malawi village,13,1,0.1,0.1,degree,4.45,2.82,36.629213483146074
+Malawi village,13,1,0.1,0.1,minimax_k,4.45,2.805,36.96629213483146
+Malawi village,13,1,0.1,0.1,minimax_milp,4.45,2.705,39.21348314606741
+Malawi village,13,1,0.2,0.02,linear,2.385,1.625,31.865828092243177
+Malawi village,13,1,0.2,0.02,degree,2.385,1.57,34.17190775681341
+Malawi village,13,1,0.2,0.02,minimax_k,2.385,1.475,38.15513626834381
+Malawi village,13,1,0.2,0.02,minimax_milp,2.385,1.515,36.477987421383645
+Malawi village,13,1,0.2,0.1,linear,4.225,2.365,44.02366863905324
+Malawi village,13,1,0.2,0.1,degree,4.225,2.355,44.260355029585796
+Malawi village,13,1,0.2,0.1,minimax_k,4.225,2.07,51.005917159763314
+Malawi village,13,1,0.2,0.1,minimax_milp,4.225,2.16,48.8757396449704
+Malawi village,13,2,0.1,0.02,linear,2.395,1.79,25.260960334029228
+Malawi village,13,2,0.1,0.02,degree,2.395,1.815,24.21711899791232
+Malawi village,13,2,0.1,0.02,minimax_k,2.395,1.785,25.469728601252612
+Malawi village,13,2,0.1,0.02,minimax_milp,2.395,1.745,27.13987473903966
+Malawi village,13,2,0.1,0.1,linear,4.45,2.62,41.12359550561798
+Malawi village,13,2,0.1,0.1,degree,4.45,2.64,40.674157303370784
+Malawi village,13,2,0.1,0.1,minimax_k,4.45,2.605,41.46067415730337
+Malawi village,13,2,0.1,0.1,minimax_milp,4.45,2.71,39.10112359550562
+Malawi village,13,2,0.2,0.02,linear,2.385,1.625,31.865828092243177
+Malawi village,13,2,0.2,0.02,degree,2.385,1.48,37.94549266247379
+Malawi village,13,2,0.2,0.02,minimax_k,2.385,1.275,46.54088050314465
+Malawi village,13,2,0.2,0.02,minimax_milp,2.385,1.415,40.67085953878406
+Malawi village,13,2,0.2,0.1,linear,4.225,2.49,41.06508875739644
+Malawi village,13,2,0.2,0.1,degree,4.225,2.125,49.704142011834314
+Malawi village,13,2,0.2,0.1,minimax_k,4.225,1.84,56.44970414201183
+Malawi village,13,2,0.2,0.1,minimax_milp,4.225,2.01,52.426035502958584
+Malawi village,13,3,0.1,0.02,linear,2.395,1.845,22.964509394572026
+Malawi village,13,3,0.1,0.02,degree,2.395,1.84,23.173277661795403
+Malawi village,13,3,0.1,0.02,minimax_k,2.395,1.735,27.557411273486423
+Malawi village,13,3,0.1,0.02,minimax_milp,2.395,1.73,27.76617954070981
+Malawi village,13,3,0.1,0.1,linear,4.45,2.71,39.10112359550562
+Malawi village,13,3,0.1,0.1,degree,4.45,2.715,38.98876404494383
+Malawi village,13,3,0.1,0.1,minimax_k,4.45,2.5,43.82022471910113
+Malawi village,13,3,0.1,0.1,minimax_milp,4.45,2.355,47.07865168539326
+Malawi village,13,3,0.2,0.02,linear,2.385,1.59,33.33333333333332
+Malawi village,13,3,0.2,0.02,degree,2.385,1.28,46.33123689727463
+Malawi village,13,3,0.2,0.02,minimax_k,2.385,1.43,40.041928721174
+Malawi village,13,3,0.2,0.02,minimax_milp,2.385,1.385,41.92872117400418
+Malawi village,13,3,0.2,0.1,linear,4.225,2.375,43.78698224852071
+Malawi village,13,3,0.2,0.1,degree,4.225,1.955,53.72781065088756
+Malawi village,13,3,0.2,0.1,minimax_k,4.225,2.065,51.124260355029584
+Malawi village,13,3,0.2,0.1,minimax_milp,4.225,2.05,51.4792899408284
+Malawi village,13,5,0.1,0.02,linear,2.395,1.835,23.38204592901879
+Malawi village,13,5,0.1,0.02,degree,2.395,1.8,24.843423799582464
+Malawi village,13,5,0.1,0.02,minimax_k,2.395,1.72,28.183716075156575
+Malawi village,13,5,0.1,0.02,minimax_milp,2.395,1.73,27.76617954070981
+Malawi village,13,5,0.1,0.1,linear,4.45,2.695,39.438202247191015
+Malawi village,13,5,0.1,0.1,degree,4.45,2.48,44.26966292134832
+Malawi village,13,5,0.1,0.1,minimax_k,4.45,2.425,45.5056179775281
+Malawi village,13,5,0.1,0.1,minimax_milp,4.45,2.355,47.07865168539326
+Malawi village,13,5,0.2,0.02,linear,2.385,1.485,37.73584905660376
+Malawi village,13,5,0.2,0.02,degree,2.385,1.24,48.0083857442348
+Malawi village,13,5,0.2,0.02,minimax_k,2.385,1.35,43.39622641509433
+Malawi village,13,5,0.2,0.02,minimax_milp,2.385,1.34,43.815513626834374
+Malawi village,13,5,0.2,0.1,linear,4.225,2.285,45.9171597633136
+Malawi village,13,5,0.2,0.1,degree,4.225,1.8,57.39644970414201
+Malawi village,13,5,0.2,0.1,minimax_k,4.225,1.93,54.31952662721894
+Malawi village,13,5,0.2,0.1,minimax_milp,4.225,1.78,57.869822485207095
+Malawi village,13,7,0.1,0.02,linear,2.395,1.685,29.64509394572025
+Malawi village,13,7,0.1,0.02,degree,2.395,1.735,27.557411273486423
+Malawi village,13,7,0.1,0.02,minimax_k,2.395,1.75,26.931106471816285
+Malawi village,13,7,0.1,0.02,minimax_milp,2.395,1.69,29.436325678496868
+Malawi village,13,7,0.1,0.1,linear,4.45,2.55,42.69662921348315
+Malawi village,13,7,0.1,0.1,degree,4.45,2.52,43.37078651685394
+Malawi village,13,7,0.1,0.1,minimax_k,4.45,2.52,43.37078651685394
+Malawi village,13,7,0.1,0.1,minimax_milp,4.45,2.43,45.39325842696629
+Malawi village,13,7,0.2,0.02,linear,2.385,1.42,40.461215932914044
+Malawi village,13,7,0.2,0.02,degree,2.385,1.415,40.67085953878406
+Malawi village,13,7,0.2,0.02,minimax_k,2.385,1.245,47.79874213836477
+Malawi village,13,7,0.2,0.02,minimax_milp,2.385,1.32,44.654088050314456
+Malawi village,13,7,0.2,0.1,linear,4.225,2.22,47.45562130177514
+Malawi village,13,7,0.2,0.1,degree,4.225,2.005,52.54437869822485
+Malawi village,13,7,0.2,0.1,minimax_k,4.225,1.835,56.5680473372781
+Malawi village,13,7,0.2,0.1,minimax_milp,4.225,1.755,58.46153846153846
+Workplace,5,1,0.1,0.02,linear,1.55,1.335,13.870967741935488
+Workplace,5,1,0.1,0.02,degree,1.55,1.33,14.193548387096772
+Workplace,5,1,0.1,0.02,minimax_k,1.55,1.385,10.645161290322582
+Workplace,5,1,0.1,0.02,minimax_milp,1.55,1.3,16.129032258064516
+Workplace,5,1,0.1,0.1,linear,3.645,2.75,24.55418381344307
+Workplace,5,1,0.1,0.1,degree,3.645,2.595,28.806584362139915
+Workplace,5,1,0.1,0.1,minimax_k,3.645,2.66,27.023319615912204
+Workplace,5,1,0.1,0.1,minimax_milp,3.645,2.665,26.886145404663925
+Workplace,5,1,0.2,0.02,linear,1.545,1.205,22.006472491909378
+Workplace,5,1,0.2,0.02,degree,1.545,1.25,19.09385113268608
+Workplace,5,1,0.2,0.02,minimax_k,1.545,1.215,21.359223300970864
+Workplace,5,1,0.2,0.02,minimax_milp,1.545,1.205,22.006472491909378
+Workplace,5,1,0.2,0.1,linear,3.605,2.555,29.126213592233007
+Workplace,5,1,0.2,0.1,degree,3.605,2.43,32.59361997226075
+Workplace,5,1,0.2,0.1,minimax_k,3.605,2.405,33.2871012482663
+Workplace,5,1,0.2,0.1,minimax_milp,3.605,2.305,36.06102635228848
+Workplace,5,2,0.1,0.02,linear,1.55,1.35,12.90322580645161
+Workplace,5,2,0.1,0.02,degree,1.55,1.26,18.70967741935484
+Workplace,5,2,0.1,0.02,minimax_k,1.55,1.23,20.645161290322584
+Workplace,5,2,0.1,0.02,minimax_milp,1.55,1.27,18.06451612903226
+Workplace,5,2,0.1,0.1,linear,3.645,2.755,24.417009602194792
+Workplace,5,2,0.1,0.1,degree,3.645,2.59,28.943758573388205
+Workplace,5,2,0.1,0.1,minimax_k,3.645,2.32,36.35116598079562
+Workplace,5,2,0.1,0.1,minimax_milp,3.645,2.565,29.62962962962963
+Workplace,5,2,0.2,0.02,linear,1.545,1.12,27.508090614886722
+Workplace,5,2,0.2,0.02,degree,1.545,1.135,26.53721682847896
+Workplace,5,2,0.2,0.02,minimax_k,1.545,1.115,27.831715210355984
+Workplace,5,2,0.2,0.02,minimax_milp,1.545,1.12,27.508090614886722
+Workplace,5,2,0.2,0.1,linear,3.605,2.345,34.9514563106796
+Workplace,5,2,0.2,0.1,degree,3.605,2.075,42.44105409153952
+Workplace,5,2,0.2,0.1,minimax_k,3.605,2.15,40.36061026352289
+Workplace,5,2,0.2,0.1,minimax_milp,3.605,2.125,41.054091539528436
+Workplace,5,3,0.1,0.02,linear,1.55,1.29,16.774193548387096
+Workplace,5,3,0.1,0.02,degree,1.55,1.3,16.129032258064516
+Workplace,5,3,0.1,0.02,minimax_k,1.55,1.265,18.38709677419356
+Workplace,5,3,0.1,0.02,minimax_milp,1.55,1.28,17.419354838709676
+Workplace,5,3,0.1,0.1,linear,3.645,2.775,23.86831275720165
+Workplace,5,3,0.1,0.1,degree,3.645,2.555,29.903978052126195
+Workplace,5,3,0.1,0.1,minimax_k,3.645,2.815,22.770919067215363
+Workplace,5,3,0.1,0.1,minimax_milp,3.645,2.82,22.63374485596708
+Workplace,5,3,0.2,0.02,linear,1.545,1.09,29.44983818770226
+Workplace,5,3,0.2,0.02,degree,1.545,1.025,33.65695792880259
+Workplace,5,3,0.2,0.02,minimax_k,1.545,1.03,33.33333333333333
+Workplace,5,3,0.2,0.02,minimax_milp,1.545,1.055,31.715210355987058
+Workplace,5,3,0.2,0.1,linear,3.605,2.255,37.447988904299585
+Workplace,5,3,0.2,0.1,degree,3.605,1.755,51.31761442441054
+Workplace,5,3,0.2,0.1,minimax_k,3.605,1.85,48.68238557558946
+Workplace,5,3,0.2,0.1,minimax_milp,3.605,1.91,47.01803051317614
+Workplace,5,5,0.1,0.02,linear,1.55,1.27,18.06451612903226
+Workplace,5,5,0.1,0.02,degree,1.55,1.23,20.645161290322584
+Workplace,5,5,0.1,0.02,minimax_k,1.55,1.235,20.322580645161285
+Workplace,5,5,0.1,0.02,minimax_milp,1.55,1.245,19.677419354838705
+Workplace,5,5,0.1,0.1,linear,3.645,2.405,34.01920438957477
+Workplace,5,5,0.1,0.1,degree,3.645,2.34,35.802469135802475
+Workplace,5,5,0.1,0.1,minimax_k,3.645,2.365,35.11659807956104
+Workplace,5,5,0.1,0.1,minimax_milp,3.645,2.355,35.390946502057616
+Workplace,5,5,0.2,0.02,linear,1.545,1.06,31.391585760517792
+Workplace,5,5,0.2,0.02,degree,1.545,0.98,36.569579288025885
+Workplace,5,5,0.2,0.02,minimax_k,1.545,1.03,33.33333333333333
+Workplace,5,5,0.2,0.02,minimax_milp,1.545,1.05,32.0388349514563
+Workplace,5,5,0.2,0.1,linear,3.605,2.11,41.47018030513176
+Workplace,5,5,0.2,0.1,degree,3.605,1.625,54.92371705963939
+Workplace,5,5,0.2,0.1,minimax_k,3.605,1.775,50.762829403606105
+Workplace,5,5,0.2,0.1,minimax_milp,3.605,1.725,52.1497919556172
+Workplace,6,1,0.1,0.02,linear,1.75,1.42,18.85714285714286
+Workplace,6,1,0.1,0.02,degree,1.75,1.36,22.28571428571428
+Workplace,6,1,0.1,0.02,minimax_k,1.75,1.42,18.85714285714286
+Workplace,6,1,0.1,0.02,minimax_milp,1.75,1.195,31.71428571428571
+Workplace,6,1,0.1,0.1,linear,4.645,3.635,21.74381054897739
+Workplace,6,1,0.1,0.1,degree,4.645,3.175,31.646932185145314
+Workplace,6,1,0.1,0.1,minimax_k,4.645,3.375,27.341227125941867
+Workplace,6,1,0.1,0.1,minimax_milp,4.645,2.94,36.706135629709365
+Workplace,6,1,0.2,0.02,linear,1.62,1.145,29.32098765432099
+Workplace,6,1,0.2,0.02,degree,1.62,1.125,30.55555555555556
+Workplace,6,1,0.2,0.02,minimax_k,1.62,1.08,33.33333333333333
+Workplace,6,1,0.2,0.02,minimax_milp,1.62,1.13,30.246913580246925
+Workplace,6,1,0.2,0.1,linear,4.34,1.985,54.26267281105989
+Workplace,6,1,0.2,0.1,degree,4.34,2.19,49.53917050691244
+Workplace,6,1,0.2,0.1,minimax_k,4.34,1.87,56.91244239631336
+Workplace,6,1,0.2,0.1,minimax_milp,4.34,1.88,56.68202764976959
+Workplace,6,2,0.1,0.02,linear,1.75,1.195,31.71428571428571
+Workplace,6,2,0.1,0.02,degree,1.75,1.29,26.285714285714285
+Workplace,6,2,0.1,0.02,minimax_k,1.75,1.11,36.57142857142857
+Workplace,6,2,0.1,0.02,minimax_milp,1.75,1.155,34.0
+Workplace,6,2,0.1,0.1,linear,4.645,2.89,37.782561894510216
+Workplace,6,2,0.1,0.1,degree,4.645,2.985,35.737351991388586
+Workplace,6,2,0.1,0.1,minimax_k,4.645,2.36,49.19268030139935
+Workplace,6,2,0.1,0.1,minimax_milp,4.645,2.825,39.18191603875134
+Workplace,6,2,0.2,0.02,linear,1.62,1.08,33.33333333333333
+Workplace,6,2,0.2,0.02,degree,1.62,1.085,33.0246913580247
+Workplace,6,2,0.2,0.02,minimax_k,1.62,0.97,40.12345679012346
+Workplace,6,2,0.2,0.02,minimax_milp,1.62,1.09,32.716049382716044
+Workplace,6,2,0.2,0.1,linear,4.34,1.86,57.14285714285713
+Workplace,6,2,0.2,0.1,degree,4.34,2.0,53.91705069124424
+Workplace,6,2,0.2,0.1,minimax_k,4.34,1.525,64.86175115207374
+Workplace,6,2,0.2,0.1,minimax_milp,4.34,1.855,57.25806451612903
+Workplace,6,3,0.1,0.02,linear,1.75,1.185,32.285714285714285
+Workplace,6,3,0.1,0.02,degree,1.75,1.385,20.857142857142858
+Workplace,6,3,0.1,0.02,minimax_k,1.75,1.3,25.71428571428571
+Workplace,6,3,0.1,0.02,minimax_milp,1.75,1.135,35.142857142857146
+Workplace,6,3,0.1,0.1,linear,4.645,2.715,41.550053821313234
+Workplace,6,3,0.1,0.1,degree,4.645,3.145,32.292787944025825
+Workplace,6,3,0.1,0.1,minimax_k,4.645,2.97,36.060279870828836
+Workplace,6,3,0.1,0.1,minimax_milp,4.645,2.575,44.564047362755645
+Workplace,6,3,0.2,0.02,linear,1.62,1.085,33.0246913580247
+Workplace,6,3,0.2,0.02,degree,1.62,1.075,33.64197530864198
+Workplace,6,3,0.2,0.02,minimax_k,1.62,0.975,39.814814814814824
+Workplace,6,3,0.2,0.02,minimax_milp,1.62,0.995,38.580246913580254
+Workplace,6,3,0.2,0.1,linear,4.34,2.01,53.68663594470046
+Workplace,6,3,0.2,0.1,degree,4.34,1.84,57.603686635944705
+Workplace,6,3,0.2,0.1,minimax_k,4.34,1.585,63.47926267281106
+Workplace,6,3,0.2,0.1,minimax_milp,4.34,1.59,63.364055299539174
+Workplace,6,5,0.1,0.02,linear,1.75,1.18,32.57142857142858
+Workplace,6,5,0.1,0.02,degree,1.75,1.375,21.428571428571427
+Workplace,6,5,0.1,0.02,minimax_k,1.75,1.24,29.142857142857142
+Workplace,6,5,0.1,0.02,minimax_milp,1.75,1.145,34.57142857142857
+Workplace,6,5,0.1,0.1,linear,4.645,2.745,40.90419806243271
+Workplace,6,5,0.1,0.1,degree,4.645,3.31,28.740581270182982
+Workplace,6,5,0.1,0.1,minimax_k,4.645,2.7,41.87298170075349
+Workplace,6,5,0.1,0.1,minimax_milp,4.645,2.37,48.97739504843918
+Workplace,6,5,0.2,0.02,linear,1.62,1.055,34.87654320987655
+Workplace,6,5,0.2,0.02,degree,1.62,1.115,31.172839506172846
+Workplace,6,5,0.2,0.02,minimax_k,1.62,0.99,38.88888888888889
+Workplace,6,5,0.2,0.02,minimax_milp,1.62,0.985,39.19753086419754
+Workplace,6,5,0.2,0.1,linear,4.34,2.125,51.036866359447004
+Workplace,6,5,0.2,0.1,degree,4.34,1.985,54.26267281105989
+Workplace,6,5,0.2,0.1,minimax_k,4.34,1.765,59.331797235023046
+Workplace,6,5,0.2,0.1,minimax_milp,4.34,1.49,65.66820276497695
+Workplace,7,1,0.1,0.02,linear,1.635,1.345,17.737003058103976
+Workplace,7,1,0.1,0.02,degree,1.635,1.235,24.464831804281342
+Workplace,7,1,0.1,0.02,minimax_k,1.635,1.23,24.770642201834864
+Workplace,7,1,0.1,0.02,minimax_milp,1.635,1.29,21.10091743119266
+Workplace,7,1,0.1,0.1,linear,4.475,3.56,20.44692737430167
+Workplace,7,1,0.1,0.1,degree,4.475,2.77,38.100558659217874
+Workplace,7,1,0.1,0.1,minimax_k,4.475,2.675,40.22346368715083
+Workplace,7,1,0.1,0.1,minimax_milp,4.475,2.785,37.76536312849161
+Workplace,7,1,0.2,0.02,linear,1.68,1.075,36.011904761904766
+Workplace,7,1,0.2,0.02,degree,1.68,1.135,32.44047619047619
+Workplace,7,1,0.2,0.02,minimax_k,1.68,1.015,39.583333333333336
+Workplace,7,1,0.2,0.02,minimax_milp,1.68,1.045,37.79761904761905
+Workplace,7,1,0.2,0.1,linear,4.67,2.415,48.28693790149893
+Workplace,7,1,0.2,0.1,degree,4.67,2.36,49.46466809421842
+Workplace,7,1,0.2,0.1,minimax_k,4.67,2.095,55.139186295503215
+Workplace,7,1,0.2,0.1,minimax_milp,4.67,2.345,49.78586723768736
+Workplace,7,2,0.1,0.02,linear,1.635,1.27,22.32415902140673
+Workplace,7,2,0.1,0.02,degree,1.635,1.155,29.357798165137613
+Workplace,7,2,0.1,0.02,minimax_k,1.635,1.35,17.431192660550455
+Workplace,7,2,0.1,0.02,minimax_milp,1.635,1.09,33.33333333333333
+Workplace,7,2,0.1,0.1,linear,4.475,2.95,34.07821229050278
+Workplace,7,2,0.1,0.1,degree,4.475,2.245,49.83240223463686
+Workplace,7,2,0.1,0.1,minimax_k,4.475,3.36,24.91620111731843
+Workplace,7,2,0.1,0.1,minimax_milp,4.475,2.0,55.3072625698324
+Workplace,7,2,0.2,0.02,linear,1.68,0.945,43.75
+Workplace,7,2,0.2,0.02,degree,1.68,1.005,40.17857142857143
+Workplace,7,2,0.2,0.02,minimax_k,1.68,0.985,41.36904761904762
+Workplace,7,2,0.2,0.02,minimax_milp,1.68,0.95,43.452380952380956
+Workplace,7,2,0.2,0.1,linear,4.67,1.765,62.20556745182013
+Workplace,7,2,0.2,0.1,degree,4.67,1.755,62.41970021413276
+Workplace,7,2,0.2,0.1,minimax_k,4.67,1.645,64.77516059957173
+Workplace,7,2,0.2,0.1,minimax_milp,4.67,1.645,64.77516059957173
+Workplace,7,3,0.1,0.02,linear,1.635,1.27,22.32415902140673
+Workplace,7,3,0.1,0.02,degree,1.635,1.135,30.581039755351682
+Workplace,7,3,0.1,0.02,minimax_k,1.635,1.23,24.770642201834864
+Workplace,7,3,0.1,0.02,minimax_milp,1.635,1.14,30.275229357798175
+Workplace,7,3,0.1,0.1,linear,4.475,2.95,34.07821229050278
+Workplace,7,3,0.1,0.1,degree,4.475,2.18,51.28491620111731
+Workplace,7,3,0.1,0.1,minimax_k,4.475,2.34,47.70949720670391
+Workplace,7,3,0.1,0.1,minimax_milp,4.475,2.045,54.30167597765363
+Workplace,7,3,0.2,0.02,linear,1.68,0.99,41.07142857142857
+Workplace,7,3,0.2,0.02,degree,1.68,1.06,36.9047619047619
+Workplace,7,3,0.2,0.02,minimax_k,1.68,0.98,41.66666666666667
+Workplace,7,3,0.2,0.02,minimax_milp,1.68,0.965,42.55952380952381
+Workplace,7,3,0.2,0.1,linear,4.67,1.805,61.349036402569595
+Workplace,7,3,0.2,0.1,degree,4.67,1.835,60.70663811563169
+Workplace,7,3,0.2,0.1,minimax_k,4.67,1.675,64.13276231263383
+Workplace,7,3,0.2,0.1,minimax_milp,4.67,1.625,65.20342612419701
+Workplace,7,5,0.1,0.02,linear,1.635,1.33,18.65443425076452
+Workplace,7,5,0.1,0.02,degree,1.635,1.155,29.357798165137613
+Workplace,7,5,0.1,0.02,minimax_k,1.635,1.15,29.663608562691135
+Workplace,7,5,0.1,0.02,minimax_milp,1.635,1.16,29.0519877675841
+Workplace,7,5,0.1,0.1,linear,4.475,3.22,28.044692737430157
+Workplace,7,5,0.1,0.1,degree,4.475,2.325,48.04469273743016
+Workplace,7,5,0.1,0.1,minimax_k,4.475,2.095,53.18435754189943
+Workplace,7,5,0.1,0.1,minimax_milp,4.475,2.12,52.62569832402234
+Workplace,7,5,0.2,0.02,linear,1.68,1.04,38.095238095238095
+Workplace,7,5,0.2,0.02,degree,1.68,1.155,31.249999999999996
+Workplace,7,5,0.2,0.02,minimax_k,1.68,0.94,44.04761904761905
+Workplace,7,5,0.2,0.02,minimax_milp,1.68,0.945,43.75
+Workplace,7,5,0.2,0.1,linear,4.67,2.53,45.82441113490364
+Workplace,7,5,0.2,0.1,degree,4.67,2.04,56.3169164882227
+Workplace,7,5,0.2,0.1,minimax_k,4.67,1.5,67.88008565310493
+Workplace,7,5,0.2,0.1,minimax_milp,4.67,1.545,66.91648822269808
+Workplace,8,1,0.1,0.02,linear,1.745,1.375,21.20343839541548
+Workplace,8,1,0.1,0.02,degree,1.745,1.315,24.641833810888258
+Workplace,8,1,0.1,0.02,minimax_k,1.745,1.45,16.905444126074507
+Workplace,8,1,0.1,0.02,minimax_milp,1.745,1.2,31.23209169054442
+Workplace,8,1,0.1,0.1,linear,5.085,3.055,39.921337266470005
+Workplace,8,1,0.1,0.1,degree,5.085,2.92,42.57620452310718
+Workplace,8,1,0.1,0.1,minimax_k,5.085,2.905,42.87118977384465
+Workplace,8,1,0.1,0.1,minimax_milp,5.085,2.675,47.39429695181908
+Workplace,8,1,0.2,0.02,linear,1.765,1.075,39.09348441926346
+Workplace,8,1,0.2,0.02,degree,1.765,1.12,36.54390934844192
+Workplace,8,1,0.2,0.02,minimax_k,1.765,1.105,37.39376770538243
+Workplace,8,1,0.2,0.02,minimax_milp,1.765,1.21,31.444759206798864
+Workplace,8,1,0.2,0.1,linear,4.8,2.065,56.97916666666667
+Workplace,8,1,0.2,0.1,degree,4.8,2.155,55.10416666666667
+Workplace,8,1,0.2,0.1,minimax_k,4.8,2.18,54.58333333333332
+Workplace,8,1,0.2,0.1,minimax_milp,4.8,2.285,52.39583333333333
+Workplace,8,2,0.1,0.02,linear,1.745,1.425,18.338108882521492
+Workplace,8,2,0.1,0.02,degree,1.745,1.26,27.793696275071635
+Workplace,8,2,0.1,0.02,minimax_k,1.745,1.465,16.045845272206304
+Workplace,8,2,0.1,0.02,minimax_milp,1.745,1.315,24.641833810888258
+Workplace,8,2,0.1,0.1,linear,5.085,3.06,39.823008849557525
+Workplace,8,2,0.1,0.1,degree,5.085,2.795,45.03441494591937
+Workplace,8,2,0.1,0.1,minimax_k,5.085,2.965,41.69124877089479
+Workplace,8,2,0.1,0.1,minimax_milp,5.085,2.9,42.96951819075713
+Workplace,8,2,0.2,0.02,linear,1.765,0.985,44.19263456090651
+Workplace,8,2,0.2,0.02,degree,1.765,1.07,39.37677053824362
+Workplace,8,2,0.2,0.02,minimax_k,1.765,0.945,46.45892351274788
+Workplace,8,2,0.2,0.02,minimax_milp,1.765,1.09,38.24362606232294
+Workplace,8,2,0.2,0.1,linear,4.8,1.965,59.0625
+Workplace,8,2,0.2,0.1,degree,4.8,1.97,58.958333333333336
+Workplace,8,2,0.2,0.1,minimax_k,4.8,2.125,55.72916666666667
+Workplace,8,2,0.2,0.1,minimax_milp,4.8,1.995,58.4375
+Workplace,8,3,0.1,0.02,linear,1.745,1.42,18.624641833810895
+Workplace,8,3,0.1,0.02,degree,1.745,1.33,23.782234957020055
+Workplace,8,3,0.1,0.02,minimax_k,1.745,1.46,16.33237822349571
+Workplace,8,3,0.1,0.02,minimax_milp,1.745,1.38,20.916905444126087
+Workplace,8,3,0.1,0.1,linear,5.085,3.195,37.16814159292036
+Workplace,8,3,0.1,0.1,degree,5.085,2.835,44.24778761061947
+Workplace,8,3,0.1,0.1,minimax_k,5.085,3.03,40.412979351032455
+Workplace,8,3,0.1,0.1,minimax_milp,5.085,3.26,35.889872173058016
+Workplace,8,3,0.2,0.02,linear,1.765,1.095,37.96033994334278
+Workplace,8,3,0.2,0.02,degree,1.765,1.005,43.05949008498584
+Workplace,8,3,0.2,0.02,minimax_k,1.765,1.02,42.20963172804532
+Workplace,8,3,0.2,0.02,minimax_milp,1.765,1.135,35.69405099150141
+Workplace,8,3,0.2,0.1,linear,4.8,2.255,53.020833333333336
+Workplace,8,3,0.2,0.1,degree,4.8,1.85,61.458333333333336
+Workplace,8,3,0.2,0.1,minimax_k,4.8,1.875,60.9375
+Workplace,8,3,0.2,0.1,minimax_milp,4.8,2.345,51.14583333333333
+Workplace,8,5,0.1,0.02,linear,1.745,1.48,15.186246418338117
+Workplace,8,5,0.1,0.02,degree,1.745,1.3,25.50143266475645
+Workplace,8,5,0.1,0.02,minimax_k,1.745,1.39,20.34383954154729
+Workplace,8,5,0.1,0.02,minimax_milp,1.745,1.28,26.64756446991404
+Workplace,8,5,0.1,0.1,linear,5.085,3.455,32.055063913470995
+Workplace,8,5,0.1,0.1,degree,5.085,2.6,48.869223205506394
+Workplace,8,5,0.1,0.1,minimax_k,5.085,2.68,47.295968534906585
+Workplace,8,5,0.1,0.1,minimax_milp,5.085,2.815,44.64110127826942
+Workplace,8,5,0.2,0.02,linear,1.765,0.91,48.44192634560906
+Workplace,8,5,0.2,0.02,degree,1.765,0.895,49.29178470254957
+Workplace,8,5,0.2,0.02,minimax_k,1.765,0.795,54.95750708215297
+Workplace,8,5,0.2,0.02,minimax_milp,1.765,0.825,53.257790368271955
+Workplace,8,5,0.2,0.1,linear,4.8,1.68,65.0
+Workplace,8,5,0.2,0.1,degree,4.8,1.77,63.125
+Workplace,8,5,0.2,0.1,minimax_k,4.8,1.32,72.49999999999999
+Workplace,8,5,0.2,0.1,minimax_milp,4.8,1.23,74.375
+Workplace,9,1,0.1,0.02,linear,1.335,1.18,11.61048689138577
+Workplace,9,1,0.1,0.02,degree,1.335,1.165,12.734082397003741
+Workplace,9,1,0.1,0.02,minimax_k,1.335,1.185,11.235955056179769
+Workplace,9,1,0.1,0.02,minimax_milp,1.335,1.14,14.606741573033714
+Workplace,9,1,0.1,0.1,linear,2.3,1.91,16.956521739130434
+Workplace,9,1,0.1,0.1,degree,2.3,1.82,20.869565217391298
+Workplace,9,1,0.1,0.1,minimax_k,2.3,1.945,15.434782608695643
+Workplace,9,1,0.1,0.1,minimax_milp,2.3,2.0,13.04347826086956
+Workplace,9,1,0.2,0.02,linear,1.325,0.9,32.075471698113205
+Workplace,9,1,0.2,0.02,degree,1.325,0.965,27.169811320754718
+Workplace,9,1,0.2,0.02,minimax_k,1.325,0.9,32.075471698113205
+Workplace,9,1,0.2,0.02,minimax_milp,1.325,0.89,32.83018867924528
+Workplace,9,1,0.2,0.1,linear,2.375,1.32,44.421052631578945
+Workplace,9,1,0.2,0.1,degree,2.375,1.315,44.63157894736842
+Workplace,9,1,0.2,0.1,minimax_k,2.375,1.22,48.63157894736842
+Workplace,9,1,0.2,0.1,minimax_milp,2.375,1.19,49.89473684210526
+Workplace,9,2,0.1,0.02,linear,1.335,1.07,19.850187265917597
+Workplace,9,2,0.1,0.02,degree,1.335,1.06,20.599250936329582
+Workplace,9,2,0.1,0.02,minimax_k,1.335,1.035,22.471910112359552
+Workplace,9,2,0.1,0.02,minimax_milp,1.335,1.005,24.71910112359551
+Workplace,9,2,0.1,0.1,linear,2.3,1.6,30.43478260869564
+Workplace,9,2,0.1,0.1,degree,2.3,1.505,34.56521739130435
+Workplace,9,2,0.1,0.1,minimax_k,2.3,1.675,27.173913043478255
+Workplace,9,2,0.1,0.1,minimax_milp,2.3,1.585,31.086956521739125
+Workplace,9,2,0.2,0.02,linear,1.325,0.835,36.9811320754717
+Workplace,9,2,0.2,0.02,degree,1.325,0.875,33.96226415094339
+Workplace,9,2,0.2,0.02,minimax_k,1.325,0.9,32.075471698113205
+Workplace,9,2,0.2,0.02,minimax_milp,1.325,0.895,32.45283018867924
+Workplace,9,2,0.2,0.1,linear,2.375,1.185,50.10526315789474
+Workplace,9,2,0.2,0.1,degree,2.375,1.135,52.21052631578947
+Workplace,9,2,0.2,0.1,minimax_k,2.375,1.27,46.526315789473685
+Workplace,9,2,0.2,0.1,minimax_milp,2.375,1.18,50.31578947368421
+Workplace,9,3,0.1,0.02,linear,1.335,1.105,17.228464419475657
+Workplace,9,3,0.1,0.02,degree,1.335,1.11,16.853932584269653
+Workplace,9,3,0.1,0.02,minimax_k,1.335,1.055,20.973782771535582
+Workplace,9,3,0.1,0.02,minimax_milp,1.335,1.02,23.595505617977523
+Workplace,9,3,0.1,0.1,linear,2.3,1.635,28.913043478260864
+Workplace,9,3,0.1,0.1,degree,2.3,1.595,30.652173913043473
+Workplace,9,3,0.1,0.1,minimax_k,2.3,1.675,27.173913043478255
+Workplace,9,3,0.1,0.1,minimax_milp,2.3,1.625,29.347826086956516
+Workplace,9,3,0.2,0.02,linear,1.325,0.835,36.9811320754717
+Workplace,9,3,0.2,0.02,degree,1.325,0.79,40.37735849056603
+Workplace,9,3,0.2,0.02,minimax_k,1.325,0.815,38.49056603773585
+Workplace,9,3,0.2,0.02,minimax_milp,1.325,0.825,37.735849056603776
+Workplace,9,3,0.2,0.1,linear,2.375,1.18,50.31578947368421
+Workplace,9,3,0.2,0.1,degree,2.375,1.04,56.21052631578947
+Workplace,9,3,0.2,0.1,minimax_k,2.375,1.04,56.21052631578947
+Workplace,9,3,0.2,0.1,minimax_milp,2.375,1.11,53.263157894736835
+Workplace,9,5,0.1,0.02,linear,1.335,1.015,23.970037453183526
+Workplace,9,5,0.1,0.02,degree,1.335,1.14,14.606741573033714
+Workplace,9,5,0.1,0.02,minimax_k,1.335,0.995,25.468164794007492
+Workplace,9,5,0.1,0.02,minimax_milp,1.335,0.955,28.464419475655433
+Workplace,9,5,0.1,0.1,linear,2.3,1.5,34.78260869565217
+Workplace,9,5,0.1,0.1,degree,2.3,1.67,27.391304347826082
+Workplace,9,5,0.1,0.1,minimax_k,2.3,1.48,35.65217391304348
+Workplace,9,5,0.1,0.1,minimax_milp,2.3,1.51,34.347826086956516
+Workplace,9,5,0.2,0.02,linear,1.325,0.85,35.84905660377358
+Workplace,9,5,0.2,0.02,degree,1.325,0.835,36.9811320754717
+Workplace,9,5,0.2,0.02,minimax_k,1.325,0.78,41.13207547169811
+Workplace,9,5,0.2,0.02,minimax_milp,1.325,0.77,41.886792452830186
+Workplace,9,5,0.2,0.1,linear,2.375,1.21,49.05263157894737
+Workplace,9,5,0.2,0.1,degree,2.375,1.105,53.473684210526315
+Workplace,9,5,0.2,0.1,minimax_k,2.375,1.005,57.68421052631579
+Workplace,9,5,0.2,0.1,minimax_milp,2.375,0.96,59.578947368421055
+High school,3,1,0.1,0.02,linear,12.525,6.495,48.1437125748503
+High school,3,1,0.1,0.02,degree,12.525,6.46,48.42315369261477
+High school,3,1,0.1,0.02,minimax_k,12.525,6.565,47.58483033932136
+High school,3,1,0.1,0.02,minimax_milp,12.525,5.48,56.247504990019955
+High school,3,1,0.1,0.1,linear,130.38,67.14,48.50437183617119
+High school,3,1,0.1,0.1,degree,130.38,56.32,56.80319067341617
+High school,3,1,0.1,0.1,minimax_k,130.38,57.135,56.17809479981592
+High school,3,1,0.1,0.1,minimax_milp,130.38,59.885,54.068875594416326
+High school,3,1,0.2,0.02,linear,12.3,4.135,66.38211382113822
+High school,3,1,0.2,0.02,degree,12.3,4.56,62.926829268292686
+High school,3,1,0.2,0.02,minimax_k,12.3,4.155,66.21951219512195
+High school,3,1,0.2,0.02,minimax_milp,12.3,3.585,70.85365853658536
+High school,3,1,0.2,0.1,linear,136.485,33.53,75.43319778730265
+High school,3,1,0.2,0.1,degree,136.485,31.655,76.80697512547167
+High school,3,1,0.2,0.1,minimax_k,136.485,31.94,76.59816097006998
+High school,3,1,0.2,0.1,minimax_milp,136.485,31.865,76.65311206359674
+High school,3,2,0.1,0.02,linear,12.525,6.55,47.70459081836327
+High school,3,2,0.1,0.02,degree,12.525,6.58,47.46506986027944
+High school,3,2,0.1,0.02,minimax_k,12.525,6.665,46.78642714570858
+High school,3,2,0.1,0.02,minimax_milp,12.525,5.555,55.64870259481039
+High school,3,2,0.1,0.1,linear,130.38,72.335,44.51986500997086
+High school,3,2,0.1,0.1,degree,130.38,52.83,59.47998159226876
+High school,3,2,0.1,0.1,minimax_k,130.38,63.48,51.31155085135758
+High school,3,2,0.1,0.1,minimax_milp,130.38,62.85,51.79475379659457
+High school,3,2,0.2,0.02,linear,12.3,4.585,62.72357723577236
+High school,3,2,0.2,0.02,degree,12.3,3.66,70.24390243902438
+High school,3,2,0.2,0.02,minimax_k,12.3,3.525,71.34146341463415
+High school,3,2,0.2,0.02,minimax_milp,12.3,3.255,73.53658536585367
+High school,3,2,0.2,0.1,linear,136.485,36.855,72.99703264094956
+High school,3,2,0.2,0.1,degree,136.485,24.06,82.37168919661502
+High school,3,2,0.2,0.1,minimax_k,136.485,26.31,80.72315639081218
+High school,3,2,0.2,0.1,minimax_milp,136.485,28.255,79.29809136535151
+High school,3,3,0.1,0.02,linear,12.525,6.31,49.62075848303394
+High school,3,3,0.1,0.02,degree,12.525,6.76,46.02794411177645
+High school,3,3,0.1,0.02,minimax_k,12.525,6.135,51.017964071856284
+High school,3,3,0.1,0.02,minimax_milp,12.525,4.875,61.07784431137724
+High school,3,3,0.1,0.1,linear,130.38,68.795,47.235005368921605
+High school,3,3,0.1,0.1,degree,130.38,51.325,60.6342997392238
+High school,3,3,0.1,0.1,minimax_k,130.38,50.15,61.535511581530905
+High school,3,3,0.1,0.1,minimax_milp,130.38,55.81,57.19435496241754
+High school,3,3,0.2,0.02,linear,12.3,4.785,61.09756097560975
+High school,3,3,0.2,0.02,degree,12.3,3.745,69.55284552845528
+High school,3,3,0.2,0.02,minimax_k,12.3,3.485,71.66666666666667
+High school,3,3,0.2,0.02,minimax_milp,12.3,3.21,73.90243902439023
+High school,3,3,0.2,0.1,linear,136.485,35.62,73.90189398102355
+High school,3,3,0.2,0.1,degree,136.485,24.85,81.79287101146646
+High school,3,3,0.2,0.1,minimax_k,136.485,27.68,79.71938308239
+High school,3,3,0.2,0.1,minimax_milp,136.485,29.27,78.55441989962267
+High school,4,1,0.1,0.02,linear,3.18,1.98,37.735849056603776
+High school,4,1,0.1,0.02,degree,3.18,2.745,13.679245283018869
+High school,4,1,0.1,0.02,minimax_k,3.18,2.42,23.899371069182397
+High school,4,1,0.1,0.02,minimax_milp,3.18,2.305,27.51572327044025
+High school,4,1,0.1,0.1,linear,20.405,12.58,38.34844400882137
+High school,4,1,0.1,0.1,degree,20.405,11.905,41.65645675079638
+High school,4,1,0.1,0.1,minimax_k,20.405,10.865,46.753246753246756
+High school,4,1,0.1,0.1,minimax_milp,20.405,10.815,46.99828473413379
+High school,4,1,0.2,0.02,linear,3.37,1.53,54.59940652818991
+High school,4,1,0.2,0.02,degree,3.37,1.97,41.54302670623145
+High school,4,1,0.2,0.02,minimax_k,3.37,1.59,52.81899109792285
+High school,4,1,0.2,0.02,minimax_milp,3.37,1.565,53.56083086053413
+High school,4,1,0.2,0.1,linear,23.53,7.615,67.63705907352316
+High school,4,1,0.2,0.1,degree,23.53,7.285,69.0395240118997
+High school,4,1,0.2,0.1,minimax_k,23.53,5.88,75.01062473438165
+High school,4,1,0.2,0.1,minimax_milp,23.53,5.685,75.8393540161496
+High school,4,2,0.1,0.02,linear,3.18,2.04,35.84905660377359
+High school,4,2,0.1,0.02,degree,3.18,2.575,19.0251572327044
+High school,4,2,0.1,0.02,minimax_k,3.18,2.525,20.597484276729567
+High school,4,2,0.1,0.02,minimax_milp,3.18,2.28,28.301886792452837
+High school,4,2,0.1,0.1,linear,20.405,13.65,33.10463121783877
+High school,4,2,0.1,0.1,degree,20.405,10.19,50.06125949522176
+High school,4,2,0.1,0.1,minimax_k,20.405,11.84,41.97500612594953
+High school,4,2,0.1,0.1,minimax_milp,20.405,12.53,38.593481989708415
+High school,4,2,0.2,0.02,linear,3.37,1.635,51.48367952522255
+High school,4,2,0.2,0.02,degree,3.37,1.75,48.07121661721068
+High school,4,2,0.2,0.02,minimax_k,3.37,1.7,49.55489614243324
+High school,4,2,0.2,0.02,minimax_milp,3.37,1.65,51.03857566765579
+High school,4,2,0.2,0.1,linear,23.53,7.5,68.12579685507862
+High school,4,2,0.2,0.1,degree,23.53,6.85,70.88822779430514
+High school,4,2,0.2,0.1,minimax_k,23.53,5.885,74.98937526561836
+High school,4,2,0.2,0.1,minimax_milp,23.53,6.25,73.43816404589884
+High school,4,3,0.1,0.02,linear,3.18,2.105,33.80503144654088
+High school,4,3,0.1,0.02,degree,3.18,2.44,23.270440251572335
+High school,4,3,0.1,0.02,minimax_k,3.18,2.58,18.867924528301888
+High school,4,3,0.1,0.02,minimax_milp,3.18,2.455,22.798742138364783
+High school,4,3,0.1,0.1,linear,20.405,12.715,37.68684146042637
+High school,4,3,0.1,0.1,degree,20.405,9.635,52.781181083067885
+High school,4,3,0.1,0.1,minimax_k,20.405,11.585,43.22469982847341
+High school,4,3,0.1,0.1,minimax_milp,20.405,11.445,43.91080617495712
+High school,4,3,0.2,0.02,linear,3.37,1.58,53.115727002967354
+High school,4,3,0.2,0.02,degree,3.37,1.62,51.92878338278931
+High school,4,3,0.2,0.02,minimax_k,3.37,1.73,48.6646884272997
+High school,4,3,0.2,0.02,minimax_milp,3.37,1.675,50.29673590504451
+High school,4,3,0.2,0.1,linear,23.53,7.445,68.3595410114747
+High school,4,3,0.2,0.1,degree,23.53,4.835,79.45176370590735
+High school,4,3,0.2,0.1,minimax_k,23.53,6.91,70.63323416914577
+High school,4,3,0.2,0.1,minimax_milp,23.53,6.695,71.54696132596685
+Hospital ward,3,1,0.1,0.02,linear,19.97,10.735,46.24436654982474
+Hospital ward,3,1,0.1,0.02,degree,19.97,11.455,42.638958437656484
+Hospital ward,3,1,0.1,0.02,minimax_k,19.97,10.225,48.798197295943915
+Hospital ward,3,1,0.1,0.02,minimax_milp,19.97,8.72,56.33450175262894
+Hospital ward,3,1,0.1,0.1,linear,41.97,33.675,19.76411722659043
+Hospital ward,3,1,0.1,0.1,degree,41.97,31.86,24.08863473909936
+Hospital ward,3,1,0.1,0.1,minimax_k,41.97,32.235,23.195139385275198
+Hospital ward,3,1,0.1,0.1,minimax_milp,41.97,29.705,29.223254705742196
+Hospital ward,3,1,0.2,0.02,linear,19.51,5.645,71.06611993849309
+Hospital ward,3,1,0.2,0.02,degree,19.51,3.685,81.11225012813941
+Hospital ward,3,1,0.2,0.02,minimax_k,19.51,4.23,78.31881086622245
+Hospital ward,3,1,0.2,0.02,minimax_milp,19.51,4.745,75.6791389031266
+Hospital ward,3,1,0.2,0.1,linear,41.715,22.875,45.163610212153905
+Hospital ward,3,1,0.2,0.1,degree,41.715,19.21,53.94941867433778
+Hospital ward,3,1,0.2,0.1,minimax_k,41.715,19.665,52.8586839266451
+Hospital ward,3,1,0.2,0.1,minimax_milp,41.715,21.41,48.67553637780175
+Hospital ward,3,2,0.1,0.02,linear,19.97,9.94,50.225338007010514
+Hospital ward,3,2,0.1,0.02,degree,19.97,9.305,53.40510766149224
+Hospital ward,3,2,0.1,0.02,minimax_k,19.97,9.62,51.82774161241863
+Hospital ward,3,2,0.1,0.02,minimax_milp,19.97,9.925,50.300450676014016
+Hospital ward,3,2,0.1,0.1,linear,41.97,30.955,26.244936859661664
+Hospital ward,3,2,0.1,0.1,degree,41.97,30.34,27.710269239933286
+Hospital ward,3,2,0.1,0.1,minimax_k,41.97,31.24,25.565880390755304
+Hospital ward,3,2,0.1,0.1,minimax_milp,41.97,31.945,23.886109125565877
+Hospital ward,3,2,0.2,0.02,linear,19.51,4.6,76.42234751409534
+Hospital ward,3,2,0.2,0.02,degree,19.51,4.595,76.4479753972322
+Hospital ward,3,2,0.2,0.02,minimax_k,19.51,4.095,79.01076371091749
+Hospital ward,3,2,0.2,0.02,minimax_milp,19.51,3.85,80.26652998462328
+Hospital ward,3,2,0.2,0.1,linear,41.715,21.59,48.24403691717608
+Hospital ward,3,2,0.2,0.1,degree,41.715,21.17,49.25086899196931
+Hospital ward,3,2,0.2,0.1,minimax_k,41.715,18.725,55.11206999880139
+Hospital ward,3,2,0.2,0.1,minimax_milp,41.715,19.04,54.35694594270647
+Hospital ward,3,3,0.1,0.02,linear,19.97,7.49,62.49374061091637
+Hospital ward,3,3,0.1,0.02,degree,19.97,7.995,59.96494742113169
+Hospital ward,3,3,0.1,0.02,minimax_k,19.97,6.995,64.97245868803203
+Hospital ward,3,3,0.1,0.02,minimax_milp,19.97,7.7,61.4421632448673
+Hospital ward,3,3,0.1,0.1,linear,41.97,29.125,30.605194186323565
+Hospital ward,3,3,0.1,0.1,degree,41.97,31.555,24.815344293543006
+Hospital ward,3,3,0.1,0.1,minimax_k,41.97,27.915,33.48820586132952
+Hospital ward,3,3,0.1,0.1,minimax_milp,41.97,28.69,31.641648796759586
+Hospital ward,3,3,0.2,0.02,linear,19.51,3.715,80.9584828293183
+Hospital ward,3,3,0.2,0.02,degree,19.51,3.075,84.23885187083548
+Hospital ward,3,3,0.2,0.02,minimax_k,19.51,3.6,81.54792414146593
+Hospital ward,3,3,0.2,0.02,minimax_milp,19.51,3.445,82.34238851870836
+Hospital ward,3,3,0.2,0.1,linear,41.715,18.085,56.646290303248236
+Hospital ward,3,3,0.2,0.1,degree,41.715,16.77,59.79863358504136
+Hospital ward,3,3,0.2,0.1,minimax_k,41.715,17.545,57.94078868512525
+Hospital ward,3,3,0.2,0.1,minimax_milp,41.715,16.18,61.21299292820329

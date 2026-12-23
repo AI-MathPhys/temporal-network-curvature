@@ -1,12 +1,10 @@
 import Curvature
 
 /-!
-# Axiom & Sorry Audit for `Curvature` (All Manuscript Theorems)
+# Dependencies of the named paper results and auxiliary declarations
 
-Running `lake env lean Audit/CurvatureAxiomAudit.lean` verifies that EVERY formal theorem,
-lemma, proposition, and corollary in *"A curvature principle governs spreading in temporal
-networks"* depends strictly on Lean's standard logical axioms (`propext`, `Classical.choice`,
-`Quot.sound`) with ZERO `sorryAx` and ZERO custom axioms.
+Run `lake env lean Audit/CurvatureAxiomAudit.lean` after building the library.
+See the statement map in `lean/README.md` for the hypotheses of each result.
 -/
 
 -- 1. Lemma lem:rank_response
@@ -67,7 +65,7 @@ networks"* depends strictly on Lean's standard logical axioms (`propext`, `Class
 #print axioms Curvature.static_poisson_gap_pos
 #print axioms Curvature.cavity_survival_variance_bound
 
--- 8. Supplementary Part G: Domain extensions & information-theoretic limits
+-- 8. Auxiliary identities and observation examples
 #print axioms Curvature.multipool_shared_wave_deriv_zero
 #print axioms Curvature.multipool_shared_wave_sign_reversal
 #print axioms Curvature.xor_markov_flip_probability
@@ -76,3 +74,28 @@ networks"* depends strictly on Lean's standard logical axioms (`propext`, `Class
 #print axioms Curvature.bayesValue_nonneg
 #print axioms Curvature.binary_entropy_eq_integral_bayesLoss
 #print axioms Curvature.bernstein_ellipse_excursion_le_one
+
+-- Countable contacts and exact response sensitivity (A.1–A.5)
+#print axioms Curvature.CountableContactEnsemble.pooled_marginal
+#print axioms Curvature.CountableContactEnsemble.response_difference
+#print axioms Curvature.CountableContactEnsemble.capacity_efficiency
+#print axioms Curvature.CountableContactEnsemble.ordering_iff
+#print axioms Curvature.CountableContactEnsemble.crossing_spectra
+#print axioms Curvature.spectral_sensitivity_iff
+#print axioms Curvature.response_sensitivity_iff
+#print axioms Curvature.CountableContactEnsemble.response_distance
+
+-- Interval arithmetic and eventwise uncertainty (C.5–C.6)
+#print axioms Curvature.log_contrast_bounds
+#print axioms Curvature.log_contrast_midpoint
+#print axioms Curvature.interval_minimax
+#print axioms Curvature.two_hop_log_residual
+#print axioms Curvature.TemporalGraph.open_walk_mono
+#print axioms Curvature.TemporalGraph.coupled_full_reach_mono
+#print axioms Curvature.TemporalGraph.coupled_mean_mono
+#print axioms Curvature.endpoint_reach_certificate
+#print axioms Curvature.weighted_reach_certificate
+#print axioms Curvature.strict_policy_order
+
+-- Shared concave response with fixed costs (H.1)
+#print axioms Curvature.capacity_regret_attained

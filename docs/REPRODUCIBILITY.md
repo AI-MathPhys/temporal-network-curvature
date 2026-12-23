@@ -28,8 +28,12 @@ The first command after installation checks the library. The two Atlas validator
 | Where are the biological and observation-scale tests? | [Figure 4 and supplementary figure index](../figures/), [trajectory analysis](../experiments/trajectory_robustness/) |
 | Where are the hardware and network measurements? | [Experiments and results](field-experiments.md) |
 
+## Intervention and proof checks
+
+[Figure 6 and Part H](../experiments/response_control/) include instructions for reproducing the cost and transfer tables with public inputs. The [Figure 6 tests](../tests/test_intervention_figures.py) check the plotted summaries, including the different denominators for qualifying decisions. The [Lean guide](../lean/) gives the statement-by-statement scope and verification commands.
+
 ## Rebuild from event data
 
 Use the [Atlas guide](atlas_v1.3/) to locate the deposited arrays or obtain the required inputs from their providers. Keep restricted records outside Git. Follow the [source and clock workflow](../experiments/atlas_corrections/) for the order of operations, including the [population and prediction analyses](../experiments/atlas_expansion/) and [coverage protocol](../experiments/atlas_coverage/).
 
-Run the local checks above after rebuilding. The [figure manifest](../figures/manifest.csv) gives the SHA-256 digest of each paper PDF. The figure inputs contain numerical values for analysis and plotting.
+Run the local checks above after rebuilding. The [figure manifest](../figures/manifest.csv) gives the SHA-256 digest of each figure PDF. The figure inputs contain numerical values for analysis and plotting.

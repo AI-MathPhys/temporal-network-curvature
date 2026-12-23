@@ -1,24 +1,24 @@
 import Mathlib
 
 /-!
-# Supplementary Part G: Domain Extensions & Information-Theoretic Identities
+# Auxiliary calculations and information-theoretic identities
 
-This module mechanically verifies the four auxiliary analytical derivations in
-Supplementary Section `supp:nonident_compression` (Part G):
+The embedded XOR calculation supports the observation examples in Part E.
+The other identities are separate mathematical extensions.
 
-1. **Compensated shared-wave multi-pool model (`supp:G1`, `eq:supp_multipool_deriv`)**:
+1. **Compensated shared-wave multi-pool model**:
    Exact derivative `∂P_{≥2}(T; λ_c)/∂λ_c |_{λ_c=0}` and proof that for `m ≥ 3` pools with
    hit probabilities `p_i ∈ (0, 1)`, the derivative is strictly positive for small `T > 0`
    and strictly negative for large `T`, guaranteeing a finite-horizon sign reversal.
-2. **Non-identifiability counterexamples (`supp:G3`)**:
+2. **Non-identifiability counterexamples**:
    - Exact embedded XOR Markov-chain flip probability `q = (1/2)(1 - ∑_{g≥1} 2^{-g}(1 - 2ε)^g) = 2ε / (1 + 2ε)`.
    - Exact zero-pair-correlation collective-tail mixture: for `m ≥ 8`,
      `(1/m) + (1 - 1/m) * (-1/(m - 1)) = 0` while the all-negative tail amplification is `2^{m-1} / m > 1`.
-3. **Decision-dependent Bayes value & Reid–Williamson entropy identity (`supp:G4`)**:
+3. **Decision-dependent Bayes value & Reid–Williamson entropy identity**:
    Concavity of Bayes loss `g_t(u) = min(t(1-u), (1-t)u)`, nonnegativity of value of
    information `V(t) ≥ 0`, and the exact integral representation
    `∫_{0}^{1} g_t(u) / (t(1 - t)) dt = -(u ln u + (1 - u) ln(1 - u))` for `u ∈ (0, 1)`.
-4. **Bernstein ellipse exponential bound (`supp:G5`)**:
+4. **Bernstein ellipse exponential bound**:
    For `ρ = 1 + 2 / (s_max * W + 1)` with `s_max ≥ 0, W > 0`, the leftmost real part
    excursion `s_max * (ρ - 1)^2 / (4 * ρ)` satisfies `W * s_max * (ρ - 1)^2 / (4 * ρ) ≤ 1`,
    bounding `exp(u * s_max * (ρ - 1)^2 / (4 * ρ)) ≤ exp 1` on `u ∈ [0, W]`.
@@ -29,7 +29,7 @@ namespace Curvature
 open scoped BigOperators
 open Finset
 
-/-! ### Part G.1: Compensated Shared-Wave Multi-Pool Dislocation Model (`supp:G1`) -/
+/-! ### Compensated Shared-Wave Multi-Pool Dislocation Model -/
 
 section SharedWave
 
@@ -245,7 +245,7 @@ lemma prob_at_least_two_hits_pos {m : ℕ} (hm : 2 ≤ m) {p : Fin m → ℝ}
         nlinarith [hp0 b, hp1 b]
   exact hgen Finset.univ (by simpa using hm)
 
-/-- **Finite-horizon sign reversal of shared dislocation waves (`supp:G1`)**:
+/-- **Finite-horizon sign reversal of shared dislocation waves**:
 For `m ≥ 3` pools with `λ > 0` and `p_i ∈ (0, 1)`, the derivative `∂P_{≥2}(T; 0)/∂λ_c` is
 strictly positive for sufficiently small `T > 0` and strictly negative for sufficiently large `T`. -/
 theorem multipool_shared_wave_sign_reversal {m : ℕ} (hm : 3 ≤ m)
@@ -313,11 +313,11 @@ theorem multipool_shared_wave_sign_reversal {m : ℕ} (hm : 3 ≤ m)
 
 end SharedWave
 
-/-! ### Part G.3: Non-Identifiability Counterexamples (`supp:G3`) -/
+/-! ### Non-Identifiability Counterexamples -/
 
 section NonIdentifiability
 
-/-- **Embedded XOR Markov-chain flip formula (`supp:G3`)**:
+/-- **Embedded XOR Markov-chain flip formula**:
 For `G ~ Geometric(1/2)` on `{1, 2, ...}` (`P(G = g) = 2^{-g}`) and flip parameter `ε ∈ (0, 1/2]`,
 `q = (1/2) * (1 - ∑'_{g : ℕ} (1/2)^(g+1) * (1 - 2ε)^(g+1)) = 2ε / (1 + 2ε)`. -/
 theorem xor_markov_flip_probability {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1 / 2) :
@@ -341,7 +341,7 @@ theorem xor_markov_flip_probability {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1 
   field_simp [h12e]
   ring
 
-/-- **Zero-pair-correlation collective-tail mixture (`supp:G3`)**:
+/-- **Zero-pair-correlation collective-tail mixture**:
 For `m ≥ 8`, the symmetric mixture with mass `1/m` on `±1` and `1 - 1/m` on balanced sign
 vectors has exact pair correlation `0` while amplifying the all-negative tail probability
 from `2^{-m}` to `1/(2m)` by the factor `2^{m-1} / m > 1`. -/
@@ -375,7 +375,7 @@ theorem zero_pair_correlation_collective_tail {m : ℕ} (hm : 8 ≤ m) :
 
 end NonIdentifiability
 
-/-! ### Part G.4: Bayes Decision Value & Reid–Williamson Entropy Identity (`supp:G4`) -/
+/-! ### Bayes Decision Value & Reid–Williamson Entropy Identity -/
 
 section BayesValue
 
@@ -413,7 +413,7 @@ theorem bayesValue_nonneg {ι : Type*} (s : Finset ι) (w b : ι → ℝ) (t : �
   simp only [smul_eq_mul] at h
   linarith
 
-/-- **Exact Reid–Williamson integral representation of binary entropy (`supp:G4`)**:
+/-- **Exact Reid–Williamson integral representation of binary entropy**:
 For every `u ∈ (0, 1)`,
 `∫ t in (0 : ℝ)..1, bayesLoss t u / (t * (1 - t)) = -(u * Real.log u + (1 - u) * Real.log (1 - u))`. -/
 theorem binary_entropy_eq_integral_bayesLoss {u : ℝ} (hu0 : 0 < u) (hu1 : u < 1) :
@@ -529,11 +529,11 @@ theorem binary_entropy_eq_integral_bayesLoss {u : ℝ} (hu0 : 0 < u) (hu1 : u < 
 
 end BayesValue
 
-/-! ### Part G.5: Bernstein Ellipse Leftmost-Real-Part Bound (`supp:G5`) -/
+/-! ### Bernstein Ellipse Leftmost-Real-Part Bound -/
 
 section BernsteinEllipse
 
-/-- **Bernstein-ellipse Laplace excursion bound (`supp:G5`)**:
+/-- **Bernstein-ellipse Laplace excursion bound**:
 For `s_max ≥ 0`, `W > 0`, and Bernstein ellipse radius `ρ = 1 + 2 / (s_max * W + 1)`,
 the maximum negative real excursion `s_max * (ρ - 1)^2 / (4 * ρ)` satisfies
 `W * (s_max * (ρ - 1)^2 / (4 * ρ)) ≤ 1`. Consequently, for all `u ∈ [0, W]`,

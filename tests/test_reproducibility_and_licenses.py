@@ -45,19 +45,25 @@ def test_publication_assets_and_zero_personal_path_leaks():
     p = get_paths()
     with (p.figures_dir / "manifest.csv").open(encoding="utf-8", newline="") as source:
         figures = list(csv.DictReader(source))
-    expected = [str(i) for i in range(1, 6)] + [f"S{i}" for i in range(1, 20)]
+    expected = [str(i) for i in range(1, 7)] + [f"S{i}" for i in range(1, 22)]
     assert [row["figure"] for row in figures] == expected
     assert len({row["label"] for row in figures}) == len(expected)
     pages = [int(row["page"]) for row in figures]
-    assert pages == sorted(set(pages)) and 1 <= pages[0] <= pages[-1] <= 106
+    assert pages == sorted(set(pages)) and 1 <= pages[0] <= pages[-1] <= 116
     names = {row["file"] for row in figures}
     assert len(names) == len(expected)
     assert names == {f.name for f in p.figures_dir.glob("*.pdf")}
+    index = (p.figures_dir / "README.md").read_text(encoding="utf-8")
+    readme = (p.repo_root / "README.md").read_text(encoding="utf-8")
     for row in figures:
         fp = p.figures_dir / row["file"]
+        assert f"| [{row['figure']}]({fp.name}) | {row['page']} |" in index
+        if row["figure"].isdigit():
+            preview = fp.with_suffix(".png")
+            assert preview.stat().st_size > 10_000
+            assert f"](figures/{preview.name})](figures/{fp.name})" in readme
         assert fp.stat().st_size > 10_000
         assert hashlib.sha256(fp.read_bytes()).hexdigest() == row["sha256"], fp
-    assert (p.figures_dir / "fig1_temporal_atlas.png").stat().st_size > 10_000
 
     pdf = p.repo_root / "manuscript" / "Temporal_Network_Curvature_manuscript.pdf"
     digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
@@ -160,6 +166,8 @@ def test_atlas_geometry_outputs_and_lean_curvature_integrity():
         lean_dir / "Curvature" / "ThresholdCurvature.lean",
         lean_dir / "Curvature" / "TwoHopReachability.lean",
         lean_dir / "Curvature" / "CertifiedBounds.lean",
+        lean_dir / "Curvature" / "ReachIntervals.lean",
+        lean_dir / "Curvature" / "DecisionBounds.lean",
         lean_dir / "Curvature" / "ObservationContraction.lean",
         lean_dir / "Curvature" / "DomainExtensions.lean",
         lean_dir / "Audit" / "CurvatureAxiomAudit.lean",

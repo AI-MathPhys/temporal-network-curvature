@@ -12,9 +12,11 @@ import Curvature.TwoHopReachability
 import Curvature.CertifiedBounds
 import Curvature.ObservationContraction
 import Curvature.DomainExtensions
+import Curvature.DecisionBounds
+import Curvature.ReachIntervals
 
 /-!
-# Temporal Network Curvature — Complete Lean 4 Formalization
+# Temporal Network Curvature — Lean 4 proofs for the submission
 
 Root umbrella module importing:
 
@@ -37,5 +39,9 @@ Root umbrella module importing:
 * `Curvature.CertifiedBounds` — Theorem `thm:certified`.
 * `Curvature.ObservationContraction` — Theorem `thm:obs_renorm`, heterogeneous Poisson
   counterexample, & cavity-survival variance bound.
-* `Curvature.DomainExtensions` — Supplementary Part G (`supp:G1`, `supp:G3`, `supp:G4`, `supp:G5`).
+* `Curvature.DecisionBounds` — countable rank responses, exact sensitivity (A.5) and
+  worst-case regret under a shared concave response (H.1).
+* `Curvature.ReachIntervals` — minimax contrasts (C.5) and probability coupling (C.6).
+  Pointwise bounds for nonuniform link probabilities are inputs to the endpoint result.
+* `Curvature.DomainExtensions` — additional identities, including the embedded XOR example.
 -/
