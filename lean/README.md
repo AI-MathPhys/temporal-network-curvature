@@ -1,6 +1,6 @@
 # Lean proofs for the curvature principle
 
-[Paper](../manuscript/Temporal_Network_Curvature_manuscript.pdf) · [Library](Curvature.lean) · [Axiom audit](Audit/CurvatureAxiomAudit.lean) · [Verification commands](#verify-the-library)
+[Zenodo preprint](https://doi.org/10.5281/zenodo.25469638) · [Paper PDF](../manuscript/Temporal_Network_Curvature_manuscript.pdf) · [Library](Curvature.lean) · [Axiom audit](Audit/CurvatureAxiomAudit.lean) · [Verification commands](#verify-the-library)
 
 The library covers the **14 numbered mathematical statements** in the Supplementary Information. The tables below give the page in the full paper and the declarations to inspect. All declarations live in the `Curvature` namespace.
 

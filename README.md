@@ -1,6 +1,7 @@
 # A curvature principle governs spreading in temporal networks
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](manuscript/Temporal_Network_Curvature_manuscript.pdf)
+[![Zenodo preprint DOI](https://img.shields.io/badge/Zenodo_preprint-10.5281%2Fzenodo.25469638-1666A4)](https://doi.org/10.5281/zenodo.25469638)
 [![Temporal Network Atlas DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25033849.svg)](https://doi.org/10.5281/zenodo.25033849)
 [![Supplementary Data 1](https://img.shields.io/badge/Supplementary_Data_1-XLSX-217346.svg)](supplementary_data_1/Supplementary_Data_1_Temporal_Network_Atlas.xlsx)
 [![Figures](https://img.shields.io/badge/Figures-6_main_%2B_21_supplementary-087f8c.svg)](figures/)
@@ -8,7 +9,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3572a5.svg)](pyproject.toml)
 [![MIT licensed software](https://img.shields.io/badge/Code-MIT-30914c.svg)](LICENSE)
 
-**Aurélien Pélissier** · [Read the paper](manuscript/Temporal_Network_Curvature_manuscript.pdf) · [Explore the Atlas](docs/atlas_v1.3/) · [Reproduce the results](docs/REPRODUCIBILITY.md) · [Check the proofs](lean/)
+**Aurélien Pélissier** · [Read on Zenodo](https://doi.org/10.5281/zenodo.25469638) · [Paper PDF](manuscript/Temporal_Network_Curvature_manuscript.pdf) · [Explore the Atlas](docs/atlas_v1.3/) · [Reproduce the results](docs/REPRODUCIBILITY.md) · [Check the proofs](lean/)
 
 ## Abstract
 
